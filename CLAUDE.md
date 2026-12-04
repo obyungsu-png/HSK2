@@ -8,6 +8,7 @@
 ## 구조
 
 - 정적 사이트(서버 없음): `index.html`, `app.js`(화면·라우팅·기본 콘텐츠), `styles.css`, `cms.js`(사이트 관리 화면).
+- AI 튜터: `tutor.js`·`tutor.css`(오른쪽 아래 로봇 버튼과 대화창, AllMyExam에서 옮겨 옴). `app.js`의 `window.hskTutorContext`로 지금 보는 강의를 알려 줍니다. 답은 `api/claude/chat/completions.js`(Vercel에 배포했을 때) → AllMyExam 서버 순으로 받으며, API 키는 서버 환경변수 `CLAUDE_API_KEY`에만 둡니다.
 - 운영자가 고친 내용은 `content.json`에 저장되고, 업로드 파일은 `uploads/`에 들어갑니다. `content.json`의 목록이 비어 있으면 `app.js`의 `DEFAULT_LISTS`가 쓰입니다.
 - 새 목록을 추가할 때는 `app.js`의 `DEFAULT_LISTS`와 `cms.js`의 `LIST_SCHEMAS`를 함께 추가해야 합니다.
 - 페이지는 해시 주소로 나뉩니다(`#levels`, `#teachers`, `#homework` 등). 탭 주소는 `app.js`의 `TAB_ROUTES`를 참고하세요.

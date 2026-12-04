@@ -38,7 +38,8 @@ const DEFAULT_LISTS = {
  faqs:[{question:tri('이 사이트에서 시험을 접수할 수 있나요?','Can I register on this website?','可以在本网站报名吗？'),answer:tri('이곳은 독립 안내 사이트입니다. 접수와 결제는 공식 시험 서비스 또는 응시할 고사장의 안내에 따라 진행해 주세요. 이 사이트는 접수비나 개인정보를 받지 않습니다.','This is an independent guide. Register and pay through the official test service or your test organizer. This website does not collect registration fees or personal information.','本站为独立指南。请通过官方考试平台或当地考点报名、缴费。本站不收取报名费或个人信息。')},{question:tri('어떤 급수부터 준비해야 하나요?','Which level should I prepare for?','应该从哪个等级开始准备？'),answer:tri('급수별 학습 방향을 살펴보고 공식 샘플 문제를 직접 풀어보세요. 이 사이트의 급수 카드는 학습 길잡이이며 공식 수준 진단이 아닙니다.','Explore the level guides and try official sample questions. The level cards are study suggestions, not an official assessment.','请参考等级学习指南并尝试官方样题。等级卡片仅为学习建议，不是官方水平测试。')},{question:tri('HSK 3.0 정보는 어디에서 확인하나요?','Where can I find HSK 3.0 information?','在哪里查看HSK 3.0信息？'),answer:tri('공식 중국어 시험 서비스의 HSK 3.0 공지, 시험 대강, 샘플 문제를 확인하세요. 실제 응시 회차의 시험 체계와 시행 여부는 접수 기관에 확인해 주세요.','Check the HSK 3.0 announcement, syllabus and samples on the official website. Confirm the test version for your session with the organizer.','请查看官方HSK 3.0公告、大纲及样题，并向报名机构确认具体场次的考试版本。')},{question:tri('성적 조회에 필요한 정보를 여기 입력하나요?','Should I enter my score lookup details here?','需要在这里输入查分信息吗？'),answer:tri('아니요. 성적 조회 버튼으로 공식 사이트에 이동한 뒤 해당 사이트에서 입력하세요. 이 사이트는 수험번호나 성적 정보를 저장하지 않습니다.','No. Open the official results service and enter details there. This website does not store admission ticket numbers or scores.','不需要。请前往官方成绩查询页面填写信息。本站不存储准考证号或成绩。')}],
  downloads:[], // Files posted from the site editor (uploads/ in the repo), shown in the Downloads tab of the resources page.
  homework:[], // Homework/review posted by teachers; students see it in the 숙제·복습 tab (#homework), grouped by class.
- teacherFiles:[] // Class materials for teachers, shown in the 교사·강사용 tab (#teachers).
+ teacherFiles:[], // Class materials for teachers, shown in the 교사·강사용 tab (#teachers).
+ lectures:[] // Video lectures, shown in the 강의 tab (#lectures) grouped by level. Fields: level, title, videoKo, videoZh, minutes, description, points, words, file.
 };
 let LISTS = structuredClone(DEFAULT_LISTS);
 function registerText(value){if(typeof value==='string')return value;if(value&&typeof value==='object'&&value.ko){I18N[i18nNorm(value.ko)]={en:value.en,zh:value.zh};}return value;}
@@ -80,10 +81,10 @@ function icon(name){const svg=document.createElementNS('http://www.w3.org/2000/s
 const newTabHint=()=>el('span',{class:'sr-only'},tx(' (새 탭에서 열림)',' (opens in a new tab)','（在新标签页打开）'));
 function mockCard([name,count,minutes,instant,path]){return link(MOCK_BASE+path,[el('strong',{class:'mock-card-title'},name),el('span',{class:'mock-card-meta'},icon('list'),tx(`${count}문항`,`${count} questions`,`${count}题`)),el('span',{class:'mock-card-meta'},icon('clock'),tx(`${minutes}분`,`${minutes} min`,`${minutes}分钟`)),el('span',{class:'mock-card-result'},icon('checkCircle'),instant?tx('결과 즉시 확인 가능','Instant results','即时查看结果'):tx('48시간 이내 결과 확인','Results within 48 hours','48小时内查看结果')),newTabHint()],'mock-card');}
 function mockPanel(tab){return [el('div',{class:'mock-panel-head'},el('h2',{},tx('레벨 선택','Choose a level','选择等级')),el('p',{},tx('어떤 레벨을 선택해야 할지 모르시겠나요? ','Not sure which level to choose? ','不确定该选哪个等级？'),link(MOCK_BASE+tab.levelTest,[tx('무료 레벨 테스트 해보기 →','Take a free level test →','免费等级测试 →'),newTabHint()],'mock-level-test'))),el('div',{class:'mock-grid'},tab.levels.map(mockCard))];}
-function tabSet(key,label,tabs,state,panelFor,{after,route}={}){const panel=el('div',{class:key+'-panel',id:key+'Panel',role:'tabpanel',tabindex:'0'});let buttons=[];
- const select=(id,focus=false,user=false)=>{if(!tabs.some(tab=>tab.id===id))id=tabs[0].id;state.set(id);buttons.forEach(button=>{const on=button.dataset.tab===id;button.setAttribute('aria-selected',String(on));button.tabIndex=on?0:-1;button.classList.toggle('primary',on);button.classList.toggle('outline',!on);if(on&&focus)button.focus();});panel.setAttribute('aria-labelledby',key+'Tab-'+id);panel.replaceChildren(...panelFor(id));after?.(id);if(user&&route){try{history.replaceState(null,'',route(id));}catch{}}};
- buttons=tabs.map(tab=>el('button',{type:'button',role:'tab',id:key+'Tab-'+tab.id,'data-tab':tab.id,'aria-controls':key+'Panel',class:'button'+(tab.cls?' '+tab.cls:''),onclick:()=>select(tab.id,false,true)},L(tab.label)));
- const list=el('div',{class:'tab-row',role:'tablist','aria-label':L(label),onkeydown:e=>{const n=tabs.length,i=tabs.findIndex(tab=>tab.id===state.get());const next={ArrowRight:i+1,ArrowLeft:i-1+n,Home:0,End:n-1}[e.key];if(next==null)return;e.preventDefault();select(tabs[next%n].id,true,true);}},buttons);
+function tabSet(key,label,tabs,state,panelFor,{after,route,line}={}){const panel=el('div',{class:key+'-panel',id:key+'Panel',role:'tabpanel',tabindex:'0'});let buttons=[];
+ const select=(id,focus=false,user=false)=>{if(!tabs.some(tab=>tab.id===id))id=tabs[0].id;state.set(id);buttons.forEach(button=>{const on=button.dataset.tab===id;button.setAttribute('aria-selected',String(on));button.tabIndex=on?0:-1;if(!line){button.classList.toggle('primary',on);button.classList.toggle('outline',!on);}if(on&&focus)button.focus();});panel.setAttribute('aria-labelledby',key+'Tab-'+id);panel.replaceChildren(...panelFor(id));after?.(id);if(user&&route){try{history.replaceState(null,'',route(id));}catch{}}};
+ buttons=tabs.map(tab=>el('button',{type:'button',role:'tab',id:key+'Tab-'+tab.id,'data-tab':tab.id,'aria-controls':key+'Panel',class:(line?'line-tab':'button')+(tab.cls?' '+tab.cls:''),onclick:()=>select(tab.id,false,true)},tab.icon?icon(tab.icon):null,L(tab.label)));
+ const list=el('div',{class:line?'tab-row line-tabs':'tab-row',role:'tablist','aria-label':L(label),onkeydown:e=>{const n=tabs.length,i=tabs.findIndex(tab=>tab.id===state.get());const next={ArrowRight:i+1,ArrowLeft:i-1+n,Home:0,End:n-1}[e.key];if(next==null)return;e.preventDefault();select(tabs[next%n].id,true,true);}},buttons);
  select(state.get());return [list,panel];}
 function mockView(){return [paragraph(tri('시험 종류를 선택하면 공식 모의시험 플랫폼(HSK Mock)의 레벨별 모의시험을 확인할 수 있습니다.','Choose a test type to see level-by-level mock tests on the official practice platform (HSK Mock).','选择考试类型，即可查看官方模拟考试平台（HSK Mock）的各等级模拟考试。')),...tabSet('mock',tri('시험 종류','Test type','考试类型'),MOCK_TABS,{get:()=>mockTab,set:v=>{mockTab=v;}},id=>id==='teacher'?mockTeacherPanel():mockPanel(MOCK_TABS.find(tab=>tab.id===id)),{route:id=>id==='hsk'?'#mock':'#mock-'+id}),actions(link('#speaking',tx('HSK 스피킹 시험 구성·준비 안내','HSK Speaking format & preparation guide','HSK口语考试结构及备考指南'),'button outline'))];}
 function fileExt(path){const m=/\.([a-z0-9]{1,5})(?:[?#]|$)/i.exec(String(path??''));return m?m[1].toUpperCase():'FILE';}
@@ -234,13 +235,89 @@ function mockTeacherPanel(){
   el('div',{class:'teach-grid'},el('div',{class:'teach-card'},el('h3',{},tx('할 수 있는 것','What you can do','可实现的功能')),el('ul',{class:'teach-list'},features.map(f=>el('li',{},L(f))))),el('div',{class:'teach-card'},el('h3',{},tx('수업 운영 예시 (제안)','Suggested course plan','教学安排建议')),el('ol',{class:'teach-list'},steps.map(f=>el('li',{},L(f)))))),
   el('div',{class:'teach-actions'},link('https://www.hskmock.com/solutions',tx('학교·기관용 안내 ↗','HSK Mock for schools ↗','学校与机构方案 ↗'),'button primary'),link(MOCK_BASE+'chooselevel/index?tab=hsk_levels_tri',tx('반 배치용 레벨 테스트 ↗','Level test for placement ↗','分班等级测试 ↗'),'button outline'),link('#teachers',tx('교사·강사용 자료','Teacher resources','教师资料'),'button outline'))];
 }
+/* ---------- Lectures (강의 tab) ---------- */
+// Sidebar groups, in display order. A lecture's level field holds one of these ids; HSK levels always show (empty ones as "준비 중").
+const LECTURE_LEVELS=[['intro',tri('입문·공통','Basics','入门·通用'),false],['1',tri('HSK 1급','HSK Level 1','HSK 一级'),true],['2',tri('HSK 2급','HSK Level 2','HSK 二级'),true],['3',tri('HSK 3급','HSK Level 3','HSK 三级'),true],['4',tri('HSK 4급','HSK Level 4','HSK 四级'),true],['5',tri('HSK 5급','HSK Level 5','HSK 五级'),true],['6',tri('HSK 6급','HSK Level 6','HSK 六级'),true],['7-9',tri('HSK 7~9급','HSK Levels 7–9','HSK 七至九级'),true],['speaking',tri('HSK 스피킹','HSK Speaking','HSK 口语'),false],['yct',tri('YCT','YCT','YCT'),false]];
+const LECTURE_DONE_KEY='hsk-lecture-done',LECTURE_SIDE_KEY='hsk-lecture-side',LECTURE_TRACK_KEY='hsk-lecture-track';
+let lectureSel=null,lectureTrack=null;
+function lectureKey(item){return [item.level,typeof item.title==='object'?item.title.ko:item.title].join('|');}
+function lectureDone(item){return !!readStore(LECTURE_DONE_KEY,{})[lectureKey(item)];}
+function lectureLevelId(item){const v=String(item.level||'').trim();return LECTURE_LEVELS.some(([id])=>id===v)?v:'intro';}
+function lectureLevelLabel(id){return L((LECTURE_LEVELS.find(([k])=>k===id)||LECTURE_LEVELS[0])[1]);}
+// Lectures in sidebar order, so previous/next follows what the student sees.
+function lectureOrder(){const all=LISTS.lectures.map((item,index)=>({item,index}));return LECTURE_LEVELS.flatMap(([id])=>all.filter(x=>lectureLevelId(x.item)===id));}
+function splitLines(value){return String(L(value)||'').split('\n').map(v=>v.trim()).filter(Boolean);}
+// YouTube, Bilibili and Vimeo links play in their own player; uploaded video files play in <video>; anything else opens in a new tab.
+function videoPlayer(url,title){
+ const href=safeUrl(url);if(!href)return null;let m,src='';
+ if((m=/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(href)))src='https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0';
+ else if((m=/bilibili\.com\/video\/(BV\w+)/i.exec(href)))src='https://player.bilibili.com/player.html?bvid='+m[1]+'&autoplay=0&high_quality=1';
+ else if((m=/vimeo\.com\/(?:video\/)?(\d+)/.exec(href)))src='https://player.vimeo.com/video/'+m[1];
+ if(src)return el('iframe',{src,title,allow:'encrypted-media; picture-in-picture; fullscreen',allowfullscreen:'',loading:'lazy',referrerpolicy:'strict-origin-when-cross-origin'});
+ if(/\.(mp4|webm|m4v|mov|ogv)(?:[?#]|$)/i.test(href))return el('video',{src:mediaUrl(url)||href,controls:'',preload:'metadata',playsinline:''});
+ return el('div',{class:'video-empty'},link(href,tx('영상 열기 ↗','Open video ↗','打开视频 ↗'),'button primary'));
+}
+function lecturesView(){
+ const order=lectureOrder();
+ if(lectureSel!=null&&!LISTS.lectures[lectureSel])lectureSel=null;
+ if(lectureSel==null&&order.length)lectureSel=(order.find(x=>!lectureDone(x.item))||order[0]).index;
+ const collapsed=!!readStore(LECTURE_SIDE_KEY,false);
+ const rerender=()=>{document.getElementById('resourcePanel')?.replaceChildren(...lecturesView());try{history.replaceState(null,'',lectureSel!=null?'#lecture-'+lectureSel:'#lectures');}catch{}};
+ const pick=i=>{lectureSel=i;lectureTrack=null;rerender();if(window.matchMedia('(max-width:900px)').matches)document.querySelector('.study-main')?.scrollIntoView({block:'start',behavior:'smooth'});};
+ const current=lectureSel!=null?lectureLevelId(LISTS.lectures[lectureSel]):null;
+ const groups=LECTURE_LEVELS.map(([id,label,always])=>({id,label,always,items:order.filter(x=>lectureLevelId(x.item)===id)})).filter(g=>g.items.length||g.always);
+ const side=el('aside',{class:'study-side','aria-label':tx('강의 목록','Lecture list','课程列表')},
+  el('div',{class:'study-side-head'},el('h2',{},tx('강의 목록','Lectures','课程列表')),el('span',{},tx(`${order.length}개`,`${order.length}`,`${order.length}节`))),
+  groups.map(g=>{
+   const done=g.items.filter(x=>lectureDone(x.item)).length;
+   const name=el('span',{class:'unit-name'},L(g.label));
+   if(!g.items.length)return el('div',{class:'unit unit-empty'},el('div',{class:'unit-text'},name,el('span',{class:'unit-meta'},tx('준비 중','Coming soon','即将上线'))),el('span',{class:'unit-icon'},icon('lock')));
+   return el('details',{class:'unit',...(g.id===current?{open:''}:{})},
+    el('summary',{},el('div',{class:'unit-text'},name,el('span',{class:'unit-meta'},tx(`강의 ${g.items.length}개 · ${done}개 완료`,`${g.items.length} lectures · ${done} done`,`${g.items.length}节 · 已完成${done}节`))),el('span',{class:'unit-icon'},icon('chevron'))),
+    el('ol',{class:'topic-list'},g.items.map(x=>{const on=x.index===lectureSel;return el('li',{},el('button',{type:'button',class:'topic'+(on?' active':'')+(lectureDone(x.item)?' done':''),...(on?{'aria-current':'true'}:{}),onclick:()=>pick(x.index)},el('span',{class:'topic-dot','aria-hidden':'true'}),el('span',{},L(x.item.title))));})));
+  }));
+ const toggle=el('button',{type:'button',class:'side-toggle','aria-label':collapsed?tx('강의 목록 펼치기','Show lecture list','展开课程列表'):tx('강의 목록 접기','Hide lecture list','收起课程列表'),'aria-expanded':String(!collapsed),title:tx('강의 목록','Lecture list','课程列表'),onclick:()=>{writeStore(LECTURE_SIDE_KEY,!collapsed);rerender();}},icon('sidebar'));
+ let main;
+ if(lectureSel==null){
+  main=el('section',{class:'study-main'},el('div',{class:'lecture-head'},toggle),el('div',{class:'lecture-empty'},
+   el('h2',{},tx('아직 올린 강의가 없습니다','No lectures yet','暂无课程视频')),
+   el('p',{},tx('강의를 올리면 급수별로 왼쪽 목록에 정리됩니다. 유튜브·빌리빌리 링크나 영상 파일을 쓸 수 있고, 한국어 해설과 중국어 원어민 강의를 함께 올리면 학생이 버튼으로 바꿔 볼 수 있어요.','Lectures you add are listed by level on the left. Use YouTube or Bilibili links or video files. Add both a Korean explanation and a native Chinese version and students can switch between them.','上传的课程会按等级列在左侧。可使用YouTube、哔哩哔哩链接或视频文件；同时上传韩语讲解和中文母语讲解，学生可一键切换。')),
+   el('button',{type:'button',class:'button primary',onclick:()=>openUploader('lectures')},tx('+ 강의 올리기','+ Add a lecture','+ 添加课程'))));
+ }else{
+  const item=LISTS.lectures[lectureSel],levelId=lectureLevelId(item),pos=order.findIndex(x=>x.index===lectureSel),prev=order[pos-1],next=order[pos+1];
+  const inLevel=order.filter(x=>lectureLevelId(x.item)===levelId).findIndex(x=>x.index===lectureSel)+1;
+  const tracks=[['ko',item.videoKo,tri('한국어 해설','Korean explanation','韩语讲解')],['zh',item.videoZh,tri('중국어 원어민','Native Chinese','中文母语讲解')]].filter(t=>safeUrl(t[1]));
+  if(!tracks.some(t=>t[0]===lectureTrack))lectureTrack=(tracks.find(t=>t[0]===readStore(LECTURE_TRACK_KEY,'ko'))||tracks[0]||[])[0]||null;
+  const track=tracks.find(t=>t[0]===lectureTrack);
+  const trackSwitch=tracks.length>1?el('div',{class:'track-switch',role:'group','aria-label':tx('강의 언어','Lecture language','讲解语言')},tracks.map(([id,,label])=>el('button',{type:'button','aria-pressed':String(id===lectureTrack),onclick:()=>{lectureTrack=id;writeStore(LECTURE_TRACK_KEY,id);rerender();}},L(label)))):tracks.length?el('span',{class:'track-label'},L(tracks[0][2])):null;
+  const points=splitLines(item.points),words=splitLines(item.words).map(w=>{const [term,...rest]=w.split(/\s+[—–-]\s+/);return [term,rest.join(' — ')];});
+  const done=lectureDone(item),file=safeUrl(item.file);
+  const doneBtn=el('button',{type:'button',class:'done-toggle'+(done?' on':''),'aria-pressed':String(done),onclick:()=>{const all=readStore(LECTURE_DONE_KEY,{}),k=lectureKey(item);if(all[k])delete all[k];else all[k]=1;writeStore(LECTURE_DONE_KEY,all);rerender();}},el('span',{class:'done-circle','aria-hidden':'true'},icon('checkMark')),tx('다 들었어요','Finished','已学完'));
+  const arrow=(target,label,char)=>el('button',{type:'button',class:'nav-arrow','aria-label':label,title:target?L(target.item.title):label,...(target?{}:{disabled:''}),onclick:()=>target&&pick(target.index)},char);
+  main=el('section',{class:'study-main'},
+   el('div',{class:'lecture-head'},toggle,el('div',{},el('p',{class:'lecture-kicker'},tx(`${lectureLevelLabel(levelId)} · ${inLevel}강`,`${lectureLevelLabel(levelId)} · Lecture ${inLevel}`,`${lectureLevelLabel(levelId)} · 第${inLevel}节`)),el('h2',{class:'lecture-title'},L(item.title)))),
+   el('div',{class:'lecture-bar'},trackSwitch,item.minutes?el('span',{class:'lecture-min'},icon('clock'),tx(`${item.minutes}분`,`${item.minutes} min`,`${item.minutes}分钟`)):null,file?link(file,[icon('download'),tx('강의 자료 받기','Handout','下载讲义')],'button outline lecture-file'):null),
+   el('div',{class:'video-frame'},track?videoPlayer(track[1],L(item.title)):el('div',{class:'video-empty'},el('p',{},tx('영상 준비 중입니다.','Video coming soon.','视频准备中。')))),
+   el('div',{class:'lecture-card'},
+    L(item.description)?el('p',{class:'lecture-desc'},L(item.description)):null,
+    points.length?el('ol',{class:'point-list','aria-label':tx('핵심 정리','Key points','要点')},points.map((p,i)=>el('li',{},el('span',{class:'point-no','aria-hidden':'true'},i+1),el('span',{},p)))):null,
+    words.length?el('ul',{class:'word-chips','aria-label':tx('주요 단어','Key words','重点词语')},words.map(([t,m])=>el('li',{class:'word-chip'},el('strong',{},t),m?el('span',{},' — '+m):null))):null,
+    el('div',{class:'lecture-foot'},doneBtn,el('div',{class:'lecture-nav'},
+     el('button',{type:'button',class:'ai-ask',onclick:()=>window.HSKTutor?.ask(tx('이 강의 내용으로 확인 문제 3개를 내 주세요. 제가 답을 쓰면 채점해 주세요.','Give me 3 quick questions on this lecture. Check my answers when I reply.','请根据这节课出3道检测题，我作答后请帮我批改。'))},icon('sparkle'),tx('AI 확인 문제','AI check quiz','AI 检测题')),
+     arrow(prev,tx('이전 강의','Previous lecture','上一节'),'‹'),arrow(next,tx('다음 강의','Next lecture','下一节'),'›')))));
+ }
+ return [el('div',{class:'study-layout'+(collapsed?' side-collapsed':'')},side,main)];
+}
+// What the AI tutor knows about the screen: page title and, on the lectures tab, the open lecture.
+window.hskTutorContext=()=>{const ctx={page:document.getElementById('detailPage')?.hidden===false?document.getElementById('detailTitle').textContent:tx('홈','Home','首页'),lang:currentLang};const it=document.querySelector('.study-main')&&lectureSel!=null?LISTS.lectures[lectureSel]:null;if(it)ctx.lecture={level:lectureLevelLabel(lectureLevelId(it)),title:L(it.title),description:L(it.description)||'',points:L(it.points)||'',words:L(it.words)||''};return ctx;};
 let resourceTab='official';
-const RESOURCE_TABS=[{id:'official',label:tri('공식 학습 자료','Official resources','官方学习资料')},{id:'downloads',label:tri('자료 다운로드','Downloads','资料下载')},{id:'homework',label:tri('숙제·복습','Homework & review','作业与复习')},{id:'teacher',label:tri('교사·강사용','For teachers','教师用'),cls:'tab-teacher'}];
-const RESOURCE_ROUTES={official:'resources',downloads:'downloads',homework:'homework',teacher:'teachers'};
-function resourceView(){return [paragraph(tri('공식 자료와 이 사이트에 올린 자료를 내려받고, 선생님이 낸 숙제·복습 과제를 확인하세요.','Download official and site resources, and check homework and review tasks from your teacher.','下载官方资料与本站资料，查看老师布置的作业与复习任务。')),...tabSet('resource',tri('자료 종류','Resource type','资料类型'),RESOURCE_TABS,{get:()=>resourceTab,set:v=>{resourceTab=v;}},id=>({downloads:downloadsView,homework:homeworkView,teacher:teacherView}[id]||officialResources)(),{after:id=>{if(id==='official')renderResources();},route:id=>'#'+RESOURCE_ROUTES[id]})];}
+const RESOURCE_TABS=[{id:'lectures',icon:'play',label:tri('강의','Lectures','课程视频')},{id:'official',icon:'book',label:tri('공식 학습 자료','Official resources','官方学习资料')},{id:'downloads',icon:'folder',label:tri('자료 다운로드','Downloads','资料下载')},{id:'homework',icon:'check',label:tri('숙제·복습','Homework & review','作业与复习')},{id:'teacher',icon:'users',label:tri('교사·강사용','For teachers','教师用'),cls:'tab-teacher'}];
+const RESOURCE_ROUTES={lectures:'lectures',official:'resources',downloads:'downloads',homework:'homework',teacher:'teachers'};
+function resourceView(){return [paragraph(tri('급수별 강의를 듣고, 공식 자료와 이 사이트에 올린 자료를 내려받고, 선생님이 낸 숙제·복습 과제를 확인하세요.','Watch lectures by level, download official and site resources, and check homework and review tasks from your teacher.','按等级观看课程视频，下载官方资料与本站资料，查看老师布置的作业与复习任务。')),...tabSet('resource',tri('자료 종류','Resource type','资料类型'),RESOURCE_TABS,{get:()=>resourceTab,set:v=>{resourceTab=v;}},id=>({lectures:lecturesView,downloads:downloadsView,homework:homeworkView,teacher:teacherView}[id]||officialResources)(),{after:id=>{if(id==='official')renderResources();},route:id=>id==='lectures'&&lectureSel!=null?'#lecture-'+lectureSel:'#'+RESOURCE_ROUTES[id],line:true})];}
 function officialResources(){const input=el('input',{type:'search',value:resourceQuery,id:'resourceSearch',placeholder:tx('제목·내용 검색','Search titles and descriptions','搜索标题和内容'),oninput:e=>{resourceQuery=e.target.value;renderResources();}});const select=el('select',{id:'resourceCategory',onchange:e=>{resourceCategory=e.target.value;renderResources();}},[['all',tri('전체 분류','All categories','全部分类')],['samples',tri('샘플 문제','Samples','样题')],['syllabus',tri('시험 대강','Syllabus','考试大纲')],['guide',tri('가이드','Guides','指南')]].map(([v,l])=>el('option',{value:v,...(v===resourceCategory?{selected:''}:{})},L(l))));return [el('div',{class:'search-bar'},el('label',{for:'resourceSearch'},tx('자료 검색','Search','搜索'),input),el('label',{for:'resourceCategory'},tx('분류','Category','分类'),select)),el('p',{id:'resourceCount',class:'small muted','aria-live':'polite'}),el('div',{id:'filteredResources',class:'resource-grid','data-cms-list':'resources'})];}
-const TAB_ROUTES={downloads:['resources','downloads'],homework:['resources','homework'],teachers:['resources','teacher'],'mock-speaking':['mock','speaking'],'mock-yct':['mock','yct'],'mock-teacher':['mock','teacher']};
+const TAB_ROUTES={lectures:['resources','lectures'],downloads:['resources','downloads'],homework:['resources','homework'],teachers:['resources','teacher'],'mock-speaking':['mock','speaking'],'mock-yct':['mock','yct'],'mock-teacher':['mock','teacher']};
 function renderDetail(page){
+ if(/^lecture-\d+$/.test(page)){const i=Number(page.slice(8));if(LISTS.lectures[i])lectureSel=i;page='lectures';} // #lecture-3 opens that lecture
  const [base,tab]=TAB_ROUTES[page]||[];if(base)page=base; // the URL decides which tab is open
  if(page==='resources')resourceTab=base==='resources'?tab:'official';if(page==='mock')mockTab=base==='mock'?tab:'hsk';
  const box=document.getElementById('detailContent');let title=pageTitles[page],parts=[];
@@ -279,8 +356,8 @@ function renderDetail(page){
  }
  document.getElementById('detailTitle').textContent=L(title);renderSectionNav(page,title);box.replaceChildren(...parts);if(page==='resources')renderResources();document.title=L(title)+' | HSK';
 }
-const NAV_GROUP={downloads:'resources',homework:'resources',teachers:'resources','mock-speaking':'mock','mock-yct':'mock','mock-teacher':'mock',schedule:'levels',registration:'levels',centers:'levels',results:'levels',checklist:'levels',hsk3:'levels',speaking:'levels',beginner:'resources'};
-const navGroup=page=>page.startsWith('level-')?'levels':(NAV_GROUP[page]||page);
+const NAV_GROUP={lectures:'resources',downloads:'resources',homework:'resources',teachers:'resources','mock-speaking':'mock','mock-yct':'mock','mock-teacher':'mock',schedule:'levels',registration:'levels',centers:'levels',results:'levels',checklist:'levels',hsk3:'levels',speaking:'levels',beginner:'resources'};
+const navGroup=page=>page.startsWith('level-')?'levels':page.startsWith('lecture-')?'resources':(NAV_GROUP[page]||page);
 const GROUP_LABEL={levels:tri('시험 안내','Test guide','考试介绍'),resources:tri('학습 자료','Study resources','学习资料')};
 const SUB_NAV={levels:[['levels',tri('급수별 안내','Levels','等级')],['speaking',tri('HSK 스피킹','HSK Speaking','HSK口语')],['schedule',tri('시험 일정','Test dates','考试日程')],['registration',tri('접수 안내','Registration','报名')],['centers',tri('고사장','Test centers','考点')],['results',tri('성적 조회','Results','成绩')],['checklist',tri('준비물','Checklist','考前准备')],['hsk3',tri('HSK 3.0','HSK 3.0','HSK 3.0')]]};
 function renderSectionNav(page,title){const group=navGroup(page),items=SUB_NAV[group],sub=document.getElementById('subNav');sub.hidden=!items;if(items){sub.setAttribute('aria-label',L(GROUP_LABEL[group]));sub.replaceChildren(...items.map(([id,label])=>el('a',{href:'#'+id,...(id===page||(id==='levels'&&page.startsWith('level-'))?{'aria-current':'page'}:{})},L(label))));}else sub.replaceChildren();const crumb=document.getElementById('crumb');crumb.replaceChildren(...(GROUP_LABEL[group]&&group!==page?[link('#'+group,L(GROUP_LABEL[group])),el('span',{'aria-hidden':'true'},'/')]:[]),el('span',{},L(title)));}
@@ -289,7 +366,7 @@ function renderRoute(focus=false){const page=currentPage(),home=page==='home';do
 function showHome(){location.hash='home';renderRoute();}
 function openPage(id){location.hash=id.replace(/^#/,'');renderRoute();}
 function closeMenu(){document.getElementById('mainNav').classList.remove('open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false');}
-function setLang(lang){currentLang=['ko','en','zh'].includes(lang)?lang:'ko';document.documentElement.lang={ko:'ko',en:'en',zh:'zh-CN'}[currentLang];try{localStorage.setItem('hsk-lang',currentLang);}catch{}i18nTexts.forEach(([node,value])=>{node.nodeValue=t(value);});document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('active',b.dataset.lang===currentLang);b.setAttribute('aria-pressed',String(b.dataset.lang===currentLang));});renderSiteLists();renderRoute();}
+function setLang(lang){currentLang=['ko','en','zh'].includes(lang)?lang:'ko';document.documentElement.lang={ko:'ko',en:'en',zh:'zh-CN'}[currentLang];try{localStorage.setItem('hsk-lang',currentLang);}catch{}i18nTexts.forEach(([node,value])=>{node.nodeValue=t(value);});document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('active',b.dataset.lang===currentLang);b.setAttribute('aria-pressed',String(b.dataset.lang===currentLang));});renderSiteLists();renderRoute();window.HSKTutor?.refresh();}
 const bannerSlides=()=>[...document.querySelectorAll('.banner-slide')];
 function bannerGo(){showHome();}
 function resetSlideTimer(){} // Single static banner; no autoplay timer.
@@ -299,7 +376,7 @@ function applySiteContent(content){if(!validContent(content))throw new Error('HS
 let cmsLoading=null;
 function loadCMS(){if(window.CMS)return Promise.resolve(window.CMS);if(cmsLoading)return cmsLoading;cmsLoading=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='cms.js?v=2';script.onload=()=>resolve(window.CMS);script.onerror=()=>{cmsLoading=null;script.remove();reject(new Error('CMS load failed'));};document.head.append(script);});return cmsLoading;}
 function openCMS(){loadCMS().then(c=>c.open()).catch(()=>alert(tx('관리 화면을 불러오지 못했습니다. 다시 시도해 주세요.','Could not load the content editor. Please try again.','无法加载内容管理，请重试。')));}
-const iconPaths={calendar:'M5 3v4m14-4v4M3 10h18M4 5h16a1 1 0 0 1 1 1v14H3V6a1 1 0 0 1 1-1M7 14h2m3 0h2m3 0h1M7 17h2m3 0h2',edit:'M14 5l5 5M4 20l4-1L21 6l-5-5L3 14v6h17',pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',document:'M14 2H4v20h16V8l-6-6v6h6M8 12h8m-8 4h8',book:'M12 5c-3-3-7-3-10-2v17c4-1 7 0 10 2m0-17c3-3 7-3 10-2v17c-4-1-7 0-10 2V5',check:'M9 3h6v4H9zM7 5H4v17h16V5h-3M8 14l3 3 6-7',question:'M9 8a3 3 0 0 1 6 0c0 2-3 2-3 5m0 4v.1M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',list:'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1M9 8h6M9 12h6M9 16h4',clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',checkCircle:'M8 12l3 3 5-6M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0'};
+const iconPaths={calendar:'M5 3v4m14-4v4M3 10h18M4 5h16a1 1 0 0 1 1 1v14H3V6a1 1 0 0 1 1-1M7 14h2m3 0h2m3 0h1M7 17h2m3 0h2',edit:'M14 5l5 5M4 20l4-1L21 6l-5-5L3 14v6h17',pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',document:'M14 2H4v20h16V8l-6-6v6h6M8 12h8m-8 4h8',book:'M12 5c-3-3-7-3-10-2v17c4-1 7 0 10 2m0-17c3-3 7-3 10-2v17c-4-1-7 0-10 2V5',check:'M9 3h6v4H9zM7 5H4v17h16V5h-3M8 14l3 3 6-7',question:'M9 8a3 3 0 0 1 6 0c0 2-3 2-3 5m0 4v.1M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',list:'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1M9 8h6M9 12h6M9 16h4',clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',checkCircle:'M8 12l3 3 5-6M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',play:'M10 8.5v7l6-3.5zM21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',folder:'M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z',users:'M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',sidebar:'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1M9 4v16M5.5 8h1.5M5.5 11h1.5',chevron:'M6 9l6 6 6-6',lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',download:'M12 3v12m-5-5 5 5 5-5M4 21h16',sparkle:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',checkMark:'M5 12l5 5 9-10'};
 document.querySelectorAll('[data-icon]').forEach(node=>node.append(icon(node.dataset.icon)));
 document.querySelectorAll('[data-official]').forEach(a=>{a.href=OFFICIAL[a.dataset.official];a.target='_blank';a.rel='noopener noreferrer';});
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));

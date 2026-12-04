@@ -1,0 +1,135 @@
+/* AI tutor robot: CSS 3D boxes, ported from AllMyExam (src/components/ai/AiTutorRobot.css). */
+
+.aibot { position: relative; display: block; }
+.aibot-still { pointer-events: none; }
+.aibot-scene {
+  position: absolute; left: 47%; top: 63%;
+  transform-style: preserve-3d;
+  /* 거의 눈높이에서, 로봇이 화면 오른쪽 앞을 보도록 돌려서 본다 */
+  transform: scale(var(--aibot-scale, 1)) rotateX(-10deg) rotateY(32deg);
+}
+.aibot-part, .aibot-anim, .aibot-cube { position: absolute; transform-style: preserve-3d; }
+.aibot-anim { position: relative; display: block; } /* span이라도 transform이 먹도록 */
+/* 마우스 쪽 바라보기: JS가 --aibot-yaw/--aibot-pitch를 바꾸면 머리가 부드럽게 돈다 */
+.aibot-look {
+  position: relative; display: block; transform-style: preserve-3d;
+  transform: rotateY(var(--aibot-yaw, 0deg)) rotateX(var(--aibot-pitch, 9deg)); /* 평소엔 살짝 위를 본다 */
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.aibot-f { position: absolute; box-sizing: border-box; backface-visibility: hidden; }
+
+/* 면마다 밝기를 달리해 입체감 — 빛은 오른쪽 위에서, 보이는 옆면(왼쪽)은 그늘 */
+.aibot-gray .aibot-ft { background: linear-gradient(180deg, #f2f4f6, #e0e4e9); }
+.aibot-gray .aibot-bk { background: #c9ced5; }
+.aibot-gray .aibot-lf { background: linear-gradient(180deg, #b9c0c9, #9ea6b1); }
+.aibot-gray .aibot-rt { background: #d4d9df; }
+.aibot-gray .aibot-tp { background: #fafbfc; }
+.aibot-gray .aibot-bt { background: #9aa2ad; }
+.aibot-hand .aibot-ft { background: #d3d8df; }
+.aibot-hand .aibot-bk, .aibot-hand .aibot-rt { background: #c2c8d0; }
+.aibot-hand .aibot-lf { background: #a2aab4; }
+.aibot-hand .aibot-tp { background: #eceff3; }
+.aibot-hand .aibot-bt { background: #8f97a3; }
+.aibot-dark .aibot-ft, .aibot-dark .aibot-bk, .aibot-dark .aibot-rt { background: #6b737f; }
+.aibot-dark .aibot-lf { background: #535a65; }
+.aibot-dark .aibot-tp { background: #7c8591; }
+.aibot-dark .aibot-bt { background: #444a53; }
+/* 노트북: 진한 회색. ft = 스티커가 붙은 화면 뒷면(보는 사람 쪽), bk = 로봇을 향한 화면 */
+.aibot-laptop .aibot-ft { background: linear-gradient(160deg, #7a838e, #5f6873); }
+.aibot-laptop .aibot-bk { background: #262a31; }
+.aibot-laptop .aibot-lf { background: #4f5762; }
+.aibot-laptop .aibot-rt { background: #69727d; }
+.aibot-laptop .aibot-tp { background: #858d98; }
+.aibot-laptop .aibot-bt { background: #4a515b; }
+
+/* 얼굴 화면 + 마름모 눈 */
+.aibot-screen {
+  position: absolute; inset: 12%; border-radius: 18%;
+  background: #14161c; box-shadow: inset 0 0 0 2px #2a2e38;
+  display: flex; align-items: center; justify-content: center; gap: 22%;
+}
+.aibot-eye { width: 16%; aspect-ratio: 1; background: #fff; transform: rotate(45deg); animation: aibot-blink 4.2s infinite; }
+
+/* 노트북 화면 뒷면 로고 */
+.aibot-brand {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #fff; font: 800 7px/1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.15px; white-space: nowrap;
+}
+
+/* 키보드 불빛 */
+.aibot-keys { position: absolute; inset: 18% 12%; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
+.aibot-keys i { background: #5d6671; border-radius: 1px; animation: aibot-key 0.6s steps(1) infinite; }
+.aibot-keys i:nth-child(3n) { animation-delay: 0.2s; }
+.aibot-keys i:nth-child(4n) { animation-delay: 0.4s; }
+
+/* 왼손·오른손 번갈아 타이핑, 팔도 같이 까딱, 머리 살짝 들썩 */
+.aibot-handL { animation: aibot-type 0.36s ease-in-out infinite; }
+.aibot-handR { animation: aibot-type 0.36s ease-in-out infinite; animation-delay: 0.18s; }
+.aibot-armL { animation: aibot-arm 0.36s ease-in-out infinite; }
+.aibot-armR { animation: aibot-arm 0.36s ease-in-out infinite; animation-delay: 0.18s; }
+.aibot-head { animation: aibot-bob 1.44s ease-in-out infinite; }
+.aibot-lid { transform: rotateX(-12deg); } /* 경첩(아래 모서리) 기준으로 살짝 더 젖혀 연 화면 */
+
+@keyframes aibot-type { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-7px); } }
+@keyframes aibot-arm { 0%, 100% { transform: rotateX(0); } 45% { transform: rotateX(13deg); } }
+@keyframes aibot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes aibot-blink { 0%, 94%, 100% { transform: scaleY(1) rotate(45deg); } 96% { transform: scaleY(0.12) rotate(45deg); } }
+@keyframes aibot-key { 0% { background: #5d6671; } 50% { background: #eef2f7; } }
+
+.aibot-still .aibot-handL, .aibot-still .aibot-handR, .aibot-still .aibot-armL, .aibot-still .aibot-armR,
+.aibot-still .aibot-head, .aibot-still .aibot-eye, .aibot-still .aibot-keys i { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .aibot-look { transition: none; }
+  .aibot-handL, .aibot-handR, .aibot-armL, .aibot-armR, .aibot-head, .aibot-eye, .aibot-keys i { animation: none; }
+}
+
+/* Floating robot button: no frame, just the robot. Drag to move; the spot is remembered. */
+.aibot-btn { width: 62px; height: 62px; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; border: 0; background: none; border-radius: 12px; transition: transform .15s ease; touch-action: none; }
+.aibot-btn:hover { transform: translateY(-2px); }
+.aibot-dragging, .aibot-dragging:hover { cursor: grabbing; transform: scale(1.06); }
+.aibot-btn:active { transform: scale(.96); }
+.aibot-btn:focus-visible { outline: 3px solid #1b678f; outline-offset: 2px; }
+.tutor-fab { position: fixed; right: 22px; bottom: 22px; z-index: 900; filter: drop-shadow(0 6px 10px rgba(20, 60, 45, .18)); }
+.tutor-fab[hidden] { display: none; }
+
+/* Chat panel: docked to the right (or left), full screen on phones */
+.tutor-panel { position: fixed; top: 0; right: 0; bottom: 0; width: 410px; max-width: 100vw; z-index: 901; display: flex; flex-direction: column; background: #fff; border-left: 1px solid var(--line, #e0ece5); box-shadow: -10px 0 30px rgba(20, 60, 45, .12); animation: tutor-in-right .22s ease; }
+.tutor-panel.dock-left { right: auto; left: 0; border-left: 0; border-right: 1px solid var(--line, #e0ece5); box-shadow: 10px 0 30px rgba(20, 60, 45, .12); animation-name: tutor-in-left; }
+.tutor-panel[hidden] { display: none; }
+@keyframes tutor-in-right { from { transform: translateX(24px); opacity: 0; } }
+@keyframes tutor-in-left { from { transform: translateX(-24px); opacity: 0; } }
+.tutor-head { display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 14px; border-bottom: 1px solid var(--line, #e0ece5); }
+.tutor-avatar { width: 40px; height: 40px; flex-shrink: 0; }
+.tutor-head h2 { flex: 1; font-size: 17px; margin: 0; letter-spacing: -.3px; }
+.tutor-icon-btn { width: 34px; height: 34px; border-radius: 50%; font-size: 16px; color: var(--muted, #5b7069); display: inline-flex; align-items: center; justify-content: center; }
+.tutor-icon-btn:hover { background: #f1f4f3; color: var(--ink, #223e36); }
+.tutor-log { flex: 1; overflow-y: auto; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; overscroll-behavior: contain; }
+.tutor-welcome { padding: 6px 2px; }
+.tutor-hi { font: 800 26px/1.3 'Noto Sans SC', sans-serif; color: var(--red, #087a55); margin: 0; }
+.tutor-hello { font-size: 22px; font-weight: 800; margin: 2px 0 6px; letter-spacing: -.5px; }
+.tutor-sub { font-size: 13px; color: var(--muted, #5b7069); margin: 0 0 14px; line-height: 1.6; }
+.tutor-where { font-size: 13px; font-weight: 700; color: var(--red, #087a55); background: var(--rose, #e9f8ef); border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; }
+.tutor-suggest { display: flex; flex-direction: column; border: 1px solid var(--line, #e0ece5); border-radius: 14px; overflow: hidden; }
+.tutor-suggest button { text-align: left; padding: 13px 16px; font-size: 14px; border-bottom: 1px solid var(--line, #e0ece5); display: flex; justify-content: space-between; gap: 10px; }
+.tutor-suggest button:last-child { border-bottom: 0; }
+.tutor-suggest button:after { content: '›'; color: #9aaba4; }
+.tutor-suggest button:hover { background: #f6f8f7; color: var(--red, #087a55); }
+.tutor-msg { max-width: 88%; font-size: 14px; line-height: 1.65; border-radius: 16px; padding: 10px 14px; word-break: break-word; }
+.tutor-msg.user { align-self: flex-end; background: var(--red, #087a55); color: #fff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
+.tutor-msg.assistant { align-self: flex-start; background: #f3f6f5; border-bottom-left-radius: 4px; }
+.tutor-msg.error { background: #fff6e5; color: #6b4e12; }
+.tutor-msg p { margin: 0 0 6px; } .tutor-msg p:last-child { margin-bottom: 0; }
+.tutor-msg ul, .tutor-msg ol { margin: 4px 0 8px; padding-left: 20px; } .tutor-msg li { margin: 2px 0; }
+.tutor-msg .tutor-h { font-weight: 800; margin-top: 4px; }
+.tutor-msg code { background: #fff; border-radius: 4px; padding: 0 4px; font-size: 13px; }
+.tutor-typing { display: inline-flex; gap: 4px; padding: 4px 0; } .tutor-typing i { width: 7px; height: 7px; border-radius: 50%; background: #9aaba4; animation: tutor-dot 1s infinite; } .tutor-typing i:nth-child(2) { animation-delay: .15s; } .tutor-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes tutor-dot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.tutor-input { display: flex; align-items: flex-end; gap: 8px; padding: 12px; border-top: 1px solid var(--line, #e0ece5); }
+.tutor-input textarea { flex: 1; resize: none; border: 1px solid #cdd9d3; border-radius: 14px; padding: 10px 14px; font-size: 14px; line-height: 1.5; max-height: 120px; }
+.tutor-input textarea:focus { outline: 2px solid var(--red, #087a55); outline-offset: 0; border-color: transparent; }
+.tutor-send { width: 42px; height: 42px; border-radius: 50%; background: var(--red, #087a55); color: #fff; font-size: 18px; font-weight: 800; flex-shrink: 0; }
+.tutor-send:hover { background: var(--deep, #066344); }
+@media (max-width: 600px) { .tutor-panel, .tutor-panel.dock-left { width: 100vw; left: 0; right: 0; border: 0; } .tutor-dock { display: none; } .tutor-fab { right: 14px; bottom: 14px; } }
+@media (prefers-reduced-motion: reduce) { .tutor-panel { animation: none; } .tutor-typing i { animation: none; } }
+@media print { .tutor-fab, .tutor-panel { display: none !important; } }
