@@ -1,0 +1,1032 @@
+{
+ "id": "hsk2-1",
+ "level": "2",
+ "checkMinutes": 3,
+ "readMinutes": 25,
+ "writeMinutes": 10,
+ "pass": 180,
+ "total": 300,
+ "pinyin": {
+  "他": "tā",
+  "在": "zài",
+  "踢": "tī",
+  "足球": "zúqiú",
+  "呢": "ne",
+  "我": "wǒ",
+  "每": "měi",
+  "天": "tiān",
+  "坐": "zuò",
+  "地铁": "dìtiě",
+  "去": "qù",
+  "上班": "shàngbān",
+  "她": "tā",
+  "正在": "zhèngzài",
+  "跳舞": "tiàowǔ",
+  "的": "de",
+  "头": "tóu",
+  "很": "hěn",
+  "疼": "téng",
+  "这": "zhè",
+  "条": "tiáo",
+  "鱼": "yú",
+  "真": "zhēn",
+  "漂亮": "piàoliang",
+  "桌子": "zhuōzi",
+  "上": "shàng",
+  "有": "yǒu",
+  "一": "yī",
+  "杯": "bēi",
+  "咖啡": "kāfēi",
+  "你": "nǐ",
+  "小": "xiǎo",
+  "狗": "gǒu",
+  "有意思": "yǒu yìsi",
+  "它": "tā",
+  "今年": "jīnnián",
+  "两": "liǎng",
+  "岁": "suì",
+  "了": "le",
+  "裤子": "kùzi",
+  "怎么样": "zěnmeyàng",
+  "颜色": "yánsè",
+  "不错": "búcuò",
+  "但是": "dànshì",
+  "有点儿": "yǒudiǎnr",
+  "长": "cháng",
+  "这个": "zhège",
+  "药": "yào",
+  "吃": "chī",
+  "几": "jǐ",
+  "次": "cì",
+  "三": "sān",
+  "饭": "fàn",
+  "后": "hòu",
+  "电影": "diànyǐng",
+  "票": "piào",
+  "买": "mǎi",
+  "吗": "ma",
+  "是": "shì",
+  "晚上": "wǎnshang",
+  "七": "qī",
+  "点": "diǎn",
+  "喂": "wèi",
+  "到": "dào",
+  "机场": "jīchǎng",
+  "飞机": "fēijī",
+  "九": "jiǔ",
+  "飞": "fēi",
+  "手机": "shǒujī",
+  "新": "xīn",
+  "啊": "a",
+  "丈夫": "zhàngfu",
+  "送": "sòng",
+  "给": "gěi",
+  "怎么": "zěnme",
+  "来": "lái",
+  "公交车": "gōngjiāochē",
+  "路上": "lùshang",
+  "人": "rén",
+  "多": "duō",
+  "经常": "jīngcháng",
+  "运动": "yùndòng",
+  "个": "gè",
+  "星期": "xīngqī",
+  "都": "dōu",
+  "游泳": "yóuyǒng",
+  "饺子": "jiǎozi",
+  "做": "zuò",
+  "好": "hǎo",
+  "快": "kuài",
+  "吧": "ba",
+  "太": "tài",
+  "最": "zuì",
+  "喜欢": "xǐhuan",
+  "看": "kàn",
+  "什么": "shénme",
+  "书": "shū",
+  "本": "běn",
+  "介绍": "jièshào",
+  "中国": "Zhōngguó",
+  "非常": "fēicháng",
+  "医生": "yīshēng",
+  "眼睛": "yǎnjing",
+  "别": "bié",
+  "动": "dòng",
+  "一下": "yíxià",
+  "我们": "wǒmen",
+  "商场": "shāngchǎng",
+  "还是": "háishi",
+  "书店": "shūdiàn",
+  "想": "xiǎng",
+  "他们": "tāmen",
+  "可能": "kěnéng",
+  "哪儿": "nǎr",
+  "饭馆": "fànguǎn",
+  "请问": "qǐngwèn",
+  "件": "jiàn",
+  "衣服": "yīfu",
+  "多少": "duōshao",
+  "钱": "qián",
+  "红色": "hóngsè",
+  "百": "bǎi",
+  "块": "kuài",
+  "白色": "báisè",
+  "五": "wǔ",
+  "妻子": "qīzi",
+  "时候": "shíhou",
+  "回来": "huílái",
+  "昨天": "zuótiān",
+  "出国": "chūguó",
+  "星期五": "xīngqīwǔ",
+  "哪": "nǎ",
+  "星期三": "xīngqīsān",
+  "今天": "jīntiān",
+  "没": "méi",
+  "跑步": "pǎobù",
+  "外面": "wàimiàn",
+  "下雨": "xià yǔ",
+  "家": "jiā",
+  "休息": "xiūxi",
+  "为什么": "wèi shénme",
+  "忙": "máng",
+  "生病": "shēngbìng",
+  "字": "zì",
+  "意思": "yìsi",
+  "也": "yě",
+  "不": "bù",
+  "知道": "zhīdào",
+  "问": "wèn",
+  "王": "Wáng",
+  "老师": "lǎoshī",
+  "女": "nǚ",
+  "要": "yào",
+  "本子": "běnzi",
+  "考试": "kǎoshì",
+  "慢": "màn",
+  "打车": "dǎchē",
+  "一点儿": "yìdiǎnr",
+  "那个": "nàge",
+  "高": "gāo",
+  "个子": "gèzi",
+  "男孩儿": "nánháir",
+  "弟弟": "dìdi",
+  "哥哥": "gēge",
+  "儿子": "érzi",
+  "谁": "shéi",
+  "同学": "tóngxué",
+  "喝": "hē",
+  "茶": "chá",
+  "牛奶": "niúnǎi",
+  "离": "lí",
+  "公司": "gōngsī",
+  "远": "yuǎn",
+  "走路": "zǒulù",
+  "十": "shí",
+  "分钟": "fēnzhōng",
+  "就": "jiù",
+  "从": "cóng",
+  "时间": "shíjiān",
+  "二十": "èrshí",
+  "汉语": "Hànyǔ",
+  "不好意思": "bù hǎoyìsi",
+  "忘": "wàng",
+  "教室": "jiàoshì",
+  "里": "lǐ",
+  "车": "chē",
+  "打": "dǎ",
+  "篮球": "lánqiú",
+  "会": "huì",
+  "男": "nán",
+  "女儿": "nǚ'ér",
+  "生日": "shēngrì",
+  "高兴": "gāoxìng",
+  "早上": "zǎoshang",
+  "那": "nà",
+  "只": "zhī",
+  "鸟": "niǎo",
+  "好看": "hǎokàn",
+  "妈妈": "māma",
+  "面条儿": "miàntiáor",
+  "好吃": "hǎochī",
+  "手表": "shǒubiǎo",
+  "谢谢": "xièxie",
+  "花": "huā",
+  "因为": "yīnwèi",
+  "比": "bǐ",
+  "记得": "jìde",
+  "着": "zhe",
+  "所以": "suǒyǐ",
+  "上课": "shàngkè",
+  "还": "hái",
+  "小学": "xiǎoxué",
+  "笑": "xiào",
+  "跟": "gēn",
+  "说话": "shuōhuà",
+  "开始": "kāishǐ",
+  "学": "xué",
+  "去年": "qùnián",
+  "月": "yuè",
+  "前面": "qiánmiàn",
+  "绿色": "lǜsè",
+  "门口": "ménkǒu",
+  "等": "děng",
+  "妹妹": "mèimei",
+  "没有": "méiyǒu",
+  "书包": "shūbāo",
+  "车站": "chēzhàn",
+  "这儿": "zhèr",
+  "明年": "míngnián",
+  "旅游": "lǚyóu",
+  "出去": "chūqù",
+  "一起": "yìqǐ",
+  "能": "néng",
+  "对不起": "duìbuqǐ",
+  "穿": "chuān",
+  "往": "wǎng",
+  "左": "zuǒ",
+  "走": "zǒu",
+  "超市": "chāoshì",
+  "旁边": "pángbiān",
+  "冷": "lěng",
+  "身体": "shēntǐ",
+  "药店": "yàodiàn",
+  "打电话": "dǎ diànhuà",
+  "姓": "xìng",
+  "李": "Lǐ",
+  "高中": "gāozhōng",
+  "教": "jiāo",
+  "学生": "xuéshēng",
+  "们": "men",
+  "叫": "jiào",
+  "工作": "gōngzuò",
+  "学校": "xuéxiào",
+  "四十": "sìshí",
+  "上学": "shàngxué",
+  "黑色": "hēisè",
+  "虽然": "suīrán",
+  "便宜": "piányi",
+  "舒服": "shūfu",
+  "下午": "xiàwǔ",
+  "和": "hé",
+  "写": "xiě",
+  "这些": "zhèxiē",
+  "话": "huà",
+  "电影院": "diànyǐngyuàn",
+  "姐姐": "jiějie",
+  "大": "dà",
+  "听": "tīng",
+  "歌": "gē",
+  "奶奶": "nǎinai",
+  "爸爸": "bàba",
+  "一些": "yìxiē",
+  "说": "shuō",
+  "打开": "dǎkāi",
+  "小时候": "xiǎoshíhou",
+  "你们": "nǐmen",
+  "现在": "xiànzài",
+  "房间": "fángjiān",
+  "下": "xià"
+ },
+ "parts": [
+  {
+   "section": "listening",
+   "type": "pic3",
+   "ex": {
+    "said": [
+     ["m","他 在 踢 足球 呢 。"]
+    ],
+    "pics": ["mock/img/soccer.jpg","mock/img/basket.jpg","mock/img/swim.jpg"],
+    "a": 0
+   },
+   "items": [
+    {
+     "said": [
+      ["f","我 每 天 坐 地铁 去 上班 。"]
+     ],
+     "pics": ["mock/img/subway.jpg","mock/img/taxi.jpg","mock/img/plane.jpg"],
+     "a": 0,
+     "tr": {
+      "ko": "저는 매일 지하철을 타고 출근해요.",
+      "en": "I take the underground to work every day."
+     }
+    },
+    {
+     "said": [
+      ["m","她 正在 跳舞 。"]
+     ],
+     "pics": ["mock/img/sing.jpg","mock/img/basket.jpg","mock/img/dance.jpg"],
+     "a": 2,
+     "tr": {
+      "ko": "그녀는 춤을 추고 있어요.",
+      "en": "She is dancing."
+     }
+    },
+    {
+     "said": [
+      ["f","我 的 头 很 疼 。"]
+     ],
+     "pics": ["mock/img/feet.jpg","mock/img/headache.jpg","mock/img/hand.jpg"],
+     "a": 1,
+     "tr": {
+      "ko": "머리가 아파요.",
+      "en": "I have a bad headache."
+     }
+    },
+    {
+     "said": [
+      ["m","这 条 鱼 真 漂亮 。"]
+     ],
+     "pics": ["mock/img/bird.jpg","mock/img/cat.jpg","mock/img/fish.jpg"],
+     "a": 2,
+     "tr": {
+      "ko": "이 물고기는 정말 예뻐요.",
+      "en": "This fish is really pretty."
+     }
+    },
+    {
+     "said": [
+      ["f","桌子 上 有 一 杯 咖啡 。"]
+     ],
+     "pics": ["mock/img/apple.jpg","mock/img/coffee.jpg","mock/img/openbook.jpg"],
+     "a": 1,
+     "tr": {
+      "ko": "책상 위에 커피가 한 잔 있어요.",
+      "en": "There is a cup of coffee on the table."
+     }
+    }
+   ]
+  },
+  {
+   "section": "listening",
+   "type": "pool",
+   "pics": ["mock/img/plane.jpg","mock/img/dog.jpg","mock/img/pills.jpg","mock/img/phone.jpg","mock/img/pants.jpg","mock/img/ticket.jpg"],
+   "ex": {
+    "said": [
+     ["f","你 的 小 狗 真 有意思 。"],
+     ["m","它 今年 两 岁 了 。"]
+    ],
+    "a": 1
+   },
+   "items": [
+    {
+     "said": [
+      ["m","这 条 裤子 怎么样 ？"],
+      ["f","颜色 不错 ， 但是 有点儿 长 。"]
+     ],
+     "a": 4,
+     "tr": {
+      "ko": "이 바지 어때요? — 색은 좋은데 조금 길어요.",
+      "en": "How are these trousers? — Nice colour, but a little long."
+     }
+    },
+    {
+     "said": [
+      ["f","这个 药 一 天 吃 几 次 ？"],
+      ["m","一 天 三 次 ， 饭 后 吃 。"]
+     ],
+     "a": 2,
+     "tr": {
+      "ko": "이 약은 하루에 몇 번 먹나요? — 하루 세 번, 식후에 드세요.",
+      "en": "How many times a day do I take this medicine? — Three times a day, after meals."
+     }
+    },
+    {
+     "said": [
+      ["m","电影 票 买 了 吗 ？"],
+      ["f","买 了 ， 是 晚上 七 点 的 。"]
+     ],
+     "a": 5,
+     "tr": {
+      "ko": "영화표 샀어요? — 샀어요, 저녁 7시 거예요.",
+      "en": "Did you buy the film tickets? — Yes, for seven in the evening."
+     }
+    },
+    {
+     "said": [
+      ["f","喂 ， 你 到 机场 了 吗 ？"],
+      ["m","到 了 ， 飞机 九 点 飞 。"]
+     ],
+     "a": 0,
+     "tr": {
+      "ko": "여보세요, 공항에 도착했어요? — 도착했어요, 비행기는 9시에 떠요.",
+      "en": "Hello, are you at the airport yet? — Yes, the plane leaves at nine."
+     }
+    },
+    {
+     "said": [
+      ["m","你 的 手机 是 新 买 的 吗 ？"],
+      ["f","是 啊 ， 是 我 丈夫 送 给 我 的 。"]
+     ],
+     "a": 3,
+     "tr": {
+      "ko": "휴대폰 새로 산 거예요? — 네, 남편이 선물해 줬어요.",
+      "en": "Is your phone new? — Yes, my husband gave it to me."
+     }
+    }
+   ]
+  },
+  {
+   "cont": true,
+   "section": "listening",
+   "type": "pool",
+   "pics": ["mock/img/swim.jpg","mock/img/jiaozi.jpg","mock/img/openbook.jpg","mock/img/bus.jpg","mock/img/doctor.jpg"],
+   "items": [
+    {
+     "said": [
+      ["f","你 是 怎么 来 的 ？"],
+      ["m","我 坐 公交车 来 的 ， 路上 人 很 多 。"]
+     ],
+     "a": 3,
+     "tr": {
+      "ko": "어떻게 왔어요? — 버스를 타고 왔어요. 길에 사람이 많았어요.",
+      "en": "How did you get here? — By bus. There were a lot of people on the way."
+     }
+    },
+    {
+     "said": [
+      ["m","你 经常 运动 吗 ？"],
+      ["f","我 每 个 星期 都 去 游泳 。"]
+     ],
+     "a": 0,
+     "tr": {
+      "ko": "운동 자주 해요? — 매주 수영하러 가요.",
+      "en": "Do you exercise often? — I go swimming every week."
+     }
+    },
+    {
+     "said": [
+      ["f","饺子 做 好 了 ， 快 来 吃 吧 。"],
+      ["m","太 好 了 ， 我 最 喜欢 吃 饺子 。"]
+     ],
+     "a": 1,
+     "tr": {
+      "ko": "만두 다 됐어요, 어서 와서 먹어요. — 잘됐다, 저 만두 제일 좋아해요.",
+      "en": "The dumplings are ready. Come and eat. — Great, dumplings are my favourite."
+     }
+    },
+    {
+     "said": [
+      ["m","你 在 看 什么 书 ？"],
+      ["f","一 本 介绍 中国 的 书 ， 非常 有意思 。"]
+     ],
+     "a": 2,
+     "tr": {
+      "ko": "무슨 책 보고 있어요? — 중국을 소개하는 책인데 아주 재미있어요.",
+      "en": "What book are you reading? — One about China. It’s very interesting."
+     }
+    },
+    {
+     "said": [
+      ["f","医生 ， 我 的 眼睛 有点儿 疼 。"],
+      ["m","别 动 ， 我 看 一下 。"]
+     ],
+     "a": 4,
+     "tr": {
+      "ko": "선생님, 눈이 조금 아파요. — 움직이지 마세요, 한번 볼게요.",
+      "en": "Doctor, my eye hurts a bit. — Don’t move, let me have a look."
+     }
+    }
+   ]
+  },
+  {
+   "section": "listening",
+   "type": "ask3",
+   "ex": {
+    "said": [
+     ["f","我们 去 商场 还是 去 书店 ？"],
+     ["m","去 书店 吧 ， 我 想 买 一 本 书 。"]
+    ],
+    "q": "他们 可能 去 哪儿 ？",
+    "opts": ["商场","书店","饭馆"],
+    "a": 1
+   },
+   "items": [
+    {
+     "said": [
+      ["m","请问 ， 这 件 衣服 多少 钱 ？"],
+      ["f","红色 的 三 百 块 ， 白色 的 两 百 块 。"]
+     ],
+     "q": "白色 的 多少 钱 ？",
+     "opts": ["两 百 块","三 百 块","五 百 块"],
+     "a": 0,
+     "tr": {
+      "ko": "이 옷은 얼마예요? — 빨간색은 300위안, 흰색은 200위안이에요. / 흰색은 얼마인가요?",
+      "en": "How much is this? — The red one is 300 yuan, the white one 200. / How much is the white one?"
+     }
+    },
+    {
+     "said": [
+      ["f","你 妻子 什么 时候 回来 ？"],
+      ["m","她 昨天 出国 了 ， 星期五 回来 。"]
+     ],
+     "q": "他 妻子 哪 天 回来 ？",
+     "opts": ["昨天","星期三","星期五"],
+     "a": 2,
+     "tr": {
+      "ko": "아내분은 언제 돌아오세요? — 어제 출국했고 금요일에 와요. / 그의 아내는 언제 돌아오나요?",
+      "en": "When is your wife coming back? — She went abroad yesterday and is back on Friday. / When does his wife come back?"
+     }
+    },
+    {
+     "said": [
+      ["m","你 今天 怎么 没 去 跑步 ？"],
+      ["f","外面 下雨 了 ， 我 想 在 家 休息 。"]
+     ],
+     "q": "她 为什么 没 去 跑步 ？",
+     "opts": ["她 太 忙 了","下雨 了","她 生病 了"],
+     "a": 1,
+     "tr": {
+      "ko": "오늘 왜 달리기하러 안 갔어요? — 밖에 비가 와서 집에서 쉬려고요. / 그녀는 왜 달리기하러 가지 않았나요?",
+      "en": "Why didn’t you go running today? — It’s raining, so I want to rest at home. / Why didn’t she go running?"
+     }
+    },
+    {
+     "said": [
+      ["f","这个 字 是 什么 意思 ？"],
+      ["m","我 也 不 知道 ， 你 问 一下 王 老师 吧 。"]
+     ],
+     "q": "女 的 可能 要 做 什么 ？",
+     "opts": ["问 老师","买 本子","去 考试"],
+     "a": 0,
+     "tr": {
+      "ko": "이 글자는 무슨 뜻이에요? — 저도 몰라요, 왕 선생님께 여쭤보세요. / 여자는 무엇을 할까요?",
+      "en": "What does this character mean? — I don’t know either. Ask Teacher Wang. / What will the woman probably do?"
+     }
+    },
+    {
+     "said": [
+      ["m","坐 公交车 去 机场 太 慢 了 ， 我们 打车 吧 。"],
+      ["f","好 ， 打车 快 一点儿 。"]
+     ],
+     "q": "他们 怎么 去 机场 ？",
+     "opts": ["坐 公交车","坐 地铁","打车"],
+     "a": 2,
+     "tr": {
+      "ko": "버스로 공항에 가면 너무 느리니 택시를 타요. — 좋아요, 택시가 좀 더 빨라요. / 그들은 공항에 어떻게 가나요?",
+      "en": "The bus to the airport is too slow. Let’s take a taxi. — OK, a taxi is faster. / How are they getting to the airport?"
+     }
+    },
+    {
+     "said": [
+      ["f","那个 高 个子 的 男孩儿 是 你 弟弟 吗 ？"],
+      ["m","不 是 ， 他 是 我 哥哥 的 儿子 。"]
+     ],
+     "q": "那个 男孩儿 是 谁 ？",
+     "opts": ["他 弟弟","他 哥哥 的 儿子","他 同学"],
+     "a": 1,
+     "tr": {
+      "ko": "저 키 큰 남자아이가 남동생이에요? — 아니요, 제 형의 아들이에요. / 그 남자아이는 누구인가요?",
+      "en": "Is that tall boy your younger brother? — No, he is my elder brother’s son. / Who is the boy?"
+     }
+    },
+    {
+     "said": [
+      ["m","你 喝 咖啡 还是 喝 茶 ？"],
+      ["f","晚上 我 不 喝 咖啡 ， 也 不 喝 茶 ， 给 我 一 杯 牛奶 吧 。"]
+     ],
+     "q": "女 的 想 喝 什么 ？",
+     "opts": ["牛奶","咖啡","茶"],
+     "a": 0,
+     "tr": {
+      "ko": "커피 마실래요, 차 마실래요? — 저녁에는 커피도 차도 안 마셔요. 우유 한 잔 주세요. / 여자는 무엇을 마시고 싶어 하나요?",
+      "en": "Coffee or tea? — I don’t drink coffee or tea in the evening. A glass of milk, please. / What does the woman want to drink?"
+     }
+    },
+    {
+     "said": [
+      ["f","你 家 离 公司 远 吗 ？"],
+      ["m","不 远 ， 走路 十 分钟 就 到 。"]
+     ],
+     "q": "从 他 家 到 公司 要 多 长 时间 ？",
+     "opts": ["五 分钟","十 分钟","二十 分钟"],
+     "a": 1,
+     "tr": {
+      "ko": "집이 회사에서 멀어요? — 안 멀어요, 걸어서 10분이면 도착해요. / 그의 집에서 회사까지 얼마나 걸리나요?",
+      "en": "Is your home far from the office? — No, it’s ten minutes on foot. / How long does it take from his home to the office?"
+     }
+    },
+    {
+     "said": [
+      ["m","你 的 汉语 书 呢 ？"],
+      ["f","不好意思 ， 我 忘 在 教室 里 了 。"]
+     ],
+     "q": "书 可能 在 哪儿 ？",
+     "opts": ["家 里","车 上","教室 里"],
+     "a": 2,
+     "tr": {
+      "ko": "중국어 책은요? — 죄송해요, 교실에 두고 왔어요. / 책은 어디에 있을까요?",
+      "en": "Where is your Chinese book? — Sorry, I left it in the classroom. / Where is the book probably?"
+     }
+    },
+    {
+     "said": [
+      ["f","你 也 喜欢 打 篮球 吗 ？"],
+      ["m","我 喜欢 看 ， 但是 不 会 打 。 我 会 踢 足球 。"]
+     ],
+     "q": "男 的 会 做 什么 ？",
+     "opts": ["踢 足球","打 篮球","游泳"],
+     "a": 0,
+     "tr": {
+      "ko": "당신도 농구하는 거 좋아해요? — 보는 건 좋아하지만 할 줄은 몰라요. 축구는 할 줄 알아요. / 남자는 무엇을 할 줄 아나요?",
+      "en": "Do you like playing basketball too? — I like watching, but I can’t play. I can play football. / What can the man do?"
+     }
+    }
+   ]
+  },
+  {
+   "section": "reading",
+   "type": "pool",
+   "pics": ["mock/img/bird.jpg","mock/img/flower.jpg","mock/img/cake.jpg","mock/img/watch.jpg","mock/img/run.jpg","mock/img/noodles.jpg"],
+   "ex": {
+    "text": ["今天 是 女儿 的 生日 ， 她 非常 高兴 。"],
+    "a": 2
+   },
+   "items": [
+    {
+     "text": ["哥哥 每 天 早上 都 去 外面 跑步 。"],
+     "a": 4,
+     "tr": {
+      "ko": "형은 매일 아침 밖에 나가 달리기를 해요.",
+      "en": "My elder brother goes out running every morning."
+     }
+    },
+    {
+     "text": ["你 看 ， 那 只 鸟 真 好看 。"],
+     "a": 0,
+     "tr": {
+      "ko": "봐요, 저 새 정말 예뻐요.",
+      "en": "Look, that bird is really pretty."
+     }
+    },
+    {
+     "text": ["妈妈 做 的 面条儿 最 好吃 。"],
+     "a": 5,
+     "tr": {
+      "ko": "엄마가 만든 국수가 제일 맛있어요.",
+      "en": "Mum’s noodles are the best."
+     }
+    },
+    {
+     "text": ["我 的 手表 慢 了 五 分钟 。"],
+     "a": 3,
+     "tr": {
+      "ko": "제 손목시계가 5분 느려요.",
+      "en": "My watch is five minutes slow."
+     }
+    },
+    {
+     "text": ["谢谢 你 送 给 我 的 花 ， 我 很 喜欢 。"],
+     "a": 1,
+     "tr": {
+      "ko": "꽃 선물 고마워요, 아주 마음에 들어요.",
+      "en": "Thank you for the flowers. I like them very much."
+     }
+    }
+   ]
+  },
+  {
+   "section": "reading",
+   "type": "blank",
+   "pool": ["因为","比","记得","从","着","经常"],
+   "ex": {
+    "text": ["他 （ ） 我 高 一点儿 。"],
+    "a": 1
+   },
+   "items": [
+    {
+     "text": ["我 （ ） 生病 了 ， 所以 没 去 上课 。"],
+     "a": 0,
+     "tr": {
+      "ko": "저는 병이 나서 수업에 가지 않았어요.",
+      "en": "I was ill, so I didn’t go to class."
+     }
+    },
+    {
+     "text": ["你 还 （ ） 我 吗 ？ 我们 是 小学 同学 。"],
+     "a": 2,
+     "tr": {
+      "ko": "저 아직 기억해요? 우리 초등학교 동창이에요.",
+      "en": "Do you still remember me? We were at primary school together."
+     }
+    },
+    {
+     "text": ["老师 笑 （ ） 跟 我们 说话 。"],
+     "a": 4,
+     "tr": {
+      "ko": "선생님은 웃으면서 우리와 이야기하세요.",
+      "en": "The teacher talks with us, smiling."
+     }
+    },
+    {
+     "text": ["女 ： 你 （ ） 来 这 家 饭馆 吗 ？","男 ： 是 啊 ， 我 每 个 星期 都 来 。"],
+     "a": 5,
+     "tr": {
+      "ko": "이 식당에 자주 와요? — 네, 매주 와요.",
+      "en": "Do you often come to this restaurant? — Yes, every week."
+     }
+    },
+    {
+     "text": ["男 ： 你 是 （ ） 什么 时候 开始 学 汉语 的 ？","女 ： 去年 九 月 。"],
+     "a": 3,
+     "tr": {
+      "ko": "언제부터 중국어를 배우기 시작했어요? — 작년 9월이요.",
+      "en": "When did you start learning Chinese? — Last September."
+     }
+    }
+   ]
+  },
+  {
+   "section": "reading",
+   "type": "reply",
+   "pool": ["不 远 ， 就 在 前面 。","我 最 喜欢 绿色 。","好 的 ， 我 在 门口 等 你 。","不 是 ， 是 我 妹妹 的 。","因为 我 没有 时间 。","太 好 了 ， 我们 什么 时候 去 ？"],
+   "ex": {
+    "text": ["你 最 喜欢 什么 颜色 ？"],
+    "a": 1
+   },
+   "items": [
+    {
+     "text": ["这个 书包 是 你 的 吗 ？"],
+     "a": 3,
+     "tr": {
+      "ko": "이 책가방 당신 거예요? — 아니요, 제 여동생 거예요.",
+      "en": "Is this school bag yours? — No, it’s my younger sister’s."
+     }
+    },
+    {
+     "text": ["车站 离 这儿 远 吗 ？"],
+     "a": 0,
+     "tr": {
+      "ko": "역이 여기서 멀어요? — 안 멀어요, 바로 앞에 있어요.",
+      "en": "Is the station far from here? — No, it’s just ahead."
+     }
+    },
+    {
+     "text": ["明年 我们 去 中国 旅游 吧 。"],
+     "a": 5,
+     "tr": {
+      "ko": "내년에 우리 중국 여행 가요. — 정말 좋아요, 언제 가요?",
+      "en": "Let’s travel to China next year. — Great! When shall we go?"
+     }
+    },
+    {
+     "text": ["你 等 一下 ， 我 五 分钟 后 出去 。"],
+     "a": 2,
+     "tr": {
+      "ko": "잠깐 기다려요, 5분 뒤에 나갈게요. — 네, 문 앞에서 기다릴게요.",
+      "en": "Wait a moment, I’ll be out in five minutes. — OK, I’ll wait for you at the door."
+     }
+    },
+    {
+     "text": ["你 为什么 不 跟 我们 一起 去 ？"],
+     "a": 4,
+     "tr": {
+      "ko": "왜 우리와 같이 안 가요? — 시간이 없어서요.",
+      "en": "Why aren’t you coming with us? — Because I don’t have time."
+     }
+    }
+   ]
+  },
+  {
+   "cont": true,
+   "section": "reading",
+   "type": "reply",
+   "pool": ["好 多 了 ， 今天 能 去 上班 了 。","对不起 ， 我 忘 了 。","那 你 多 穿 一点儿 衣服 。","好 啊 ， 你 想 吃 什么 ？","往 左 走 ， 在 超市 旁边 。"],
+   "items": [
+    {
+     "text": ["今天 外面 很 冷 。"],
+     "a": 2,
+     "tr": {
+      "ko": "오늘 밖이 추워요. — 그럼 옷을 좀 더 입어요.",
+      "en": "It’s cold outside today. — Then put on more clothes."
+     }
+    },
+    {
+     "text": ["你 的 身体 怎么样 了 ？"],
+     "a": 0,
+     "tr": {
+      "ko": "몸은 좀 어때요? — 많이 좋아졌어요, 오늘은 출근할 수 있어요.",
+      "en": "How are you feeling? — Much better. I can go to work today."
+     }
+    },
+    {
+     "text": ["请问 ， 药店 怎么 走 ？"],
+     "a": 4,
+     "tr": {
+      "ko": "실례지만 약국은 어떻게 가요? — 왼쪽으로 가면 슈퍼마켓 옆에 있어요.",
+      "en": "Excuse me, how do I get to the pharmacy? — Go left. It’s next to the supermarket."
+     }
+    },
+    {
+     "text": ["你 昨天 怎么 没 给 我 打电话 ？"],
+     "a": 1,
+     "tr": {
+      "ko": "어제 왜 나한테 전화 안 했어요? — 미안해요, 잊었어요.",
+      "en": "Why didn’t you call me yesterday? — Sorry, I forgot."
+     }
+    },
+    {
+     "text": ["晚上 我们 一起 去 饭馆 吧 。"],
+     "a": 3,
+     "tr": {
+      "ko": "저녁에 같이 식당에 가요. — 좋아요, 뭐 먹고 싶어요?",
+      "en": "Let’s go to a restaurant together tonight. — Sure, what would you like to eat?"
+     }
+    }
+   ]
+  },
+  {
+   "section": "reading",
+   "type": "ask3",
+   "ex": {
+    "text": ["我 姓 李 ， 在 高中 教 汉语 ， 学生 们 都 叫 我 李 老师 。"],
+    "q": "他 做 什么 工作 ？",
+    "opts": ["医生","老师","学生"],
+    "a": 1
+   },
+   "items": [
+    {
+     "text": ["从 我 家 到 学校 ， 坐 公交车 要 四十 分钟 ， 坐 地铁 二十 分钟 就 到 ， 所以 我 每 天 坐 地铁 上学 。"],
+     "q": "他 每 天 怎么 上学 ？",
+     "opts": ["走路","坐 公交车","坐 地铁"],
+     "a": 2,
+     "tr": {
+      "ko": "집에서 학교까지 버스로는 40분 걸리고 지하철로는 20분이면 도착해서, 저는 매일 지하철로 학교에 가요. / 그는 매일 어떻게 학교에 가나요?",
+      "en": "From home to school it takes 40 minutes by bus but only 20 by underground, so I take the underground every day. / How does he get to school every day?"
+     }
+    },
+    {
+     "text": ["那 件 黑色 的 衣服 虽然 便宜 ， 但是 有点儿 小 。 这 件 白色 的 好看 ， 穿 着 也 舒服 ， 我 就 买 白色 的 吧 。"],
+     "q": "她 为什么 买 白色 的 ？",
+     "opts": ["很 便宜","穿 着 舒服","有点儿 小"],
+     "a": 1,
+     "tr": {
+      "ko": "저 검은색 옷은 싸지만 조금 작아요. 이 흰색은 예쁘고 입기도 편하니 흰색으로 살게요. / 그녀는 왜 흰색을 사나요?",
+      "en": "The black one is cheap but a little small. The white one looks good and is comfortable, so I’ll take the white one. / Why does she buy the white one?"
+     }
+    },
+    {
+     "text": ["小 王 ， 我 下午 要 去 机场 ， 不 能 跟 你 一起 去 看 电影 了 。 票 在 你 的 桌子 上 ， 你 和 小 李 去 吧 。"],
+     "q": "写 这些 话 的 人 下午 要 去 哪儿 ？",
+     "opts": ["机场","电影院","商场"],
+     "a": 0,
+     "tr": {
+      "ko": "샤오왕, 나 오후에 공항에 가야 해서 같이 영화 보러 못 가. 표는 네 책상 위에 있으니 샤오리랑 가. / 이 글을 쓴 사람은 오후에 어디에 가나요?",
+      "en": "Xiao Wang, I have to go to the airport this afternoon, so I can’t go to the cinema with you. The tickets are on your desk. Go with Xiao Li. / Where is the writer going this afternoon?"
+     }
+    },
+    {
+     "text": ["姐姐 比 我 大 两 岁 。 她 喜欢 运动 ， 经常 去 打 篮球 。 我 不 喜欢 运动 ， 我 喜欢 在 家 听 歌 。"],
+     "q": "说话 的 人 喜欢 做 什么 ？",
+     "opts": ["打 篮球","跑步","听 歌"],
+     "a": 2,
+     "tr": {
+      "ko": "언니는 저보다 두 살 많아요. 언니는 운동을 좋아해서 자주 농구하러 가요. 저는 운동을 좋아하지 않고 집에서 노래 듣는 걸 좋아해요. / 말하는 사람은 무엇을 좋아하나요?",
+      "en": "My elder sister is two years older than me. She likes sport and often plays basketball. I don’t like sport; I like listening to songs at home. / What does the speaker like doing?"
+     }
+    },
+    {
+     "text": ["昨天 是 奶奶 的 生日 ， 我 和 爸爸 妈妈 一起 去 看 她 。 我 送 给 她 一些 花 ， 她 笑 着 说 花 很 漂亮 。"],
+     "q": "他 送 给 奶奶 什么 ？",
+     "opts": ["手表","花","衣服"],
+     "a": 1,
+     "tr": {
+      "ko": "어제는 할머니 생신이라 부모님과 함께 뵈러 갔어요. 제가 꽃을 드리자 할머니는 웃으면서 꽃이 예쁘다고 하셨어요. / 그는 할머니께 무엇을 드렸나요?",
+      "en": "Yesterday was Grandma’s birthday, and I went to see her with my parents. I gave her some flowers, and she smiled and said they were pretty. / What did he give Grandma?"
+     }
+    }
+   ]
+  },
+  {
+   "section": "writing",
+   "type": "component",
+   "pool": ["日","土","女","王","亻","扌"],
+   "ex": {
+    "word": "姐姐",
+    "cells": [
+     ["?","且"],
+     "姐"
+    ],
+    "a": 2
+   },
+   "items": [
+    {
+     "word": "地铁",
+     "cells": [
+      ["?","也"],
+      "铁"
+     ],
+     "a": 1,
+     "tr": {
+      "ko": "지하철",
+      "en": "underground"
+     }
+    },
+    {
+     "word": "打开",
+     "cells": [
+      ["?","丁"],
+      "开"
+     ],
+     "a": 5,
+     "tr": {
+      "ko": "열다, 켜다",
+      "en": "to open; to turn on"
+     }
+    },
+    {
+     "word": "小时候",
+     "cells": [
+      "小",
+      ["?","寸"],
+      "候"
+     ],
+     "a": 0,
+     "tr": {
+      "ko": "어릴 때",
+      "en": "in one’s childhood"
+     }
+    },
+    {
+     "word": "你们",
+     "cells": [
+      ["?","尔"],
+      "们"
+     ],
+     "a": 4,
+     "tr": {
+      "ko": "너희, 여러분",
+      "en": "you (plural)"
+     }
+    },
+    {
+     "word": "现在",
+     "cells": [
+      ["?","见"],
+      "在"
+     ],
+     "a": 3,
+     "tr": {
+      "ko": "지금",
+      "en": "now"
+     }
+    }
+   ]
+  },
+  {
+   "section": "writing",
+   "type": "hanzi",
+   "ex": {
+    "text": ["这个 房间 很 （ ） 。"],
+    "py": "dà",
+    "a": "大"
+   },
+   "items": [
+    {
+     "text": ["奶奶 喜欢 喝 （ ） 。"],
+     "py": "chá",
+     "a": "茶",
+     "tr": {
+      "ko": "할머니는 차 마시는 걸 좋아하세요.",
+      "en": "Grandma likes drinking tea."
+     }
+    },
+    {
+     "text": ["你 是 从 哪儿 （ ） 的 ？"],
+     "py": "lái",
+     "a": "来",
+     "tr": {
+      "ko": "어디에서 왔어요?",
+      "en": "Where did you come from?"
+     }
+    },
+    {
+     "text": ["请问 ， 这个 字 怎么 （ ） ？"],
+     "py": "xiě",
+     "a": "写",
+     "tr": {
+      "ko": "실례지만 이 글자는 어떻게 써요?",
+      "en": "Excuse me, how do you write this character?"
+     }
+    },
+    {
+     "text": ["下 个 （ ） 我 要 去 旅游 。"],
+     "py": "yuè",
+     "a": "月",
+     "tr": {
+      "ko": "다음 달에 저는 여행을 가요.",
+      "en": "I’m going travelling next month."
+     }
+    },
+    {
+     "text": ["这 条 裤子 太 （ ） 了 。"],
+     "py": "cháng",
+     "a": "长",
+     "tr": {
+      "ko": "이 바지는 너무 길어요.",
+      "en": "These trousers are too long."
+     }
+    }
+   ]
+  }
+ ]
+}

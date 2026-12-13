@@ -195,7 +195,7 @@
     "said": [
      ["f","牛奶"]
     ],
-    "pics": ["🥛","🍞","📺"],
+    "pics": ["mock/img/milk.jpg","mock/img/bread.jpg","mock/img/tv.jpg"],
     "a": 0
    },
    "items": [
@@ -203,7 +203,7 @@
      "said": [
       ["m","喝 茶"]
      ],
-     "pics": ["🍚","🍵","🥚"],
+     "pics": ["mock/img/rice.jpg","mock/img/tea.jpg","mock/img/egg.jpg"],
      "a": 1,
      "tr": {
       "ko": "차를 마시다",
@@ -214,7 +214,7 @@
      "said": [
       ["f","她 生病 了"]
      ],
-     "pics": ["🤒","😄","😋"],
+     "pics": ["mock/img/sick.jpg","mock/img/womansing.jpg","mock/img/womanlaptop.jpg"],
      "a": 0,
      "tr": {
       "ko": "그녀는 병이 났어요.",
@@ -225,7 +225,11 @@
      "said": [
       ["m","三 本 书"]
      ],
-     "pics": ["📕","📕📗","📕📗📘"],
+     "pics": [
+      "mock/img/book.jpg",
+      ["mock/img/book.jpg","mock/img/book.jpg"],
+      ["mock/img/book.jpg","mock/img/book.jpg","mock/img/book.jpg"]
+     ],
      "a": 2,
      "tr": {
       "ko": "책 세 권",
@@ -236,7 +240,7 @@
      "said": [
       ["f","新 手机"]
      ],
-     "pics": ["💻","📱","📺"],
+     "pics": ["mock/img/laptop.jpg","mock/img/phone.jpg","mock/img/tv.jpg"],
      "a": 1,
      "tr": {
       "ko": "새 휴대폰",
@@ -247,7 +251,7 @@
      "said": [
       ["m","爸爸 在 开车"]
      ],
-     "pics": ["🚗","🚲","🚶"],
+     "pics": ["mock/img/drive.jpg","mock/img/bike.jpg","mock/img/walk.jpg"],
      "a": 0,
      "tr": {
       "ko": "아빠가 운전하고 있어요.",
@@ -327,7 +331,7 @@
   {
    "section": "listening",
    "type": "pool",
-   "pics": ["🎬","🍜","🌧️","👗","🛌","🍎"],
+   "pics": ["mock/img/cinema.jpg","mock/img/noodles.jpg","mock/img/rain.jpg","mock/img/dress.jpg","mock/img/sleep.jpg","mock/img/apple.jpg"],
    "ex": {
     "said": [
      ["f","今天 天气 怎么样 ？"],
@@ -470,7 +474,7 @@
   {
    "section": "reading",
    "type": "pool",
-   "pics": ["🐱","🥛","🚕","🏫","📞","❄️"],
+   "pics": ["mock/img/cat.jpg","mock/img/milk.jpg","mock/img/taxi.jpg","mock/img/class.jpg","mock/img/call.jpg","mock/img/snow.jpg"],
    "ex": {
     "text": ["我们 坐 出租车 去 吧 。"],
     "a": 2
