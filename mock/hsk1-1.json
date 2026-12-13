@@ -227,8 +227,8 @@
      ],
      "pics": [
       "mock/img/book.jpg",
-      ["mock/img/book.jpg","mock/img/book.jpg"],
-      ["mock/img/book.jpg","mock/img/book.jpg","mock/img/book.jpg"]
+      "mock/img/book2.jpg",
+      "mock/img/book3.jpg"
      ],
      "a": 2,
      "tr": {
