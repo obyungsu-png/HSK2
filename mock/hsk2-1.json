@@ -491,6 +491,7 @@
   {
    "section": "listening",
    "type": "ask3",
+   "gap":12,
    "ex": {
     "said": [
      ["f","我们 去 商场 还是 去 书店 ？"],

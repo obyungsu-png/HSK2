@@ -1,6 +1,6 @@
 /* In-site mock exams (모의시험 > 실전 모의고사, #mock) and the full-screen exam page (#exam-hsk1-1).
-   Exam content is one JSON file per paper in mock/. The screen follows the flow of the official HSK 3.0 online
-   demo; the design, questions and pictures are our own. Uses app.js globals at call time. */
+   Exam content is one JSON file per paper in mock/. The test screen has the same frame, page division and Chinese labels
+   as the official HSK 3.0 online demo (checked 2026-12-14); logo, background art, questions and pictures are our own. Uses app.js globals at call time. */
 (()=>{
 'use strict';
 // Papers on the picker. To add one: put mock/<id>.json in place and add a line here.
@@ -10,6 +10,7 @@ const EXAMS=[{id:'hsk1-1',level:'1',no:1,items:40,minutes:35,total:200},{id:'hsk
 // Level 1: listening 20 (about 12 min), reading 20 (20 min), 200 points, 120 to pass — chinesetest.cn/HSK/1, checked 2026-12-13.
 // Level 2: listening 25 (about 17 min), reading 25 (25 min), writing 10 (10 min), 300 points, 180 to pass — chinesetest.cn/HSK/2, checked 2026-12-13.
 // Levels 3–9: items and minutes from chinesetest.cn/HSK/3 … /7-9 (checked 2026-12-13); 3 and 4 pass at 180, no pass mark is published for 5 and up.
+// Grouping of questions, number of plays and checking time compared with the official demo (hsk3demo.chinesetest.cn) on 2026-12-14.
 const RESULTS='hsk-mock-results',RUN='hsk-mock-run',NAME='hsk-mock-name',SIZE='hsk-mock-size',PINYIN='hsk-mock-pinyin',GAP=8;
 const store={get(s,k){try{return JSON.parse(s.getItem(k));}catch{return null;}},set(s,k,v){try{if(v==null)s.removeItem(k);else s.setItem(k,JSON.stringify(v));}catch{}}};
 const LET='ABCDEFG',ZHN=['一','二','三','四'];
@@ -33,6 +34,7 @@ async function load(id){
 }
 const title=m=>tx(`HSK ${m.level.replace('-','~')}급 모의고사 ${m.no}회`,`HSK Level ${m.level} mock test ${m.no}`,`HSK ${m.level}级模拟考试（${m.no}）`);
 const SEC={listening:['듣기','Listening','听力'],reading:['독해','Reading','阅读'],writing:['쓰기','Writing','书写'],translation:['번역','Translation','翻译'],speaking:['말하기','Speaking','口语']};
+const secZh=s=>s==='writing'&&!/^[123]$/.test(meta.level)?'写作':SEC[s][2]; // 书写 up to level 3, 写作 from level 4
 const secName=s=>tx(...SEC[s]);
 const partName=p=>tx(`제${p.no+1}부분`,`Part ${p.no+1}`,`第${ZHN[p.no]}部分`);
 const g=(ko,en,zh)=>({ko,en,zh}); // app.js (tri) loads after this file
@@ -41,7 +43,7 @@ const GUIDE={
   txt3:g('질문을 듣고 알맞은 대답을 고르세요.','Listen to the question and choose the right reply.','听问题，选择正确的回答。'),
   pool:g('대화를 듣고 A~F 중 알맞은 그림을 고르세요.','Listen to the dialogue and choose the matching picture from A–F.','听对话，从A–F中选择正确的图片。'),
   talk:g('듣고 내용과 일치하는 것을 고르세요.','Listen and choose the statement that matches.','听录音，选出与所听内容一致的一项。'),
-  tf:g('듣고 문장이 내용과 일치하는지 고르세요.','Listen and decide whether each statement matches.','听录音，判断句子是否符合原文。'),
+  tf:g('듣고 문장이 내용과 일치하면 √, 다르면 ×, 언급되지 않았으면 〇를 고르세요.','Listen. Choose √ if the statement matches, × if it does not, 〇 if it is not mentioned.','听录音，判断句子是否符合原文。符合选√，不符合选×，没提到选〇。'),
   mix:g('듣고 알맞은 답을 고르거나 빈칸을 채우세요.','Listen, then choose the answer or fill in the blank.','听录音，选出或填上正确答案。'),
   ask3:g('내용과 질문을 듣고 알맞은 답을 고르세요.','Listen to the passage and the question, then choose the answer.','听录音和问题，选择正确的答案。')},
  reading:{pool:g('문장을 읽고 A~F 중 알맞은 그림을 고르세요.','Read the sentence and choose the matching picture from A–F.','读句子，从A–F中选择正确的图片。'),
@@ -98,12 +100,18 @@ async function runListening(){
   if(shared&&heardGroup!==shared){heardGroup=shared;const span={n:q.n,to:shared.to};
    playing={...span,pass:1};sound();await say(`第${q.n}到${shared.to}题`,'f');if(t!==token)return;
    if(shared.items.some(x=>x.text))for(let s=15;s>0;s--){playing={...span,look:s};sound();await wait(1000);if(t!==token)return;}
-   for(const pass of plays){playing={...span,pass};sound();await once(q,t,'said');if(t!==token)return;await wait(900);if(t!==token)return;}
+   // Played twice, the recording comes back together with its questions (official Level 3 demo, 2026-12-14).
+   for(const pass of plays){
+    playing={...span,pass};sound();await once(q,t,'said');if(t!==token)return;await wait(900);if(t!==token)return;
+    if(plays.length>1)for(const x of shared.items){follow(x);playing={n:x.n,pass};sound();await say(`第${x.n}题`,'f');if(t!==token)return;await wait(500);if(t!==token)return;await once(x,t,'ask');if(t!==token)return;
+     for(let s=x.part.gap||exam.gap||GAP;s>0;s--){if(t!==token)return;playing={n:x.n,gap:s};sound();await wait(1000);}if(t!==token)return;run.follow=run.i===x.n-1;}
+   }
+   if(plays.length>1){run.ai+=shared.items.length-1;continue;}
   }
   if(!shared||q.q){playing={n:q.n,pass:1};sound();await say(`第${q.n}题`,'f');if(t!==token)return;await wait(500);if(t!==token)return;}
   if(shared){if(q.q)await once(q,t,'ask');}else for(const pass of plays){if(t!==token)return;playing={n:q.n,pass};sound();await once(q,t);if(t!==token)return;await wait(900);}
   if(t!==token)return;
-  for(let s=exam.gap||GAP;s>0;s--){if(t!==token)return;playing={n:q.n,gap:s};sound();await wait(1000);}
+  for(let s=q.part.gap||exam.gap||GAP;s>0;s--){if(t!==token)return;playing={n:q.n,gap:s};sound();await wait(1000);}
   if(t!==token)return;run.follow=run.i===q.n-1;
  }
  playing=null;startPhase(exam.checkMinutes?'check':after());
@@ -140,9 +148,14 @@ const bySelf=q=>SELF.includes(kind(q));
 const given=q=>run.ans[q.n],norm=s=>String(s).replace(/[\s，。、！？,.!?]/g,'');
 const credit=q=>bySelf(q)?run.self?.[q.n]||0:given(q)==null?0:typeof q.a==='string'?+[q.a,...(q.ok||[])].some(x=>norm(x)===norm(given(q))):+(given(q)===q.a);
 const isRight=q=>credit(q)===1;
-const mark=q=>given(q)==null?'':kind(q)==='hanzi'?given(q):kind(q)==='tf'?'√×'[given(q)]:typeof given(q)==='string'?'✓':LET[given(q)];
-function go(i){const q=exam.items[i];if(!q||locked(q))return;if(run.mode==='free')hush();const was=run.i;stopTape();run.i=i;if(run.phase==='listen')run.follow=q.n===playing?.n;const same=q.group&&q.group===exam.items[was]?.group;save();draw();if(!same)stage.querySelector('.ex-main').scrollTop=0;}
-function answer(q,a){run.ans[q.n]=a;save();draw();stage.querySelector(`.ex-opts [data-a="${a}"]`)?.focus({preventScroll:true});}
+const mark=q=>given(q)==null?'':kind(q)==='hanzi'?given(q):kind(q)==='tf'?'√×〇'[given(q)]:typeof given(q)==='string'?'✓':LET[given(q)];
+// Questions shown on one page, as in the official test: those that share a passage, a recording or a set of choices.
+const mates=q=>q.group?q.group.items:q.part.pool||q.part.pics?q.part.items:[q];
+const label=list=>list.length>1?`${list[0].n}-${list.at(-1).n}`:String(list[0].n);
+const pagesOf=items=>items.filter(q=>mates(q)[0]===q).map(mates);
+function go(i){const q=exam.items[i];if(!q||locked(q))return;if(run.mode==='free')hush();stopTape();run.i=i;if(run.phase==='listen')run.follow=q.n===playing?.n;save();draw();}
+function focusOn(q){run.i=drawn=q.n-1;if(run.phase==='listen')run.follow=q.n===playing?.n;stage.querySelectorAll('.ex-one').forEach(n=>n.classList.toggle('now',+n.dataset.n===q.n));}
+function answer(q,a){run.ans[q.n]=a;focusOn(q);save();draw();stage.querySelector(`.ex-one[data-n="${q.n}"] [data-a="${a}"]`)?.focus({preventScroll:true});}
 function submit(){
  hush();stopTape();clearInterval(timer);closeDialog();
  exam.items.forEach(q=>{if(kind(q)==='short'&&given(q)!=null&&norm(given(q))===norm(q.a))(run.self||={})[q.n]=1;}); // same words as the sample answer
@@ -169,7 +182,8 @@ function notes(free=false){return el('ul',{class:'ex-notes'},[
  exam.sections.includes('speaking')?tx('말하기는 마이크로 녹음해 들어 볼 수 있습니다. 녹음은 저장하거나 보내지 않으며 화면을 닫으면 사라집니다.','You can record your speaking and play it back. Recordings are not saved or sent, and are gone when you close the page.','口语可以用麦克风录音并回放。录音不会保存或上传，关闭页面后即消失。'):null,
  tx('별표를 누르면 다시 볼 문제로 표시됩니다.','Use the star to mark a question for review.','点击星号可标记需要复查的题目。'),
  tx('답안과 점수는 이 기기의 브라우저에만 저장됩니다.','Answers and scores are stored only in this browser.','答案和分数仅保存在本浏览器中。')].filter(Boolean).map(t=>el('li',{},t)));}
-function sheet(){dialog(tx('답안지','Answer sheet','答题卡'),el('div',{},exam.heads.map(p=>el('div',{class:'ex-sheet'},el('b',{},`${secName(p.section)} ${partName(p)}`),el('div',{},p.items.map(q=>el('button',{type:'button',disabled:locked(q)?'':null,class:run.ans[q.n]!=null?'on':'',onclick:()=>{closeDialog();go(q.n-1);}},el('small',{},q.n),mark(q)||'–',run.star[q.n]?el('i',{},'★'):null)))))),shut());}
+function sheet(){const all=exam.items,rows=Math.ceil(all.length/2),cell=q=>q?[el('td',{},el('button',{type:'button',disabled:locked(q)?'':null,onclick:()=>{closeDialog();go(q.n-1);}},q.n)),el('td',{class:given(q)!=null?'on':''},given(q)!=null?'●':'○',run.star[mates(q)[0].n]?el('i',{},' ★'):null)]:[el('td'),el('td')];
+ dialog('答题卡',el('table',{class:'ex-sheet',lang:'zh-CN'},el('thead',{},el('tr',{},['题号','状态','题号','状态'].map(t=>el('th',{scope:'col'},t)))),el('tbody',{},Array.from({length:rows},(_,i)=>el('tr',{},cell(all[i*2]),cell(all[i*2+1]))))),shut());}
 function askSubmit(){const miss=exam.items.filter(q=>run.ans[q.n]==null).length;
  dialog(tx('제출할까요?','Submit your answers?','确定交卷吗？'),el('p',{},miss?tx(`아직 풀지 않은 문제가 ${miss}개 있습니다.`,`${miss} question(s) are still unanswered.`,`还有${miss}道题未作答。`):tx('모든 문제에 답했습니다.','You have answered every question.','所有题目均已作答。')),btn(tx('계속 풀기','Keep going','继续答题'),closeDialog),btn(tx('제출하기','Submit','交卷'),submit,'submit'));}
 function leave(){if(screen!=='exam'){location.hash='mock';return;}
@@ -187,22 +201,24 @@ function intro(){
   el('section',{},el('h2',{},tx('유의 사항','Before you start','注意事项')),notes()),
   el('div',{class:'ex-start'},resume?btn(tx('풀던 시험 이어서 하기','Resume your test','继续上次的考试'),()=>begin('resume'),'go'):null,btn(tx('실전처럼 풀기','Take it as a real test','模拟实考'),()=>begin('exam'),resume?'':'go'),btn(tx('시간 제한 없이 연습','Practise without a timer','不限时练习'),()=>begin('free'))));
 }
-const choices=q=>q.opts||q.pics||(q.part.type==='tf'?[tx('일치','Matches','符合'),tx('불일치','Does not match','不符合')]:null)||q.group?.pool||q.part.pics||q.part.pool;
+const choices=q=>q.opts||q.pics||(q.part.type==='tf'?['√','×','〇']:null)||q.group?.pool||q.part.pics||q.part.pool;
 function options(q,p,mark){
  const k=kind(q);if(k==='essay'||k==='speak'||k==='short'||k==='fill'||k==='sent')return k==='speak'?tape(q):typed(q);
  if(k==='hanzi')return mark?el('p',{class:'ex-line'},el('span',{},tx('정답','Answer','答案')),han(q.a)):typed(q);
  const list=choices(q),pics=!!(q.pics||p.pics),pool=k!=='tf'&&!q.opts&&!q.pics;
- return el('div',{class:'ex-opts'+(pool?' letters':pics?' pics'+(mark?' shown':''):''),style:pool?`--n:${list.length}`:null,role:mark?null:'radiogroup','aria-label':mark?null:tx(`${q.n}번 답`,`Answer to question ${q.n}`,`第${q.n}题答案`)},list.map((o,a)=>{
-  const on=mark?q.a===a:run.ans[q.n]===a,body=[pics&&!pool&&!mark?el('i',{class:'ex-radio'}):null,el('b',{},LET[a]),pool?null:pics?picture(o):han(o),mark&&on?el('em',{},'✓'):null],cls='ex-opt'+(on?' on':'');
+ if(mark&&(pool||!pics))return el('p',{class:'ex-given'},list.map((o,a)=>el('span',{},el('b',{},LET[a]),pool?null:han(o),q.a===a?el('em',{},'✓'):null)));
+ return el('div',{class:'ex-opts'+(pool?' letters':pics?' pics'+(mark?' shown':''):''),role:mark?null:'radiogroup','aria-label':mark?null:`第${q.n}题`},list.map((o,a)=>{
+  const on=mark?q.a===a:run.ans[q.n]===a,body=[mark?null:el('i',{class:'ex-radio'}),el('b',{},LET[a],mark&&on?el('em',{},'✓'):null),pool?null:pics?picture(o):han(o)],cls='ex-opt'+(on?' on':'');
   return mark?el('div',{class:cls},body):el('button',{type:'button',role:'radio','aria-checked':String(on),'data-a':a,class:cls,onclick:()=>answer(q,a)},body);}));
 }
 // Typed answers are saved without redrawing, so a Chinese input method is never interrupted.
 const size=s=>String(s||'').replace(/\s/g,'').length;
 function typed(q){const k=kind(q),big=k==='essay',tick=q.min?el('p',{class:'ex-size'}):null,show=()=>{if(tick)tick.textContent=tx(`${size(given(q))}자 / ${q.min}자 이상`,`${size(given(q))} / at least ${q.min} characters`,`${size(given(q))}字 / 不少于${q.min}字`);};show();
  const box=el(big?'textarea':'input',{class:big?'ex-essay':k==='hanzi'?'ex-hanzi':'ex-line-in',type:big?null:'text',rows:big?(q.min>=300?'16':'9'):null,lang:'zh-CN',maxlength:big?'3000':k==='hanzi'?'12':k==='sent'?'80':'30',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':tx(`${q.n}번 답`,`Answer to question ${q.n}`,`第${q.n}题答案`),
+ onfocus:()=>{if(run.i!==q.n-1)focusOn(q);},
  oninput:e=>{const v=big?e.target.value:e.target.value.trim();if(v.trim())run.ans[q.n]=v;else delete run.ans[q.n];save();noted(q);show();},
  onkeydown:e=>{if(!big&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)go(run.i+1);}});box.value=given(q)||'';return tick?[box,tick]:box;}
-const noted=q=>{const m=stage.querySelector('.ex-q.now .ex-mark'),c=stage.querySelector('.ex-count');if(m)m.textContent=mark(q);if(c)c.textContent=counted();};
+const noted=q=>{const c=stage.querySelector('.ex-count');stage.querySelector(`.ex-q[data-n="${mates(q)[0].n}"]`)?.classList.toggle('done',mates(q).every(x=>given(x)!=null));if(c)c.textContent=counted();};
 // Spoken answers: record, play back, stop at the time limit. Without a microphone the learner can still mark the item as done.
 let mic=null;
 function stopTape(){if(mic)mic.stop();}
@@ -243,37 +259,50 @@ const stem=q=>q.cells?tiles(q):el('div',{class:'ex-text'},
  q.shots?el('div',{class:'ex-shots'+(q.shots.length>1?' many':'')},q.shots.map((x,i)=>el('div',{},picture(x),q.shots.length>1?el('small',{},i+1):null))):null,q.chart?chart(q.chart):null,
  q.src?el('p',{class:'ex-src'},currentLang==='ko'?q.src.ko:q.src.en):null,q.word&&!q.cells?el('p',{class:'ex-word',lang:'zh-CN'},q.word):null,
  q.text?.map(t=>el('p',{},han(t,q.py))),q.q&&q.part?.section!=='listening'?el('p',{class:'ex-ask'},q.group||q.text?'★ ':'',han(q.q)):null);
-const script=q=>el('div',{class:'ex-text'},spoken(q).map(([who,t])=>el('p',{},spoken(q).length>1?el('span',{class:'ex-who'},who==='m'?'男':'女'):null,han(t))),q.text?.map(t=>el('p',{class:'ex-ask'},han(t))),q.q&&!q.group?el('p',{class:'ex-ask'},'问：',han(q.q)):null);
-const example=p=>el('div',{class:'ex-card ex-example'},el('span',{class:'ex-tag'},tx('예시','Example','例')),p.ex.said?script(p.ex):stem(p.ex),options(p.ex,p,true));
+const script=(q,names)=>el('div',{class:'ex-text'},spoken(q).map(([who,t])=>el('p',{},spoken(q).length>1?el('span',{class:'ex-who'},(who==='m'?'男':'女')+(names?'：':'')):null,han(t))),q.text?.map(t=>el('p',{class:'ex-ask'},han(t))),q.q&&!q.group?el('p',{class:'ex-ask'},'问：',han(q.q)):null);
+const example=p=>el('div',{class:'ex-card ex-example'},el('span',{class:'ex-tag',lang:'zh-CN'},'例'),p.ex.said?script(p.ex,true):stem(p.ex),options(p.ex,p,true));
 function status(){
- if(run.mode==='free')return el('span',{class:'ex-state'},tx('연습 · 시간 제한 없음','Practice · no time limit','练习 · 不限时'));
+ if(run.mode==='free')return el('div',{class:'ex-state'},'练习 · 不限时');
  if(run.phase==='listen')return el('div',{class:'ex-state'},el('span',{class:'ex-now'}),el('div',{class:'ex-bar'},el('i')));
- return el('div',{class:'ex-state'},el('span',{},run.phase==='check'?tx('듣기 답 확인','Check listening','检查听力'):tx(`${secName(run.phase)} 남은 시간`,`${secName(run.phase)} time left`,`${secName(run.phase)}剩余时间`),' ',el('b',{class:'ex-clock'},clock(left()))),el('div',{class:'ex-bar'},el('i',{style:`width:${100-100*left()/run.total}%`})));
+ return el('div',{class:'ex-state'},run.phase==='check'?'检查听力 ':`${secZh(run.phase)}剩余时间 `,el('b',{class:'ex-clock'},clock(left())),el('div',{class:'ex-bar'},el('i',{style:`width:${100-100*left()/run.total}%`})));
 }
 function sound(){ // reflect what is playing without redrawing the page
  if(!stage)return;const now=stage.querySelector('.ex-now');
- if(now&&playing){const who=playing.to>playing.n?`${playing.n}–${playing.to}`:playing.n,of=exam.plays||2;now.replaceChildren(playing.look?tx(`${who}번 문제를 미리 보세요 ${playing.look}초`,`Read questions ${who} first: ${playing.look}s`,`请先看第${who}题 ${playing.look}秒`):playing.gap?tx(`${playing.n}번 답할 시간 `,`Answer question ${playing.n} `,`第${playing.n}题作答 `):tx(`${who}번 듣는 중${of>1?` (${playing.pass}/${of})`:''}`,`Playing question ${who}${of>1?` (${playing.pass}/${of})`:''}`,`正在播放第${who}题${of>1?`（${playing.pass}/${of}）`:''}`),playing.gap?el('b',{class:'ex-clock'},clock(playing.gap)):'');
+ if(now&&playing){const who=playing.to>playing.n?`${playing.n}-${playing.to}`:playing.n,of=exam.plays||2;now.replaceChildren(`第${who}题 `,el('b',{class:'ex-clock'},playing.look?clock(playing.look):playing.gap?clock(playing.gap):of>1?`播放 ${playing.pass}/${of}`:'播放中'));
   stage.querySelector('.ex-bar i').style.width=100*(playing.n-(playing.gap?0:1))/exam.items.filter(x=>x.part.section==='listening').length+'%';}
- stage.querySelectorAll('.ex-q,[data-replay]').forEach(b=>b.classList.toggle('playing',!!playing&&Number(b.dataset.n||b.dataset.replay)===playing.n));
+ stage.querySelectorAll('.ex-q,[data-replay]').forEach(b=>b.classList.toggle('playing',!!playing&&(b.dataset.replay?Number(b.dataset.replay)===playing.n:playing.n>=+b.dataset.n&&playing.n<=+b.dataset.to)));
 }
-const replayBtn=(q,label)=>el('button',{type:'button',class:'ex-btn ex-replay','data-replay':q.n,onclick:()=>replay(q)},'▶ ',label||tx('듣기','Play','播放'));
-const starBtn=q=>el('button',{type:'button',class:'ex-star'+(run.star[q.n]?' on':''),'aria-pressed':String(!!run.star[q.n]),'aria-label':tx('다시 볼 문제로 표시','Mark for review','标记复查'),onclick:()=>{run.star[q.n]=!run.star[q.n];save();draw();}},run.star[q.n]?'★':'☆');
-function nextPhase(){const to=after(),miss=exam.items.filter(q=>!locked(q)&&given(q)==null).length,label=tx(`${secName(to)} 시작`,`Start ${secName(to).toLowerCase()}`,`开始${secName(to)}`);return btn(label,()=>dialog(tx(`다음 영역(${secName(to)})으로 넘어갈까요?`,`Move on to ${secName(to).toLowerCase()}?`,`进入${secName(to)}部分吗？`),el('p',{},(miss?tx(`이 영역에 풀지 않은 문제가 ${miss}개 있습니다. `,`${miss} question(s) in this section are unanswered. `,`本部分还有${miss}道题未作答。`):'')+tx('넘어가면 돌아올 수 없습니다.','You cannot come back.','进入后不能返回。')),btn(tx('계속 풀기','Keep going','继续答题'),closeDialog),btn(label,()=>{closeDialog();startPhase(to);},'go')),'go');}
+const replayBtn=(q,label)=>el('button',{type:'button',class:'ex-btn ex-replay','data-replay':q.n,onclick:()=>replay(q)},'▶ ',label||(screen==='exam'?'播放':tx('듣기','Play','播放')));
+const starBtn=q=>el('button',{type:'button',class:'ex-star'+(run.star[q.n]?' on':''),'aria-pressed':String(!!run.star[q.n]),'aria-label':tx('다시 볼 문제로 표시','Mark for review','标记复查'),onclick:()=>{run.star[q.n]=!run.star[q.n];save();draw();}},'★');
+function nextPhase(){const to=after(),miss=exam.items.filter(q=>!locked(q)&&given(q)==null).length,label=tx(`${secName(to)} 시작`,`Start ${secName(to).toLowerCase()}`,`开始${secName(to)}`);return btn('进入'+secZh(to),()=>dialog(tx(`다음 영역(${secName(to)})으로 넘어갈까요?`,`Move on to ${secName(to).toLowerCase()}?`,`进入${secName(to)}部分吗？`),el('p',{},(miss?tx(`이 영역에 풀지 않은 문제가 ${miss}개 있습니다. `,`${miss} question(s) in this section are unanswered. `,`本部分还有${miss}道题未作答。`):'')+tx('넘어가면 돌아올 수 없습니다.','You cannot come back.','进入后不能返回。')),btn(tx('계속 풀기','Keep going','继续答题'),closeDialog),btn(label,()=>{closeDialog();startPhase(to);},'go')),'go');}
 const pinyin=()=>store.get(localStorage,PINYIN)!==false;
+const LEVEL={1:'一级',2:'二级',3:'三级',4:'四级',5:'五级',6:'六级','7-9':'七至九级'};
+// Directions printed beside the question numbers. The official paper prints them from level 4 up.
+const DIRECT={listening:{ask3:'请选出正确答案。',talk:'请选出与所听内容一致的一项。',mix:'请选出或填上正确答案。',tf:'请判断下列句子是否符合原文：符合选“√”，不符合选“×”，没提到选“〇”。'}};
+const direct=p=>/^[123]$/.test(meta.level)?'':DIRECT[p.section]?.[p.type]||GUIDE[p.section][p.type].zh;
+const ICON={listening:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/>',reading:'<path d="M12 6v14M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1z"/>',writing:'<path d="M20 12v8H4V4h9M9 15l1-4 9-9 3 3-9 9z"/>',translation:'<path d="M4 6h9M8 4v2c0 5-3 8-5 9M6 10c1 3 4 5 6 5M13 20l4-10 4 10M14.500 17h5"/>',speaking:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',face:'<circle cx="12" cy="9" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>'};
+const drawing=k=>{const x=el('span',{class:'ex-icon','aria-hidden':'true'});x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICON[k]+'</svg>';return x;};
 function test(){
- const q=exam.items[run.i],p=q.part,prev=exam.items[run.i-1],next=exam.items[run.i+1],name=store.get(localStorage,NAME);
- const side=el('div',{class:'ex-side',role:'navigation','aria-label':tx('문제 목록','Questions','题目列表')},exam.sections.map((s,i)=>el('div',{class:'ex-sec'+(locked(exam.items.find(x=>x.part.section===s))?' off':'')},el('h2',{},secName(s)),run.mode==='exam'&&i>exam.sections.indexOf(p.section)?el('p',{class:'ex-later'},tx('앞 영역이 끝나면 열립니다','Opens after the previous section','前一部分结束后开放')):null,exam.heads.filter(x=>x.section===s).map(x=>{const open=x===p.head;return [
-  el('button',{type:'button',class:'ex-part'+(open?' open':''),'aria-expanded':String(open),disabled:locked(x.items[0])?'':null,onclick:()=>go(x.from-1)},partName(x),el('small',{},span(x))),
-  open?el('div',{class:'ex-qs'},x.items.map(y=>el('button',{type:'button',class:'ex-q'+(y===q?' now':''),'data-n':y.n,'aria-current':y===q?'true':null,onclick:()=>go(y.n-1)},y.n,el('span',{},el('span',{class:'ex-mark'},mark(y)),run.star[y.n]?' ★':'')))):null];}))));
- const main=el('section',{class:'ex-main'},el('header',{class:'ex-head'},el('h1',{},`${secName(p.section)} ${partName(p)}`,el('small',{},tx(`${span(p)}번`,`Questions ${span(p)}`,`第${span(p)}题`))),status()),
-  el('p',{class:'ex-guide'},L(GUIDE[p.section][p.type])),poolBox(p),p.ex&&q===p.items[0]?example(p):null,
-  (card=>q.group&&p.section!=='listening'?el('div',{class:'ex-split'},el('div',{class:'ex-card ex-material'},q.group.said?replayBtn(q,tx('자료 듣기','Play the material','播放材料')):passage(q.group)),card):card)(el('div',{class:'ex-card'},el('div',{class:'ex-card-head'},el('span',{class:'ex-no'},q.n),p.section==='listening'&&run.mode==='free'?replayBtn(q):null,starBtn(q)),slots(q.group),stem(q),options(q,p))));
- const foot=el('div',{class:'ex-foot'},prev&&!locked(prev)?btn(tx('이전','Previous','上一题'),()=>go(run.i-1)):null,
-  next&&!locked(next)?btn(tx('다음','Next','下一题'),()=>go(run.i+1),'go'):run.mode==='exam'&&after()?nextPhase():!next?btn(tx('제출하기','Submit','交卷'),askSubmit,'submit'):null);
- const info=el('aside',{class:'ex-info'},
-  el('dl',{},name?[el('dt',{},tx('이름','Name','姓名')),el('dd',{},name)]:null,el('dt',{},tx('답한 문제','Answered','已答')),el('dd',{class:'ex-count'},counted())),
-  el('div',{class:'ex-tools'},btn(tx('유의 사항','Notes','注意事项'),()=>dialog(tx('유의 사항','Notes','注意事项'),notes(run.mode==='free'),shut())),btn(tx('답안지','Answer sheet','答题卡'),sheet),btn(tx('글자 크기','Font size','字号'),()=>{store.set(localStorage,SIZE,((store.get(localStorage,SIZE)||0)+1)%3);draw();}),Object.keys(exam.pinyin).length?btn(pinyin()?tx('병음 끄기','Hide pinyin','隐藏拼音'):tx('병음 켜기','Show pinyin','显示拼音'),()=>{store.set(localStorage,PINYIN,!pinyin());draw();}):null),
-  run.mode==='exam'&&after()?nextPhase():null,btn(tx('제출하기','Submit','交卷'),askSubmit,'submit'));
+ const q=exam.items[run.i],p=q.part,list=mates(q),prev=exam.items[list[0].n-2],next=exam.items[list.at(-1).n],name=store.get(localStorage,NAME),many=list.length>1,free=run.mode==='free';
+ const side=el('div',{class:'ex-side',role:'navigation','aria-label':'题目列表'},exam.sections.map(s=>{const first=exam.items.find(x=>x.part.section===s),off=locked(first),open=s===p.section;return el('div',{class:'ex-sec'+(off?' off':'')},
+  el('button',{type:'button',class:'ex-sec-head',disabled:off?'':null,'aria-expanded':String(open),title:off?'前一部分结束后开放':null,onclick:()=>go(first.n-1)},drawing(s),el('b',{},secZh(s)),el('i',{},open?'−':'+')),
+  open?exam.heads.filter(x=>x.section===s).map(x=>{const here=x===p.head;return [
+   el('button',{type:'button',class:'ex-part'+(here?' open':''),'aria-expanded':String(here),onclick:()=>go(x.from-1)},'第'+ZHN[x.no]+'部分'),
+   here?el('div',{class:'ex-qs'},pagesOf(x.items).map(y=>el('button',{type:'button',class:'ex-q'+(y===list||y[0]===list[0]?' now':'')+(y.every(z=>given(z)!=null)?' done':''),'data-n':y[0].n,'data-to':y.at(-1).n,'aria-current':y[0]===list[0]?'true':null,onclick:()=>go(y[0].n-1)},label(y),el('span',{class:'ex-flag'+(run.star[y[0].n]?' on':'')},'★')))):null];}):null);}));
+ const play=x=>p.section==='listening'&&free?replayBtn(x):null;
+ // A page is one card with the number tab; pages with several questions list them in rows below it.
+ const card=el('div',{class:'ex-card'+(many?' ex-shared':' ex-one now'),'data-n':many?null:q.n},el('div',{class:'ex-tab'},label(list)),starBtn(list[0]),
+  many?[poolBox(p),q.group?(p.section==='listening'?null:q.group.said?replayBtn(q,'播放材料'):passage(q.group)):null,slots(q.group)]:[play(q),stem(q),options(q,p)]);
+ const row=x=>el('div',{class:'ex-item ex-one'+(x===q?' now':''),'data-n':x.n},el('div',{class:'ex-item-head'},el('span',{class:'ex-no'},x.n),stem(x),play(x)),options(x,p));
+ const main=el('section',{class:'ex-main',lang:'zh-CN'},el('header',{class:'ex-head'},el('h1',{},'第'+span(p.head).toString().replace('–','-')+'题',direct(p)?el('small',{},direct(p)):null),status()),
+  free&&currentLang!=='zh'?el('p',{class:'ex-guide',lang:currentLang},L(GUIDE[p.section][p.type])):null,p.ex&&list.includes(p.items[0])?example(p):null,card,many?list.map(row):null);
+ const foot=el('div',{class:'ex-foot'},prev&&!locked(prev)&&(free||prev.part.section===p.section)?btn('上一题',()=>go(mates(prev)[0].n-1),'back'):null,
+  next&&!locked(next)?btn('下一题',()=>go(next.n-1),'go'):run.mode==='exam'&&after()?nextPhase():!next?btn('提交',askSubmit,'submit'):null);
+ const line=(k,v,c)=>el('p',{},k+'：',el('span',{class:c},v));
+ const info=el('aside',{class:'ex-info',lang:'zh-CN'},
+  el('div',{class:'ex-who-card'},el('span',{class:'ex-face'},drawing('face')),line('考试科目','HSK'+LEVEL[meta.level]),name?line('姓名',name):null,line('已答题数',counted(),'ex-count')),
+  el('div',{class:'ex-tools'},btn('考场须知',()=>dialog(tx('유의 사항','Notes','考场须知'),notes(free),shut())),btn('考试提示',()=>dialog(tx('이 부분 푸는 방법','How to answer this part','考试提示'),el('p',{},L(GUIDE[p.section][p.type])),shut())),btn('答题卡',sheet),btn('字体大小',()=>{store.set(localStorage,SIZE,((store.get(localStorage,SIZE)||0)+1)%3);draw();})),
+  btn('提交',askSubmit,'submit'),el('div',{class:'ex-extra'},Object.keys(exam.pinyin).length?btn(pinyin()?'隐藏拼音':'显示拼音',()=>{store.set(localStorage,PINYIN,!pinyin());draw();}):null,btn('退出',leave)));
  return el('div',{class:'ex-grid'},side,el('div',{class:'ex-mid'},main,foot),info);
 }
 function result(){
@@ -296,12 +325,12 @@ function result(){
 }
 let drawn=-1;
 function draw(){
- const top=stage.querySelector('.ex-main')?.scrollTop||0,inner=stage.querySelector('.ex-material')?.scrollTop||0,wasGroup=exam?.items?.[drawn]?.group;
- root.className=`exam size-${store.get(localStorage,SIZE)||0}${pinyin()?'':' nopy'}`;
- stage.replaceChildren(el('header',{class:'ex-top'},el('span',{class:'brand-mark'},'HSK',el('span',{class:'brand-dot'})),el('span',{},title(meta)),btn(tx('나가기','Exit','退出'),leave)),screen==='intro'?intro():screen==='exam'?test():result());
+ const top=stage.querySelector('.ex-main')?.scrollTop||0,sideTop=stage.querySelector('.ex-side')?.scrollTop||0;
+ root.className=`exam ${screen==='exam'?'ex-testing ':''}size-${store.get(localStorage,SIZE)||0}${pinyin()?'':' nopy'}`;
+ stage.replaceChildren(el('header',{class:'ex-top'},el('span',{class:'brand-mark'},'HSK',el('span',{class:'brand-dot'})),screen==='exam'?el('span',{lang:'zh-CN'},`HSK${LEVEL[meta.level]} 模拟考试（${meta.no}）`):[el('span',{},title(meta)),btn(tx('나가기','Exit','退出'),leave)]),screen==='intro'?intro():screen==='exam'?test():result());
  if(screen!=='exam')return;
- const group=exam.items[run.i].group,keepTop=drawn===run.i||group&&group===wasGroup;if(keepTop){stage.querySelector('.ex-main').scrollTop=top;const m=stage.querySelector('.ex-material');if(m)m.scrollTop=inner;}drawn=run.i;sound();
- const now=stage.querySelector('.ex-q.now'),side=stage.querySelector('.ex-side');if(side.scrollWidth>side.clientWidth)side.scrollLeft=now.offsetLeft-side.offsetLeft-side.clientWidth/2;
+ const keepTop=drawn===run.i||mates(exam.items[run.i]).includes(exam.items[drawn]);if(keepTop)stage.querySelector('.ex-main').scrollTop=top;if(drawn!==run.i&&mates(exam.items[run.i]).length>1&&(keepTop||mates(exam.items[run.i])[0].n-1!==run.i))stage.querySelector('.ex-one.now').scrollIntoView({block:'nearest'});drawn=run.i;sound();
+ const now=stage.querySelector('.ex-q.now'),side=stage.querySelector('.ex-side');if(side.scrollWidth>side.clientWidth)side.scrollLeft=now.offsetLeft-side.offsetLeft-side.clientWidth/2;else{const a=now.getBoundingClientRect(),b=side.getBoundingClientRect();side.scrollTop=sideTop;if(a.bottom-sideTop>b.bottom||a.top-sideTop<b.top)side.scrollTop=a.top-b.top-b.height/2;}
 }
 
 /* ---------- entry points used by app.js ---------- */

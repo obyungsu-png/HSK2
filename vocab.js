@@ -55,7 +55,7 @@ const supports=(w,t)=>t==='zh2py'?!!w.py:t==='cloze'?!!w.ex&&!!inExample(w):t===
 
 /* ---------- State ---------- */
 const st={level:'1',days:new Set(),range:'',counts:{zh2ko:10,ko2zh:10,zh2py:0,cloze:0},screen:'pick',sel:[],name:'',tab:'list',
- show:{zh:true,py:true,mean:true,ex:true},open:new Set(),unknownOnly:false,order:null,card:0,flipped:false,front:'zh',
+ show:{zh:true,py:true,mean:true,ex:true},open:new Set(),unknownOnly:false,order:null,card:0,flipped:false,front:'zh',word:0,char:0,recall:false,
  set:null,run:null};
 let host=null;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -71,7 +71,7 @@ function pickWords(){const left=new Set(shuffle(pool())),out=[];
 const knownKey=w=>[st.level,w.zh,w.ko||w.en].join('|');
 let known=null;const isKnown=w=>!!(known??=readStore(KNOWN_KEY,{}))[knownKey(w)];
 function toggleKnown(w){known=readStore(KNOWN_KEY,{});const k=knownKey(w);if(known[k])delete known[k];else known[k]=1;writeStore(KNOWN_KEY,known);}
-function startStudy(tab){Object.assign(st,{screen:'study',tab,open:new Set(),unknownOnly:false,order:null,card:0,flipped:false,run:null,set:null});draw(true);}
+function startStudy(tab){Object.assign(st,{screen:'study',tab,open:new Set(),unknownOnly:false,order:null,card:0,flipped:false,word:0,char:0,run:null,set:null});draw(true);}
 
 /* ---------- Sound ---------- */
 function speak(text){if(!('speechSynthesis' in window)||!text)return;const s=window.speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.85;const v=s.getVoices().find(x=>/^zh[-_]CN/i.test(x.lang));if(v)u.voice=v;s.speak(u);}
@@ -142,12 +142,12 @@ function readyScreen(){
     el('p',{class:'table-note'},tx('PDF는 인쇄 창에서 대상을 [PDF로 저장]으로 고르면 파일로 저장됩니다.','To save a PDF, choose “Save as PDF” in the print window.','在打印窗口中选择“另存为PDF”即可保存。'))))];
 }
 
-/* ---------- Study: list · flashcards · test ---------- */
+/* ---------- Study: list · flashcards · test · writing ---------- */
 function studyScreen(){
- const tabs=[['list',tx('단어 목록','Word list','词汇表')],['cards',tx('플래시카드','Flashcards','闪卡')],['test',tx('시험','Test','测试')]];
+ const tabs=[['list',tx('단어 목록','Word list','词汇表')],['cards',tx('플래시카드','Flashcards','闪卡')],['test',tx('시험','Test','测试')],['write',tx('따라 쓰기','Writing','写字')]];
  return [el('div',{class:'voc-head'},el('div',{},btn('‹ '+tx('돌아가기','Back','返回'),()=>{window.speechSynthesis?.cancel();st.screen=st.sel.some(x=>x.kind)?'ready':'pick';st.run=null;draw(true);},'voc-back'),el('h2',{},tx(`${levelName()} 단어 ${st.sel.length}개`,`${levelName()} · ${st.sel.length} words`,`${levelName()} · ${st.sel.length}个词`)),el('p',{},wordMeta())),
    el('div',{class:'track-switch',role:'group','aria-label':tx('공부 방법','Study mode','学习方式')},tabs.map(([id,label])=>btn(label,()=>{st.tab=id;draw();},'',{'aria-pressed':String(st.tab===id),'data-k':'tab-'+id})))),
-  ...(st.tab==='list'?listTab():st.tab==='cards'?cardsTab():!st.run?setupTab():st.run.done?resultTab():runTab())];
+  ...(st.tab==='list'?listTab():st.tab==='cards'?cardsTab():st.tab==='write'?writeTab():!st.run?setupTab():st.run.done?resultTab():runTab())];
 }
 const FIELDS=()=>[['zh',tx('중국어','Chinese','中文')],['py',tx('병음','Pinyin','拼音')],['mean',tx('뜻','Meaning','释义')],['ex',tx('예문','Example','例句')]];
 function listTab(){
@@ -172,6 +172,41 @@ function cardsTab(){
   el('div',{class:'voc-card'+(st.flipped?' back':''),role:'button',tabindex:'0','data-k':'card','aria-label':tx('카드 뒤집기','Flip card','翻卡'),onclick:flip},zhSide?[el('p',{class:'voc-card-zh',lang:'zh-CN'},w.zh),speakBtn(say(w),'big')]:[st.front==='zh'?el('p',{class:'voc-card-py'},w.py):null,el('p',{class:'voc-card-mean'},meaning(w)),w.ex&&st.front==='zh'?el('p',{class:'voc-card-ex',lang:'zh-CN'},w.ex):null,w.ex&&st.front==='zh'&&currentLang==='ko'&&w.exko?el('p',{class:'voc-card-exko'},w.exko):null]),
   el('div',{class:'voc-go'},btn('‹ '+tx('이전','Previous','上一个'),()=>moveCard(-1),'button outline',{'data-k':'prev',...(st.card?{}:{disabled:''})}),btn(tx('외웠어요','Learned','已掌握'),()=>{toggleKnown(w);draw();},'button outline voc-knownbtn',{'aria-pressed':String(isKnown(w)),'data-k':'ck'}),btn(tx('다음','Next','下一个')+' ›',()=>moveCard(1),'button primary',{'data-k':'next',...(st.card<n-1?{}:{disabled:''})})),
   el('p',{class:'table-note voc-center'},tx('카드를 누르거나 Space로 뒤집고, ← → 로 넘깁니다.','Click or press Space to flip, ← → to move.','点击或按空格键翻卡，← → 切换。'))];
+}
+
+/* Writing practice. Stroke order comes from Hanzi Writer (MIT) and its character data (Arphic Public License),
+   loaded from jsDelivr when the tab is first opened. Nothing the learner draws is saved or sent. */
+const HW='https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js',HW_DATA='https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/';
+let library=null;const glyphs=new Map();
+const loadWriter=()=>library||=new Promise((ok,fail)=>{const x=el('script',{src:HW,crossorigin:'anonymous',integrity:'sha384-xd6VpwMU5AxPFzG/nyhXrW70SSR2usiUNV8RrA0wlOjYlCrZyzZC6JiR/mT51pm2'});x.onload=()=>ok(window.HanziWriter);x.onerror=()=>{library=null;x.remove();fail(new Error('Hanzi Writer did not load'));};document.head.append(x);});
+const loadGlyph=c=>{if(!glyphs.has(c))glyphs.set(c,fetch(HW_DATA+encodeURIComponent(c)+'.json').then(x=>{if(!x.ok)throw new Error('HTTP '+x.status);return x.json();}).catch(e=>{glyphs.delete(c);throw e;}));return glyphs.get(c);};
+const hanOf=w=>[...say(w)].filter(c=>/\p{Script=Han}/u.test(c));
+const GRID='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 50H100M50 0V100M0 0L100 100M100 0L0 100" fill="none" stroke="#cfdcd5" stroke-width=".6" stroke-dasharray="3 3"/></svg>';
+function moveWord(d){const n=Math.max(0,Math.min(st.sel.length-1,st.word+d));if(n===st.word)return;st.word=n;st.char=0;draw();}
+function writeTab(){
+ const n=st.sel.length;st.word=Math.min(st.word,n-1);const w=st.sel[st.word].w,chars=hanOf(w);st.char=Math.min(st.char,chars.length);
+ const finished=st.char>=chars.length,c=chars[Math.min(st.char,chars.length-1)],hide=st.recall&&!finished;
+ const pad=el('div',{class:'voc-pad',role:'img','aria-label':hide?tx('한자 쓰는 칸','Writing area','写字格'):tx(c+' 쓰는 칸','Writing area for '+c,c+' 写字格')}),note=el('p',{class:'voc-pad-note','aria-live':'polite'},tx('획순을 불러오는 중입니다…','Loading strokes…','正在加载笔顺…'));
+ pad.innerHTML=GRID;let writer=null,strokes=0;
+ const tell=(text,bad=false)=>{note.textContent=text;note.classList.toggle('bad',bad);};
+ const quiz=()=>{tell(st.recall?tx('획순대로 '+strokes+'획을 써 보세요.','Write all '+strokes+' strokes in order.','请按笔顺写出'+strokes+'画。'):tx('흐린 글자를 따라 '+strokes+'획을 써 보세요.','Trace the '+strokes+' strokes.','请描写'+strokes+'画。'));
+  writer.quiz({showHintAfterMisses:st.recall?3:2,
+   onMistake:()=>tell(tx('획의 순서나 방향이 달라요. 다시 써 보세요.','Check the stroke order or direction and try again.','笔顺或方向不对，请再写一次。'),true),
+   onCorrectStroke:d=>{if(d.strokesRemaining)tell(tx(strokes-d.strokesRemaining+' / '+strokes+'획',strokes-d.strokesRemaining+' / '+strokes+' strokes',strokes-d.strokesRemaining+' / '+strokes+'画'));},
+   onComplete:()=>setTimeout(()=>{if(!pad.isConnected)return;st.char++;draw();},700)});};
+ const ready=()=>{if(finished){writer.showCharacter();tell(tx('다 썼습니다.','Well done.','写完了。'));}else quiz();};
+ const show=async()=>{if(!writer)return;writer.cancelQuiz();await writer.hideCharacter({duration:0});tell(tx('획순을 보여 드리고 있어요.','Showing the stroke order.','正在演示笔顺。'));await writer.animateCharacter();if(!pad.isConnected)return;if(!finished){await writer.hideCharacter({duration:200});if(pad.isConnected)ready();}else ready();};
+ (async()=>{try{const [Lib,data]=await Promise.all([loadWriter(),loadGlyph(c)]);if(!pad.isConnected)return;strokes=data.strokes.length;const size=pad.clientWidth;
+   writer=Lib.create(pad,c,{width:size,height:size,padding:size*.06,showCharacter:false,showOutline:!st.recall||finished,strokeColor:'#1f2d27',outlineColor:'#d5ddd9',drawingColor:'#087a55',drawingWidth:Math.max(14,size/18),highlightColor:'#8cc4a6',strokeAnimationSpeed:1.2,delayBetweenStrokes:250,charDataLoader:()=>data});ready();}
+  catch(e){console.error('[writing]',e);if(pad.isConnected)tell(tx('이 글자의 획순을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.','Could not load the strokes. Please check your connection.','无法加载笔顺，请检查网络。'),true);}})();
+ const again=()=>{if(finished)st.char=0;draw();};
+ return [el('div',{class:'voc-tools'},el('div',{class:'track-switch'},[[false,tx('보고 쓰기','Trace','描写')],[true,tx('외워서 쓰기','From memory','默写')]].map(([v,l])=>btn(l,()=>{st.recall=v;st.char=0;draw();},'',{'aria-pressed':String(st.recall===v),'data-k':'recall-'+v}))),
+   el('span',{class:'voc-tools-right'},btn([icon('document'),tx('쓰기 연습지 PDF','Writing sheet PDF','写字练习PDF')],()=>printDoc(writeDoc(st.sel.map(x=>x.w))),'voc-text'),el('span',{class:'voc-count'},(st.word+1)+' / '+n))),
+  el('div',{class:'voc-write'},
+   el('div',{class:'voc-write-word'},el('p',{class:'voc-card-py'},w.py),el('p',{class:'voc-write-mean'},meaning(w)),speakBtn(say(w)),
+    el('div',{class:'voc-chars',role:'group','aria-label':tx('글자 고르기','Characters','选择汉字')},chars.map((x,i)=>{const seen=!st.recall||i<st.char;return btn(seen?x:String(i+1),()=>{st.char=i;draw();},seen?'':'hid',{lang:'zh-CN','aria-pressed':String(!finished&&i===st.char),'data-k':'ch'+i,...(seen?{}:{'aria-label':tx((i+1)+'번째 글자','Character '+(i+1),'第'+(i+1)+'个字')})});}))),
+   el('div',{},pad,note,el('div',{class:'voc-go'},btn(tx('획순 보기','Show strokes','看笔顺'),show,'button outline',{'data-k':'strokes'}),btn(tx('다시 쓰기','Write again','重写'),again,'button outline',{'data-k':'again'})))),
+  el('div',{class:'voc-go'},btn('‹ '+tx('이전','Previous','上一个'),()=>moveWord(-1),'button outline',{'data-k':'wprev',...(st.word?{}:{disabled:''})}),btn(tx('외웠어요','Learned','已掌握'),()=>{toggleKnown(w);draw();},'button outline voc-knownbtn',{'aria-pressed':String(isKnown(w)),'data-k':'wk'}),btn(tx('다음','Next','下一个')+' ›',()=>moveWord(1),'button primary',{'data-k':'wnext',...(st.word<n-1?{}:{disabled:''})}))];
 }
 
 // Pinyin compare: "nǐ hǎo", "ni3 hao3" and "nihao" (tones left out) all count.
@@ -241,6 +276,7 @@ function resultTab(){
 document.addEventListener('keydown',e=>{
  if(!host?.isConnected||st.screen!=='study'||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.closest('.tutor-panel,.line-tabs'))return;
  if(st.tab==='cards'){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();moveCard(e.key==='ArrowRight'?1:-1);}else if((e.key===' '||e.key==='Enter')&&(e.target.tagName!=='BUTTON')){e.preventDefault();st.flipped=!st.flipped;draw();}}
+ else if(st.tab==='write'){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();moveWord(e.key==='ArrowRight'?1:-1);}}
  else if(st.tab==='test'&&st.run&&!st.run.done){const q=st.run.qs[st.run.i];if(st.run.picked!==null){if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();nextQ();}}else if(q.choices&&/^[1-4]$/.test(e.key)&&q.choices[e.key-1]!=null)submit(q.choices[e.key-1]);}
 });
 
@@ -270,6 +306,13 @@ function sheetDoc(words){
  const val=(w,f)=>!st.show[f]?'<span class="blank"></span>':f==='zh'?`<b class="zh" style="font-size:13pt">${esc(w.zh)}</b>`:f==='py'?`<span class="py">${esc(w.py)}</span>`:f==='mean'?esc(meaning(w)):`<span class="zh">${esc(w.ex)}</span>${currentLang==='ko'&&w.exko?`<span class="cue">${esc(w.exko)}</span>`:''}`;
  const width={zh:'16%',py:'18%',mean:'26%',ex:'36%'},title=tx(`${levelName()} 단어 학습지`,`${levelName()} worksheet`,`${levelName()}词汇练习单`);
  return page(title,`<h1>${esc(title)}</h1><p class="meta">${esc(wordMeta())} · ${esc(tx(`단어 ${words.length}개`,`${words.length} words`,`${words.length}个词`))}</p><table class="sheet"><thead><tr><th class="no">#</th>${FIELDS().map(([f,l])=>`<th style="width:${width[f]}">${esc(l)}</th>`).join('')}</tr></thead><tbody>${words.map((w,i)=>`<tr><td class="no">${i+1}</td>${FIELDS().map(([f])=>`<td>${val(w,f)}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+}
+// Writing sheet: one line of squares per character — a model, four to trace, then empty ones.
+function writeDoc(words){
+ const title=tx(levelName()+' 쓰기 연습',levelName()+' writing practice',levelName()+'写字练习'),grid='<svg viewBox="0 0 100 100"><use href="#g"/></svg>';
+ const line=c=>'<div class="row">'+Array.from({length:12},(_,i)=>'<span class="sq'+(i?' dim':'')+'">'+grid+(i<5?'<b>'+esc(c)+'</b>':'')+'</span>').join('')+'</div>';
+ const css='.w{break-inside:avoid;margin:0 0 5mm}.w p{margin:0 0 1.5mm;font-size:10.5pt}.w p .py{color:#087a55;margin:0 3mm}.row{display:flex}.sq{position:relative;width:15mm;height:15mm;border:.3mm solid #8a9993;margin-right:-.3mm;margin-bottom:-.3mm}.sq svg{position:absolute;inset:0;width:100%;height:100%}.sq b{position:absolute;inset:0;font:400 11.5mm/14.4mm KaiTi,STKaiti,\'Kaiti SC\',\'Noto Sans SC\',serif;text-align:center}.dim b{color:#c4cdc8}';
+ return page(title,'<style>'+css+'</style><svg width="0" height="0" style="position:absolute"><symbol id="g" viewBox="0 0 100 100"><path d="M0 50H100M50 0V100M0 0L100 100M100 0L0 100" fill="none" stroke="#cfd8d3" stroke-width=".8" stroke-dasharray="3 3"/></symbol></svg><h1>'+esc(title)+'</h1><p class="meta">'+esc(wordMeta())+' · '+esc(tx('단어 '+words.length+'개',words.length+' words',words.length+'个词'))+'</p>'+words.map((w,i)=>'<div class="w"><p>'+(i+1)+'. <b class="zh">'+esc(w.zh)+'</b><span class="py">'+esc(w.py)+'</span>'+esc(meaning(w))+'</p>'+hanOf(w).map(line).join('')+'</div>').join(''));
 }
 function downloadCsv(){const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;saveFile(['단어,병음,한국어 뜻,영어 뜻,예문,예문 뜻,DAY',...allWords().map(w=>[w.zh,w.py,w.ko,w.en,w.ex,w.exko,w.day].map(q).join(','))].join('\r\n')+'\r\n','text/csv;charset=utf-8',`HSK_${st.level}_vocabulary.csv`);}
 
