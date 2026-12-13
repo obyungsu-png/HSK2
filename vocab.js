@@ -48,7 +48,8 @@ const meaning=w=>currentLang==='ko'?w.ko||w.en:w.en||w.ko;
 const variants=s=>[...new Set(s.split('/').flatMap(v=>[v.replace(/\(.*?\)/g,''),v.replace(/[()]/g,'')]).map(v=>v.trim()))]; // 没(有) → 没, 没有
 const inExample=w=>variants(w.zh).sort((a,b)=>b.length-a.length).find(v=>w.ex.includes(v));
 const blanked=w=>w.ex.split(inExample(w)).join('____');
-const glosses=w=>meaning(w).replace(/\(.*?\)/g,'').split(/[,;]/).map(s=>s.trim()).filter(Boolean);
+const glossCache=new Map(); // meaning text → its separate glosses (levels 7–9 have 5,600 words)
+const glosses=w=>{const m=meaning(w);let g=glossCache.get(m);if(!g){g=m.replace(/\(.*?\)/g,'').split(/[,;]/).map(s=>s.trim()).filter(Boolean);glossCache.set(m,g);}return g;};
 const near=(a,b)=>{const g=glosses(b);return glosses(a).some(x=>g.includes(x));}; // 那里/那儿, 星期日/星期天 …
 const supports=(w,t)=>t==='zh2py'?!!w.py:t==='cloze'?!!w.ex&&!!inExample(w):t==='listen'?'speechSynthesis' in window:true;
 
@@ -104,6 +105,7 @@ function pickScreen(){
  const counts=new Map();data.words.forEach(w=>counts.set(w.day,(counts.get(w.day)||0)+1));
  const days=[...counts.keys()].sort((a,b)=>a-b),all=st.days.size===days.length,n=pool().length;
  const applyRange=()=>{const picked=parseRange(st.range,days[days.length-1]);st.days=new Set(days.filter(d=>picked.has(d)));draw();};
+ const noKo=currentLang==='ko'&&!data.words.some(w=>w.ko);
  const input=el('input',{type:'text',value:st.range,'data-k':'range',placeholder:tx('예) 1-3, 5','e.g. 1-3, 5','例）1-3, 5'),'aria-label':tx('DAY 직접 입력','Enter DAYs','输入DAY'),oninput:e=>{st.range=e.target.value;},onkeydown:e=>{if(e.key==='Enter'&&!e.isComposing)applyRange();}});
  const stepper=k=>{const v=st.counts[k],max=maxFor(k),set=x=>{st.counts[k]=Math.max(0,Math.min(max,x));draw();},label=kindText(k)[0];
   return el('div',{class:'voc-kind'+(v?' on':'')},el('span',{class:'voc-kind-name'},label),el('div',{class:'voc-step'},
@@ -111,7 +113,7 @@ function pickScreen(){
    el('input',{type:'text',inputmode:'numeric',value:v,'aria-label':label,'data-k':k,onfocus:e=>e.target.select(),onchange:e=>set(parseInt(e.target.value.replace(/\D/g,''),10)||0)}),
    btn('+',()=>set(v+1),'',{'aria-label':label+' +','data-k':k+'+',...(v<max?{}:{disabled:''})})));};
  const none={disabled:''};
- return [el('div',{class:'voc-head'},el('div',{},el('h2',{},tx(`${levelName()} 단어`,`${levelName()} words`,`${levelName()}词汇`)),el('p',{},tx(`단어 ${data.words.length}개 · DAY를 고르면 바로 공부하거나 시험지를 만들 수 있어요.`,`${data.words.length} words · Pick DAYs to study or make a test.`,`共${data.words.length}个词 · 选择DAY即可学习或出题。`))),btn([icon('download'),'CSV'],downloadCsv,'button outline voc-small')),
+ return [el('div',{class:'voc-head'},el('div',{},el('h2',{},tx(`${levelName()} 단어`,`${levelName()} words`,`${levelName()}词汇`)),el('p',{},tx(`단어 ${data.words.length}개 · DAY를 고르면 바로 공부하거나 시험지를 만들 수 있어요.`,`${data.words.length} words · Pick DAYs to study or make a test.`,`共${data.words.length}个词 · 选择DAY即可学习或出题。`)),noKo?el('p',{},'이 급수의 한국어 뜻은 준비 중이라 지금은 영어 뜻으로 나옵니다.'):null),btn([icon('download'),'CSV'],downloadCsv,'button outline voc-small')),
   el('div',{class:'voc-cols'},
    el('section',{},el('h3',{},tx('출제 범위','Range','出题范围')),
     el('div',{class:'voc-range'},input,btn(tx('선택','Select','选择'),applyRange,'button primary'),btn(all?tx('전체 해제','Clear all','全部取消'):tx('전체 선택','Select all','全选'),()=>{st.days=all?new Set():new Set(days);draw();},'button outline',{'data-k':'all'})),
@@ -180,10 +182,10 @@ function samePinyin(input,answer){const [l,t]=pinyinKey(input);return variants(a
 const bare=s=>String(s).replace(/[\s.,。，、!?！？()]/g,'');
 function isRight(q,a){
  if(!a)return false;const w=q.w;
- if(q.type==='zh2ko')return a===q.answer;
- if(q.type==='zh2py')return q.choices?a===q.answer:samePinyin(a,w.py);
- const ok=q.type==='listen'?[w]:allWords().filter(x=>x===w||near(x,w)); // synonyms are fine
- return ok.some(x=>bare(a)===bare(x.zh)||variants(x.zh).some(v=>v===bare(a)));
+ if(q.choices)return a===q.answer;
+ if(q.type==='zh2py')return samePinyin(a,w.py);
+ const typed=bare(a),hit=x=>typed===bare(x.zh)||variants(x.zh).includes(typed);
+ return hit(w)||allWords().some(x=>near(x,w)&&hit(x)); // synonyms are fine
 }
 function makeQuestion(w,type,typing){
  const field=x=>type==='zh2ko'?meaning(x):type==='zh2py'?x.py:x.zh,answer=field(w);let choices=null;
