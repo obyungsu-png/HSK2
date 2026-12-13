@@ -1,4 +1,5 @@
 /* In-site mock exams (모의시험 > 실전 모의고사, #mock) and the full-screen exam page (#exam-hsk1-1).
+   The study version of the same papers (#review-hsk1-1) is drawn by review.js with the helpers in `kit` below.
    Exam content is one JSON file per paper in mock/. The test screen has the same frame, page division and Chinese labels
    as the official HSK 3.0 online demo (checked 2026-12-14); logo, background art, questions and pictures are our own. Uses app.js globals at call time. */
 (()=>{
@@ -75,10 +76,10 @@ const isMale=v=>/kangkang|yunyang|yunxi|yunjian|yunxia|\bmale\b/i.test(v.name);
 function pick(who){const all=voices(),male=all.find(isMale),female=all.find(v=>!isMale(v));
  return who==='m'?(male?{voice:male,pitch:1}:{voice:female,pitch:.7}):(female?{voice:female,pitch:1.05}:{voice:male,pitch:1.35});}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-let keep=null,file=null; // keep: Chrome may drop an utterance nothing refers to
+let pace=.8,keep=null,file=null; // keep: Chrome may drop an utterance nothing refers to
 function say(text,who){return new Promise(resolve=>{
  if(!voices().length){setTimeout(resolve,600);return;}
- const u=keep=new SpeechSynthesisUtterance(text),{voice,pitch}=pick(who);u.lang='zh-CN';if(voice)u.voice=voice;u.pitch=pitch;u.rate=.8;
+ const u=keep=new SpeechSynthesisUtterance(text),{voice,pitch}=pick(who);u.lang='zh-CN';if(voice)u.voice=voice;u.pitch=pitch;u.rate=pace;
  const guard=setTimeout(resolve,4000+text.length*700);u.onend=u.onerror=()=>{clearTimeout(guard);resolve();};speechSynthesis.speak(u);});}
 const playFile=src=>new Promise(resolve=>{file=new Audio(src);file.onended=file.onpause=file.onerror=()=>resolve();file.play().catch(()=>resolve());});
 function hush(){token++;if('speechSynthesis' in window)speechSynthesis.cancel();file?.pause();file=null;playing=null;}
@@ -325,6 +326,7 @@ function result(){
 }
 let drawn=-1;
 function draw(){
+ if(screen==='review'){window.HSKReview.draw(kit);return;}
  const top=stage.querySelector('.ex-main')?.scrollTop||0,sideTop=stage.querySelector('.ex-side')?.scrollTop||0;
  root.className=`exam ${screen==='exam'?'ex-testing ':''}size-${store.get(localStorage,SIZE)||0}${pinyin()?'':' nopy'}`;
  stage.replaceChildren(el('header',{class:'ex-top'},el('span',{class:'brand-mark'},'HSK',el('span',{class:'brand-dot'})),screen==='exam'?el('span',{lang:'zh-CN'},`HSK${LEVEL[meta.level]} 模拟考试（${meta.no}）`):[el('span',{},title(meta)),btn(tx('나가기','Exit','退出'),leave)]),screen==='intro'?intro():screen==='exam'?test():result());
@@ -336,19 +338,29 @@ function draw(){
 /* ---------- entry points used by app.js ---------- */
 function close(){
  if(!root)return;save();hush();stopTape();for(const k in tapes){URL.revokeObjectURL(tapes[k]);delete tapes[k];}drawn=-1;clearInterval(timer);if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=null;
- root.remove();root=stage=run=null;screen='intro';document.body.classList.remove('exam-open');document.querySelectorAll('body>[inert]').forEach(n=>{n.inert=false;});
+ if(screen==='review')window.HSKReview.close();pace=.8;
+ root.remove();root=stage=run=null;screen='intro';document.body.classList.remove('exam-open','review-open');document.querySelectorAll('body>[inert]').forEach(n=>{n.inert=false;});
 }
 async function route(page){
- const m=EXAMS.find(x=>'exam-'+x.id===page);if(!m){close();return;}
- if(root&&meta===m){if(exam)draw();document.title=title(m)+' | HSK';return;} // language change
- close();meta=m;exam=null;stage=el('div',{class:'ex-stage'},el('p',{class:'ex-page'},tx('문제를 불러오는 중입니다.','Loading the test.','正在加载试题。')));
- const mine=root=el('div',{class:'exam'},stage);[...document.body.children].forEach(n=>{if(n.tagName!=='SCRIPT')n.inert=true;});document.body.append(root);document.body.classList.add('exam-open');
+ const study=page.startsWith('review-'),m=EXAMS.find(x=>(study?'review-':'exam-')+x.id===page);if(!m){close();return;}
+ if(root&&meta===m&&study===(screen==='review')){if(exam)draw();document.title=title(m)+' | HSK';return;} // language change
+ close();meta=m;exam=null;if(study){screen='review';run={id:m.id,mode:'review',ans:{},star:{},self:{}};}
+ stage=el('div',{class:'ex-stage'},el('p',{class:'ex-page'},tx('문제를 불러오는 중입니다.','Loading the test.','正在加载试题。')));
+ const mine=root=el('div',{class:'exam'},stage);[...document.body.children].forEach(n=>{if(n.tagName!=='SCRIPT'&&!(study&&n.matches('.tutor-fab,.tutor-panel')))n.inert=true;});document.body.append(root);document.body.classList.add('exam-open');if(study)document.body.classList.add('review-open'); // the AI tutor stays usable while studying
+
  try{const d=await load(m.id);if(root!==mine)return;exam=d;draw();document.title=title(m)+' | HSK';}
  catch(error){console.error(error);if(root===mine)stage.replaceChildren(el('div',{class:'ex-page'},el('p',{},tx('문제를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.','Could not load the test. Please try again.','无法加载试题，请稍后重试。')),link('#mock',tx('돌아가기','Back','返回'),'ex-btn')));}
 }
 function panel(){const all=store.get(localStorage,RESULTS)||{};return [
  el('div',{class:'mock-panel-head'},el('h2',{},tx('실전 모의고사','Mock tests','模拟考试')),el('p',{},tx('HSK 3.0 시험 순서대로 풀고 바로 채점합니다.','Follow the HSK 3.0 test order and get your score right away.','按HSK 3.0考试顺序作答，即时评分。'))),
- el('div',{class:'mock-grid'},EXAMS.map(m=>{const r=all[m.id]?.[0];return link('#exam-'+m.id,[el('strong',{class:'mock-card-title'},tx(`${m.level.replace('-','~')}급 ${m.no}회`,`Level ${m.level} · Test ${m.no}`,`${m.level}级 第${m.no}套`)),el('span',{class:'mock-card-meta'},icon('list'),tx(`${m.items}문항`,`${m.items} questions`,`${m.items}题`)),el('span',{class:'mock-card-meta'},icon('clock'),tx(`${m.minutes}분 안팎`,`About ${m.minutes} min`,`约${m.minutes}分钟`)),el('span',{class:'mock-card-result'},icon('checkCircle'),r?tx(`최근 점수 ${r.total??r.l+r.r} / ${m.total}`,`Last score ${r.total??r.l+r.r} / ${m.total}`,`最近成绩 ${r.total??r.l+r.r} / ${m.total}`):tx('결과 즉시 확인 가능','Instant results','即时查看结果'))],'mock-card');}))];}
+ el('div',{class:'mock-grid'},EXAMS.map(m=>{const r=all[m.id]?.[0],studied=window.HSKReview.progress(m.id);return el('div',{class:'mock-card'},[el('strong',{class:'mock-card-title'},tx(`${m.level.replace('-','~')}급 ${m.no}회`,`Level ${m.level} · Test ${m.no}`,`${m.level}级 第${m.no}套`)),el('span',{class:'mock-card-meta'},icon('list'),tx(`${m.items}문항`,`${m.items} questions`,`${m.items}题`)),el('span',{class:'mock-card-meta'},icon('clock'),tx(`${m.minutes}분 안팎`,`About ${m.minutes} min`,`约${m.minutes}分钟`)),el('span',{class:'mock-card-result'},icon('checkCircle'),r?tx(`최근 점수 ${r.total??r.l+r.r} / ${m.total}`,`Last score ${r.total??r.l+r.r} / ${m.total}`,`最近成绩 ${r.total??r.l+r.r} / ${m.total}`):tx('결과 즉시 확인 가능','Instant results','即时查看结果')),
+  el('div',{class:'mock-card-go'},link('#exam-'+m.id,tx('모의고사','Mock test','模拟考试'),'go'),link('#review-'+m.id,[tx('복습용','Study','复习'),studied?el('small',{},`${studied}/${m.items}`):null]))]);}))];}
 addEventListener('pagehide',save);
-window.HSKMock={route,panel,isExam:page=>EXAMS.some(x=>'exam-'+x.id===page)};
+// What review.js needs. exam, meta, root and stage are read through getters because they change with every paper.
+const kit={get exam(){return exam;},get meta(){return meta;},get root(){return root;},get stage(){return stage;},store,LET,LEVEL,ZHN,GUIDE,title,secName,secZh,partName,kind,bySelf,choices,spoken,plain,norm,clock,
+ han,picture,poolText,chart,tiles,tape,script,hush,dialog,closeDialog,btn,pinyin,setPinyin:v=>store.set(localStorage,PINYIN,v),
+ hasVoice:()=>voices().length>0,setPace(v){pace=v;},
+ async play(q){hush();const t=token;await once(q,t);return t===token;},
+ async read(text,who){hush();const t=token;await tell([[who||'f',text]],t);return t===token;}};
+window.HSKMock={route,panel,isExam:page=>EXAMS.some(x=>'exam-'+x.id===page||'review-'+x.id===page)};
 })();

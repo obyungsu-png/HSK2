@@ -70,9 +70,12 @@ function systemPrompt(){
 - 확인 문제를 낼 때는 문제만 먼저 내고, 학생이 답하면 채점하고 해설하세요.`;
  if(c.page)p+=`\n\n학생이 보고 있는 화면: ${c.page}`;
  if(c.lecture){const x=c.lecture;p+=`\n학생이 보고 있는 강의: ${x.level} · ${x.title}`;if(x.description)p+=`\n강의 소개: ${x.description}`;if(x.points)p+=`\n강의 핵심 정리:\n${x.points}`;if(x.words)p+=`\n강의 주요 단어:\n${x.words}`;}
+ if(c.question){const x=c.question;p+=`\n\n학생이 모의고사를 복습하며 보고 있는 문제: ${x.where}\n${x.text}`;
+  p+=x.answer?`\n정답: ${x.answer}${x.pick?`\n학생이 고른 답: ${x.pick}`:''}`:'\n학생은 아직 이 문제를 풀지 않았습니다. 정답을 먼저 말하지 말고, 스스로 풀 수 있게 힌트를 주세요. 학생이 정답을 알려 달라고 하면 알려 주세요.';}
  return p;
 }
 function suggestions(){
+ if(context().question)return [tri('이 문제 해설해 줘','Explain this question','讲解这道题'),tri('다른 보기는 왜 틀렸어?','Why are the other choices wrong?','其他选项为什么不对？'),tri('이 문제의 문법을 정리해 줘','Explain the grammar here','讲一讲这道题的语法'),tri('비슷한 문제 하나 내 줘','Give me a similar question','出一道类似的题')];
  return context().lecture?[tri('이 강의 핵심을 정리해 줘','Sum up this lecture','总结这节课的重点'),tri('이 강의 단어로 예문을 만들어 줘','Make example sentences with this lecture’s words','用这节课的词语造句'),tri('확인 문제 3개 내 줘','Give me 3 check questions','出3道检测题'),tri('이 강의에서 헷갈리기 쉬운 점 알려 줘','What’s easy to confuse here?','这节课容易混淆的地方')]
   :[tri('내 수준에 맞는 급수를 추천해 줘','Which HSK level suits me?','我适合考哪个等级？'),tri('성조 연습하는 방법 알려 줘','How should I practice tones?','怎么练习声调？'),tri('了는 언제 써?','When do I use 了?','“了”什么时候用？'),tri('HSK 듣기 점수 올리는 방법','How to raise my HSK listening score','怎样提高HSK听力成绩')];
 }
@@ -138,7 +141,7 @@ function build(){
  panel.append(head,log,form);
  document.body.append(panel,fab);
  makeDraggable();
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen&&!document.querySelector('.exam dialog[open]'))close();});
  applyDock();refresh();
 }
 function applyDock(){panel.classList.toggle('dock-left',dock==='left');if(dockBtn){dockBtn.textContent=dock==='right'?'⇤':'⇥';const l=dock==='right'?T('왼쪽으로 옮기기','Move to the left','移到左侧'):T('오른쪽으로 옮기기','Move to the right','移到右侧');dockBtn.title=l;dockBtn.setAttribute('aria-label',l);}}
@@ -159,7 +162,7 @@ function welcome(){
  const h=document.createElement('p');h.className='tutor-hello';h.textContent=T('HSK AI 튜터예요','I’m your HSK AI tutor','我是HSK AI辅导');
  const sub=document.createElement('p');sub.className='tutor-sub';sub.textContent=T('단어·문법·발음, 급수별 공부 방법을 편하게 물어보세요. (한국어·中文·English)','Ask about words, grammar, pronunciation or how to study for each level. (한국어·中文·English)','词汇、语法、发音、各等级备考方法，都可以问我。（한국어·中文·English）');
  const c=context().lecture;
- const where=c?Object.assign(document.createElement('p'),{className:'tutor-where',textContent:T(`지금 보는 강의: ${c.level} · ${c.title}`,`Current lecture: ${c.level} · ${c.title}`,`当前课程：${c.level} · ${c.title}`)}):null;
+ const now=context().question,where=now?Object.assign(document.createElement('p'),{className:'tutor-where',textContent:T(`지금 보는 문제: ${now.where}`,`Current question: ${now.where}`,`当前题目：${now.where}`)}):c?Object.assign(document.createElement('p'),{className:'tutor-where',textContent:T(`지금 보는 강의: ${c.level} · ${c.title}`,`Current lecture: ${c.level} · ${c.title}`,`当前课程：${c.level} · ${c.title}`)}):null;
  const list=document.createElement('div');list.className='tutor-suggest';
  suggestions().forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=L(s);b.addEventListener('click',()=>ask(L(s)));list.append(b);});
  box.append(hi,h,sub);if(where)box.append(where);box.append(list);return box;

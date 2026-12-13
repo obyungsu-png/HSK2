@@ -36,13 +36,17 @@ function load(level){
  const files=filesOf(level),sig=files.join('|');let c=cache.get(level);
  if(c&&c.sig===sig)return c;
  c={sig,loading:true};cache.set(level,c);
- Promise.all(files.map(async f=>{const r=await fetch(mediaUrl(f));if(!r.ok)throw new Error('HTTP '+r.status);return parseCsv(await r.text());}))
+ c.ready=Promise.all(files.map(async f=>{const r=await fetch(mediaUrl(f));if(!r.ok)throw new Error('HTTP '+r.status);return parseCsv(await r.text());}))
   .then(parts=>{c.words=parts.flat().map((w,i)=>({...w,id:i,day:Number(w.day)||Math.floor(i/PER_DAY)+1}));
    const n={};c.words.forEach(w=>{n[w.zh]=(n[w.zh]||0)+1;});c.words.forEach(w=>{w.twin=n[w.zh]>1;});}) // same word, two meanings
   .catch(e=>{console.error('[vocab]',e);c.error=true;c.sig=null;})
   .finally(()=>{c.loading=false;if(st.level===level)draw();});
  return c;
 }
+// Every word of every level by spelling, for the word lists of the mock tests.
+let dict=null;
+function dictionary(){return dict||=Promise.all(LEVELS.map(async l=>{const c=load(l);await c.ready;if(c.error)throw new Error('vocab '+l);return c.words.map(w=>({...w,level:l}));})).then(all=>{const map=new Map();
+ all.flat().forEach(w=>{for(const v of variants(w.zh))if(v)(map.get(v)||map.set(v,[]).get(v)).push(w);});return map;}).catch(e=>{dict=null;throw e;});}
 const allWords=()=>cache.get(st.level)?.words||[];
 const meaning=w=>currentLang==='ko'?w.ko||w.en:w.en||w.ko;
 const variants=s=>[...new Set(s.split('/').flatMap(v=>[v.replace(/\(.*?\)/g,''),v.replace(/[()]/g,'')]).map(v=>v.trim()))]; // 没(有) → 没, 没有
@@ -68,7 +72,7 @@ function clampCounts(){if(!st.days.size)return; // keep the chosen counts until 
 function pickWords(){const left=new Set(shuffle(pool())),out=[];
  for(const k of [...KINDS].reverse()){let n=st.counts[k];for(const w of left){if(!n)break;if(supports(w,k)){out.push({w,kind:k});left.delete(w);n--;}}}
  return KINDS.flatMap(k=>out.filter(x=>x.kind===k));}
-const knownKey=w=>[st.level,w.zh,w.ko||w.en].join('|');
+const knownKey=w=>[w.level||st.level,w.zh,w.ko||w.en].join('|');
 let known=null;const isKnown=w=>!!(known??=readStore(KNOWN_KEY,{}))[knownKey(w)];
 function toggleKnown(w){known=readStore(KNOWN_KEY,{});const k=knownKey(w);if(known[k])delete known[k];else known[k]=1;writeStore(KNOWN_KEY,known);}
 function startStudy(tab){Object.assign(st,{screen:'study',tab,open:new Set(),unknownOnly:false,order:null,card:0,flipped:false,word:0,char:0,run:null,set:null});draw(true);}
@@ -84,7 +88,7 @@ function draw(top=false){
  if(!host)return;
  const scroll={};host.querySelectorAll('[data-scroll]').forEach(n=>{scroll[n.dataset.scroll]=n.scrollTop;});
  const focus=host.contains(document.activeElement)?document.activeElement.dataset.k:null;
- host.replaceChildren(...[levelBar(),...(st.screen==='pick'?pickScreen():st.screen==='ready'?readyScreen():studyScreen())]);
+ host.replaceChildren(...[st.embed?null:levelBar(),...(st.screen==='pick'?pickScreen():st.screen==='ready'?readyScreen():studyScreen())].filter(Boolean));
  host.querySelectorAll('[data-scroll]').forEach(n=>{n.scrollTop=scroll[n.dataset.scroll]||0;});
  if(focus)host.querySelector(`[data-k="${focus}"]`)?.focus({preventScroll:true});
  if(top){const y=host.getBoundingClientRect().top;if(y<0)host.scrollIntoView({block:'start'});}
@@ -125,7 +129,7 @@ function pickScreen(){
   el('div',{class:'voc-go'},btn(tx('고른 단어 공부하기','Study these words','学习所选词汇'),()=>{st.sel=pool().map(w=>({w,kind:null}));st.from='pick';startStudy('list');},'button outline',n?{}:none),
    btn(n?tx('단어 시험 만들기','Make a test','生成词汇测试'):tx('DAY를 먼저 골라 주세요','Pick a DAY first','请先选择DAY'),()=>{st.sel=pickWords();st.screen='ready';draw(true);},'button primary',n&&total()?{}:none))];
 }
-function wordMeta(){const days=[...new Set(st.sel.map(x=>x.w.day))].sort((a,b)=>a-b),runs=[];for(const d of days){const r=runs[runs.length-1];if(r&&d===r[1]+1)r[1]=d;else runs.push([d,d]);}return 'DAY '+runs.map(([a,b])=>a===b?a:`${a}–${b}`).join(', ');}
+function wordMeta(){if(st.embed)return st.embed.title;const days=[...new Set(st.sel.map(x=>x.w.day))].sort((a,b)=>a-b),runs=[];for(const d of days){const r=runs[runs.length-1];if(r&&d===r[1]+1)r[1]=d;else runs.push([d,d]);}return 'DAY '+runs.map(([a,b])=>a===b?a:`${a}–${b}`).join(', ');}
 function readyScreen(){
  const act=(ico,title,desc,fn,cls='')=>btn([el('span',{class:'voc-act-icon'},icon(ico)),el('span',{},el('strong',{},title),el('small',{},desc))],fn,'voc-act '+cls);
  const none=!st.sel.length;
@@ -145,7 +149,7 @@ function readyScreen(){
 /* ---------- Study: list · flashcards · test · writing ---------- */
 function studyScreen(){
  const tabs=[['list',tx('단어 목록','Word list','词汇表')],['cards',tx('플래시카드','Flashcards','闪卡')],['test',tx('시험','Test','测试')],['write',tx('따라 쓰기','Writing','写字')]];
- return [el('div',{class:'voc-head'},el('div',{},btn('‹ '+tx('돌아가기','Back','返回'),()=>{window.speechSynthesis?.cancel();st.screen=st.sel.some(x=>x.kind)?'ready':'pick';st.run=null;draw(true);},'voc-back'),el('h2',{},tx(`${levelName()} 단어 ${st.sel.length}개`,`${levelName()} · ${st.sel.length} words`,`${levelName()} · ${st.sel.length}个词`)),el('p',{},wordMeta())),
+ return [el('div',{class:'voc-head'},el('div',{},st.embed?(st.sel===st.embed.sel?null:btn('‹ '+tx('전체 단어','All words','全部词汇'),()=>{st.sel=st.embed.sel;startStudy('list');},'voc-back')):btn('‹ '+tx('돌아가기','Back','返回'),()=>{window.speechSynthesis?.cancel();st.screen=st.sel.some(x=>x.kind)?'ready':'pick';st.run=null;draw(true);},'voc-back'),el('h2',{},st.embed?tx(`단어 ${st.sel.length}개`,`${st.sel.length} words`,`${st.sel.length}个词`):tx(`${levelName()} 단어 ${st.sel.length}개`,`${levelName()} · ${st.sel.length} words`,`${levelName()} · ${st.sel.length}个词`)),el('p',{},wordMeta())),
    el('div',{class:'track-switch',role:'group','aria-label':tx('공부 방법','Study mode','学习方式')},tabs.map(([id,label])=>btn(label,()=>{st.tab=id;draw();},'',{'aria-pressed':String(st.tab===id),'data-k':'tab-'+id})))),
   ...(st.tab==='list'?listTab():st.tab==='cards'?cardsTab():st.tab==='write'?writeTab():!st.run?setupTab():st.run.done?resultTab():runTab())];
 }
@@ -316,7 +320,15 @@ function writeDoc(words){
 }
 function downloadCsv(){const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;saveFile(['단어,병음,한국어 뜻,영어 뜻,예문,예문 뜻,DAY',...allWords().map(w=>[w.zh,w.py,w.ko,w.en,w.ex,w.exko,w.day].map(q).join(','))].join('\r\n')+'\r\n','text/csv;charset=utf-8',`HSK_${st.level}_vocabulary.csv`);}
 
+// The study screen (list, flashcards, test, writing) for any set of words, shown inside another page.
+function embed(words,level,title){
+ const before={...st},oldHost=host,sel=words.map((w,i)=>({w:{...w,id:'e'+i},kind:null}));
+ Object.assign(st,{level,embed:{title,sel},sel,order:null,run:null,set:null,recall:false});host=el('div',{class:'voc'});startStudy('list');
+ return {node:host,close(){window.speechSynthesis?.cancel();Object.assign(st,before,{embed:null});host=oldHost;}};
+}
+
 window.HSKVocab={
+ dictionary,embed,meaning,
  view(){host=el('div',{class:'voc'});draw();return [host];},
  openLevel(level){if(LEVELS.includes(level)&&level!==st.level)setLevel(level,false);},
  route:()=>'#vocab-'+st.level,

@@ -1,5 +1,5 @@
 /* Full-screen mock exam (#exam-…). Colours come from the site palette in styles.css. */
-body.exam-open{overflow:hidden}body.exam-open .tutor-fab,body.exam-open .tutor-panel{display:none!important}
+body.exam-open{overflow:hidden}body.exam-open:not(.review-open) :is(.tutor-fab,.tutor-panel){display:none!important}
 .exam{--song:SimSun,'Songti SC',STSong,'Noto Serif SC',serif;position:fixed;inset:0;z-index:1000;overflow:auto;background:#f3f8f5;color:var(--ink);--zh:21px}.exam.size-1{--zh:25px}.exam.size-2{--zh:29px}
 .ex-stage{display:flex;flex-direction:column;height:100%}
 .exam h1,.exam h2{letter-spacing:-.3px;margin:0}
