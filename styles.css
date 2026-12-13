@@ -31,7 +31,7 @@
 .notice-row .notice-badge{border-radius:7px}.faq-callout{background:#edf9f1;border-radius:24px}.footer{background:#f4f9f6;border-color:#e1eee5}.footer-bottom{border-color:#dce9e0}
 .info-box{background:#f3fbf6;border-color:#dcefe2;border-left-color:#18956b;border-radius:0 16px 16px 0}.search-bar{background:#f1f9f4;border-radius:16px}.search-bar input,.search-bar select{border-color:#bdd6c7;border-radius:10px}.menu-toggle{border-radius:12px;background:#f1fbf5;border-color:#d4e9dd}
 @media(max-width:700px){.hero h1{letter-spacing:-1.2px}.hero-label{font-size:11px;padding:5px 11px}.quick-icon{width:36px;height:36px}.quick-wrap{border-radius:0 0 20px 20px}.art-seal{border-radius:20px 20px 20px 5px}.study-sheet{border-radius:22px}}
-.hero-art{background:url('study-guide.svg') center center/contain no-repeat}.hero-art>*{display:none}@media(max-width:700px){.hero-art{height:300px;transform:none;margin:0 auto 0;width:340px;max-width:100%;background-position:center bottom}}
+.hero-art{background:url('panda.webp') center center/auto 100% no-repeat}.hero-art>*{display:none}@media(max-width:700px){.hero-art{height:300px;transform:none;margin:0 auto 0;width:340px;max-width:100%;background-position:center}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* Mock test picker: test-type tabs + level cards */
 .tab-row{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 24px}.tab-row .button{min-width:132px}
@@ -189,3 +189,7 @@
 @media(max-width:700px){.voc-write{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px 18px}.voc-pad{max-width:320px;margin:0 auto}}
 @media(max-width:800px){.voc-cols{grid-template-columns:minmax(0,1fr);gap:28px}.voc-days{height:270px}.voc-preview{max-height:300px}}
 @media(max-width:560px){.voc-range{flex-wrap:wrap}.voc-range input{flex:1 1 100%}.voc-range .button{flex:1}.voc-acts.three,.voc-types{grid-template-columns:1fr}.voc-acts.three .voc-act{flex-direction:row;align-items:center}.voc-tools-right{margin-left:0}.voc-run{padding:22px 18px}.voc-q.zh{font-size:38px}.voc-exko{display:block;margin-left:0}.voc-score{flex-direction:column;align-items:flex-start;gap:12px}.voc-card{min-height:260px}.voc-card-zh{font-size:50px}}
+/* 3D panda (panda.js); panda.webp is the still picture shown before it is ready or without WebGL */
+.hero-art.is-3d{background-image:none}.hero-art>.panda-canvas{display:block;position:absolute;top:-34px;left:0;width:100%;height:calc(100% + 50px);cursor:pointer}
+.hero-art>.panda-bubble{display:none}.hero-art.is-3d>.panda-bubble{display:block;position:absolute;left:2%;top:7%;padding:11px 21px;border-radius:22px;background:#fff;color:#087a55;font:800 23px/1.4 'Noto Sans SC','Microsoft YaHei',sans-serif;white-space:nowrap;box-shadow:0 12px 28px #0b4a3526,inset 0 -3px 0 #e3efe9;transform-origin:85% 100%;pointer-events:none}.panda-bubble::after{content:'';position:absolute;right:24px;bottom:-11px;border:solid transparent;border-width:12px 0 0 18px;border-top-color:#fff}
+@media(max-width:700px){.hero-art.is-3d>.panda-bubble{font-size:18px;padding:8px 16px;top:3%}}
