@@ -262,7 +262,7 @@ function render(){
  const tools=el('nav',{class:'rv-tools','aria-label':tx('학습 도구','Study tools','学习工具')},el('button',{type:'button','data-tool':'pen','aria-pressed':'false',onclick:()=>{pen.show=!pen.show;pen.tool=pen.show?'pen':'none';paintPen();}},draw('pen'),el('span',{},tx('펜','Pen','画笔'))),
   Object.entries(tabs).map(([key,[label,g]])=>el('button',{type:'button','data-tool':key,'aria-pressed':'false',onclick:()=>{st.tab=key;showTab();}},draw(g),el('span',{},label))));
  embedded?.close();embedded=null;k.stage.replaceChildren(el('div',{class:'rv'},el('div',{class:'rv-wrap'},top,k.exam.sections.length>1?sets:null,chips,board),tools));
- k.stage.querySelectorAll('.rv-chip[aria-current],.rv-set[aria-pressed=true]').forEach(n=>{const row=n.parentNode;if(row.scrollWidth>row.clientWidth)row.scrollLeft=n.offsetLeft-row.offsetLeft-row.clientWidth/2+n.offsetWidth/2;}); // phones scroll these rows sideways
+ k.stage.querySelectorAll('.rv-chip[aria-current],.rv-set[aria-pressed=true]').forEach(n=>{const row=n.closest('nav');if(row.scrollWidth>row.clientWidth){const a=n.getBoundingClientRect(),b=row.getBoundingClientRect();row.scrollLeft+=a.left+a.width/2-b.left-b.width/2;}}); // phones scroll these rows sideways
  layer.paint();paintPen();paintSound();if(st.tab)showTab();
 }
 window.speechSynthesis?.addEventListener?.('voiceschanged',()=>{if(k?.root&&k.hasVoice())k.stage.querySelectorAll('.rv-novoice').forEach(n=>n.remove());}); // voices arrive late in Chrome
