@@ -1,10 +1,33 @@
 /* 3D panda for the home banner. Drawn live with three.js (MIT, 0.170.0, kept in vendor/three so it loads where outside CDNs are blocked); everything is
    modelled in code, so there is no model file. Until the first frame is ready, and on devices without WebGL 2,
-   the still picture panda.webp stays. It waves, blinks and breathes, looks at the pointer, and hops when tapped. */
+   the still picture panda.webp stays. It waves, blinks and breathes, looks at the pointer, and hops when tapped.
+   Drawing the fur is heavy work, so a computer that cannot keep up gets panda-move.webm instead: the same panda,
+   recorded as a short looping see-through video (frames: hskPanda.still(second,-1,true) for 0 to 5.2 s, 30 a second). */
 const THREE_URL='./vendor/three/three.module.min.js';
 const WORDS=['你好!','加油!','出发吧!','你真棒!'];
 const art=document.querySelector('.hero-art');
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const LOOP=5.2,SLOW='hsk-panda-slow',DAYS=14; // remember a slow computer for two weeks, then try 3D again
+const remembered=()=>{try{return Date.now()-(+localStorage.getItem(SLOW)||0)<DAYS*864e5;}catch{return false;}};
+
+/* ---------- Speech bubble (HTML, so the text stays sharp) ---------- */
+const bubble=document.createElement('div');bubble.className='panda-bubble';bubble.lang='zh-CN';bubble.textContent=WORDS[0];art?.append(bubble);
+let word=0;const speak=i=>{word=i%WORDS.length;bubble.textContent=WORDS[word];if(!calm.matches)bubble.animate([{transform:'scale(.7)',opacity:.2},{transform:'scale(1.06)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});};
+
+/* ---------- Recorded panda for slow computers ---------- */
+let filming=false;
+const CAN_FILM=navigator.vendor!=='Apple Computer, Inc.'; // Safari shows this kind of video without see-through edges
+function film(done){
+ if(filming||!CAN_FILM)return;filming=true;
+ const v=document.createElement('video');v.className='panda-film';v.muted=v.loop=v.playsInline=true;v.tabIndex=-1;v.setAttribute('aria-hidden','true');v.src='panda-move.webm';
+ const go=()=>{if(calm.matches){v.pause();art.classList.remove('is-film');}else v.play().catch(()=>{});};
+ let timer=0;const talk=()=>{clearInterval(timer);timer=setInterval(()=>{if(!document.hidden&&!v.paused)speak(word+1);},6000);};
+ v.addEventListener('playing',()=>{done?.();done=null;art.classList.add('is-film');}); // until then the still picture or the 3D panda stays
+ v.addEventListener('playing',talk,{once:true});
+ art.addEventListener('click',()=>{if(art.classList.contains('is-film')){speak(word+1);talk();}});
+ new IntersectionObserver(([e])=>{if(e.isIntersecting)go();else v.pause();}).observe(art);
+ calm.addEventListener('change',go);art.prepend(v);
+}
 
 async function start(){
  const T=await import(THREE_URL);
@@ -130,51 +153,62 @@ async function start(){
  const tile=(ch,color,x,y,z,size,speed)=>{const g=at(new T.Group(),x,y,z,scene);g.add(solid(box(size,size,size*.22,size*.24),new T.MeshPhysicalMaterial({color,roughness:.28,clearcoat:.8,clearcoatRoughness:.2}),false));
   const face=new T.Mesh(new T.PlaneGeometry(size*.92,size*.92),new T.MeshBasicMaterial({transparent:true,toneMapped:false,map:label(256,256,c=>{c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font='700 168px "Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif';c.fillText(ch,128,136);})}));at(face,0,0,size*.11+.024,g);return {g,y,speed};};
  const floats=[tile('学','#f2a81d',2.02,1.62,-.5,.5,1.1),tile('习','#e2574c',-2.06,-.34,-.3,.42,1.35),tile('文','#12956a',2.1,-.62,.2,.38,.9)];
-
- /* ---------- Speech bubble (HTML, so the text stays sharp) ---------- */
- const bubble=document.createElement('div');bubble.className='panda-bubble';bubble.lang='zh-CN';bubble.textContent=WORDS[0];
- art.append(canvas,bubble);
- let word=0;const speak=i=>{word=i%WORDS.length;bubble.textContent=WORDS[word];if(!calm.matches)bubble.animate([{transform:'scale(.7)',opacity:.2},{transform:'scale(1.06)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});};
+ art.prepend(canvas);
 
  /* ---------- Motion ---------- */
  const look={x:0,y:0},aim={x:0,y:0};let hop=-1,t=0,last=0,frame=0,seen=true,nextWord=7;
  const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+ let loop=false;const W=Math.PI*2/LOOP,sw=(f,p=0)=>Math.sin(t*(loop?Math.max(1,Math.round(f/W))*W:f)+p); // while recording, every sway fits the loop
  function pose(){
-  const breath=Math.sin(t*1.9);
+  const breath=sw(1.9);
   body.scale.set(1+breath*.008,1+breath*.014,1+breath*.014);
   // wave for 2.6 s, rest, repeat
-  const c=t%5.2,on=ease(c/.45)*(1-ease((c-2.7)/.5));
+  const c=t%LOOP,on=ease(c/.45)*(1-ease((c-2.7)/.5));
   armUp.rotation.set(.22,0,-1.02+on*.16+breath*.015);
   fore.rotation.set(.04,0,.62+on*(.22+Math.sin(c*9.5)*.36));
   look.x+=(aim.x-look.x)*.07;look.y+=(aim.y-look.y)*.07;
-  head.rotation.set(look.y*.2+breath*.012,look.x*.42+Math.sin(t*.6)*.045,Math.sin(t*.95)*.045-on*.07);
+  head.rotation.set(look.y*.2+breath*.012,look.x*.42+sw(.6)*.045,sw(.95)*.045-on*.07);
   head.position.y=.92+breath*.018;
-  ears.forEach((e,i)=>{const s=i?1:-1;e.rotation.z=-s*.5+s*Math.max(0,Math.sin(t*2.3+i*1.7)-.93)*2.2;});
-  const b=t%3.9,shut=Math.min(1,Math.abs(b-3.6)/.085);eyes.forEach(e=>{e.scale.y=Math.max(.08,shut);});
-  panda.rotation.z=Math.sin(t*.95)*.014;
-  tail.rotation.z=Math.sin(t*1.9)*.05;
+  ears.forEach((e,i)=>{const s=i?1:-1;e.rotation.z=-s*.5+s*Math.max(0,sw(2.3,i*1.7)-.93)*2.2;});
+  const b=t%(loop?LOOP:3.9),shut=Math.min(1,Math.abs(b-3.6)/.085);eyes.forEach(e=>{e.scale.y=Math.max(.08,shut);});
+  panda.rotation.z=sw(.95)*.014;
+  tail.rotation.z=sw(1.9)*.05;
   let lift=0,squash=0,spin=0;
   if(hop>=0){const h=hop/1.15;if(h>=1)hop=-1;else{const air=Math.min(1,Math.max(0,(h-.14)/.62));lift=Math.sin(air*Math.PI)*.42;squash=h<.14?Math.sin(h/.14*Math.PI)*.1:h>.76?Math.sin((h-.76)/.24*Math.PI)*.1:-.04*Math.sin(air*Math.PI);spin=ease(air)*Math.PI*2;}}
   panda.position.y=lift-squash*1.7;panda.scale.set(1+squash*.6,1-squash,1+squash*.6);panda.rotation.y=-.06+spin+look.x*.07;
   contact.material.opacity=1-lift*.9;
-  floats.forEach((f,i)=>{f.g.position.y=f.y+Math.sin(t*f.speed+i*2)*.11;f.g.rotation.set(Math.sin(t*.8+i)*.16,Math.sin(t*.7+i*2.1)*.42-(f.g.position.x>0?.22:-.22),Math.sin(t*.6+i)*.1);});
+  floats.forEach((f,i)=>{f.g.position.y=f.y+sw(f.speed,i*2)*.11;f.g.rotation.set(sw(.8,i)*.16,sw(.7,i*2.1)*.42-(f.g.position.x>0?.22:-.22),sw(.6,i)*.1);});
  }
  // The canvas reaches a little above and below .hero-art (see styles.css) so a hop is not cut off.
  function size(){const w=art.clientWidth,h=art.clientHeight;if(!w||!h)return;const top=-canvas.offsetTop,H=canvas.clientHeight;renderer.setSize(w,H,false);camera.setViewOffset(w,h,0,-top,w,H);camera.aspect=w/h;
   const fit=Math.max(5.15/2,4.9/2/camera.aspect);camera.position.set(0,1.05,fit/Math.tan(camera.fov*Math.PI/360));camera.lookAt(0,-.06,0);camera.updateProjectionMatrix();}
  const render=()=>renderer.render(scene,camera);
- function tick(now){frame=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;t+=dt;if(hop>=0)hop+=dt;if(t>nextWord){nextWord=t+6;speak(word+1);}pose();render();run();}
- function run(){if(!frame&&seen&&!document.hidden&&!calm.matches)frame=requestAnimationFrame(tick);}
+ // Count frames in 1.5 s windows. Two slow windows in a row: draw fewer pixels first, then switch to the recording.
+ let from=0,count=0,bad=0,light=false,over=false;
+ function watch(now){
+  if(!from){from=now;count=0;return;}
+  count++;const span=now-from;if(span<1500)return;
+  const fps=count*1000/span;from=now;count=0;
+  bad=fps<(light?26:45)?bad+1:0;if(bad<2)return;bad=0;
+  if(!light&&fps>=12){light=true;renderer.setPixelRatio(1.25);size();return;}
+  try{localStorage.setItem(SLOW,Date.now());}catch{}
+  film(()=>{over=true;cancelAnimationFrame(frame);art.classList.remove('is-3d');canvas.remove();renderer.dispose();renderer.forceContextLoss();});
+ }
+ function tick(now){frame=0;watch(now);const dt=Math.min(.05,(now-last)/1000||0);last=now;t+=dt;if(hop>=0)hop+=dt;if(t>nextWord){nextWord=t+6;speak(word+1);}pose();render();run();}
+ function run(){if(!frame&&!over&&seen&&!document.hidden&&!calm.matches)frame=requestAnimationFrame(tick);}
  const still=()=>{t=1.12;pose();render();};
- new ResizeObserver(()=>{size();if(calm.matches)still();else{pose();render();}}).observe(art);
- new IntersectionObserver(([e])=>{seen=e.isIntersecting;last=performance.now();run();}).observe(art);
- document.addEventListener('visibilitychange',()=>{last=performance.now();run();});
- calm.addEventListener('change',()=>{if(calm.matches)still();last=performance.now();run();});
+ new ResizeObserver(()=>{if(over)return;size();if(calm.matches)still();else{pose();render();}}).observe(art);
+ new IntersectionObserver(([e])=>{seen=e.isIntersecting;last=performance.now();from=0;run();}).observe(art);
+ document.addEventListener('visibilitychange',()=>{last=performance.now();from=0;run();});
+ calm.addEventListener('change',()=>{if(over)return;if(calm.matches)still();last=performance.now();from=0;run();});
  addEventListener('pointermove',e=>{if(!seen)return;const r=art.getBoundingClientRect();aim.x=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(innerWidth*.45)));aim.y=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height*.4)/(innerHeight*.6)));},{passive:true});
  document.documentElement.addEventListener('pointerleave',()=>{aim.x=aim.y=0;});
  canvas.addEventListener('click',()=>{if(calm.matches||hop>=0)return;hop=0;nextWord=t+6;speak(word+1);});
  canvas.addEventListener('webglcontextlost',()=>{art.classList.remove('is-3d');seen=false;});
  size();still();art.classList.add('is-3d');run();
- window.hskPanda={still(at,jump=-1){t=at;hop=jump;pose();render();return canvas;}}; // used to make panda.webp
+ window.hskPanda={still(at,jump=-1,looped=false){t=at;hop=jump;loop=looped;pose();render();loop=false;return canvas;}}; // used to make panda.webp and panda-move.webm
 }
-if(art&&window.WebGL2RenderingContext)start().catch(e=>console.warn('[panda] 3D is off:',e));
+// No graphics chip (the browser would draw 3D on the processor): go straight to the recording.
+const able=()=>{const g=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});g?.getExtension('WEBGL_lose_context')?.loseContext();return !!g;};
+if(art&&(remembered()||!able()))film();
+else if(art)start().catch(e=>console.warn('[panda] 3D is off:',e));
