@@ -1,12 +1,13 @@
 /* Level finder (나의 목표 급수 찾기, #find-level): a short listening and reading test that moves up or down a level
    after each block and suggests a target level. An estimate only, not an official placement.
+   There are two sets (세트 1 and 2); a new run takes the set that was not used last time.
    Questions: leveltest/questions.csv, one row each (지문 of a 듣기 row is the script, "남: … / 여: …").
    To use a recording, write its mp3 in the 음성 column: a name alone is looked up in leveltest/audio/. Without one
    the browser's Chinese voice reads the script. 질문 may be given in three languages as "한국어|English|中文".
    Words of levels 1–2 are separated by spaces and get their pinyin from leveltest/pinyin.csv. Uses app.js globals at call time. */
 (()=>{
 'use strict';
-const LEVELS=['1','2','3','4','5','6','7-9'],PLAYS=2,RUN='hsk-level-run',LAST='hsk-level-last';
+const LEVELS=['1','2','3','4','5','6','7-9'],PLAYS=2,RUN='hsk-level-run',LAST='hsk-level-last',SET='hsk-level-set';
 const UP=.75,DOWN=.4; // share of correct answers: move up from 6 of 8, down at 3 of 8
 const get=(s,k)=>{try{return JSON.parse(s.getItem(k));}catch{return null;}},set=(s,k,v)=>{try{if(v==null)s.removeItem(k);else s.setItem(k,JSON.stringify(v));}catch{}};
 const name=l=>tx(`${l.replace('-','~')}급`,`Level ${l}`,`${l}级`);
@@ -27,7 +28,7 @@ async function load(){
  failed=false;
  try{const [rows,py]=await Promise.all([file('leveltest/questions.csv'),file('leveltest/pinyin.csv')]);
   for(const r of py)pinyin[r['단어']]=r['병음'];
-  bank=rows.map(r=>({id:r['번호'],level:r['급수'].replace('~','-'),listen:r['영역']==='듣기',text:r['지문'],q:r['질문'],opts:[1,2,3,4].map(n=>r['보기'+n]).filter(Boolean),a:Number(r['정답'])-1,audio:audioUrl(r['음성']),ko:r['해설'],en:r['해설(영어)']}))
+  bank=rows.map(r=>({id:r['번호'],set:r['세트']||'1',level:r['급수'].replace('~','-'),listen:r['영역']==='듣기',text:r['지문'],q:r['질문'],opts:[1,2,3,4].map(n=>r['보기'+n]).filter(Boolean),a:Number(r['정답'])-1,audio:audioUrl(r['음성']),ko:r['해설'],en:r['해설(영어)']}))
    .filter(q=>q.id&&LEVELS.includes(q.level)&&q.text&&q.opts[q.a]);
   if(!bank.length)throw new Error('no questions');
   if(st.phase!=='intro'&&!Object.keys(st.ans).concat(st.block||[]).every(find))st={phase:'intro'}; // the question file changed meanwhile
@@ -62,9 +63,10 @@ const canHear=q=>!!q.audio||voices().length>0;
 
 /* ---------- run ---------- */
 const save=()=>set(sessionStorage,RUN,st.phase==='intro'?null:st);
-function start(i){st={phase:'run',ans:{},plays:{},path:[],mute:false};open(i);}
+function start(i){const sets=[...new Set(bank.map(q=>q.set))].sort(),used=sets.indexOf(get(localStorage,SET)),pick=sets[(used+1)%sets.length];set(localStorage,SET,pick);
+ st={phase:'run',set:pick,ans:{},plays:{},path:[],mute:false};open(i);}
 function open(i){
- const all=bank.filter(q=>q.level===LEVELS[i]),list=all.filter(q=>!q.listen||canHear(q));if(list.length<all.length)st.mute=true;
+ const here=bank.filter(q=>q.level===LEVELS[i]),mine=here.filter(q=>q.set===st.set),all=mine.length?mine:here,list=all.filter(q=>!q.listen||canHear(q));if(list.length<all.length)st.mute=true;
  st.level=i;st.block=list.map(q=>q.id);st.i=0;if(!list.length){finish();return;}save();draw(true);
 }
 const rate=p=>p.ids.filter(id=>st.ans[id]===find(id).a).length/p.ids.length;

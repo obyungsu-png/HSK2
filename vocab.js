@@ -80,6 +80,20 @@ function startStudy(tab){Object.assign(st,{screen:'study',tab,open:new Set(),unk
 /* ---------- Sound ---------- */
 function speak(text){if(!('speechSynthesis' in window)||!text)return;const s=window.speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.85;const v=s.getVoices().find(x=>/^zh[-_]CN/i.test(x.lang));if(v)u.voice=v;s.speak(u);}
 const say=w=>variants(w.zh).pop();
+// Answer sounds, made in the browser (no files): three rising chimes when right, a low buzz when wrong.
+const QUIET='hsk-vocab-quiet';let chime=null,quiet=false;try{quiet=localStorage.getItem(QUIET)==='1';}catch{}
+function setQuiet(on){quiet=on;try{localStorage.setItem(QUIET,on?'1':'0');}catch{}}
+function ding(ok){
+ const Ctx=window.AudioContext||window.webkitAudioContext;if(quiet||!Ctx)return;
+ try{
+  chime||=new Ctx();if(chime.state!=='running')chime.resume().catch(()=>{});
+  const tone=(hz,at,len,vol,type)=>{const o=chime.createOscillator(),g=chime.createGain(),t=chime.currentTime+.02+at;o.type=type;o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);
+   if(ok)g.gain.exponentialRampToValueAtTime(.001,t+len);else{g.gain.setValueAtTime(vol,t+len-.04);g.gain.linearRampToValueAtTime(0,t+len);}
+   o.connect(g).connect(chime.destination);o.start(t);o.stop(t+len+.02);};
+  if(ok)[[523.25,0,.45],[659.25,.16,.45],[783.99,.32,.9]].forEach(([hz,at,len])=>{tone(hz,at,len,.22,'sine');tone(hz*2,at,len*.6,.06,'sine');});
+  else tone(311,0,.42,.11,'square');
+ }catch(e){console.warn('[vocab] sound',e);}
+}
 const speakBtn=(text,cls='')=>el('button',{type:'button',class:'voc-speak '+cls,'aria-label':tx('발음 듣기','Listen','听发音'),title:tx('발음 듣기','Listen','听发音'),onclick:e=>{e.stopPropagation();speak(text);}},icon('speaker'));
 
 /* ---------- Drawing ---------- */
@@ -256,7 +270,7 @@ function setupTab(){
    el('div',{class:'voc-chips'},[10,20,30,50].filter(v=>v<max).map(v=>radio(v,n===v,String(v),()=>{s.count=v;draw();},'n-'+v)),radio(max,n===max,tx('전부','All','全部'),()=>{s.count=max;draw();},'n-all'),radio(1,s.random,tx('랜덤 순서','Random order','随机顺序'),()=>{s.random=!s.random;draw();},'rnd'))),
   btn(s.types.length?tx(`${n}문제 시작하기`,`Start (${n} questions)`,`开始（${n}题）`):tx('문제 유형을 골라 주세요','Pick a question type','请选择题型'),()=>{s.count=n;buildTest();},'button primary voc-start',n?{}:{disabled:''}))];
 }
-function submit(a){const r=st.run;if(r.picked!==null)return;r.picked=a;draw();host.querySelector('[data-k="nextq"]')?.focus({preventScroll:true});}
+function submit(a){const r=st.run;if(r.picked!==null)return;r.picked=a;if(r.qs[r.i].type==='listen'&&'speechSynthesis' in window)speechSynthesis.cancel();ding(isRight(r.qs[r.i],a));draw();host.querySelector('[data-k="nextq"]')?.focus({preventScroll:true});}
 function nextQ(){const r=st.run;if(!r||r.picked===null)return;r.answers.push(r.picked);r.picked=null;r.hint=false;if(r.i===r.qs.length-1){r.done=true;draw(true);}else{r.i++;draw(true);enter();}}
 function exampleLine(w,ko=true){return w.ex?el('p',{class:'voc-ex'},el('span',{lang:'zh-CN'},w.ex),ko&&currentLang==='ko'&&w.exko?el('span',{class:'voc-exko'},w.exko):null):null;}
 function runTab(){
@@ -267,7 +281,7 @@ function runTab(){
  else{const input=el('input',{type:'text',class:'voc-answer'+(checked?ok?' right':' wrong':''),value:checked?r.picked:'',autocomplete:'off',autocapitalize:'off',spellcheck:'false',placeholder:q.type==='zh2py'?tx('병음 (예: nǐ hǎo, ni3hao3)','Pinyin (e.g. nǐ hǎo, ni3hao3)','拼音（如 nǐ hǎo、ni3hao3）'):tx('중국어로 쓰세요','Type in Chinese','请输入中文'),'aria-label':tx('답','Answer','答案'),...(checked?{disabled:''}:{})});
   const hint=q.type==='zh2py'?w.py.slice(0,1)+'…':w.py;
   answer=el('form',{onsubmit:e=>{e.preventDefault();if(input.value.trim())submit(input.value.trim());}},input,checked?null:el('div',{class:'voc-go between'},el('span',{class:'voc-hint'},btn(tx('힌트','Hint','提示'),e=>{e.currentTarget.replaceWith(tx('힌트: ','Hint: ','提示：')+hint);},'voc-text')),btn(tx('모르겠어요','I don’t know','不知道'),()=>submit(''),'button outline'),el('button',{type:'submit',class:'button primary'},tx('확인','Check','确认'))));}
- return [el('div',{class:'voc-progress'},el('div',{class:'voc-bar'},el('span',{style:`width:${(r.i+(checked?1:0))/r.qs.length*100}%`})),`${r.i+1} / ${r.qs.length} · `+tx(`정답 ${score+(ok?1:0)}`,`Correct ${score+(ok?1:0)}`,`答对 ${score+(ok?1:0)}`)),
+ return [el('div',{class:'voc-progress'},el('div',{class:'voc-bar'},el('span',{style:`width:${(r.i+(checked?1:0))/r.qs.length*100}%`})),`${r.i+1} / ${r.qs.length} · `+tx(`정답 ${score+(ok?1:0)}`,`Correct ${score+(ok?1:0)}`,`答对 ${score+(ok?1:0)}`),btn(quiet?tx('효과음 꺼짐','Sounds off','音效关'):tx('효과음 켜짐','Sounds on','音效开'),()=>{setQuiet(!quiet);draw();},'voc-text',{'aria-pressed':String(!quiet),'data-k':'quiet'})),
   el('div',{class:'voc-run'},el('p',{class:'voc-ask'},kindText(q.type)[2]),prompt,answer,
    checked?el('div',{class:'voc-feedback '+(ok?'right':'wrong'),role:'status'},el('p',{},el('b',{},ok?tx('정답이에요','Correct','回答正确'):tx('아쉬워요','Not quite','回答错误'))),el('div',{class:'voc-line'},el('strong',{lang:'zh-CN'},w.zh),speakBtn(say(w)),el('span',{class:'voc-py'},w.py),el('span',{class:'voc-mean'},meaning(w))),exampleLine(w)):null),
   el('div',{class:'voc-go between'},btn(tx('시험 그만두기','Quit','退出测试'),()=>{st.run=null;draw(true);},'voc-text'),checked?btn(r.i===r.qs.length-1?tx('결과 보기','See results','查看结果'):tx('다음 문제','Next','下一题')+' ›',nextQ,'button primary',{'data-k':'nextq'}):null)];
