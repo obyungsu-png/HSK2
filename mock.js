@@ -77,14 +77,27 @@ function pick(who){const all=voices(),male=all.find(isMale),female=all.find(v=>!
  return who==='m'?(male?{voice:male,pitch:1}:{voice:female,pitch:.7}):(female?{voice:female,pitch:1.05}:{voice:male,pitch:1.35});}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let pace=.8,keep=null,file=null; // keep: Chrome may drop an utterance nothing refers to
-function say(text,who){return new Promise(resolve=>{
+// Recorded voices (AI, made with Kokoro, Apache 2.0): one mp3 per spoken line in mock/audio, named after a hash of speaker + text.
+// index.json lists them. A line that is new or has been edited has no file and is read by the browser voice instead.
+let recorded=null;
+const loadVoices=async()=>recorded||=await fetch('mock/audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(a=>new Set(a)).catch(()=>new Set());
+function hash(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36);}
+const voiceFile=(text,who)=>{const h=hash(who+plain(text));return recorded?.has(h)?'mock/audio/'+h+'.mp3':'';};
+const canSpeak=()=>voices().length>0||!!recorded?.size;
+async function say(text,who){const f=voiceFile(text,who);if(f){const mine=token;if(await playFile(f)||mine!==token)return;}await read(text,who);}
+function read(text,who){return new Promise(resolve=>{
  if(!voices().length){setTimeout(resolve,600);return;}
  const u=keep=new SpeechSynthesisUtterance(text),{voice,pitch}=pick(who);u.lang='zh-CN';if(voice)u.voice=voice;u.pitch=pitch;u.rate=pace;
  const guard=setTimeout(resolve,4000+text.length*700);u.onend=u.onerror=()=>{clearTimeout(guard);resolve();};speechSynthesis.speak(u);});}
-const playFile=src=>new Promise(resolve=>{file=new Audio(src);file.onended=file.onpause=file.onerror=()=>resolve();file.play().catch(()=>resolve());});
-function hush(){token++;if('speechSynthesis' in window)speechSynthesis.cancel();file?.pause();file=null;playing=null;}
+// One player for everything: phones only let an element make sound after it was started by a tap. Resolves false when the file cannot play.
+let deck=null,stopped=null;
+const playFile=src=>new Promise(resolve=>{file=deck||=new Audio();const end=ok=>{if(stopped===end)stopped=null;deck.onended=deck.onpause=deck.onerror=null;resolve(ok);};stopped?.(true);stopped=end;
+ deck.src=src;deck.playbackRate=deck.defaultPlaybackRate=src.startsWith('mock/audio/')?pace/.8:1;deck.onended=()=>end(true);deck.onerror=()=>end(false);deck.onpause=()=>{if(deck.paused&&!deck.ended)end(true);};deck.play().catch(()=>{if(stopped===end)end(false);});});
+function hush(){token++;if('speechSynthesis' in window)speechSynthesis.cancel();file?.pause();stopped?.(true);file=null;playing=null;}
 const spoken=q=>q.said||q.group?.said;
-async function tell(lines,t){for(const [who,text] of lines)for(const s of plain(text).match(/[^。！？；]+[。！？；]*[”’]?/g)){await say(s,who);if(t!==token)return;await wait(200);if(t!==token)return;}} // sentence by sentence: long utterances get cut off
+async function tell(lines,t){
+ lines.slice(1).forEach(([who,text])=>{const f=voiceFile(text,who);if(f)fetch(f).catch(()=>{});}); // ready for the next speaker
+ for(const [who,text] of lines)if(voiceFile(text,who)){await say(text,who);if(t!==token)return;await wait(350);if(t!==token)return;}else for(const s of plain(text).match(/[^。！？；]+[。！？；]*[”’]?/g)){await say(s,who);if(t!==token)return;await wait(200);if(t!==token)return;}} // sentence by sentence: long utterances get cut off
 async function once(q,t,what='all'){
  const src=q.audio?q:!q.said&&q.group?.audio?q.group:null; // a recorded file replaces the browser voice
  if(what!=='ask'){if(src)await playFile(src.audio);else if(spoken(q))await tell(spoken(q),t);if(t!==token)return;}
@@ -193,7 +206,7 @@ function leave(){if(screen!=='exam'){location.hash='mock';return;}
 /* ---------- screens ---------- */
 function intro(){
  const old=store.get(sessionStorage,RUN),resume=old?.id===exam.id,check=el('p',{class:'ex-sound','aria-live':'polite'});
- const tell=()=>{const ok=voices().length>0;check.classList.toggle('bad',!ok);check.textContent=!ok?tx('이 브라우저에는 중국어 음성이 없어 듣기 문제가 재생되지 않습니다. 컴퓨터에서는 Chrome이나 Edge로 열어 보세요.','This browser has no Chinese voice, so listening items will not play. On a computer, try Chrome or Edge.','此浏览器没有中文语音，听力题无法播放。电脑请使用Chrome或Edge。'):heard?tx('소리가 잘 들리면 시작하세요.','If you can hear it clearly, you can start.','如果声音清楚，就可以开始。'):tx('시작하기 전에 소리를 확인하세요.','Check your sound before you start.','开始前请检查声音。');};
+ const tell=()=>{const ok=canSpeak();check.classList.toggle('bad',!ok);check.textContent=!ok?tx('이 브라우저에는 중국어 음성이 없어 듣기 문제가 재생되지 않습니다. 컴퓨터에서는 Chrome이나 Edge로 열어 보세요.','This browser has no Chinese voice, so listening items will not play. On a computer, try Chrome or Edge.','此浏览器没有中文语音，听力题无法播放。电脑请使用Chrome或Edge。'):heard?tx('소리가 잘 들리면 시작하세요.','If you can hear it clearly, you can start.','如果声音清楚，就可以开始。'):tx('시작하기 전에 소리를 확인하세요.','Check your sound before you start.','开始前请检查声音。');};
  tell();if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{if(check.isConnected)tell();};
  const name=el('input',{type:'text',maxlength:'30',autocomplete:'off',value:store.get(localStorage,NAME)||'',placeholder:tx('비워 두어도 됩니다','Optional','可不填'),oninput:e=>store.set(localStorage,NAME,e.target.value.trim()||null)});
  return el('div',{class:'ex-page'},el('h1',{},title(meta)),el('p',{class:'ex-sub'},(c=>tx(`HSK 3.0 · ${c.map(([s,n])=>`${s} ${n}문항`).join(', ')} · ${exam.total}점 만점${exam.pass?`, ${exam.pass}점 이상 합격`:''}`,`HSK 3.0 · ${c.map(([s,n])=>`${s} ${n}`).join(', ')} · ${exam.total} points${exam.pass?`, ${exam.pass} to pass`:''}`,`HSK 3.0 · ${c.map(([s,n])=>`${s}${n}题`).join('，')} · 满分${exam.total}分${exam.pass?`，${exam.pass}分合格`:''}`))(exam.sections.map(s=>[secName(s),exam.items.filter(q=>q.part.section===s).length]))),
@@ -348,7 +361,7 @@ async function route(page){
  stage=el('div',{class:'ex-stage'},el('p',{class:'ex-page'},tx('문제를 불러오는 중입니다.','Loading the test.','正在加载试题。')));
  const mine=root=el('div',{class:'exam'},stage);[...document.body.children].forEach(n=>{if(n.tagName!=='SCRIPT'&&!(study&&n.matches('.tutor-fab,.tutor-panel')))n.inert=true;});document.body.append(root);document.body.classList.add('exam-open');if(study)document.body.classList.add('review-open'); // the AI tutor stays usable while studying
 
- try{const d=await load(m.id);if(root!==mine)return;exam=d;draw();document.title=title(m)+' | HSK';}
+ try{const [d]=await Promise.all([load(m.id),loadVoices()]);if(root!==mine)return;exam=d;draw();document.title=title(m)+' | HSK';}
  catch(error){console.error(error);if(root===mine)stage.replaceChildren(el('div',{class:'ex-page'},el('p',{},tx('문제를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.','Could not load the test. Please try again.','无法加载试题，请稍后重试。')),link('#mock',tx('돌아가기','Back','返回'),'ex-btn')));}
 }
 function panel(){const all=store.get(localStorage,RESULTS)||{};return [
@@ -359,7 +372,7 @@ addEventListener('pagehide',save);
 // What review.js needs. exam, meta, root and stage are read through getters because they change with every paper.
 const kit={get exam(){return exam;},get meta(){return meta;},get root(){return root;},get stage(){return stage;},store,LET,LEVEL,ZHN,GUIDE,title,secName,secZh,partName,kind,bySelf,choices,spoken,plain,norm,clock,
  han,picture,poolText,chart,tiles,tape,script,hush,dialog,closeDialog,btn,pinyin,setPinyin:v=>store.set(localStorage,PINYIN,v),
- hasVoice:()=>voices().length>0,setPace(v){pace=v;},
+ hasVoice:canSpeak,setPace(v){pace=v;},
  async play(q){hush();const t=token;await once(q,t);return t===token;},
  async read(text,who){hush();const t=token;await tell([[who||'f',text]],t);return t===token;}};
 window.HSKMock={route,panel,isExam:page=>EXAMS.some(x=>'exam-'+x.id===page||'review-'+x.id===page)};
