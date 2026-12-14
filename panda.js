@@ -1,7 +1,7 @@
-/* 3D panda for the home banner. Drawn live with three.js (MIT, pinned version from jsDelivr); everything is
+/* 3D panda for the home banner. Drawn live with three.js (MIT, 0.170.0, kept in vendor/three so it loads where outside CDNs are blocked); everything is
    modelled in code, so there is no model file. Until the first frame is ready, and on devices without WebGL 2,
    the still picture panda.webp stays. It waves, blinks and breathes, looks at the pointer, and hops when tapped. */
-const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+const THREE_URL='./vendor/three/three.module.min.js';
 const WORDS=['你好!','加油!','出发吧!','你真棒!'];
 const art=document.querySelector('.hero-art');
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
