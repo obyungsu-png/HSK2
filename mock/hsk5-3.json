@@ -1,0 +1,2414 @@
+{
+ "id": "hsk5-3",
+ "level": "5",
+ "plays": 1,
+ "gap": 13,
+ "checkMinutes": 5,
+ "times": {
+  "reading": 35,
+  "writing": 40
+ },
+ "total": 300,
+ "parts": [
+  {
+   "section": "listening",
+   "type": "ask3",
+   "items": [
+    {
+     "said": [
+      [
+       "m",
+       "你上周说要换工作，后来怎么样了？"
+      ],
+      [
+       "f",
+       "那家公司给的工资确实高，可是要经常出差。我考虑到孩子还小，最后还是拒绝了。"
+      ]
+     ],
+     "q": "女的为什么没有换工作？",
+     "opts": [
+      "工资太低",
+      "公司太远",
+      "不想经常出差",
+      "孩子不同意"
+     ],
+     "a": 2,
+     "tr": {
+      "ko": "출장이 잦은데 아이가 아직 어려서 거절했어요.",
+      "en": "The job meant a lot of travel and her child is still small, so she said no."
+     },
+     "why": [
+      {
+       "ko": "월급은 오히려 높았어요.",
+       "en": "The pay was actually high."
+      },
+      {
+       "ko": "거리 이야기는 없어요.",
+       "en": "Distance is not mentioned."
+      },
+      {
+       "ko": "“要经常出差……孩子还小”라고 했어요.",
+       "en": "She says “要经常出差……孩子还小”."
+      },
+      {
+       "ko": "아이가 반대한 게 아니라 아이를 생각해서예요.",
+       "en": "She was thinking of her child; the child did not object."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "很多人买东西时只看价格。其实，同样一件商品，在不同的平台上，运费和售后服务的差别可能很大。所以下单之前，最好把这些也比较一下。"
+      ]
+     ],
+     "q": "说话人建议买东西前怎么做？",
+     "opts": [
+      "只看价格",
+      "比较运费和售后",
+      "去实体店看看",
+      "等商品打折"
+     ],
+     "a": 1,
+     "tr": {
+      "ko": "같은 물건이라도 배송비와 사후 서비스가 다르니 함께 비교하라고 해요.",
+      "en": "Delivery costs and after-sales service differ, so compare those too."
+     },
+     "why": [
+      {
+       "ko": "가격만 보는 것을 바꾸라고 했어요.",
+       "en": "He says not to look at price alone."
+      },
+      {
+       "ko": "“把这些也比较一下”는 배송비와 사후 서비스를 말해요.",
+       "en": "“这些” means delivery costs and after-sales service."
+      },
+      {
+       "ko": "오프라인 매장 이야기는 없어요.",
+       "en": "Shops are not mentioned."
+      },
+      {
+       "ko": "할인 이야기는 없어요.",
+       "en": "Discounts are not mentioned."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "这个周末的音乐会，你能弄到票吗？"
+      ],
+      [
+       "m",
+       "早就卖光了。不过主办方说，开演前一个小时会在现场放出一部分退票，咱们可以早点儿去碰碰运气。"
+      ]
+     ],
+     "q": "男的建议怎么做？",
+     "opts": [
+      "在网上抢票",
+      "下次再去",
+      "找朋友借票",
+      "提前去现场等退票"
+     ],
+     "a": 3,
+     "tr": {
+      "ko": "공연 한 시간 전에 현장에서 취소표를 푸니 일찍 가 보자고 해요.",
+      "en": "Returned tickets go on sale an hour before, so he suggests going early."
+     },
+     "why": [
+      {
+       "ko": "표는 이미 다 팔렸어요.",
+       "en": "The tickets are already sold out."
+      },
+      {
+       "ko": "이번 주말에 가 보자고 했어요.",
+       "en": "He wants to try this weekend."
+      },
+      {
+       "ko": "친구 이야기는 없어요.",
+       "en": "Friends are not mentioned."
+      },
+      {
+       "ko": "“早点儿去碰碰运气”라고 했어요.",
+       "en": "He says “早点儿去碰碰运气”."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "这家餐厅的菜都挺好吃的，就是服务员太少了，点个菜要等半天。"
+      ],
+      [
+       "f",
+       "听说老板正在招人，还打算增加扫码点餐，以后应该会好一些。"
+      ]
+     ],
+     "q": "关于这家餐厅，可以知道什么？",
+     "opts": [
+      "服务员不够",
+      "菜的味道一般",
+      "价格太贵",
+      "已经不营业了"
+     ],
+     "a": 0,
+     "tr": {
+      "ko": "음식은 맛있지만 종업원이 적어서 주문하려면 한참 기다려야 해요.",
+      "en": "The food is good but there are too few staff."
+     },
+     "why": [
+      {
+       "ko": "“服务员太少了”라고 했어요.",
+       "en": "He says “服务员太少了”."
+      },
+      {
+       "ko": "음식이 다 맛있다고 했어요.",
+       "en": "He says the food is all good."
+      },
+      {
+       "ko": "가격 이야기는 없어요.",
+       "en": "Prices are not mentioned."
+      },
+      {
+       "ko": "사장이 사람을 뽑고 있으니 영업 중이에요.",
+       "en": "The owner is hiring, so it is open."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "刚到一个新城市的时候，我总觉得很孤单。后来我报名参加了一个读书会，每周和大家讨论一本书。慢慢地，我不仅认识了很多朋友，还找回了读书的习惯。"
+      ]
+     ],
+     "q": "说话人参加读书会以后有什么变化？",
+     "opts": [
+      "换了新工作",
+      "搬回了老家",
+      "交到了朋友",
+      "开始写小说"
+     ],
+     "a": 2,
+     "tr": {
+      "ko": "독서 모임에서 친구를 많이 사귀었고 책 읽는 습관도 되찾았어요.",
+      "en": "She made many friends and got back into reading."
+     },
+     "why": [
+      {
+       "ko": "일 이야기는 없어요.",
+       "en": "Work is not mentioned."
+      },
+      {
+       "ko": "새 도시에 살고 있어요.",
+       "en": "She lives in the new city."
+      },
+      {
+       "ko": "“认识了很多朋友”라고 했어요.",
+       "en": "She says “认识了很多朋友”."
+      },
+      {
+       "ko": "글을 쓴다는 말은 없어요.",
+       "en": "Writing is not mentioned."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "王经理，明天的会议资料我已经打印好了，一共三十份，够吗？"
+      ],
+      [
+       "m",
+       "恐怕不够，财务部的人也要参加，你再多准备十份吧。另外，记得把会议室的投影仪调试一下。"
+      ]
+     ],
+     "q": "男的让女的做什么？",
+     "opts": [
+      "通知财务部",
+      "多准备十份资料",
+      "换一间会议室",
+      "把会议推迟"
+     ],
+     "a": 1,
+     "tr": {
+      "ko": "재무팀도 참석하니 열 부를 더 준비하고 프로젝터도 점검하라고 해요.",
+      "en": "Finance is coming too, so print ten more and check the projector."
+     },
+     "why": [
+      {
+       "ko": "재무팀이 온다는 것은 이유일 뿐이에요.",
+       "en": "Finance coming is only the reason."
+      },
+      {
+       "ko": "“你再多准备十份吧”라고 했어요.",
+       "en": "He says “你再多准备十份吧”."
+      },
+      {
+       "ko": "회의실은 그대로이고 프로젝터만 점검해요.",
+       "en": "Same room; only the projector needs checking."
+      },
+      {
+       "ko": "회의는 예정대로 내일이에요.",
+       "en": "The meeting is still tomorrow."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "有些家长看到孩子在纸上乱画，就忍不住批评。其实，三四岁的孩子乱涂乱画，是在用自己的方式表达感受。家长不必急着教他画得像，多问问他画的是什么，反而更能激发孩子的想象力。"
+      ]
+     ],
+     "q": "说话人认为家长应该怎么做？",
+     "opts": [
+      "及时批评孩子",
+      "送孩子学画画儿",
+      "教孩子画得更像",
+      "多问孩子画的是什么"
+     ],
+     "a": 3,
+     "tr": {
+      "ko": "똑같이 그리게 가르치기보다 무엇을 그렸는지 물어보라고 해요.",
+      "en": "Ask what the child has drawn instead of teaching realism."
+     },
+     "why": [
+      {
+       "ko": "꾸짖지 말라는 뜻이에요.",
+       "en": "He means parents should not scold."
+      },
+      {
+       "ko": "미술 학원 이야기는 없어요.",
+       "en": "Art classes are not mentioned."
+      },
+      {
+       "ko": "“不必急着教他画得像”이라고 했어요.",
+       "en": "He says “不必急着教他画得像”."
+      },
+      {
+       "ko": "“多问问他画的是什么”라고 했어요.",
+       "en": "He says “多问问他画的是什么”."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "你这个月怎么又超支了？"
+      ],
+      [
+       "f",
+       "别提了，我的手机屏幕摔坏了，修一下花了八百多。早知道就买个保护壳了。"
+      ]
+     ],
+     "q": "女的这个月为什么超支？",
+     "opts": [
+      "买了新手机",
+      "修手机花了钱",
+      "请朋友吃饭",
+      "交了房租"
+     ],
+     "a": 1,
+     "tr": {
+      "ko": "휴대폰 화면이 깨져서 수리비로 팔백 위안 넘게 썼어요.",
+      "en": "Her phone screen broke and the repair cost over 800."
+     },
+     "why": [
+      {
+       "ko": "새로 산 게 아니라 고쳤어요.",
+       "en": "She repaired it; she did not buy one."
+      },
+      {
+       "ko": "“修一下花了八百多”라고 했어요.",
+       "en": "She says “修一下花了八百多”."
+      },
+      {
+       "ko": "식사 이야기는 없어요.",
+       "en": "Meals are not mentioned."
+      },
+      {
+       "ko": "집세 이야기는 없어요.",
+       "en": "Rent is not mentioned."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "这件衬衫我穿着有点儿紧，能换大一号的吗？"
+      ],
+      [
+       "m",
+       "不好意思，这个款式只剩这一号了。您看看旁边这件，面料一样，价格还便宜二十块。"
+      ]
+     ],
+     "q": "男的是什么意思？",
+     "opts": [
+      "可以试试别的款式",
+      "不能换货",
+      "这件衬衫正在打折",
+      "明天会到新货"
+     ],
+     "a": 0,
+     "tr": {
+      "ko": "이 디자인은 이 사이즈뿐이니 옆에 있는 옷을 보라고 권해요.",
+      "en": "This style has no bigger size, so he suggests another one."
+     },
+     "why": [
+      {
+       "ko": "옆에 있는 옷을 보라고 권했어요.",
+       "en": "He suggests the shirt next to it."
+      },
+      {
+       "ko": "교환이 안 된다는 게 아니라 큰 사이즈가 없어요.",
+       "en": "Exchange is fine; there is just no bigger size."
+      },
+      {
+       "ko": "더 싼 것은 옆에 있는 옷이에요.",
+       "en": "The cheaper one is the other shirt."
+      },
+      {
+       "ko": "새 물건 이야기는 없어요.",
+       "en": "New stock is not mentioned."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "研究发现，人在饿肚子的时候去超市，往往会买更多不需要的东西，尤其是高热量的零食。所以，购物前先吃点儿东西，不但能省钱，还对健康有好处。"
+      ]
+     ],
+     "q": "这段话主要告诉我们什么？",
+     "opts": [
+      "零食热量很高",
+      "超市东西太贵",
+      "别饿着肚子购物",
+      "应该少去超市"
+     ],
+     "a": 2,
+     "tr": {
+      "ko": "배고플 때 장을 보면 필요 없는 것을 더 사니 먼저 먹고 가라고 해요.",
+      "en": "Hungry shoppers buy more, so eat before you go."
+     },
+     "why": [
+      {
+       "ko": "간식 이야기는 예로 든 것이에요.",
+       "en": "Snacks are only an example."
+      },
+      {
+       "ko": "값 이야기는 없어요.",
+       "en": "Prices are not mentioned."
+      },
+      {
+       "ko": "“购物前先吃点儿东西”가 핵심이에요.",
+       "en": "The point is “购物前先吃点儿东西”."
+      },
+      {
+       "ko": "마트에 덜 가라는 말은 없어요.",
+       "en": "It does not say to shop less often."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cont": true,
+   "section": "listening",
+   "type": "ask3",
+   "groups": [
+    {
+     "said": [
+      [
+       "f",
+       "李师傅，我家厨房的水龙头一直在滴水，您能来看看吗？"
+      ],
+      [
+       "m",
+       "可以，不过我今天下午要去另一个小区，最早明天上午九点能到。"
+      ],
+      [
+       "f",
+       "明天上午我得上班。您晚上能来吗？"
+      ],
+      [
+       "m",
+       "晚上不行。这样吧，您先把厨房下面的总阀门关上，就不会漏了。钥匙放在门卫那儿，我明天自己进去修。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "女的家里出了什么问题？",
+       "opts": [
+        "灯坏了",
+        "水龙头滴水",
+        "门锁不好用",
+        "冰箱不制冷"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "부엌 수도꼭지에서 물이 계속 떨어져요.",
+        "en": "The kitchen tap keeps dripping."
+       },
+       "why": [
+        {
+         "ko": "전등 이야기는 없어요.",
+         "en": "The light is not mentioned."
+        },
+        {
+         "ko": "“水龙头一直在滴水”라고 했어요.",
+         "en": "She says “水龙头一直在滴水”."
+        },
+        {
+         "ko": "열쇠는 경비실에 맡기는 것뿐이에요.",
+         "en": "The key is only left at the gate."
+        },
+        {
+         "ko": "냉장고 이야기는 없어요.",
+         "en": "The fridge is not mentioned."
+        }
+       ]
+      },
+      {
+       "q": "男的打算怎么解决？",
+       "opts": [
+        "今天晚上去修",
+        "让女的自己修",
+        "明天拿钥匙进去修",
+        "换一个新水龙头"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "경비실에 맡긴 열쇠로 내일 혼자 들어가서 고쳐요.",
+        "en": "He will collect the key from the gate and fix it tomorrow."
+       },
+       "why": [
+        {
+         "ko": "저녁에는 안 된다고 했어요.",
+         "en": "He can’t come in the evening."
+        },
+        {
+         "ko": "여자는 밸브만 잠그면 돼요.",
+         "en": "She only has to turn off the valve."
+        },
+        {
+         "ko": "“钥匙放在门卫那儿，我明天自己进去修”라고 했어요.",
+         "en": "He says “钥匙放在门卫那儿，我明天自己进去修”."
+        },
+        {
+         "ko": "새것으로 바꾼다는 말은 없어요.",
+         "en": "A new tap is not mentioned."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "张老师，我想把论文题目改成“短视频对中学生阅读习惯的影响”，您觉得可以吗？"
+      ],
+      [
+       "f",
+       "题目很有意义，不过范围有点儿大。你打算怎么收集数据？"
+      ],
+      [
+       "m",
+       "我想在网上发问卷，再找几所学校做访谈。"
+      ],
+      [
+       "f",
+       "问卷可以。访谈要提前跟学校联系好，最好先选一所学校试一试，这样时间来得及。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "女的对这个题目有什么看法？",
+       "opts": [
+        "没有意义",
+        "很难找到资料",
+        "别人已经写过",
+        "范围有点儿大"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "의미 있는 주제지만 범위가 좀 넓다고 해요.",
+        "en": "A worthwhile topic, but a bit too broad."
+       },
+       "why": [
+        {
+         "ko": "“题目很有意义”라고 했어요.",
+         "en": "She says “题目很有意义”."
+        },
+        {
+         "ko": "자료 이야기는 없어요.",
+         "en": "Sources are not mentioned."
+        },
+        {
+         "ko": "다른 사람의 논문 이야기는 없어요.",
+         "en": "Other papers are not mentioned."
+        },
+        {
+         "ko": "“范围有点儿大”라고 했어요.",
+         "en": "She says “范围有点儿大”."
+        }
+       ]
+      },
+      {
+       "q": "女的建议男的怎么做？",
+       "opts": [
+        "先在一所学校试试",
+        "只发网上问卷",
+        "换一个题目",
+        "推迟交论文"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "인터뷰는 먼저 한 학교에서 해 보라고 해요.",
+        "en": "Try the interviews at one school first."
+       },
+       "why": [
+        {
+         "ko": "“最好先选一所学校试一试”라고 했어요.",
+         "en": "She says “最好先选一所学校试一试”."
+        },
+        {
+         "ko": "설문도 인터뷰도 하라는 뜻이에요.",
+         "en": "She wants both the survey and interviews."
+        },
+        {
+         "ko": "주제는 좋다고 했어요.",
+         "en": "She likes the topic."
+        },
+        {
+         "ko": "시간이 충분하다고 했어요.",
+         "en": "She says there is enough time."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "你最近怎么天天骑车上班？不是买了车吗？"
+      ],
+      [
+       "m",
+       "车还在，可是公司附近停车太难了，一个小时就要十块钱。骑车二十分钟就到，还能锻炼身体。"
+      ],
+      [
+       "f",
+       "那下雨天怎么办？"
+      ],
+      [
+       "m",
+       "下雨就坐地铁呗。说实话，自从骑车以后，我已经瘦了五公斤。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "男的为什么不开车上班了？",
+       "opts": [
+        "车坏了",
+        "停车又难又贵",
+        "路上总堵车",
+        "想节约油钱"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "회사 근처는 주차하기 어렵고 한 시간에 10위안이나 해요.",
+        "en": "Parking near work is hard and costs ten an hour."
+       },
+       "why": [
+        {
+         "ko": "“车还在”이라고 했어요.",
+         "en": "He says the car is fine."
+        },
+        {
+         "ko": "“停车太难了，一个小时就要十块钱”이라고 했어요.",
+         "en": "He says “停车太难了，一个小时就要十块钱”."
+        },
+        {
+         "ko": "길이 막힌다는 말은 없어요.",
+         "en": "Traffic jams are not mentioned."
+        },
+        {
+         "ko": "기름값 이야기는 없어요.",
+         "en": "Fuel costs are not mentioned."
+        }
+       ]
+      },
+      {
+       "q": "骑车以后，男的有什么变化？",
+       "opts": [
+        "体重减轻了",
+        "睡得更好了",
+        "上班常迟到",
+        "认识了新朋友"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "자전거를 탄 뒤로 5킬로그램이 빠졌어요.",
+        "en": "He has lost five kilos."
+       },
+       "why": [
+        {
+         "ko": "“我已经瘦了五公斤”이라고 했어요.",
+         "en": "He says “我已经瘦了五公斤”."
+        },
+        {
+         "ko": "잠 이야기는 없어요.",
+         "en": "Sleep is not mentioned."
+        },
+        {
+         "ko": "20분이면 도착한다고 했어요.",
+         "en": "He gets there in twenty minutes."
+        },
+        {
+         "ko": "친구 이야기는 없어요.",
+         "en": "Friends are not mentioned."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "刘阿姨，听说您退休以后，在博物馆当了五年的志愿讲解员？"
+      ],
+      [
+       "f",
+       "对。一开始我只是喜欢来看展览，后来看到馆里招志愿者，就报了名。"
+      ],
+      [
+       "m",
+       "讲解员要记那么多知识，您不觉得辛苦吗？"
+      ],
+      [
+       "f",
+       "刚开始确实难，每件文物背后都有很长的故事。我就把内容写在小卡片上，每天早上散步的时候背。"
+      ],
+      [
+       "m",
+       "您觉得最大的收获是什么？"
+      ],
+      [
+       "f",
+       "是孩子们的问题。他们常常问一些我回答不了的问题，逼着我不停地学习。现在，我觉得自己比上班的时候还年轻。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "刘阿姨为什么去当志愿者？",
+       "opts": [
+        "想多挣点儿钱",
+        "朋友推荐她去",
+        "本来就喜欢看展览",
+        "博物馆缺少讲解员"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "원래 전시 보는 것을 좋아했는데 자원봉사자 모집을 보고 신청했어요.",
+        "en": "She already loved the exhibitions and signed up when she saw the call."
+       },
+       "why": [
+        {
+         "ko": "자원봉사라서 돈을 받지 않아요.",
+         "en": "Volunteers are not paid."
+        },
+        {
+         "ko": "친구 이야기는 없어요.",
+         "en": "Friends are not mentioned."
+        },
+        {
+         "ko": "“一开始我只是喜欢来看展览”이라고 했어요.",
+         "en": "She says “一开始我只是喜欢来看展览”."
+        },
+        {
+         "ko": "해설사가 부족하다는 말은 없어요.",
+         "en": "A shortage of guides is not mentioned."
+        }
+       ]
+      },
+      {
+       "q": "刘阿姨是怎么记讲解内容的？",
+       "opts": [
+        "把内容写在卡片上背",
+        "反复听录音",
+        "请专家给她上课",
+        "每天晚上看书"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "내용을 작은 카드에 적어 아침 산책 때 외웠어요.",
+        "en": "She wrote it on cards and learned them on morning walks."
+       },
+       "why": [
+        {
+         "ko": "“把内容写在小卡片上……背”라고 했어요.",
+         "en": "She says “把内容写在小卡片上……背”."
+        },
+        {
+         "ko": "녹음 이야기는 없어요.",
+         "en": "Recordings are not mentioned."
+        },
+        {
+         "ko": "전문가 이야기는 없어요.",
+         "en": "Experts are not mentioned."
+        },
+        {
+         "ko": "외운 때는 아침 산책 시간이에요.",
+         "en": "She studied on morning walks."
+        }
+       ]
+      },
+      {
+       "q": "刘阿姨认为最大的收获是什么？",
+       "opts": [
+        "得到了奖励",
+        "身体变好了",
+        "交了很多朋友",
+        "孩子们促使她不断学习"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "아이들의 질문 덕분에 계속 공부하게 된 것이 가장 큰 수확이에요.",
+        "en": "The children’s questions keep her learning."
+       },
+       "why": [
+        {
+         "ko": "상 이야기는 없어요.",
+         "en": "Awards are not mentioned."
+        },
+        {
+         "ko": "젊어진 느낌은 결과이고 수확은 아이들의 질문이에요.",
+         "en": "Feeling young is a result; the gain is the questions."
+        },
+        {
+         "ko": "친구 이야기는 없어요.",
+         "en": "Friends are not mentioned."
+        },
+        {
+         "ko": "“逼着我不停地学习”라고 했어요.",
+         "en": "She says “逼着我不停地学习”."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "listening",
+   "type": "ask3",
+   "groups": [
+    {
+     "said": [
+      [
+       "f",
+       "各位观众，欢迎来到城市科技馆。今天下午两点和四点，二楼报告厅各有一场机器人表演，每场四十分钟。观看表演需要提前到一楼服务台免费领取门票，每人限领两张。另外，为了保护展品，馆内禁止饮食，请您配合。祝您参观愉快！"
+      ]
+     ],
+     "items": [
+      {
+       "q": "机器人表演的门票怎么领取？",
+       "opts": [
+        "到服务台免费领取",
+        "在网上预订",
+        "在门口购买",
+        "由导游发放"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "1층 안내 데스크에서 무료로 받아요.",
+        "en": "Free tickets are collected at the first-floor desk."
+       },
+       "why": [
+        {
+         "ko": "“到一楼服务台免费领取门票”라고 했어요.",
+         "en": "It says “到一楼服务台免费领取门票”."
+        },
+        {
+         "ko": "인터넷 이야기는 없어요.",
+         "en": "Booking online is not mentioned."
+        },
+        {
+         "ko": "무료라서 살 필요가 없어요.",
+         "en": "They are free."
+        },
+        {
+         "ko": "가이드 이야기는 없어요.",
+         "en": "Guides are not mentioned."
+        }
+       ]
+      },
+      {
+       "q": "馆内有什么要求？",
+       "opts": [
+        "不许拍照",
+        "禁止饮食",
+        "必须排队",
+        "小孩要有家长陪"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "전시품을 보호하려고 관내에서 먹고 마시지 못하게 해요.",
+        "en": "No food or drink inside, to protect the exhibits."
+       },
+       "why": [
+        {
+         "ko": "사진 이야기는 없어요.",
+         "en": "Photos are not mentioned."
+        },
+        {
+         "ko": "“馆内禁止饮食”라고 했어요.",
+         "en": "It says “馆内禁止饮食”."
+        },
+        {
+         "ko": "줄 서기 이야기는 없어요.",
+         "en": "Queuing is not mentioned."
+        },
+        {
+         "ko": "아이 이야기는 없어요.",
+         "en": "Children are not mentioned."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "一个年轻人去应聘，面试官问了他很多问题，他都回答得不太好。离开的时候，他看到门口有一张纸掉在地上，就顺手捡起来，放进了垃圾桶。没想到，第二天他就接到了录用通知。原来，那张纸是面试官故意放在那儿的，前面几十个应聘者都从它旁边走了过去。面试官说：“专业能力可以慢慢培养，但好习惯不是一天养成的。”"
+      ]
+     ],
+     "items": [
+      {
+       "q": "年轻人在面试中表现得怎么样？",
+       "opts": [
+        "回答得不太好",
+        "非常自信",
+        "迟到了",
+        "紧张得说不出话"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "질문에 대답을 잘하지 못했어요.",
+        "en": "He did not answer the questions well."
+       },
+       "why": [
+        {
+         "ko": "“他都回答得不太好”라고 했어요.",
+         "en": "It says “他都回答得不太好”."
+        },
+        {
+         "ko": "자신감 이야기는 없어요.",
+         "en": "Confidence is not mentioned."
+        },
+        {
+         "ko": "지각 이야기는 없어요.",
+         "en": "Being late is not mentioned."
+        },
+        {
+         "ko": "대답은 했지만 잘하지 못했어요.",
+         "en": "He answered, just not well."
+        }
+       ]
+      },
+      {
+       "q": "面试官为什么录用了他？",
+       "opts": [
+        "他专业能力强",
+        "他的学历高",
+        "他认识面试官",
+        "他有好习惯"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "일부러 떨어뜨린 종이를 주운 사람은 그 사람뿐이었어요. 좋은 습관을 본 거예요.",
+        "en": "He was the only one to pick up the planted paper: a good habit."
+       },
+       "why": [
+        {
+         "ko": "전문 능력은 천천히 키울 수 있다고 했어요.",
+         "en": "Skills can be learned later, says the interviewer."
+        },
+        {
+         "ko": "학력 이야기는 없어요.",
+         "en": "Qualifications are not mentioned."
+        },
+        {
+         "ko": "아는 사이라는 말은 없어요.",
+         "en": "They did not know each other."
+        },
+        {
+         "ko": "“好习惯不是一天养成的”가 이유예요.",
+         "en": "The reason is “好习惯不是一天养成的”."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "为什么有些人特别招蚊子？研究人员发现，蚊子主要通过人呼出的二氧化碳和身体散发的气味来寻找目标。体温较高、刚运动完、出汗多的人，散发的热量和气味更明显，所以更容易被叮。另外，穿深色衣服的人也更容易吸引蚊子，因为蚊子对深颜色比较敏感。至于“血型决定是否招蚊子”的说法，目前还没有足够的证据。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "蚊子主要靠什么寻找目标？",
+       "opts": [
+        "声音",
+        "灯光",
+        "二氧化碳和气味",
+        "皮肤颜色"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "사람이 내쉬는 이산화탄소와 몸 냄새로 찾아요.",
+        "en": "Carbon dioxide and body odour."
+       },
+       "why": [
+        {
+         "ko": "소리 이야기는 없어요.",
+         "en": "Sound is not mentioned."
+        },
+        {
+         "ko": "불빛 이야기는 없어요.",
+         "en": "Light is not mentioned."
+        },
+        {
+         "ko": "“通过人呼出的二氧化碳和身体散发的气味”라고 했어요.",
+         "en": "It says “通过人呼出的二氧化碳和身体散发的气味”."
+        },
+        {
+         "ko": "색은 피부가 아니라 옷 색이에요.",
+         "en": "It is clothing colour, not skin."
+        }
+       ]
+      },
+      {
+       "q": "哪种人更容易被蚊子叮？",
+       "opts": [
+        "穿白衣服的人",
+        "刚运动完的人",
+        "年纪大的人",
+        "睡得早的人"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "체온이 높고 막 운동을 마쳐 땀을 흘린 사람이 잘 물려요.",
+        "en": "People who are hot and sweaty after exercise."
+       },
+       "why": [
+        {
+         "ko": "짙은 색 옷이 모기를 끌어요.",
+         "en": "Dark clothes attract them."
+        },
+        {
+         "ko": "“刚运动完……更容易被叮”이라고 했어요.",
+         "en": "It says “刚运动完……更容易被叮”."
+        },
+        {
+         "ko": "나이 이야기는 없어요.",
+         "en": "Age is not mentioned."
+        },
+        {
+         "ko": "잠 이야기는 없어요.",
+         "en": "Sleep is not mentioned."
+        }
+       ]
+      },
+      {
+       "q": "关于“血型决定是否招蚊子”，可以知道什么？",
+       "opts": [
+        "已经被证明了",
+        "只适用于孩子",
+        "是一种传统习惯",
+        "证据还不够"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "아직 충분한 증거가 없어요.",
+        "en": "There is not yet enough evidence."
+       },
+       "why": [
+        {
+         "ko": "증명되지 않았어요.",
+         "en": "It has not been proved."
+        },
+        {
+         "ko": "아이 이야기는 없어요.",
+         "en": "Children are not mentioned."
+        },
+        {
+         "ko": "풍습 이야기는 없어요.",
+         "en": "Customs are not mentioned."
+        },
+        {
+         "ko": "“目前还没有足够的证据”라고 했어요.",
+         "en": "It says “目前还没有足够的证据”."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "小林大学学的是会计，毕业后在一家银行工作。工作稳定，收入也不错，可他总觉得生活里缺少点儿什么。三年前，他辞职回到家乡，开始种蓝莓。家里人都反对，觉得放着好好的工作不做，回来当农民太可惜。头两年，因为缺乏经验，蓝莓产量很低，他几乎把积蓄都花光了。后来，他到农业大学请教专家，改进了浇水的方法，第三年终于迎来了丰收。现在，他还通过网络直播卖蓝莓，带着村里二十多户人家一起种植。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "小林辞职以前做什么工作？",
+       "opts": [
+        "老师",
+        "在银行工作",
+        "农业专家",
+        "主持人"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "대학 졸업 후 은행에서 일했어요.",
+        "en": "He worked at a bank."
+       },
+       "why": [
+        {
+         "ko": "교사 이야기는 없어요.",
+         "en": "Teaching is not mentioned."
+        },
+        {
+         "ko": "“毕业后在一家银行工作”라고 했어요.",
+         "en": "It says “毕业后在一家银行工作”."
+        },
+        {
+         "ko": "농업 전문가는 그가 찾아간 사람이에요.",
+         "en": "He went to ask the experts."
+        },
+        {
+         "ko": "방송은 지금 블루베리를 팔 때 해요.",
+         "en": "He streams now, to sell berries."
+        }
+       ]
+      },
+      {
+       "q": "头两年为什么产量很低？",
+       "opts": [
+        "天气不好",
+        "资金不足",
+        "缺乏经验",
+        "村民不配合"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "경험이 부족해서 생산량이 적었어요.",
+        "en": "He lacked experience."
+       },
+       "why": [
+        {
+         "ko": "날씨 이야기는 없어요.",
+         "en": "Weather is not mentioned."
+        },
+        {
+         "ko": "돈을 거의 다 쓴 것은 결과예요.",
+         "en": "Running out of savings was the result."
+        },
+        {
+         "ko": "“因为缺乏经验，蓝莓产量很低”라고 했어요.",
+         "en": "It says “因为缺乏经验，蓝莓产量很低”."
+        },
+        {
+         "ko": "마을 사람들은 지금 함께 재배해요.",
+         "en": "The villagers now grow with him."
+        }
+       ]
+      },
+      {
+       "q": "关于小林，下列哪项正确？",
+       "opts": [
+        "家人一直支持他",
+        "现在在农业大学工作",
+        "已经放弃了种蓝莓",
+        "带动村民一起种植"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "지금은 마을 스무 가구 남짓과 함께 블루베리를 재배해요.",
+        "en": "He now grows berries with over twenty village families."
+       },
+       "why": [
+        {
+         "ko": "가족은 모두 반대했어요.",
+         "en": "His family all objected."
+        },
+        {
+         "ko": "대학에는 배우러 갔어요.",
+         "en": "He went to the university to learn."
+        },
+        {
+         "ko": "셋째 해에 풍작을 거두고 계속하고 있어요.",
+         "en": "He had a good harvest and carried on."
+        },
+        {
+         "ko": "“带着村里二十多户人家一起种植”라고 했어요.",
+         "en": "It says “带着村里二十多户人家一起种植”."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "最近，一种叫“搭子”的社交方式在年轻人中流行起来。所谓“搭子”，就是在某一件具体的事情上互相陪伴的人，比如饭搭子、健身搭子、旅游搭子。和传统的朋友关系不同，搭子之间往往只分享某一方面的生活，不需要投入太多时间和感情，关系轻松、自由。有人认为这种关系太浅，不够真诚；也有人觉得，在节奏快、压力大的城市生活中，它正好满足了人们既需要陪伴、又不想有负担的心理。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "“搭子”指的是什么样的人？",
+       "opts": [
+        "在某件事上互相陪伴的人",
+        "从小一起长大的朋友",
+        "公司里的同事",
+        "网上认识的恋人"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "어떤 한 가지 일을 함께하는 사람이에요.",
+        "en": "Someone you share one particular activity with."
+       },
+       "why": [
+        {
+         "ko": "“在某一件具体的事情上互相陪伴的人”이라고 했어요.",
+         "en": "It says “在某一件具体的事情上互相陪伴的人”."
+        },
+        {
+         "ko": "어릴 때 친구와는 다르다고 했어요.",
+         "en": "It is unlike traditional friendship."
+        },
+        {
+         "ko": "동료 이야기는 없어요.",
+         "en": "Colleagues are not mentioned."
+        },
+        {
+         "ko": "연인 이야기는 없어요.",
+         "en": "Partners are not mentioned."
+        }
+       ]
+      },
+      {
+       "q": "和传统的朋友关系相比，搭子关系有什么特点？",
+       "opts": [
+        "更加稳定",
+        "需要投入更多时间",
+        "比较轻松自由",
+        "只在网上联系"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "시간과 감정을 많이 쏟지 않아도 되어 가볍고 자유로워요.",
+        "en": "It takes little time or feeling, so it is light and free."
+       },
+       "why": [
+        {
+         "ko": "안정적이라는 말은 없어요.",
+         "en": "Stability is not mentioned."
+        },
+        {
+         "ko": "오히려 시간이 많이 필요 없어요.",
+         "en": "It needs less time, not more."
+        },
+        {
+         "ko": "“关系轻松、自由”라고 했어요.",
+         "en": "It says “关系轻松、自由”."
+        },
+        {
+         "ko": "온라인 이야기는 없어요.",
+         "en": "Online contact is not mentioned."
+        }
+       ]
+      },
+      {
+       "q": "对于这种社交方式，说话人的态度是：",
+       "opts": [
+        "完全反对",
+        "客观介绍不同看法",
+        "非常支持",
+        "认为会很快消失"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "찬성하는 의견과 반대하는 의견을 모두 소개해요.",
+        "en": "She presents both views without taking sides."
+       },
+       "why": [
+        {
+         "ko": "반대 의견은 “有人认为”로 소개만 했어요.",
+         "en": "She only reports the critics."
+        },
+        {
+         "ko": "“有人认为……也有人觉得……”로 두 가지를 다 말했어요.",
+         "en": "She gives both sides: “有人认为……也有人觉得……”."
+        },
+        {
+         "ko": "자기 생각으로 찬성하지 않았어요.",
+         "en": "She does not say she supports it."
+        },
+        {
+         "ko": "사라질 것이라는 말은 없어요.",
+         "en": "She does not predict its end."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "说到中国古代的“四大发明”，很多人都知道是造纸术、印刷术、指南针和火药。其中，造纸术对文化传播的影响最大。在纸发明以前，人们把字写在竹片或丝绸上。竹片太重，一部书要用车拉；丝绸又太贵，普通人根本用不起。东汉时期，蔡伦在前人的基础上改进了造纸方法，用树皮、旧布等便宜的材料造出了又轻又薄的纸。从此，书籍变得便宜，读书的人也越来越多。后来，造纸术又传到了世界各地。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "在纸发明以前，丝绸有什么缺点？",
+       "opts": [
+        "太重",
+        "容易坏",
+        "价格太贵",
+        "不能写字"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "비단은 너무 비싸서 보통 사람은 쓸 수 없었어요.",
+        "en": "Silk was too expensive for ordinary people."
+       },
+       "why": [
+        {
+         "ko": "무거운 것은 대나무 조각이에요.",
+         "en": "Bamboo was the heavy one."
+        },
+        {
+         "ko": "쉽게 망가진다는 말은 없어요.",
+         "en": "Damage is not mentioned."
+        },
+        {
+         "ko": "“丝绸又太贵”라고 했어요.",
+         "en": "It says “丝绸又太贵”."
+        },
+        {
+         "ko": "비단에 글자를 썼어요.",
+         "en": "People did write on silk."
+        }
+       ]
+      },
+      {
+       "q": "蔡伦用什么材料造纸？",
+       "opts": [
+        "树皮和旧布",
+        "竹片和丝绸",
+        "石头和木头",
+        "动物的皮"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "나무껍질과 헌 천 같은 싼 재료를 썼어요.",
+        "en": "Cheap materials such as bark and old cloth."
+       },
+       "why": [
+        {
+         "ko": "“用树皮、旧布等便宜的材料”라고 했어요.",
+         "en": "It says “用树皮、旧布等便宜的材料”."
+        },
+        {
+         "ko": "대나무와 비단은 종이 전에 쓰던 것이에요.",
+         "en": "Bamboo and silk were used before paper."
+        },
+        {
+         "ko": "돌과 나무 이야기는 없어요.",
+         "en": "Stone and wood are not mentioned."
+        },
+        {
+         "ko": "동물 가죽 이야기는 없어요.",
+         "en": "Animal skins are not mentioned."
+        }
+       ]
+      },
+      {
+       "q": "这段话主要谈的是：",
+       "opts": [
+        "四大发明的顺序",
+        "蔡伦的一生",
+        "竹片的用途",
+        "造纸术的影响"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "종이 만드는 기술이 문화 전파에 끼친 영향을 이야기해요.",
+        "en": "It is about how papermaking spread culture."
+       },
+       "why": [
+        {
+         "ko": "순서는 이야기하지 않아요.",
+         "en": "The order is not discussed."
+        },
+        {
+         "ko": "채륜은 한 부분에만 나와요.",
+         "en": "Cai Lun is only one part."
+        },
+        {
+         "ko": "대나무는 예로 든 것이에요.",
+         "en": "Bamboo is only an example."
+        },
+        {
+         "ko": "“造纸术对文化传播的影响最大”가 중심이에요.",
+         "en": "The point is “造纸术对文化传播的影响最大”."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "reading",
+   "type": "cloze",
+   "groups": [
+    {
+     "text": [
+      "街角有一家鞋店，款式新颖，价格也不贵，生意一直很好。有位顾客走进店里，看中了一双皮鞋，可是试了好几次，都觉得有点儿紧。店员{0}地说：“没关系，皮鞋穿一段时间就会变松的。”顾客想了想，笑着问：“那我能不能先穿一段时间，等它变松了再来买？”店员听了，{1}不知道该怎么回答。最后，他只好拿来一双大一号的，说：“{2}”"
+     ],
+     "items": [
+      {
+       "opts": [
+        "耐心",
+        "粗心",
+        "灰心",
+        "伤心"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "점원은 참을성 있게 말했다.",
+        "en": "The assistant said patiently."
+       },
+       "why": [
+        {
+         "ko": "손님을 설득하는 말투라서 耐心(참을성 있게)이 맞아요.",
+         "en": "He is persuading a customer, so “patiently”."
+        },
+        {
+         "ko": "粗心은 덜렁대다예요.",
+         "en": "粗心 means careless."
+        },
+        {
+         "ko": "灰心은 낙심하다예요.",
+         "en": "灰心 means discouraged."
+        },
+        {
+         "ko": "伤心은 슬퍼하다예요.",
+         "en": "伤心 means sad."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "一辈子",
+        "一路",
+        "一下子",
+        "一会儿"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "점원은 그 말을 듣고 순간 뭐라고 대답해야 할지 몰랐다.",
+        "en": "For a moment he did not know what to say."
+       },
+       "why": [
+        {
+         "ko": "一辈子는 평생이에요.",
+         "en": "一辈子 means a whole life."
+        },
+        {
+         "ko": "一路는 가는 길 내내예요.",
+         "en": "一路 means all the way."
+        },
+        {
+         "ko": "一下子는 갑자기, 순간이에요.",
+         "en": "一下子 means all at once."
+        },
+        {
+         "ko": "一会儿은 잠시 뒤에, 잠깐 동안이라 이 문장에 어색해요.",
+         "en": "一会儿 means in a while; it doesn’t fit."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "这双鞋不卖了",
+        "您试试这双，这双一点儿都不紧",
+        "皮鞋都会变松的",
+        "您明天再来吧"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "한 치수 큰 신발을 가져왔으니 “이건 전혀 안 낄 거예요”가 이어져요.",
+        "en": "He brings a bigger pair, so “this pair isn’t tight at all”."
+       },
+       "why": [
+        {
+         "ko": "큰 신발을 가져온 뜻과 맞지 않아요.",
+         "en": "That doesn’t fit bringing a bigger pair."
+        },
+        {
+         "ko": "큰 신발을 권하는 말이에요.",
+         "en": "It offers the bigger pair."
+        },
+        {
+         "ko": "앞에서 손님이 이 말을 놀렸어요.",
+         "en": "The customer just made fun of this line."
+        },
+        {
+         "ko": "다음 날 이야기는 없어요.",
+         "en": "Coming back is not the point."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": [
+      "“光盘行动”是一项提倡节约粮食的活动，意思是吃饭时把盘子里的食物吃光。这项活动{0}于2013年，最初是由几位普通市民在网上发起的，没想到很快得到了社会各界的支持。现在，很多餐厅会主动提醒顾客按需点餐，有的还提供小份菜，{1}。不少学校也{2}了“节约粮食周”活动，让孩子们从小养成不浪费的好习惯。可以说，节约粮食正在成为越来越多人的生活方式。"
+     ],
+     "items": [
+      {
+       "opts": [
+        "成立",
+        "发明",
+        "开始",
+        "发生"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "이 운동은 2013년에 시작되었다.",
+        "en": "The campaign began in 2013."
+       },
+       "why": [
+        {
+         "ko": "成立는 단체나 회사를 세우는 거예요.",
+         "en": "成立 is for setting up a body."
+        },
+        {
+         "ko": "发明은 새 물건을 만드는 거예요.",
+         "en": "发明 is to invent."
+        },
+        {
+         "ko": "활동이 “开始于”(~에 시작되다)가 맞아요.",
+         "en": "A campaign “开始于” a year."
+        },
+        {
+         "ko": "发生은 사건이 일어나는 거예요.",
+         "en": "发生 is for events or accidents."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "价格比较贵",
+        "让顾客排队等候",
+        "菜的种类越来越少",
+        "避免点得太多吃不完"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "작은 접시 메뉴는 너무 많이 시켜 남기는 일을 막으려는 거예요.",
+        "en": "Small portions stop people ordering too much."
+       },
+       "why": [
+        {
+         "ko": "음식을 아끼는 이야기와 관계없어요.",
+         "en": "It has nothing to do with saving food."
+        },
+        {
+         "ko": "줄 서기 이야기와 관계없어요.",
+         "en": "Queuing is unrelated."
+        },
+        {
+         "ko": "종류가 줄었다는 말은 흐름에 맞지 않아요.",
+         "en": "Fewer dishes doesn’t follow."
+        },
+        {
+         "ko": "小份菜의 목적을 말하는 문장이에요.",
+         "en": "It gives the purpose of small portions."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "组成",
+        "组织",
+        "组合",
+        "结合"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "많은 학교가 “식량 절약 주간” 활동을 열었다.",
+        "en": "Many schools organised a “save food week”."
+       },
+       "why": [
+        {
+         "ko": "组成은 여러 부분이 모여 이루는 거예요.",
+         "en": "组成 is to make up a whole."
+        },
+        {
+         "ko": "활동을 여는 것은 组织(조직하다)예요.",
+         "en": "You 组织 an activity."
+        },
+        {
+         "ko": "组合는 짝을 지어 묶는 거예요.",
+         "en": "组合 is to combine items."
+        },
+        {
+         "ko": "结合는 두 가지를 결합하는 거예요.",
+         "en": "结合 is to join two things."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": [
+      "近年来，越来越多的城市开始建设“口袋公园”。所谓口袋公园，是指面积较小、分布在居民区附近的小型公园。{0}，口袋公园占地少、投资低，可以利用街道转角、旧房拆除后留下的空地等零散的土地来建设。",
+      "别看它面积不大，作用却不小。对于居民来说，走几分钟就能到达，老人可以在这里下棋、聊天，孩子们放学后也有了{1}的地方。另外，公园里的树木和花草还能{2}城市的空气质量，降低夏天的温度。",
+      "当然，口袋公园也面临一些问题，比如后期管理跟不上，有的设施坏了很久都没人修。专家建议，在建设的同时，也应该{3}一套长期的管理办法。"
+     ],
+     "items": [
+      {
+       "opts": [
+        "由于居民越来越少",
+        "与大型公园相比",
+        "尽管建设成本很高",
+        "为了吸引外地游客"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "큰 공원과 비교하면 포켓 공원은 땅을 적게 차지하고 돈도 적게 든다.",
+        "en": "Compared with big parks, they use little land and money."
+       },
+       "why": [
+        {
+         "ko": "주민이 줄었다는 말은 없어요.",
+         "en": "Fewer residents is not mentioned."
+        },
+        {
+         "ko": "뒤의 “占地少、投资低”는 큰 공원과 비교한 말이에요.",
+         "en": "“占地少、投资低” compares them with big parks."
+        },
+        {
+         "ko": "뒤에서 비용이 낮다고 했어요.",
+         "en": "The cost is said to be low."
+        },
+        {
+         "ko": "주민을 위한 공원이에요.",
+         "en": "The parks are for residents."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "工作",
+        "打扫",
+        "玩耍",
+        "表演"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "아이들도 방과 후에 놀 곳이 생겼다.",
+        "en": "Children have somewhere to play after school."
+       },
+       "why": [
+        {
+         "ko": "아이들이 일하는 곳은 어색해요.",
+         "en": "Children don’t work there."
+        },
+        {
+         "ko": "청소하는 곳은 어색해요.",
+         "en": "Cleaning doesn’t fit."
+        },
+        {
+         "ko": "방과 후 아이들에게는 노는(玩耍) 곳이 맞아요.",
+         "en": "After school, a place to play."
+        },
+        {
+         "ko": "공연 이야기는 흐름에 맞지 않아요.",
+         "en": "Performing doesn’t fit."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "改善",
+        "改正",
+        "改变",
+        "修改"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "나무와 꽃이 도시의 공기 질을 좋게 한다.",
+        "en": "Trees and flowers improve the air quality."
+       },
+       "why": [
+        {
+         "ko": "质量과 어울리는 것은 改善(개선하다)이에요.",
+         "en": "改善 goes with quality."
+        },
+        {
+         "ko": "改正은 잘못을 고치는 거예요.",
+         "en": "改正 is to correct a mistake."
+        },
+        {
+         "ko": "改变은 좋아진다는 뜻이 없어요.",
+         "en": "改变 doesn’t mean better."
+        },
+        {
+         "ko": "修改는 글이나 계획을 고치는 거예요.",
+         "en": "修改 is to revise a text."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "制作",
+        "制造",
+        "建造",
+        "制定"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "장기적인 관리 방법을 정해야 한다.",
+        "en": "A long-term plan for upkeep should be drawn up."
+       },
+       "why": [
+        {
+         "ko": "制作는 물건을 만드는 거예요.",
+         "en": "制作 is to make a thing."
+        },
+        {
+         "ko": "制造는 공장에서 생산하는 거예요.",
+         "en": "制造 is to manufacture."
+        },
+        {
+         "ko": "建造는 건물을 짓는 거예요.",
+         "en": "建造 is to build."
+        },
+        {
+         "ko": "방법·규칙을 정하는 것은 制定이에요.",
+         "en": "You 制定 rules or methods."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "reading",
+   "type": "order",
+   "groups": [
+    {
+     "pool": [
+      "登记以后，系统会给您发送一个号码。活动当天，请按照号码顺序就诊，并带好身份证和以前的病历、体检报告等资料，以便医生更好地了解您的身体情况。",
+      "为了提高居民的健康意识，阳光社区将与市第一医院合作，于5月18日（星期六）上午八点半至十一点半，在社区服务中心举办免费健康义诊活动。",
+      "另外，行动不便的老人如需上门服务，可以拨打社区电话说明情况，我们将安排医生和志愿者在活动结束后到家中进行检查。",
+      "由于到场的医生人数有限，为了减少排队时间，请需要看病的居民提前一天通过社区公众号进行登记，并选择想看的科室。",
+      "本次活动将有内科、眼科、口腔科等六个科室的十二位医生到场，为居民免费测量血压、血糖，并提供健康咨询。"
+     ],
+     "items": [
+      {
+       "a": 1,
+       "tr": {
+        "ko": "무료 진료 행사의 날짜와 장소를 알리는 첫 문단이다.",
+        "en": "It opens with the date and place of the free clinic."
+       }
+      },
+      {
+       "a": 4,
+       "tr": {
+        "ko": "“本次活动”으로 앞의 행사를 받아 의사와 진료 내용을 설명한다.",
+        "en": "“本次活动” picks it up and lists the doctors and checks."
+       }
+      },
+      {
+       "a": 3,
+       "tr": {
+        "ko": "앞에서 말한 의사 수가 한정되어 있어 미리 등록하라고 한다.",
+        "en": "With limited doctors, residents must register first."
+       }
+      },
+      {
+       "a": 0,
+       "tr": {
+        "ko": "“登记以后”로 앞 문단의 등록을 받는다.",
+        "en": "“登记以后” follows on from registering."
+       }
+      },
+      {
+       "a": 2,
+       "tr": {
+        "ko": "“另外”로 거동이 불편한 노인을 위한 방문 진료를 덧붙여 끝낸다.",
+        "en": "“另外” adds home visits and closes."
+       }
+      }
+     ],
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "pool": [
+      "刚开始，他画的虾虽然形状很像，却缺少生气。他发现，问题出在虾的身体和腿上：真实的虾在游动时，身体是弯曲有力的，腿也在不停地摆动。",
+      "到了晚年，他画的虾已经达到了很高的水平。有人问他画虾有什么秘诀，他笑着说：“哪有什么秘诀，不过是多看、多画罢了。”",
+      "有一位老画家特别擅长画虾，他笔下的虾活灵活现，好像随时都会从纸上游出来。",
+      "于是，他一次又一次地修改画法，减少不必要的笔画，重点表现虾身体的透明感和动感。就这样，他坚持画了几十年。",
+      "很多人不知道，为了画好虾，他在家里的水缸中养了好几只虾，每天都要花很长时间观察它们游动的样子。"
+     ],
+     "items": [
+      {
+       "a": 2,
+       "tr": {
+        "ko": "새우를 잘 그리는 화가를 소개하는 첫 문단이다.",
+        "en": "It introduces the painter."
+       }
+      },
+      {
+       "a": 4,
+       "tr": {
+        "ko": "새우를 잘 그리려고 직접 길러 관찰했다는 이야기가 이어진다.",
+        "en": "Next, he kept shrimps to watch them."
+       }
+      },
+      {
+       "a": 0,
+       "tr": {
+        "ko": "“刚开始”로 처음 그림의 문제점을 말한다.",
+        "en": "“刚开始” gives the early problem."
+       }
+      },
+      {
+       "a": 3,
+       "tr": {
+        "ko": "“于是”로 앞의 문제를 고쳐 나간 과정을 말한다.",
+        "en": "“于是” shows how he fixed it."
+       }
+      },
+      {
+       "a": 1,
+       "tr": {
+        "ko": "“到了晚年”으로 결과와 비결을 말하며 끝낸다.",
+        "en": "“到了晚年” closes with the result."
+       }
+      }
+     ],
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "section": "reading",
+   "type": "ask3",
+   "groups": [
+    {
+     "text": [
+      "每到周三晚上，社区活动室里总是坐满了老人。他们手里拿着手机，认真地听一个年轻人讲课。这个年轻人叫王磊，是附近的一名快递员。",
+      "王磊每天送快递，经常碰到老人向他求助：有的不会在网上挂号，有的不会用手机付款，还有的连视频电话都不会打。有一次，一位老奶奶因为不会在手机上挂号，在医院排了一上午的队也没看上病。这件事让王磊下定决心，要帮老人们跨过这道“数字的门槛”。",
+      "于是，他利用休息时间，在社区开设了免费的手机课。为了让老人听得懂，他把每个操作步骤都画成图片，打印出来发给大家，还特意把字体放大。课上，他从不着急，一个问题讲五六遍也不嫌烦。",
+      "课程的内容都来自老人们的实际需要：怎样用手机挂号，怎样在网上交水电费，怎样辨别诈骗电话……每节课结束前，他还会留出半个小时，让大家把平时遇到的问题拿出来，一个一个地解决。七十八岁的赵奶奶学会视频通话以后，第一次在手机里看到了在国外读书的孙子，激动得说不出话来。",
+      "两年来，王磊已经教了三百多位老人。他说：“我能做的事情不多，但是看到老人们学会以后开心的样子，我觉得再累也值得。”"
+     ],
+     "items": [
+      {
+       "q": "王磊为什么决定开手机课？",
+       "opts": [
+        "公司要求他这样做",
+        "他看到老人用手机很困难",
+        "想多认识一些客户",
+        "社区请他帮忙"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "노인들이 휴대폰을 쓰지 못해 어려움을 겪는 것을 자주 보았다.",
+        "en": "He kept seeing old people struggle with phones."
+       },
+       "why": [
+        {
+         "ko": "회사 이야기는 없어요.",
+         "en": "His company is not mentioned."
+        },
+        {
+         "ko": "할머니 이야기 뒤에 “下定决心”이라고 했어요.",
+         "en": "After the grandmother’s story he “下定决心”."
+        },
+        {
+         "ko": "고객 이야기는 없어요.",
+         "en": "Customers are not mentioned."
+        },
+        {
+         "ko": "스스로 결심한 거예요.",
+         "en": "It was his own decision."
+        }
+       ]
+      },
+      {
+       "q": "为了让老人听得懂，王磊做了什么？",
+       "opts": [
+        "请家人帮忙",
+        "录制了视频",
+        "把操作步骤画成图片",
+        "只教一种功能"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "조작 단계를 그림으로 그려 나눠 주고 글자도 크게 했다.",
+        "en": "He drew each step as a picture and used large print."
+       },
+       "why": [
+        {
+         "ko": "가족 이야기는 없어요.",
+         "en": "Family is not mentioned."
+        },
+        {
+         "ko": "영상 이야기는 없어요.",
+         "en": "Videos are not mentioned."
+        },
+        {
+         "ko": "“把每个操作步骤都画成图片”이라고 나와요.",
+         "en": "It says “把每个操作步骤都画成图片”."
+        },
+        {
+         "ko": "여러 기능을 가르쳐요.",
+         "en": "He teaches many functions."
+        }
+       ]
+      },
+      {
+       "q": "根据上文，王磊是一个怎样的人？",
+       "opts": [
+        "有耐心又热心",
+        "聪明又幽默",
+        "严格又认真",
+        "安静又害羞"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "쉬는 시간에 무료로 가르치고, 같은 질문을 대여섯 번 설명해도 귀찮아하지 않는다.",
+        "en": "He teaches for free and explains things five or six times without fuss."
+       },
+       "why": [
+        {
+         "ko": "“从不着急……也不嫌烦”과 무료 수업에서 알 수 있어요.",
+         "en": "Shown by “从不着急……也不嫌烦” and the free classes."
+        },
+        {
+         "ko": "유머 이야기는 없어요.",
+         "en": "Humour is not mentioned."
+        },
+        {
+         "ko": "엄격하다는 말은 없어요.",
+         "en": "Strictness is not mentioned."
+        },
+        {
+         "ko": "수줍다는 말은 없어요.",
+         "en": "Shyness is not mentioned."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": [
+      "下过雨后，走在路上，人们常常会闻到一种清新的泥土味儿。很多人以为这是雨水本身的味道，其实，雨水几乎是没有气味的。那么，这种特别的气味是从哪里来的呢？",
+      "科学家研究发现，这种气味主要来自土壤中的一种细菌。天气干燥时，这种细菌会产生一种叫“土臭素”的物质。下雨时，雨点打在地面上，就把这种物质带到了空气中，于是人们闻到了“雨的味道”。有意思的是，人类的鼻子对土臭素特别敏感，即使空气中的含量极低，也能被察觉到。",
+      "人类并不是唯一能闻到这种气味的生物。有研究发现，生活在沙漠里的骆驼能凭着这种气味，找到几十公里以外的水源。一些香水公司也从中得到启发，把类似的成分加进香水里，让人联想到雨后的大自然。",
+      "为什么人类会对这种气味这么敏感呢？有学者认为，这可能与人类祖先的生存需要有关。在远古时代，下雨往往意味着有水喝，植物能够生长，食物会变得丰富。能够及早闻到雨的气味，对人类的生存非常有利。",
+      "此外，研究人员还发现，在长时间干旱之后的第一场雨中，这种气味最为明显。因为干燥的时间越长，土壤中积累的这种物质就越多。所以，下次闻到这种气味时，你就知道，大地已经“渴”了很久了。"
+     ],
+     "items": [
+      {
+       "q": "关于雨后的气味，可以知道：",
+       "opts": [
+        "来自雨水本身",
+        "只在城市出现",
+        "与土壤中的细菌有关",
+        "对人体有害"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "냄새는 흙 속 세균이 만든 물질에서 나온다.",
+        "en": "It comes from a substance made by soil bacteria."
+       },
+       "why": [
+        {
+         "ko": "빗물에는 냄새가 거의 없다고 했어요.",
+         "en": "Rain itself has almost no smell."
+        },
+        {
+         "ko": "도시 이야기는 없어요.",
+         "en": "Cities are not mentioned."
+        },
+        {
+         "ko": "“主要来自土壤中的一种细菌”이라고 나와요.",
+         "en": "It says “主要来自土壤中的一种细菌”."
+        },
+        {
+         "ko": "해롭다는 말은 없어요.",
+         "en": "Harm is not mentioned."
+        }
+       ]
+      },
+      {
+       "q": "第二段中“察觉”的意思最可能是：",
+       "opts": [
+        "讨论",
+        "发现",
+        "怀疑",
+        "忘记"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "아주 적은 양도 코가 알아챈다는 뜻이다.",
+        "en": "Even a tiny amount is noticed."
+       },
+       "why": [
+        {
+         "ko": "이야기를 나누는 뜻이 아니에요.",
+         "en": "It is not about discussing."
+        },
+        {
+         "ko": "코가 냄새를 알아채는 것이니 发现(발견하다)와 가까워요.",
+         "en": "The nose notices it, close to 发现."
+        },
+        {
+         "ko": "의심한다는 뜻이 아니에요.",
+         "en": "It is not doubting."
+        },
+        {
+         "ko": "잊는다는 뜻이 아니에요.",
+         "en": "It is not forgetting."
+        }
+       ]
+      },
+      {
+       "q": "学者认为人类对这种气味敏感的原因是：",
+       "opts": [
+        "人的鼻子特别大",
+        "人们喜欢下雨天",
+        "人们经常在户外工作",
+        "有利于祖先生存"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "비 냄새를 일찍 맡는 것이 조상의 생존에 유리했기 때문이다.",
+        "en": "Smelling rain early helped our ancestors survive."
+       },
+       "why": [
+        {
+         "ko": "코의 크기 이야기는 없어요.",
+         "en": "Nose size is not mentioned."
+        },
+        {
+         "ko": "비를 좋아한다는 말은 없어요.",
+         "en": "Liking rain is not mentioned."
+        },
+        {
+         "ko": "야외 일 이야기는 없어요.",
+         "en": "Outdoor work is not mentioned."
+        },
+        {
+         "ko": "“与人类祖先的生存需要有关”이라고 나와요.",
+         "en": "It says “与人类祖先的生存需要有关”."
+        }
+       ]
+      },
+      {
+       "q": "什么时候这种气味最明显？",
+       "opts": [
+        "长时间干旱后的第一场雨",
+        "夏天下大雨时",
+        "连续下雨的时候",
+        "下雪以后"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "오래 가문 뒤의 첫 비에서 가장 뚜렷하다.",
+        "en": "In the first rain after a long dry spell."
+       },
+       "why": [
+        {
+         "ko": "“在长时间干旱之后的第一场雨中”이라고 나와요.",
+         "en": "It says “在长时间干旱之后的第一场雨中”."
+        },
+        {
+         "ko": "계절 이야기는 없어요.",
+         "en": "The season is not mentioned."
+        },
+        {
+         "ko": "비가 계속 오면 물질이 쌓이지 않아요.",
+         "en": "Steady rain gives no time to build up."
+        },
+        {
+         "ko": "눈 이야기는 없어요.",
+         "en": "Snow is not mentioned."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": [
+      "下班以后，你会做什么？在上海、北京等城市，越来越多的年轻人选择走进“夜校”。这里的课程五花八门，有书法、舞蹈、摄影、做咖啡，也有英语口语和理财知识。",
+      "夜校并不是新鲜事物。几十年前，很多工人下班后到夜校学习文化知识，为的是提高学历、找到更好的工作。而今天的年轻人上夜校，更多是为了培养兴趣、放松心情。一位在公司做会计的女孩说：“白天面对的都是数字，晚上来学跳舞，感觉整个人都轻松了。”",
+      "在夜校上课，没有考试的压力，也不用担心成绩，课堂气氛轻松愉快。不少学员说，在这里不仅学到了一门手艺，还认识了一群志同道合的朋友，下了课还常常约着一起吃饭。",
+      "夜校受欢迎的另一个原因是价格便宜。一些由文化馆、少年宫开办的夜校，一个学期十几节课只要几百块钱，比外面的培训机构便宜得多。正因为如此，有些热门课程一开放报名，几分钟就被“抢”光了。",
+      "不过，也有人担心，夜校的老师水平高低不一，课程质量难以保证。对此，有关部门表示，将加强对夜校课程的管理，同时根据学员的需求，增加更多实用的课程。"
+     ],
+     "items": [
+      {
+       "q": "根据第一段，夜校的课程：",
+       "opts": [
+        "只有语言课",
+        "种类很多",
+        "都是免费的",
+        "主要面向老人"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "서예, 춤, 사진, 커피, 영어 회화, 재테크까지 종류가 다양하다.",
+        "en": "There are all kinds of classes."
+       },
+       "why": [
+        {
+         "ko": "언어 말고도 여러 수업이 있어요.",
+         "en": "There is much more than languages."
+        },
+        {
+         "ko": "“五花八门”은 종류가 아주 많다는 뜻이에요.",
+         "en": "“五花八门” means a great variety."
+        },
+        {
+         "ko": "몇백 위안을 내요.",
+         "en": "They cost a few hundred yuan."
+        },
+        {
+         "ko": "젊은이들이 다녀요.",
+         "en": "Young people go."
+        }
+       ]
+      },
+      {
+       "q": "今天的年轻人上夜校主要是为了什么？",
+       "opts": [
+        "提高学历",
+        "找更好的工作",
+        "培养兴趣、放松心情",
+        "应付考试"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "오늘날 젊은이들은 취미를 기르고 마음을 풀려고 다닌다.",
+        "en": "Today’s young people go for hobbies and to unwind."
+       },
+       "why": [
+        {
+         "ko": "학력은 수십 년 전 노동자들의 목적이에요.",
+         "en": "That was the aim decades ago."
+        },
+        {
+         "ko": "좋은 일자리도 옛날 목적이에요.",
+         "en": "Better jobs were the old aim too."
+        },
+        {
+         "ko": "“更多是为了培养兴趣、放松心情”이라고 나와요.",
+         "en": "It says “更多是为了培养兴趣、放松心情”."
+        },
+        {
+         "ko": "시험 부담이 없다고 했어요.",
+         "en": "There are no exams."
+        }
+       ]
+      },
+      {
+       "q": "热门课程为什么很快被“抢”光？",
+       "opts": [
+        "老师很有名",
+        "上课时间合适",
+        "学校离家很近",
+        "价格很便宜"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "학원보다 훨씬 싸서 인기 수업은 몇 분 만에 마감된다.",
+        "en": "Being far cheaper than private classes, popular ones fill in minutes."
+       },
+       "why": [
+        {
+         "ko": "선생님이 유명하다는 말은 없어요.",
+         "en": "Famous teachers are not mentioned."
+        },
+        {
+         "ko": "시간 이야기는 없어요.",
+         "en": "Class times are not mentioned."
+        },
+        {
+         "ko": "거리 이야기는 없어요.",
+         "en": "Distance is not mentioned."
+        },
+        {
+         "ko": "“正因为如此”는 앞의 싼 가격을 가리켜요.",
+         "en": "“正因为如此” refers to the low price."
+        }
+       ]
+      },
+      {
+       "q": "人们对夜校有什么担心？",
+       "opts": [
+        "课程质量难以保证",
+        "上课时间太晚",
+        "报名方式太复杂",
+        "学员人数太少"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "강사 수준이 고르지 않아 수업의 질을 보장하기 어렵다고 걱정한다.",
+        "en": "Teachers vary, so quality is hard to guarantee."
+       },
+       "why": [
+        {
+         "ko": "“课程质量难以保证”라고 나와요.",
+         "en": "It says “课程质量难以保证”."
+        },
+        {
+         "ko": "시간 이야기는 없어요.",
+         "en": "The time is not mentioned."
+        },
+        {
+         "ko": "신청 방법 이야기는 없어요.",
+         "en": "Signing up is not mentioned."
+        },
+        {
+         "ko": "오히려 인기가 많아요.",
+         "en": "In fact they are very popular."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": [
+      "筷子是中国人最常用的餐具。据考证，中国人使用筷子已经有三千多年的历史了。不过，在古代，筷子并不叫“筷子”，而叫“箸”。",
+      "那么，“箸”是怎么变成“筷子”的呢？据说，这和江南地区的船家有关。船家们靠水生活，最怕船停住不走，而“箸”和“住”的读音相同，听起来不吉利。于是，他们就反着叫，把“箸”叫成“快儿”，希望船能走得快一些。后来，因为筷子大多是用竹子做的，人们就在“快”字上加了一个竹字头，写成了“筷”。过去，人们还常把筷子当作结婚礼物，因为“筷子”听起来像“快生贵子”，寓意很好。",
+      "筷子虽小，却有很多讲究。比如，吃饭时不能用筷子敲碗，因为过去只有讨饭的人才这样做；也不能把筷子直直地插在米饭中间，因为这会让人联想到祭拜去世的人。这些习惯一直流传到了今天。",
+      "如今，筷子早已走出中国，在日本、韩国、越南等国家都很常见。不同国家的筷子在长短、材料上也有所不同。有人说，一双小小的筷子，体现的是东方饮食文化的智慧。近年来，为了减少浪费、保护环境，越来越多的餐厅不再主动提供一次性筷子，不少人也习惯了出门自己带一双筷子。"
+     ],
+     "items": [
+      {
+       "q": "古代的筷子叫什么？",
+       "opts": [
+        "快儿",
+        "箸",
+        "竹",
+        "餐具"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "옛날에는 “箸”라고 불렀다.",
+        "en": "It was called “箸”."
+       },
+       "why": [
+        {
+         "ko": "快儿은 뱃사람들이 바꿔 부른 이름이에요.",
+         "en": "快儿 is the boatmen’s later name."
+        },
+        {
+         "ko": "“而叫‘箸’”라고 나와요.",
+         "en": "It says “而叫‘箸’”."
+        },
+        {
+         "ko": "竹는 재료예요.",
+         "en": "竹 is the material."
+        },
+        {
+         "ko": "餐具는 식기라는 일반적인 말이에요.",
+         "en": "餐具 just means tableware."
+        }
+       ]
+      },
+      {
+       "q": "船家为什么不愿意说“箸”？",
+       "opts": [
+        "这个字很难写",
+        "发音不标准",
+        "读音和“住”一样，不吉利",
+        "筷子不是竹子做的"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "“箸”가 “住”(멈추다)와 소리가 같아 불길하게 들렸다.",
+        "en": "It sounds like “住” (stop), which is unlucky."
+       },
+       "why": [
+        {
+         "ko": "쓰기 어렵다는 말은 없어요.",
+         "en": "Difficulty writing is not mentioned."
+        },
+        {
+         "ko": "발음이 틀린 게 아니라 같은 소리가 문제예요.",
+         "en": "The problem is the same sound."
+        },
+        {
+         "ko": "“读音相同，听起来不吉利”라고 나와요.",
+         "en": "It says “读音相同，听起来不吉利”."
+        },
+        {
+         "ko": "대부분 대나무로 만들었어요.",
+         "en": "Most are made of bamboo."
+        }
+       ]
+      },
+      {
+       "q": "根据第三段，下列哪种做法不礼貌？",
+       "opts": [
+        "用筷子夹菜",
+        "把筷子放在桌上",
+        "用公筷给客人夹菜",
+        "用筷子敲碗"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "젓가락으로 그릇을 두드리면 안 된다.",
+        "en": "Do not tap the bowl with chopsticks."
+       },
+       "why": [
+        {
+         "ko": "반찬을 집는 것은 평범한 사용법이에요.",
+         "en": "Picking up food is normal use."
+        },
+        {
+         "ko": "상 위에 놓는 것은 문제가 없어요.",
+         "en": "Laying them on the table is fine."
+        },
+        {
+         "ko": "공용 젓가락 이야기는 없어요.",
+         "en": "Serving chopsticks are not mentioned."
+        },
+        {
+         "ko": "“不能用筷子敲碗”이라고 나와요.",
+         "en": "It says “不能用筷子敲碗”."
+        }
+       ]
+      },
+      {
+       "q": "最适合做上文题目的是：",
+       "opts": [
+        "筷子的来历和讲究",
+        "怎样正确使用筷子",
+        "船家的生活",
+        "日本和韩国的筷子"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "젓가락 이름의 유래와 지켜야 할 예절을 다룬 글이다.",
+        "en": "The text covers where chopsticks got their name and the customs."
+       },
+       "why": [
+        {
+         "ko": "이름의 유래(来历)와 예절(讲究)을 모두 담아요.",
+         "en": "It covers both origin (来历) and customs (讲究)."
+        },
+        {
+         "ko": "쥐는 법은 나오지 않아요.",
+         "en": "How to hold them is not covered."
+        },
+        {
+         "ko": "뱃사람은 이름 유래의 한 부분이에요.",
+         "en": "Boatmen are only part of the name story."
+        },
+        {
+         "ko": "다른 나라는 마지막 문단에만 나와요.",
+         "en": "Other countries appear only at the end."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "writing",
+   "type": "essay",
+   "items": [
+    {
+     "q": "请根据下面四张图，写一篇不少于100字的作文，写出发生在王强和同事们身上的故事。",
+     "shots": [
+      "mock/img/meet-trouble.jpg",
+      "mock/img/meet-help.jpg",
+      "mock/img/meet-talk.jpg",
+      "mock/img/meet-clap.jpg"
+     ],
+     "min": 100,
+     "a": [
+      "星期五下午，公司要开一个很重要的会。轮到王强介绍新方案的时候，他突然发现电脑里的文件打不开了。他急得双手抱头，大声叫了起来，会议室里的人都愣住了。\n这时，坐在旁边的小李和小张马上过来帮忙。小张想起昨天王强给她发过一份，就赶紧在自己的电脑里找到了文件。\n王强松了一口气，向大家道了歉，然后认真地介绍起了方案。他讲得清楚又有条理，大家都听得很认真。讲完以后，会议室里响起了热烈的掌声。经理笑着说：“方案很好，下次记得多备份一份。”王强也笑了。"
+     ],
+     "tr": {
+      "ko": "네 장의 그림을 보고 왕창과 동료들에게 일어난 이야기를 100자 이상으로 쓰세요.",
+      "en": "Look at the four pictures and write what happened to Wang Qiang and his colleagues, in at least 100 characters."
+     }
+    }
+   ]
+  },
+  {
+   "cont": true,
+   "section": "writing",
+   "type": "essay",
+   "items": [
+    {
+     "q": "生活中，有时一句话就能改变一个人。请写一篇不少于200字的作文，讲一讲曾经对你影响很大的一句话，以及它给你带来的变化。",
+     "min": 200,
+     "a": [
+      "高二那年，我的数学成绩一直不好，每次考试都在及格线上下。我觉得自己根本不是学数学的料，上课也不再认真听讲。\n有一次考试后，数学老师把我叫到办公室。我以为她要批评我，没想到她拿出我的试卷，指着最后一道题说：“这道题全班只有三个人做对，你是其中一个。你不是学不好，只是还没有找到方法。”\n这句话像一盏灯，让我重新看到了希望。从那天起，我每天放学后都会去问老师问题，还准备了一个错题本，把做错的题重新做一遍，写下错误的原因。刚开始进步很慢，有时候我也想放弃，但每次想起老师的话，我就又坚持了下来。\n一个学期以后，我的数学成绩提高了二十多分。更重要的是，我明白了一个道理：很多时候，我们不是没有能力，而是太早给自己下了结论。现在遇到困难时，我常常对自己说：“你只是还没有找到方法。”"
+     ],
+     "tr": {
+      "ko": "한 마디 말이 사람을 바꾸기도 합니다. 나에게 큰 영향을 준 말과 그 말이 가져온 변화를 200자 이상으로 쓰세요.",
+      "en": "Sometimes one sentence can change a person. Write about words that influenced you and how they changed you, in at least 200 characters."
+     }
+    }
+   ]
+  }
+ ]
+}
