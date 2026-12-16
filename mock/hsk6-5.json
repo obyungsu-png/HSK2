@@ -1,0 +1,2708 @@
+{
+ "id": "hsk6-5",
+ "level": "6",
+ "plays": 1,
+ "gap": 13,
+ "checkMinutes": 5,
+ "times": {
+  "reading": 40,
+  "writing": 45
+ },
+ "total": 300,
+ "parts": [
+  {
+   "section": "listening",
+   "type": "talk",
+   "items": [
+    {
+     "said": [
+      [
+       "m",
+       "很多上班族为了多睡一会儿，常常不吃早饭就出门。其实，经过一整夜，人体内的能量已经消耗得差不多了，如果不及时补充，上午就容易注意力不集中、反应变慢。长期不吃早饭，还可能引起胃病。专家建议，哪怕时间再紧，也要吃点儿面包、喝杯牛奶。"
+      ]
+     ],
+     "opts": [
+      "早饭吃得越多越好",
+      "上班族普遍睡眠不足",
+      "不吃早饭对身体不利",
+      "喝牛奶能治胃病"
+     ],
+     "a": 2,
+     "tr": {
+      "ko": "아침을 거르면 집중력이 떨어지고 위장병이 생길 수 있으니 간단히라도 먹으라고 해요.",
+      "en": "Skipping breakfast hurts focus and health."
+     },
+     "why": [
+      {
+       "ko": "많이 먹으라는 말은 없어요.",
+       "en": "Eating a lot isn’t advised."
+      },
+      {
+       "ko": "잠 이야기는 아침을 거르는 이유일 뿐이에요.",
+       "en": "Sleep is only the reason people skip it."
+      },
+      {
+       "ko": "“长期不吃早饭，还可能引起胃病”라고 했어요.",
+       "en": "It says skipping breakfast can cause stomach problems."
+      },
+      {
+       "ko": "우유가 위장병을 고친다는 말은 없어요.",
+       "en": "Milk isn’t a cure."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "我第一次当导游带团，紧张得一晚上没睡着，把要讲的内容背得滚瓜烂熟。结果第二天一上车，话筒刚拿起来，脑子里就一片空白。没想到，一位老大爷笑着说：“姑娘，别急，我们是出来玩的，你慢慢说。”全车人都笑了，我也一下子放松了下来。"
+      ]
+     ],
+     "opts": [
+      "说话人第一次带团就迟到了",
+      "一位游客的话让说话人放松了",
+      "游客对说话人很不满意",
+      "说话人把讲解词忘在家里了"
+     ],
+     "a": 1,
+     "tr": {
+      "ko": "할아버지 손님의 말 한마디에 모두 웃고 긴장이 풀렸어요.",
+      "en": "A tourist’s kind words relaxed her."
+     },
+     "why": [
+      {
+       "ko": "지각 이야기는 없어요.",
+       "en": "Being late isn’t mentioned."
+      },
+      {
+       "ko": "“全车人都笑了，我也一下子放松了下来”라고 했어요.",
+       "en": "She says everyone laughed and she relaxed."
+      },
+      {
+       "ko": "손님들은 오히려 격려했어요.",
+       "en": "The tourists were encouraging."
+      },
+      {
+       "ko": "내용을 집에 두고 온 게 아니라 머릿속이 하얘졌어요.",
+       "en": "Her mind went blank; nothing was left at home."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "农历五月初五是端午节。关于端午节的来历，流传最广的说法是为了纪念战国时期的诗人屈原。这一天，人们要吃粽子、赛龙舟，有的地方还会在门口挂上艾草。二〇〇九年，端午节成为中国第一个入选世界非物质文化遗产的节日。"
+      ]
+     ],
+     "opts": [
+      "端午节在农历八月十五",
+      "屈原是唐代的诗人",
+      "端午节要吃月饼",
+      "端午节已入选世界非物质文化遗产"
+     ],
+     "a": 3,
+     "tr": {
+      "ko": "단오는 2009년에 세계 무형문화유산에 들어간 중국 첫 명절이에요.",
+      "en": "Duanwu became intangible heritage in 2009."
+     },
+     "why": [
+      {
+       "ko": "음력 5월 5일이에요.",
+       "en": "It falls on the 5th day of the 5th month."
+      },
+      {
+       "ko": "굴원은 전국 시대 시인이에요.",
+       "en": "Qu Yuan lived in the Warring States period."
+      },
+      {
+       "ko": "쭝쯔를 먹어요.",
+       "en": "People eat zongzi."
+      },
+      {
+       "ko": "“端午节成为中国第一个入选世界非物质文化遗产的节日”라고 했어요.",
+       "en": "It says it was the first Chinese festival listed."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "说起变色龙，很多人以为它改变颜色是为了躲避敌人。其实，这并不是主要原因。科学家发现，变色龙的颜色变化更多地取决于温度和情绪：天冷时，它的颜色会变深，以便吸收更多热量；遇到对手时，它会让自己的颜色变得更鲜艳，以此来吓退对方。"
+      ]
+     ],
+     "opts": [
+      "变色龙只在晚上变色",
+      "变色龙变色主要和温度、情绪有关",
+      "变色龙变色是为了吸引同伴",
+      "天冷时变色龙颜色会变浅"
+     ],
+     "a": 1,
+     "tr": {
+      "ko": "카멜레온의 색 변화는 주로 온도와 감정에 따라 달라져요.",
+      "en": "Its colour depends mainly on temperature and mood."
+     },
+     "why": [
+      {
+       "ko": "밤에만 바뀐다는 말은 없어요.",
+       "en": "Night isn’t mentioned."
+      },
+      {
+       "ko": "“变色龙的颜色变化更多地取决于温度和情绪”라고 했어요.",
+       "en": "It says colour depends on temperature and mood."
+      },
+      {
+       "ko": "상대를 겁주기 위해서라고 했어요.",
+       "en": "Bright colours scare rivals."
+      },
+      {
+       "ko": "추우면 색이 진해진다고 했어요.",
+       "en": "It darkens in the cold."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "本市图书馆从本月起推出“你选书，我买单”服务。读者在合作书店看中想读的新书，只要出示借书证，就可以直接把书借回家，费用由图书馆承担。读完以后，把书还到图书馆，这些书就成为馆藏，供其他读者借阅。"
+      ]
+     ],
+     "opts": [
+      "读者可以在书店直接借新书",
+      "读者买书可以打五折",
+      "图书馆将关闭一段时间",
+      "读者要先交押金才能借书"
+     ],
+     "a": 0,
+     "tr": {
+      "ko": "협력 서점에서 도서관 카드를 보여 주면 새 책을 바로 빌려 갈 수 있어요.",
+      "en": "Readers can borrow new books straight from partner bookshops."
+     },
+     "why": [
+      {
+       "ko": "“只要出示借书证，就可以直接把书借回家”라고 했어요.",
+       "en": "It says show your card and take the book home."
+      },
+      {
+       "ko": "비용은 도서관이 낸다고 했어요.",
+       "en": "The library pays in full."
+      },
+      {
+       "ko": "문을 닫는다는 말은 없어요.",
+       "en": "Closing isn’t mentioned."
+      },
+      {
+       "ko": "보증금 이야기는 없어요.",
+       "en": "A deposit isn’t mentioned."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "心理学上有一个“首因效应”，指的是人们在第一次交往中形成的印象，会对以后的看法产生很大的影响。比如面试时，如果你一进门就给人留下了不好的印象，后面即使表现得再好，也很难完全改变对方的看法。所以说，第一印象非常重要。"
+      ]
+     ],
+     "opts": [
+      "面试的时间越长越好",
+      "人的看法很容易改变",
+      "第一印象会长期影响别人的看法",
+      "面试时要多说话"
+     ],
+     "a": 2,
+     "tr": {
+      "ko": "처음 만났을 때의 인상이 이후의 평가에 큰 영향을 줘요.",
+      "en": "First impressions shape later views."
+     },
+     "why": [
+      {
+       "ko": "면접 시간 이야기는 없어요.",
+       "en": "Interview length isn’t mentioned."
+      },
+      {
+       "ko": "오히려 바꾸기 어렵다고 했어요.",
+       "en": "Views are hard to change."
+      },
+      {
+       "ko": "“第一次交往中形成的印象，会对以后的看法产生很大的影响”이라고 했어요.",
+       "en": "It says first impressions have a big effect."
+      },
+      {
+       "ko": "말을 많이 하라는 말은 없어요.",
+       "en": "Talking more isn’t advised."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "不少年轻人平时熬夜，打算到周末再好好补一觉。可是研究表明，周末补觉并不能完全弥补熬夜对身体造成的伤害，反而会打乱生物钟，让人到了周一更加疲惫。与其这样，不如每天固定时间睡觉和起床，养成规律的作息习惯。"
+      ]
+     ],
+     "opts": [
+      "周末补觉不能完全弥补熬夜的伤害",
+      "年轻人周末应该多睡",
+      "熬夜对年轻人影响不大",
+      "周一应该早点儿下班"
+     ],
+     "a": 0,
+     "tr": {
+      "ko": "주말에 몰아 자도 밤샘의 피해를 다 메울 수 없고 생체 리듬만 흐트러져요.",
+      "en": "Weekend catch-up sleep doesn’t undo late nights."
+     },
+     "why": [
+      {
+       "ko": "“周末补觉并不能完全弥补熬夜对身体造成的伤害”라고 했어요.",
+       "en": "It says weekend sleep can’t fully repair the damage."
+      },
+      {
+       "ko": "오히려 생체 리듬이 흐트러진다고 했어요.",
+       "en": "It upsets the body clock."
+      },
+      {
+       "ko": "몸에 해롭다고 했어요.",
+       "en": "Late nights do harm."
+      },
+      {
+       "ko": "퇴근 이야기는 없어요.",
+       "en": "Leaving work isn’t mentioned."
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "“塞翁失马”讲的是边塞有一位老人，家里的马跑丢了，邻居们都来安慰他，他却说：“这怎么知道不是好事呢？”几个月后，那匹马竟然带着一匹好马回来了。后来，人们就用“塞翁失马，焉知非福”来说明坏事在一定条件下也可能变成好事。"
+      ]
+     ],
+     "opts": [
+      "老人的邻居很不友好",
+      "老人家里丢了一头牛",
+      "老人很快就买了一匹新马",
+      "坏事有时也会变成好事"
+     ],
+     "a": 3,
+     "tr": {
+      "ko": "나쁜 일도 조건에 따라 좋은 일이 될 수 있다는 뜻이에요.",
+      "en": "Misfortune can turn into fortune."
+     },
+     "why": [
+      {
+       "ko": "이웃들이 위로하러 왔어요.",
+       "en": "The neighbours came to comfort him."
+      },
+      {
+       "ko": "잃은 것은 말이에요.",
+       "en": "It was a horse."
+      },
+      {
+       "ko": "말이 다른 좋은 말을 데리고 돌아왔어요.",
+       "en": "The horse returned with another."
+      },
+      {
+       "ko": "“说明坏事在一定条件下也可能变成好事”라고 했어요.",
+       "en": "It says bad things can become good."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "listening",
+   "type": "ask3",
+   "groups": [
+    {
+     "said": [
+      [
+       "m",
+       "在福建西南部的山区，散布着许多圆形或方形的大房子，这就是福建土楼。一座土楼往往有三四层高，里面可以住几十户甚至上百户人家，都是同一个家族的成员。土楼的外墙用泥土、沙子和石灰混合筑成，厚度可以达到一两米，十分坚固。墙的下面几层通常不开窗，只在高处留几个小窗口。这样的设计，最初是为了防御外来的盗贼。土楼冬暖夏凉，而且结构坚固，有的已经经历了几百年的风雨和多次地震，依然完好地保存着。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "一座土楼里住的一般是什么人？",
+       "opts": [
+        "同一个家族的人",
+        "不同地方来的人",
+        "来旅游的人",
+        "当地的官员"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "같은 가문 사람들이 함께 살아요.",
+        "en": "Members of one clan live together."
+       },
+       "why": [
+        {
+         "ko": "“都是同一个家族的成员”이라고 했어요.",
+         "en": "It says they all belong to one family clan."
+        },
+        {
+         "ko": "다른 곳에서 온 사람들이 아니에요.",
+         "en": "They aren’t from different places."
+        },
+        {
+         "ko": "관광객 이야기는 없어요.",
+         "en": "Tourists aren’t mentioned."
+        },
+        {
+         "ko": "관리 이야기는 없어요.",
+         "en": "Officials aren’t mentioned."
+        }
+       ]
+      },
+      {
+       "q": "土楼的下面几层不开窗，是为了什么？",
+       "opts": [
+        "保持室内温度",
+        "节省建筑材料",
+        "防御盗贼",
+        "防止地震"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "처음에는 외부 도적을 막기 위해서였어요.",
+        "en": "It was originally to keep out bandits."
+       },
+       "why": [
+        {
+         "ko": "따뜻하고 시원한 것은 다른 장점이에요.",
+         "en": "Temperature is a separate benefit."
+        },
+        {
+         "ko": "재료 이야기는 없어요.",
+         "en": "Materials aren’t mentioned."
+        },
+        {
+         "ko": "“最初是为了防御外来的盗贼”라고 했어요.",
+         "en": "It says it was to defend against bandits."
+        },
+        {
+         "ko": "지진은 튼튼함의 예로 나왔어요.",
+         "en": "Earthquakes show its strength."
+        }
+       ]
+      },
+      {
+       "q": "关于土楼，下列哪项正确？",
+       "opts": [
+        "有的已经有几百年历史了",
+        "外墙是用石头砌的",
+        "夏天特别热",
+        "都是方形的"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "몇백 년 동안 비바람과 지진을 견딘 것도 있어요.",
+        "en": "Some have stood for centuries."
+       },
+       "why": [
+        {
+         "ko": "“有的已经经历了几百年的风雨”라고 했어요.",
+         "en": "It says some have lasted centuries."
+        },
+        {
+         "ko": "흙, 모래, 석회를 섞어 쌓았어요.",
+         "en": "The walls are earth, sand and lime."
+        },
+        {
+         "ko": "겨울엔 따뜻하고 여름엔 시원해요.",
+         "en": "It is cool in summer."
+        },
+        {
+         "ko": "둥근 것도 있어요.",
+         "en": "Some are round."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "最近，在一些城市的郊区，人们开始用无人机送快递和外卖。顾客在手机上下单以后，商家把货物放进无人机下面的箱子里，无人机就会按照设定好的路线飞到指定的取货点，顾客扫码就能取出货物。和传统的配送方式相比，无人机不怕堵车，几公里的距离，十几分钟就能送到。不过，无人机目前还很难在高楼密集的市中心使用，而且一次只能运送几公斤的东西，遇到大风、大雨天气也不能起飞。专家认为，无人机配送要真正普及，还需要相关法规和技术的进一步完善。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "顾客怎样拿到无人机送来的货物？",
+       "opts": [
+        "无人机直接送到家门口",
+        "打电话给快递员",
+        "到取货点扫码取货",
+        "去商家店里拿"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "정해진 수령 장소에서 QR코드를 찍어 꺼내요.",
+        "en": "Scan a code at the pick-up point."
+       },
+       "why": [
+        {
+         "ko": "집 앞까지 온다는 말은 없어요.",
+         "en": "It doesn’t fly to the door."
+        },
+        {
+         "ko": "택배 기사 이야기는 없어요.",
+         "en": "Couriers aren’t involved."
+        },
+        {
+         "ko": "“飞到指定的取货点，顾客扫码就能取出货物”라고 했어요.",
+         "en": "It says it flies to a pick-up point and you scan a code."
+        },
+        {
+         "ko": "가게에 가지 않아요.",
+         "en": "You don’t go to the shop."
+        }
+       ]
+      },
+      {
+       "q": "无人机配送的优点是什么？",
+       "opts": [
+        "可以运送很重的东西",
+        "不受堵车影响，速度快",
+        "在什么天气都能飞",
+        "价格非常便宜"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "교통 체증이 없어서 몇 킬로미터를 10여 분 만에 배달해요.",
+        "en": "It avoids traffic and is fast."
+       },
+       "why": [
+        {
+         "ko": "몇 킬로그램만 운반할 수 있어요.",
+         "en": "It carries only a few kilos."
+        },
+        {
+         "ko": "“无人机不怕堵车……十几分钟就能送到”라고 했어요.",
+         "en": "It says drones skip traffic jams."
+        },
+        {
+         "ko": "비바람에는 날지 못해요.",
+         "en": "It can’t fly in storms."
+        },
+        {
+         "ko": "가격 이야기는 없어요.",
+         "en": "Price isn’t mentioned."
+        }
+       ]
+      },
+      {
+       "q": "专家认为，无人机配送要普及还需要什么？",
+       "opts": [
+        "更多的顾客",
+        "更便宜的无人机",
+        "更多的取货点",
+        "完善法规和技术"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "관련 법규와 기술이 더 완비되어야 해요.",
+        "en": "Laws and technology must improve."
+       },
+       "why": [
+        {
+         "ko": "손님 이야기는 없어요.",
+         "en": "Customers aren’t mentioned."
+        },
+        {
+         "ko": "가격 이야기는 없어요.",
+         "en": "Price isn’t mentioned."
+        },
+        {
+         "ko": "수령 장소 이야기는 없어요.",
+         "en": "Pick-up points aren’t mentioned."
+        },
+        {
+         "ko": "“还需要相关法规和技术的进一步完善”이라고 했어요.",
+         "en": "It says laws and technology need improving."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "猫头鹰是夜间活动的鸟类，它们在黑暗中捕食，却几乎不发出任何声音。这是怎么做到的呢？科学家发现，秘密藏在猫头鹰的羽毛里。普通鸟类的翅膀边缘是光滑的，飞行时空气快速流过，会产生明显的声音；而猫头鹰翅膀最前面的羽毛边缘像梳子的齿一样，能把气流分成许多细小的部分，大大减小了声音。此外，它们的羽毛表面还有一层柔软的绒毛，可以进一步吸收声音。凭借这种“静音”本领，猫头鹰能悄悄靠近老鼠，在对方还没察觉时就将其抓住。如今，工程师们已经开始模仿猫头鹰的羽毛，设计噪音更小的风扇和飞机。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "猫头鹰飞行时几乎没有声音，主要是因为：",
+       "opts": [
+        "它们飞得很慢",
+        "羽毛的特殊结构",
+        "它们的体重很轻",
+        "晚上风比较小"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "비밀은 깃털의 특별한 구조에 있어요.",
+        "en": "The secret is in their feathers."
+       },
+       "why": [
+        {
+         "ko": "속도 이야기는 없어요.",
+         "en": "Speed isn’t mentioned."
+        },
+        {
+         "ko": "“秘密藏在猫头鹰的羽毛里”라고 했어요.",
+         "en": "It says the secret is in the feathers."
+        },
+        {
+         "ko": "몸무게 이야기는 없어요.",
+         "en": "Weight isn’t mentioned."
+        },
+        {
+         "ko": "바람 이야기는 없어요.",
+         "en": "Wind isn’t mentioned."
+        }
+       ]
+      },
+      {
+       "q": "猫头鹰翅膀前面的羽毛有什么特点？",
+       "opts": [
+        "特别长",
+        "颜色很深",
+        "非常光滑",
+        "边缘像梳子的齿"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "날개 앞쪽 깃털 가장자리가 빗살처럼 생겼어요.",
+        "en": "The leading feathers have comb-like edges."
+       },
+       "why": [
+        {
+         "ko": "길이 이야기는 없어요.",
+         "en": "Length isn’t mentioned."
+        },
+        {
+         "ko": "색 이야기는 없어요.",
+         "en": "Colour isn’t mentioned."
+        },
+        {
+         "ko": "매끄러운 것은 보통 새의 날개예요.",
+         "en": "Smooth edges belong to ordinary birds."
+        },
+        {
+         "ko": "“边缘像梳子的齿一样”라고 했어요.",
+         "en": "It says the edges are like comb teeth."
+        }
+       ]
+      },
+      {
+       "q": "工程师模仿猫头鹰的羽毛做什么？",
+       "opts": [
+        "设计更安静的风扇和飞机",
+        "制作保暖的衣服",
+        "研究怎样抓老鼠",
+        "改进照相机"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "소음이 적은 선풍기와 비행기를 설계해요.",
+        "en": "To design quieter fans and aircraft."
+       },
+       "why": [
+        {
+         "ko": "“设计噪音更小的风扇和飞机”라고 했어요.",
+         "en": "It says quieter fans and planes."
+        },
+        {
+         "ko": "옷 이야기는 없어요.",
+         "en": "Clothing isn’t mentioned."
+        },
+        {
+         "ko": "쥐는 부엉이의 먹이일 뿐이에요.",
+         "en": "Mice are just prey."
+        },
+        {
+         "ko": "카메라 이야기는 없어요.",
+         "en": "Cameras aren’t mentioned."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "在高楼林立的城市里，想找一片绿地并不容易。近年来，一种叫“口袋公园”的小型公园在各地出现了。它们面积不大，有的只有几百平方米，往往建在街角、楼与楼之间的空地上，甚至是原来废弃的停车场。虽然小，但五脏俱全：几棵树、几张长椅、一小块草地，有的还有儿童游乐设施。对于附近的居民来说，走出家门几分钟就能到达，老人可以在这里晒太阳、下棋，孩子放学后可以在这里玩耍，上班族午休时也能来透透气。有人担心，口袋公园太小，起不到多大作用。可城市规划专家认为，它们的价值恰恰在于“小而多”：与其建一个很远的大公园，不如在居民身边建很多小公园，让绿色真正融入日常生活。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "口袋公园一般建在什么地方？",
+       "opts": [
+        "城市的郊区",
+        "街角和楼间的空地",
+        "大公园的旁边",
+        "学校里面"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "길모퉁이, 건물 사이 빈터, 버려진 주차장 등에 지어요.",
+        "en": "On street corners and empty lots."
+       },
+       "why": [
+        {
+         "ko": "교외 이야기는 없어요.",
+         "en": "The suburbs aren’t mentioned."
+        },
+        {
+         "ko": "“往往建在街角、楼与楼之间的空地上”라고 했어요.",
+         "en": "It says on corners and between buildings."
+        },
+        {
+         "ko": "큰 공원 옆이라는 말은 없어요.",
+         "en": "Big parks aren’t mentioned."
+        },
+        {
+         "ko": "학교 이야기는 없어요.",
+         "en": "Schools aren’t mentioned."
+        }
+       ]
+      },
+      {
+       "q": "“五脏俱全”在这里是什么意思？",
+       "opts": [
+        "公园里有很多动物",
+        "公园的面积很大",
+        "虽然小，但该有的都有",
+        "公园的设计很复杂"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "작지만 있을 건 다 있다는 뜻이에요.",
+        "en": "Small but complete."
+       },
+       "why": [
+        {
+         "ko": "동물 이야기는 없어요.",
+         "en": "Animals aren’t mentioned."
+        },
+        {
+         "ko": "면적이 작다고 했어요.",
+         "en": "It is small."
+        },
+        {
+         "ko": "뒤에 나무, 의자, 잔디 등 필요한 것이 다 있다고 했어요.",
+         "en": "Trees, benches and grass follow."
+        },
+        {
+         "ko": "복잡하다는 말은 없어요.",
+         "en": "Complexity isn’t mentioned."
+        }
+       ]
+      },
+      {
+       "q": "下面哪一项不是文中提到的口袋公园的用途？",
+       "opts": [
+        "老人晒太阳",
+        "孩子玩耍",
+        "上班族休息",
+        "举办大型活动"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "대형 행사는 나오지 않아요.",
+        "en": "Large events aren’t mentioned."
+       },
+       "why": [
+        {
+         "ko": "노인이 햇볕을 쬔다고 했어요.",
+         "en": "Elderly people sunbathe there."
+        },
+        {
+         "ko": "아이들이 논다고 했어요.",
+         "en": "Children play there."
+        },
+        {
+         "ko": "직장인이 쉰다고 했어요.",
+         "en": "Workers take breaks there."
+        },
+        {
+         "ko": "작은 공원이라 대형 행사 이야기는 없어요.",
+         "en": "A small park doesn’t host big events."
+        }
+       ]
+      },
+      {
+       "q": "城市规划专家怎么看口袋公园？",
+       "opts": [
+        "价值在于“小而多”",
+        "作用不大",
+        "应该改成停车场",
+        "比大公园更漂亮"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "작고 많다는 점이 가치라고 봐요.",
+        "en": "Its value is in being small and many."
+       },
+       "why": [
+        {
+         "ko": "“它们的价值恰恰在于‘小而多’”라고 했어요.",
+         "en": "It says their value lies in “small and many”."
+        },
+        {
+         "ko": "걱정하는 사람의 의견이에요.",
+         "en": "That is the sceptics’ view."
+        },
+        {
+         "ko": "주차장으로 바꾸자는 말은 없어요.",
+         "en": "Turning them into parking isn’t suggested."
+        },
+        {
+         "ko": "예쁨을 비교하지 않았어요.",
+         "en": "Beauty isn’t compared."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "很多人认为，同时做几件事是效率高的表现，比如一边开会一边回邮件，一边写报告一边听课。可心理学研究却给出了相反的答案。研究发现，人的大脑其实很难真正同时处理两件需要集中注意力的事情，所谓的“多任务处理”，实际上是大脑在不同任务之间快速切换。每切换一次，大脑都需要时间重新进入状态，因此不仅总体用时更长，出错的概率也会明显增加。更值得注意的是，长期习惯于多任务处理的人，注意力反而更容易分散，很难长时间专注于一件事。所以，专家建议，与其同时做很多事，不如把任务按照重要程度排好顺序，一次只做一件，并给自己留出不被打扰的时间。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "研究发现，“多任务处理”实际上是：",
+       "opts": [
+        "大脑在不同任务之间快速切换",
+        "大脑同时处理多件事",
+        "一种天生的能力",
+        "只有少数人才能做到"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "뇌가 여러 일 사이를 빠르게 오가는 것이에요.",
+        "en": "It is rapid switching between tasks."
+       },
+       "why": [
+        {
+         "ko": "“实际上是大脑在不同任务之间快速切换”이라고 했어요.",
+         "en": "It says it is fast switching."
+        },
+        {
+         "ko": "동시에 처리하기는 어렵다고 했어요.",
+         "en": "True simultaneous work is hard."
+        },
+        {
+         "ko": "타고난 능력이라는 말은 없어요.",
+         "en": "It isn’t called innate."
+        },
+        {
+         "ko": "소수만 가능하다는 말은 없어요.",
+         "en": "A gifted few aren’t mentioned."
+        }
+       ]
+      },
+      {
+       "q": "多任务处理有什么坏处？",
+       "opts": [
+        "让人更容易感冒",
+        "让人觉得无聊",
+        "用时更长，出错更多",
+        "让人睡不好觉"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "시간이 더 걸리고 실수가 늘어요.",
+        "en": "It takes longer and causes more errors."
+       },
+       "why": [
+        {
+         "ko": "감기 이야기는 없어요.",
+         "en": "Colds aren’t mentioned."
+        },
+        {
+         "ko": "지루함 이야기는 없어요.",
+         "en": "Boredom isn’t mentioned."
+        },
+        {
+         "ko": "“不仅总体用时更长，出错的概率也会明显增加”라고 했어요.",
+         "en": "It says it takes longer and errors rise."
+        },
+        {
+         "ko": "잠 이야기는 없어요.",
+         "en": "Sleep isn’t mentioned."
+        }
+       ]
+      },
+      {
+       "q": "长期习惯多任务处理的人，可能会怎么样？",
+       "opts": [
+        "工作效率越来越高",
+        "很难长时间专注",
+        "记忆力变得更好",
+        "更受同事欢迎"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "주의가 쉽게 흩어져 한 가지에 오래 집중하기 어려워요.",
+        "en": "They struggle to focus for long."
+       },
+       "why": [
+        {
+         "ko": "효율이 오히려 떨어져요.",
+         "en": "Efficiency actually falls."
+        },
+        {
+         "ko": "“很难长时间专注于一件事”라고 했어요.",
+         "en": "It says they find it hard to focus."
+        },
+        {
+         "ko": "기억력 이야기는 없어요.",
+         "en": "Memory isn’t mentioned."
+        },
+        {
+         "ko": "인기 이야기는 없어요.",
+         "en": "Popularity isn’t mentioned."
+        }
+       ]
+      },
+      {
+       "q": "专家给出了什么建议？",
+       "opts": [
+        "多用几台电脑",
+        "每天工作时间要短",
+        "先做简单的事",
+        "按重要程度排序，一次做一件"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "중요도 순으로 정리하고 한 번에 하나씩 하라고 해요.",
+        "en": "Prioritise and do one task at a time."
+       },
+       "why": [
+        {
+         "ko": "컴퓨터 이야기는 없어요.",
+         "en": "Computers aren’t mentioned."
+        },
+        {
+         "ko": "근무 시간 이야기는 없어요.",
+         "en": "Hours aren’t mentioned."
+        },
+        {
+         "ko": "쉬운 일 먼저가 아니라 중요도 순이에요.",
+         "en": "The order is by importance, not ease."
+        },
+        {
+         "ko": "“按照重要程度排好顺序，一次只做一件”이라고 했어요.",
+         "en": "It says sort by importance and do one at a time."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "唐朝时，扬州有一位名叫鉴真的高僧。当时，日本派来中国学习的僧人诚恳地邀请他去日本传授佛法。那时候渡海非常危险，弟子们都劝他不要去，可鉴真却说：“为了传播佛法，何惜生命？”从公元七四三年开始，他先后五次东渡，都因为风浪、船只损坏等原因失败了，他自己也在途中双目失明。直到第六次，六十六岁的鉴真才终于到达日本。在日本，他不仅传授佛法，还把中国的建筑、医药、书法等知识带了过去，对日本文化产生了深远的影响。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "鉴真为什么要去日本？",
+       "opts": [
+        "去那里做生意",
+        "受邀去传授佛法",
+        "去寻找失散的亲人",
+        "去学习日本文化"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "일본 승려들의 초청을 받아 불법을 전하러 갔어요.",
+        "en": "He was invited to teach Buddhism."
+       },
+       "why": [
+        {
+         "ko": "장사 이야기는 없어요.",
+         "en": "Trade isn’t mentioned."
+        },
+        {
+         "ko": "“诚恳地邀请他去日本传授佛法”라고 했어요.",
+         "en": "It says he was invited to teach Buddhism."
+        },
+        {
+         "ko": "가족 이야기는 없어요.",
+         "en": "Family isn’t mentioned."
+        },
+        {
+         "ko": "배우러 간 게 아니라 가르치러 갔어요.",
+         "en": "He went to teach, not learn."
+        }
+       ]
+      },
+      {
+       "q": "关于鉴真东渡，可以知道什么？",
+       "opts": [
+        "第一次就成功了",
+        "弟子们都很支持",
+        "他是年轻时去的",
+        "前五次都失败了"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "다섯 번 실패하고 여섯 번째에 도착했어요.",
+        "en": "He failed five times before succeeding."
+       },
+       "why": [
+        {
+         "ko": "여섯 번째에 성공했어요.",
+         "en": "He succeeded on the sixth try."
+        },
+        {
+         "ko": "제자들은 말렸어요.",
+         "en": "His disciples tried to stop him."
+        },
+        {
+         "ko": "66세에 도착했어요.",
+         "en": "He arrived at 66."
+        },
+        {
+         "ko": "“他先后五次东渡，都因为……失败了”라고 했어요.",
+         "en": "It says five attempts failed."
+        }
+       ]
+      },
+      {
+       "q": "鉴真给日本带去了什么？",
+       "opts": [
+        "建筑、医药、书法等知识",
+        "很多中国的商品",
+        "先进的造船技术",
+        "中国的农作物"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "불법뿐 아니라 건축, 의약, 서예 등의 지식을 전했어요.",
+        "en": "Architecture, medicine and calligraphy."
+       },
+       "why": [
+        {
+         "ko": "“还把中国的建筑、医药、书法等知识带了过去”라고 했어요.",
+         "en": "It lists architecture, medicine and calligraphy."
+        },
+        {
+         "ko": "상품 이야기는 없어요.",
+         "en": "Goods aren’t mentioned."
+        },
+        {
+         "ko": "조선 기술 이야기는 없어요.",
+         "en": "Shipbuilding isn’t mentioned."
+        },
+        {
+         "ko": "농작물 이야기는 없어요.",
+         "en": "Crops aren’t mentioned."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "listening",
+   "type": "ask3",
+   "groups": [
+    {
+     "said": [
+      [
+       "f",
+       "王队长，您当消防员已经十五年了。很多人以为消防员的工作就是灭火，是这样吗？"
+      ],
+      [
+       "m",
+       "其实灭火只占我们工作的一部分。现在我们出警，很多时候是抢险救援：有人被困在电梯里，有小孩儿把头卡在栏杆里，还有人不小心把戒指套在手指上摘不下来，我们都要去。"
+      ],
+      [
+       "f",
+       "这么多种情况，平时是怎么训练的？"
+      ],
+      [
+       "m",
+       "训练非常辛苦。每天早上要跑五公里，还要练爬楼梯、背着几十公斤的装备爬绳。除了体能，我们还要学习各种建筑结构和化学品的知识，因为不同的火灾，处理方法完全不一样，判断错了，后果不堪设想。"
+      ],
+      [
+       "f",
+       "您觉得这份工作最难的是什么？"
+      ],
+      [
+       "m",
+       "最难的是心理上的压力。有时候我们拼尽全力，还是没能把人救出来，那种感觉特别难受。所以队里会定期请心理老师来，帮助队员调整心态。"
+      ],
+      [
+       "f",
+       "作为一名老消防员，您最想对大家说什么？"
+      ],
+      [
+       "m",
+       "很多火灾都是因为不注意小事引起的，比如电动车在楼道里充电、出门忘了关火。预防永远比救火更重要。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "关于消防员的工作，男的是什么意思？",
+       "opts": [
+        "主要任务是灭火",
+        "工作量比以前少了",
+        "除了灭火还有很多救援工作",
+        "很少需要出警"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "불 끄는 일은 일부일 뿐이고 구조 일이 많다고 했어요.",
+        "en": "Firefighting is only part; rescues are common."
+       },
+       "why": [
+        {
+         "ko": "“其实灭火只占我们工作的一部分”라고 했어요.",
+         "en": "He says firefighting is only part of it."
+        },
+        {
+         "ko": "업무량이 줄었다는 말은 없어요.",
+         "en": "A lighter workload isn’t mentioned."
+        },
+        {
+         "ko": "“很多时候是抢险救援”이라고 했어요.",
+         "en": "He says many call-outs are rescues."
+        },
+        {
+         "ko": "출동이 많다고 했어요.",
+         "en": "They go out often."
+        }
+       ]
+      },
+      {
+       "q": "消防员为什么要学习建筑和化学品知识？",
+       "opts": [
+        "不同的火灾处理方法不同",
+        "为了通过考试",
+        "将来可以换工作",
+        "为了教育市民"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "화재 종류마다 처리 방법이 완전히 달라서예요.",
+        "en": "Different fires need different handling."
+       },
+       "why": [
+        {
+         "ko": "“不同的火灾，处理方法完全不一样”이라고 했어요.",
+         "en": "He says each fire needs a different approach."
+        },
+        {
+         "ko": "시험 이야기는 없어요.",
+         "en": "Exams aren’t mentioned."
+        },
+        {
+         "ko": "이직 이야기는 없어요.",
+         "en": "Changing jobs isn’t mentioned."
+        },
+        {
+         "ko": "시민 교육 이야기는 없어요.",
+         "en": "Public education isn’t mentioned here."
+        }
+       ]
+      },
+      {
+       "q": "男的认为这份工作最难的是什么？",
+       "opts": [
+        "训练太辛苦",
+        "工资不高",
+        "不能经常回家",
+        "心理压力大"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "가장 힘든 것은 심리적인 압박이라고 했어요.",
+        "en": "The hardest part is the mental strain."
+       },
+       "why": [
+        {
+         "ko": "훈련은 힘들지만 가장 어려운 점은 아니에요.",
+         "en": "Training is hard but not the hardest."
+        },
+        {
+         "ko": "월급 이야기는 없어요.",
+         "en": "Pay isn’t mentioned."
+        },
+        {
+         "ko": "집 이야기는 없어요.",
+         "en": "Home isn’t mentioned."
+        },
+        {
+         "ko": "“最难的是心理上的压力”라고 했어요.",
+         "en": "He says “最难的是心理上的压力”."
+        }
+       ]
+      },
+      {
+       "q": "男的最想提醒大家什么？",
+       "opts": [
+        "多学习灭火知识",
+        "注意小事，预防火灾",
+        "尊重消防员的工作",
+        "遇到火灾马上报警"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "작은 일에 주의해서 화재를 예방하는 것이 더 중요하다고 했어요.",
+        "en": "Prevent fires by minding small things."
+       },
+       "why": [
+        {
+         "ko": "소화 지식을 배우라는 말은 없어요.",
+         "en": "Learning to fight fires isn’t his point."
+        },
+        {
+         "ko": "“预防永远比救火更重要”이라고 했어요.",
+         "en": "He says prevention matters most."
+        },
+        {
+         "ko": "존중 이야기는 없어요.",
+         "en": "Respect isn’t mentioned."
+        },
+        {
+         "ko": "신고 이야기는 없어요.",
+         "en": "Reporting isn’t mentioned."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "m",
+       "杨医生，您在这个山村当乡村医生已经快三十年了，当初为什么选择回到这里？"
+      ],
+      [
+       "f",
+       "我就是在这个村子长大的。小时候，我奶奶生了病，要走四个小时的山路才能到镇上的医院，结果耽误了治疗。从那时起，我就下定决心，以后要当医生，回来给村里人看病。"
+      ],
+      [
+       "m",
+       "现在村里的医疗条件有变化吗？"
+      ],
+      [
+       "f",
+       "变化很大。以前只有我一个人、一个药箱，现在村里建起了卫生室，有了基本的检查设备。更重要的是，我们可以通过网络和县医院的专家视频会诊，遇到复杂的病，不用病人跑那么远，就能得到专家的意见。"
+      ],
+      [
+       "m",
+       "您平时的工作主要是什么？"
+      ],
+      [
+       "f",
+       "除了看病，我还要给村里的老人量血压、建健康档案，给孩子打疫苗。村里年轻人大多出去打工了，留下的老人多，很多人有慢性病，我每个月都要挨家挨户上门去看看。"
+      ],
+      [
+       "m",
+       "有没有想过离开？"
+      ],
+      [
+       "f",
+       "城里的医院请过我好几次，说实话也动过心。可是一想到村里的老人看到我时那种放心的眼神，我就舍不得走了。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "杨医生为什么决定当医生？",
+       "opts": [
+        "父母希望她当医生",
+        "她从小就喜欢生物",
+        "奶奶因看病不方便耽误了治疗",
+        "村里没有人愿意当医生"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "할머니가 병원이 멀어 치료 시기를 놓친 일 때문이에요.",
+        "en": "Her grandmother’s treatment was delayed by distance."
+       },
+       "why": [
+        {
+         "ko": "부모님 이야기는 없어요.",
+         "en": "Her parents aren’t mentioned."
+        },
+        {
+         "ko": "생물 이야기는 없어요.",
+         "en": "Biology isn’t mentioned."
+        },
+        {
+         "ko": "“要走四个小时的山路……结果耽误了治疗。从那时起，我就下定决心”이라고 했어요.",
+         "en": "The delay made her decide."
+        },
+        {
+         "ko": "다른 사람 이야기는 없어요.",
+         "en": "Others aren’t mentioned."
+        }
+       ]
+      },
+      {
+       "q": "现在村里遇到复杂的病会怎么办？",
+       "opts": [
+        "通过网络请县医院专家会诊",
+        "马上送到省城的医院",
+        "请专家到村里住一段时间",
+        "让病人自己去镇上"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "인터넷 화상으로 현(县) 병원 전문가와 함께 진료해요.",
+        "en": "They consult county specialists by video."
+       },
+       "why": [
+        {
+         "ko": "“通过网络和县医院的专家视频会诊”라고 했어요.",
+         "en": "She says they hold video consultations."
+        },
+        {
+         "ko": "성 도시 병원 이야기는 없어요.",
+         "en": "Provincial hospitals aren’t mentioned."
+        },
+        {
+         "ko": "전문가가 마을에 머문다는 말은 없어요.",
+         "en": "Specialists don’t stay in the village."
+        },
+        {
+         "ko": "멀리 가지 않아도 된다고 했어요.",
+         "en": "Patients needn’t travel."
+        }
+       ]
+      },
+      {
+       "q": "杨医生为什么每个月要上门看望老人？",
+       "opts": [
+        "老人不会用手机",
+        "老人不愿意去卫生室",
+        "上级要求她这样做",
+        "很多老人有慢性病"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "남은 노인이 많고 만성병을 앓는 분이 많아서예요.",
+        "en": "Many elderly villagers have chronic illnesses."
+       },
+       "why": [
+        {
+         "ko": "휴대폰 이야기는 없어요.",
+         "en": "Phones aren’t mentioned."
+        },
+        {
+         "ko": "가기 싫어한다는 말은 없어요.",
+         "en": "Unwillingness isn’t mentioned."
+        },
+        {
+         "ko": "지시 이야기는 없어요.",
+         "en": "Orders aren’t mentioned."
+        },
+        {
+         "ko": "“留下的老人多，很多人有慢性病”이라고 했어요.",
+         "en": "She says many have chronic illnesses."
+        }
+       ]
+      },
+      {
+       "q": "杨医生为什么没有去城里的医院？",
+       "opts": [
+        "城里的工资太低",
+        "舍不得村里的老人",
+        "她不适应城市生活",
+        "城里的医院条件不好"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "마을 노인들의 안심하는 눈빛을 생각하면 떠날 수 없어요.",
+        "en": "She can’t bear to leave the villagers."
+       },
+       "why": [
+        {
+         "ko": "월급 이야기는 없어요.",
+         "en": "Pay isn’t mentioned."
+        },
+        {
+         "ko": "“一想到村里的老人……我就舍不得走了”라고 했어요.",
+         "en": "She says she can’t bear to leave them."
+        },
+        {
+         "ko": "도시 생활 이야기는 없어요.",
+         "en": "City life isn’t mentioned."
+        },
+        {
+         "ko": "도시 병원 조건 이야기는 없어요.",
+         "en": "City hospitals aren’t criticised."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "said": [
+      [
+       "f",
+       "孙先生，您是一位无障碍设计师。能简单介绍一下您的工作吗？"
+      ],
+      [
+       "m",
+       "简单地说，就是让公共空间对所有人都方便，不管是坐轮椅的人、看不见的人，还是推着婴儿车的父母、拿着重行李的旅客。比如人行道上的盲道、公交车上的低地板、电梯里的语音提示，都属于无障碍设计。"
+      ],
+      [
+       "f",
+       "很多城市都有盲道，但常常被占用，这是什么原因？"
+      ],
+      [
+       "m",
+       "一方面是管理不到位，盲道上停满了自行车、堆着杂物；另一方面，也和大家的意识有关。很多人觉得，残疾人很少出门，盲道用不上。其实恰恰相反，正是因为路不好走，他们才不敢出门。"
+      ],
+      [
+       "f",
+       "您在设计时最看重什么？"
+      ],
+      [
+       "m",
+       "最看重的是使用者的真实感受。我每做一个项目，都会请残疾朋友亲自来试用。有一次，我设计的坡道自以为很合理，可一位坐轮椅的朋友试了以后说，坡度太陡，一个人根本上不去。从那以后，我再也不敢只凭图纸做判断了。"
+      ],
+      [
+       "f",
+       "您希望未来的城市是什么样子的？"
+      ],
+      [
+       "m",
+       "我希望有一天，“无障碍”这个词不再需要被特别提起，因为它已经成了每一个设计的基本要求。"
+      ]
+     ],
+     "items": [
+      {
+       "q": "根据男的的话，无障碍设计是为了谁？",
+       "opts": [
+        "只为坐轮椅的人",
+        "只为老年人",
+        "只为看不见的人",
+        "所有人"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "모든 사람이 공공장소를 편하게 쓰도록 하는 것이에요.",
+        "en": "It is for everyone."
+       },
+       "why": [
+        {
+         "ko": "휠체어 이용자는 예의 하나예요.",
+         "en": "Wheelchair users are one example."
+        },
+        {
+         "ko": "노인만을 위한 것이 아니에요.",
+         "en": "It isn’t only for the elderly."
+        },
+        {
+         "ko": "시각 장애인도 예의 하나예요.",
+         "en": "Blind people are one example."
+        },
+        {
+         "ko": "“让公共空间对所有人都方便”이라고 했어요.",
+         "en": "He says it makes spaces convenient for all."
+        }
+       ]
+      },
+      {
+       "q": "男的认为残疾人很少出门的原因是什么？",
+       "opts": [
+        "路不好走，他们不敢出门",
+        "他们不喜欢出门",
+        "他们身体不好",
+        "城市里的人太多"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "길이 다니기 힘들어서 나가지 못하는 것이에요.",
+        "en": "Poor access keeps them home."
+       },
+       "why": [
+        {
+         "ko": "“正是因为路不好走，他们才不敢出门”이라고 했어요.",
+         "en": "He says bad paths keep them in."
+        },
+        {
+         "ko": "싫어서가 아니라고 했어요.",
+         "en": "It isn’t preference."
+        },
+        {
+         "ko": "건강 이야기는 없어요.",
+         "en": "Health isn’t mentioned."
+        },
+        {
+         "ko": "사람이 많다는 말은 없어요.",
+         "en": "Crowds aren’t mentioned."
+        }
+       ]
+      },
+      {
+       "q": "那次坡道的经历让男的明白了什么？",
+       "opts": [
+        "坡道越长越好",
+        "不能只凭图纸做判断",
+        "轮椅的质量需要提高",
+        "残疾人应该多锻炼"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "도면만 보고 판단하면 안 된다는 것을 알게 됐어요.",
+        "en": "He learned not to judge from drawings alone."
+       },
+       "why": [
+        {
+         "ko": "길이 이야기는 없어요.",
+         "en": "Length isn’t mentioned."
+        },
+        {
+         "ko": "“我再也不敢只凭图纸做判断了”라고 했어요.",
+         "en": "He says he no longer trusts drawings alone."
+        },
+        {
+         "ko": "휠체어 품질 이야기는 없어요.",
+         "en": "Wheelchair quality isn’t mentioned."
+        },
+        {
+         "ko": "운동 이야기는 없어요.",
+         "en": "Exercise isn’t mentioned."
+        }
+       ]
+      },
+      {
+       "q": "男的希望未来的城市怎么样？",
+       "opts": [
+        "盲道越来越多",
+        "每个城市都有无障碍设计师",
+        "无障碍成为设计的基本要求",
+        "残疾人可以免费坐车"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "무장애가 모든 설계의 기본 요건이 되기를 바라요.",
+        "en": "He hopes accessibility becomes a basic requirement."
+       },
+       "why": [
+        {
+         "ko": "점자 블록 수 이야기는 없어요.",
+         "en": "More tactile paving isn’t his wish."
+        },
+        {
+         "ko": "설계사 수 이야기는 없어요.",
+         "en": "More designers aren’t mentioned."
+        },
+        {
+         "ko": "“它已经成了每一个设计的基本要求”라고 했어요.",
+         "en": "He says it should be basic to every design."
+        },
+        {
+         "ko": "무료 승차 이야기는 없어요.",
+         "en": "Free transport isn’t mentioned."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "reading",
+   "type": "cloze",
+   "groups": [
+    {
+     "text": [
+      "作为中国特有的珍稀动物，大熊猫虽然属于食肉目动物，却几乎只吃竹子。一只成年大熊猫每天要花十几个小时进食，吃掉十几公斤甚至更多的竹子。这是因为竹子的营养{0}很低，而大熊猫的消化系统仍然保留着食肉动物的特点，只能吸收其中很少一部分营养。为了{1}能量，大熊猫平时行动缓慢，大部分时间不是在吃，就是在睡。有趣的是，大熊猫对竹子十分挑剔，会{2}季节的变化选择不同的部位：春天爱吃鲜嫩的竹笋，夏天吃竹叶，冬天则啃竹竿。科学家认为，大熊猫之所以{3}吃竹子，可能是因为竹子数量多、一年四季都有，而且几乎没有其他动物和它们{4}。"
+     ],
+     "items": [
+      {
+       "opts": [
+        "含量",
+        "成分",
+        "数量",
+        "质量"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "대나무는 영양 함량이 낮다.",
+        "en": "Bamboo is low in nutrients."
+       },
+       "why": [
+        {
+         "ko": "“营养含量”은 자주 쓰는 짝이에요.",
+         "en": "“营养含量” is a common pairing."
+        },
+        {
+         "ko": "成分은 무엇으로 이루어졌는지를 말해요.",
+         "en": "成分 means components."
+        },
+        {
+         "ko": "数量은 개수예요.",
+         "en": "数量 is quantity."
+        },
+        {
+         "ko": "质量은 품질이에요.",
+         "en": "质量 means quality."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "降低",
+        "省略",
+        "节省",
+        "减轻"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "에너지를 아끼려고 천천히 움직인다.",
+        "en": "It moves slowly to save energy."
+       },
+       "why": [
+        {
+         "ko": "에너지를 낮춘다는 말은 어색해요.",
+         "en": "“降低能量” is unnatural here."
+        },
+        {
+         "ko": "省略은 글이나 절차를 생략할 때 써요.",
+         "en": "省略 means to omit."
+        },
+        {
+         "ko": "“节省能量”이 자연스러워요.",
+         "en": "“节省能量” is the natural pairing."
+        },
+        {
+         "ko": "减轻은 무게나 부담을 줄일 때 써요.",
+         "en": "减轻 lightens loads."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "依靠",
+        "根据",
+        "关于",
+        "凭借"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "계절의 변화에 따라 다른 부위를 고른다.",
+        "en": "It picks parts according to the season."
+       },
+       "why": [
+        {
+         "ko": "依靠는 의지한다는 뜻이에요.",
+         "en": "依靠 means rely on."
+        },
+        {
+         "ko": "“根据……的变化”는 “~에 따라”라는 뜻이에요.",
+         "en": "“根据……的变化” means according to."
+        },
+        {
+         "ko": "关于는 “~에 관해”라서 동사 앞에 못 와요.",
+         "en": "关于 means “about”."
+        },
+        {
+         "ko": "凭借는 수단에 기대는 거예요.",
+         "en": "凭借 means by means of."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "特意",
+        "专心",
+        "故意",
+        "专门"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "판다가 오로지 대나무만 먹는 이유를 설명한다.",
+        "en": "Why pandas eat bamboo almost exclusively."
+       },
+       "why": [
+        {
+         "ko": "特意는 어떤 때를 위해 일부러 하는 거예요.",
+         "en": "特意 is “on purpose for an occasion”."
+        },
+        {
+         "ko": "专心은 집중한다는 뜻이에요.",
+         "en": "专心 means attentively."
+        },
+        {
+         "ko": "故意는 나쁜 뜻으로 일부러예요.",
+         "en": "故意 means deliberately, often negatively."
+        },
+        {
+         "ko": "“专门吃”은 “오로지 ~만 먹다”라는 뜻이에요.",
+         "en": "“专门吃” means to eat only that."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "争抢食物",
+        "和平相处",
+        "互相帮助",
+        "一起生活"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "다른 동물과 먹이를 다툴 일이 거의 없다.",
+        "en": "Few animals compete with them for food."
+       },
+       "why": [
+        {
+         "ko": "대나무를 먹는 이유로 경쟁자가 없다는 점이 맞아요.",
+         "en": "No competitors explains the choice."
+        },
+        {
+         "ko": "평화롭게 지낸다는 말은 이유가 되지 않아요.",
+         "en": "Getting along isn’t a reason."
+        },
+        {
+         "ko": "서로 돕는다는 말은 흐름과 맞지 않아요.",
+         "en": "Helping each other doesn’t fit."
+        },
+        {
+         "ko": "함께 산다는 말은 이유가 되지 않아요.",
+         "en": "Living together isn’t a reason."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": [
+      "如果你在夏天的傍晚从郊区开车进城，会明显感觉到温度在{0}升高。这种城市温度高于周围郊区的现象，被称为“热岛效应”。城市就像一座被凉爽的郊区包围着的“岛屿”，因此得名。造成热岛效应的原因有很多。首先，城市里的柏油路面和水泥建筑吸收热量的能力很强，白天吸收的热量到了晚上才慢慢{1}出来。其次，汽车、空调和工厂每天都在排放大量的热。{2}，密密麻麻的高楼大厦挡住了风，热量很难散发出去。热岛效应不仅让人感到闷热难受，还会增加用电量，{3}空气污染。为了缓解热岛效应，很多城市开始增加绿地面积，建设屋顶花园，使用浅色的建筑材料。实践证明，{4}。"
+     ],
+     "items": [
+      {
+       "opts": [
+        "陆续",
+        "逐渐",
+        "纷纷",
+        "依次"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "도시로 들어갈수록 기온이 점점 올라간다.",
+        "en": "The temperature rises gradually."
+       },
+       "why": [
+        {
+         "ko": "陆续은 여러 사람이나 일이 잇달아 생길 때 써요.",
+         "en": "陆续 is for things one after another."
+        },
+        {
+         "ko": "온도가 점차 오르니 逐渐이 맞아요.",
+         "en": "A gradual rise takes 逐渐."
+        },
+        {
+         "ko": "纷纷은 여럿이 잇달아 할 때 써요.",
+         "en": "纷纷 is for many doing something."
+        },
+        {
+         "ko": "依次는 차례대로라는 뜻이에요.",
+         "en": "依次 means in order."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "发挥",
+        "发表",
+        "释放",
+        "放松"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "낮에 흡수한 열을 밤에 천천히 내보낸다.",
+        "en": "Heat absorbed by day is released at night."
+       },
+       "why": [
+        {
+         "ko": "发挥는 능력을 발휘할 때 써요.",
+         "en": "发挥 is for abilities."
+        },
+        {
+         "ko": "发表는 글이나 의견을 발표할 때 써요.",
+         "en": "发表 is for publishing."
+        },
+        {
+         "ko": "열을 내보내는 것은 “释放”이에요.",
+         "en": "Releasing heat is 释放."
+        },
+        {
+         "ko": "放松은 긴장을 풀 때 써요.",
+         "en": "放松 means relax."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "因此",
+        "然而",
+        "可见",
+        "此外"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "그 밖에 빌딩이 바람을 막는다는 세 번째 원인을 든다.",
+        "en": "A third cause is added."
+       },
+       "why": [
+        {
+         "ko": "결과를 말하는 말이 아니에요.",
+         "en": "It doesn’t state a result."
+        },
+        {
+         "ko": "반대되는 내용이 아니에요.",
+         "en": "There’s no contrast."
+        },
+        {
+         "ko": "결론이 아니에요.",
+         "en": "It isn’t a conclusion."
+        },
+        {
+         "ko": "“首先……其次……此外”로 원인을 나열해요.",
+         "en": "“首先……其次……此外” lists causes."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "加重",
+        "加强",
+        "加快",
+        "增长"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "대기 오염을 더 심하게 만든다.",
+        "en": "It worsens air pollution."
+       },
+       "why": [
+        {
+         "ko": "나쁜 것이 더 심해지는 것은 “加重”이에요.",
+         "en": "A problem worsening takes 加重."
+        },
+        {
+         "ko": "加强은 좋은 것을 강화할 때 써요.",
+         "en": "加强 strengthens good things."
+        },
+        {
+         "ko": "加快는 속도를 높일 때 써요.",
+         "en": "加快 speeds things up."
+        },
+        {
+         "ko": "增长은 목적어를 잘 가지지 않아요.",
+         "en": "增长 rarely takes an object."
+        }
+       ]
+      },
+      {
+       "opts": [
+        "郊区的温度比城市更高",
+        "人们应该搬到郊区去住",
+        "空调是热岛效应的唯一原因",
+        "这些措施能有效降低城市的温度"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "이런 조치가 도시 기온을 효과적으로 낮춘다.",
+        "en": "These steps lower city temperatures."
+       },
+       "why": [
+        {
+         "ko": "도시가 더 덥다고 했어요.",
+         "en": "The city is hotter."
+        },
+        {
+         "ko": "이사 이야기는 없어요.",
+         "en": "Moving isn’t suggested."
+        },
+        {
+         "ko": "원인이 여러 가지라고 했어요.",
+         "en": "There are several causes."
+        },
+        {
+         "ko": "앞의 대책과 이어지는 결론이에요.",
+         "en": "It follows from the measures."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "reading",
+   "type": "insert",
+   "groups": [
+    {
+     "title": "会“走路”的石头",
+     "text": [
+      "在美国加利福尼亚州的死亡谷国家公园，有一片干涸的湖床，地面平坦得像一张桌子。奇怪的是，湖床上散落着许多大大小小的石头，每块石头后面都拖着一条长长的痕迹，{0}。",
+      "这些石头有的重达几百公斤，周围既没有动物的脚印，也没有车轮的痕迹。{1}？几十年来，科学家们提出了各种猜想：有人说是强风吹动的，有人说是地面的磁场造成的，还有人怀疑是有人在恶作剧，但都无法令人信服。",
+      "由于石头移动的过程很少有人亲眼见过，{2}。直到二〇一四年，一个研究小组在一些石头上安装了定位装置，又在旁边架起了自动相机，日夜不停地记录，才终于揭开了谜底。",
+      "原来，冬天的夜晚，湖床上会积起一层浅浅的水，并结成薄薄的冰。第二天太阳出来后，冰开始融化，碎成一块块很大的薄冰片。{3}，就会推着石头慢慢向前移动，速度最快时每分钟也只有几米。等冰完全融化、水分蒸发以后，地上就只留下了石头和一道道痕迹。",
+      "这个发现说明，{4}。只要条件合适，再微小的力量也能创造出令人惊叹的奇迹。"
+     ],
+     "pool": [
+      "这些冰片在微风的推动下",
+      "好像它们自己在地上“走”过一样",
+      "死亡谷是北美洲最热、最干燥的地方之一",
+      "自然界中许多看似神秘的现象，背后往往有简单的原因",
+      "那么，到底是什么让它们移动的呢",
+      "这个谜团很长时间都没有被解开"
+     ],
+     "items": [
+      {
+       "a": 1,
+       "tr": {
+        "ko": "돌 뒤에 긴 자국이 있어 스스로 “걸어간” 것 같다.",
+        "en": "The trails make the stones look as if they walked."
+       }
+      },
+      {
+       "a": 4,
+       "tr": {
+        "ko": "발자국도 바퀴 자국도 없으니 무엇이 움직였는지 묻는다.",
+        "en": "With no tracks, it asks what moved them."
+       }
+      },
+      {
+       "a": 5,
+       "tr": {
+        "ko": "움직이는 모습을 본 사람이 없어 오랫동안 수수께끼였다.",
+        "en": "No one saw it, so it stayed a mystery."
+       }
+      },
+      {
+       "a": 0,
+       "tr": {
+        "ko": "얇은 얼음판이 산들바람에 밀려 돌을 민다.",
+        "en": "Ice sheets pushed by breeze move the stones."
+       }
+      },
+      {
+       "a": 3,
+       "tr": {
+        "ko": "신비해 보이는 현상도 원인은 단순한 경우가 많다.",
+        "en": "Mysterious things often have simple causes."
+       }
+      }
+     ]
+    },
+    {
+     "title": "小区里的“工具图书馆”",
+     "text": [
+      "家里要挂一幅画，需要一把电钻；周末想修一修自行车，却找不到合适的扳手。为了用一次就去买一整套工具，{0}。在南京的一个小区里，居民们想出了一个好办法：建一座“工具图书馆”。",
+      "所谓“工具图书馆”，其实是小区活动室里的几排架子，上面摆满了电钻、梯子、锤子、缝纫机等各种工具，每件工具都贴着编号。{1}：居民只要登记一下，就能免费借用，用完按时归还就行。",
+      "这些工具大多来自居民的捐赠。退休工人刘师傅把自己用了几十年的一整套木工工具都拿了出来，{2}。他还主动当起了“管理员”，每周六上午在活动室教大家怎么安全地使用工具，不少年轻人跟着他学会了换水龙头、修椅子。",
+      "工具图书馆开放一年多，已经被借用了两千多次。{3}，邻居之间的关系也更近了。以前住在同一栋楼里却互不认识的人，因为借工具、还工具而聊了起来，有时还会互相帮忙干活儿。",
+      "也有人担心工具会被弄坏或者丢失。管理员说，到目前为止，丢失的工具只有两件，{4}。看来，信任本身就是最好的管理办法。"
+     ],
+     "pool": [
+      "它的规则和普通图书馆差不多",
+      "坏了的也大多被借用的人主动修好了",
+      "不少人觉得既浪费钱，又占地方",
+      "很多年轻人不愿意自己动手修东西",
+      "除了省下了不少钱",
+      "他说：“放在家里也是落灰，不如让它们派上用场。”"
+     ],
+     "items": [
+      {
+       "a": 2,
+       "tr": {
+        "ko": "한 번 쓰려고 공구 세트를 사는 것은 돈 낭비이고 자리도 차지한다.",
+        "en": "Buying a set for one use wastes money and space."
+       }
+      },
+      {
+       "a": 0,
+       "tr": {
+        "ko": "규칙은 일반 도서관과 비슷하다는 말 뒤에 쌍점으로 설명이 이어진다.",
+        "en": "The colon introduces library-like rules."
+       }
+      },
+      {
+       "a": 5,
+       "tr": {
+        "ko": "기증한 이유를 류 기사님의 말로 보여 준다.",
+        "en": "Liu explains why he donated."
+       }
+      },
+      {
+       "a": 4,
+       "tr": {
+        "ko": "“除了……也……”로 돈을 아낀 것 말고도 이웃이 가까워졌다고 한다.",
+        "en": "“除了……也……”: besides saving money, neighbours grew closer."
+       }
+      },
+      {
+       "a": 1,
+       "tr": {
+        "ko": "잃어버린 것은 두 개뿐이고 망가진 것도 빌린 사람이 고쳤다.",
+        "en": "Only two lost, and broken ones were fixed by borrowers."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "reading",
+   "type": "ask3",
+   "groups": [
+    {
+     "text": [
+      "五年前，周晓还是上海一家广告公司的设计师，每天加班到深夜，收入颇为可观，却总觉得心里空荡荡的。一次去江西景德镇旅行，她在一个小作坊里第一次摸到了湿润的陶泥，看着一团泥在转盘上慢慢变成一只碗，她突然有了一种久违的踏实感。回到上海不到半年，她就辞了职，拖着两个行李箱，搬到了景德镇。",
+      "景德镇有“千年瓷都”之称，烧制瓷器的历史已经超过一千年。近些年，像周晓这样从全国各地、甚至世界各地来到这里学习和创作陶瓷的年轻人越来越多，当地人给他们起了个名字，叫“景漂”。据统计，在景德镇的“景漂”已经有好几万人。这些年轻人的到来，让这座古老的城市焕发出新的活力，许多废弃多年的老厂房被改造成了工作室和展厅。",
+      "然而，刚开始的日子并不浪漫。周晓租了一间不到二十平方米的工作室，夏天没有空调，冬天手泡在冰凉的泥水里，冻得通红。她跟着一位老师傅从最基本的揉泥学起，光是把泥揉均匀，就练了整整三个月。老师傅对她要求极为严格，常说：“泥不会骗人，你偷一分懒，它就给你出一分错。”第一次烧窑，她做的二十多件作品，出窑时只剩下三件是完整的，其余的不是裂了，就是变了形，几个月的心血几乎全部白费。“那天我在窑口坐了很久，第一次怀疑自己的选择。”",
+      "让她坚持下来的，是这座城市特有的氛围。在景德镇，几乎每条街上都有陶瓷作坊，做原料的、拉坯的、画画的、烧窑的，分工非常细。一个年轻人只要有想法，很快就能找到帮手。每个周末，创意市集上摆满了年轻人的作品，大家互相交流，有时候一个下午就能卖出去不少东西。",
+      "如今，周晓的作品风格简洁，把传统的青花和现代设计结合在一起，在网上积累了不少喜欢她的顾客。她说：“收入可能比不上在上海的时候，但每一件作品都是我亲手做出来的，这种满足感是金钱换不来的。”她计划明年开设体验课程，让更多像当年的自己那样迷茫的年轻人，亲手感受泥土的温度。"
+     ],
+     "items": [
+      {
+       "q": "周晓为什么决定搬到景德镇？",
+       "opts": [
+        "上海的工作收入太低",
+        "景德镇有家人在等她",
+        "做陶瓷让她找到了踏实的感觉",
+        "公司派她到景德镇工作"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "처음 도자기를 만들어 보고 오랜만에 마음이 든든해지는 느낌을 받았다.",
+        "en": "Making pottery gave her a long-lost sense of grounding."
+       },
+       "why": [
+        {
+         "ko": "수입은 괜찮았다고 했어요.",
+         "en": "Her pay was good."
+        },
+        {
+         "ko": "가족 이야기는 없어요.",
+         "en": "Family isn’t mentioned."
+        },
+        {
+         "ko": "“她突然有了一种久违的踏实感”이라고 했어요.",
+         "en": "It says she suddenly felt a long-lost steadiness."
+        },
+        {
+         "ko": "스스로 회사를 그만뒀어요.",
+         "en": "She quit on her own."
+        }
+       ]
+      },
+      {
+       "q": "关于“景漂”，可以知道什么？",
+       "opts": [
+        "是景德镇的本地人",
+        "是来景德镇做陶瓷的外地年轻人",
+        "都是外国艺术家",
+        "人数正在减少"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "각지에서 징더전에 와서 도자기를 배우고 만드는 젊은이들이다.",
+        "en": "Young outsiders who come to make ceramics."
+       },
+       "why": [
+        {
+         "ko": "현지인이 붙인 이름이에요.",
+         "en": "Locals gave them the name."
+        },
+        {
+         "ko": "“从全国各地、甚至世界各地来到这里学习和创作陶瓷的年轻人”이라고 했어요.",
+         "en": "It says young people from all over come to make ceramics."
+        },
+        {
+         "ko": "외국인만이 아니에요.",
+         "en": "Not only foreigners."
+        },
+        {
+         "ko": "점점 늘고 있다고 했어요.",
+         "en": "Their number is growing."
+        }
+       ]
+      },
+      {
+       "q": "第一次烧窑后，周晓的心情怎么样？",
+       "opts": [
+        "非常兴奋",
+        "很平静",
+        "怀疑自己的选择",
+        "感到很骄傲"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "작품 대부분이 깨져서 처음으로 자기 선택을 의심했다.",
+        "en": "Most pieces broke, and she doubted her choice."
+       },
+       "why": [
+        {
+         "ko": "흥분했다는 말은 없어요.",
+         "en": "She wasn’t excited."
+        },
+        {
+         "ko": "가마 앞에 오래 앉아 있었어요.",
+         "en": "She sat by the kiln a long time."
+        },
+        {
+         "ko": "“第一次怀疑自己的选择”라고 했어요.",
+         "en": "She says she first doubted her choice."
+        },
+        {
+         "ko": "자랑스러워할 결과가 아니었어요.",
+         "en": "The results weren’t something to be proud of."
+        }
+       ]
+      },
+      {
+       "q": "根据第四段，景德镇吸引年轻人的原因是：",
+       "opts": [
+        "房租非常便宜",
+        "政府给年轻人发工资",
+        "作品都能卖出高价",
+        "分工细，容易找到帮手"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "분업이 세밀해서 아이디어만 있으면 금방 도움을 받을 수 있다.",
+        "en": "Fine division of labour makes help easy to find."
+       },
+       "why": [
+        {
+         "ko": "집세 이야기는 없어요.",
+         "en": "Rent isn’t mentioned."
+        },
+        {
+         "ko": "정부 이야기는 없어요.",
+         "en": "The government isn’t mentioned."
+        },
+        {
+         "ko": "비싸게 팔린다는 말은 없어요.",
+         "en": "High prices aren’t mentioned."
+        },
+        {
+         "ko": "“分工非常细。一个年轻人只要有想法，很快就能找到帮手”라고 했어요.",
+         "en": "It says labour is finely divided and help is easy to find."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": [
+      "你一定有过这样的经历：明明知道某个人的名字，或者某部电影的名字，话到嘴边，却怎么也说不出来。你能想起这个人长什么样、在哪里见过，甚至记得名字的第一个字，可就是想不起完整的名字。心理学家把这种现象称为“舌尖现象”。在英语里，人们也有类似的说法，可见这是一种跨越语言和文化的普遍体验。",
+      "研究表明，几乎每个人都会遇到舌尖现象，平均每周一次左右，而且年龄越大，发生的频率越高。最常“卡住”的，是人名、地名等专有名词。这是因为专有名词和其他信息之间的联系比较单一：提起“苹果”，我们可以联想到红色、水果、甜味等很多线索；而一个人的名字，往往只和这个人本身有关，一旦这条唯一的线索出了问题，就很难找到其他的路径。此外，疲劳、紧张和睡眠不足，也会让舌尖现象出现得更加频繁。",
+      "那么，为什么话会“卡”在嘴边呢？科学家认为，我们从记忆中提取一个词，要经过两个步骤：先想起这个词的意思，再找到它的发音。舌尖现象发生时，第一步已经完成了，第二步却出了故障。也就是说，大脑知道要找的是什么，却暂时打不开存放发音的那个“抽屉”。",
+      "有意思的是，越着急，越想不起来。因为当我们拼命回想时，脑子里常常会冒出一个读音相近的错误答案，这个错误答案会反复出现，把正确答案“挡”在后面。心理学家把这种干扰比作一首在脑海中挥之不去的歌，越想摆脱，它越是反复出现。所以，专家建议，遇到舌尖现象时，不妨先放一放，去做点儿别的事情。很多时候，正确的名字会在你不经意的时候突然“跳”出来。",
+      "舌尖现象虽然让人尴尬，但并不意味着记忆力出了问题。相反，它说明这个信息确实储存在大脑里，只是暂时没能顺利地被提取出来而已。平时多阅读、多与人交流，经常使用那些容易忘记的名字，也能在一定程度上减少这种现象。"
+     ],
+     "items": [
+      {
+       "q": "关于“舌尖现象”，下列哪项正确？",
+       "opts": [
+        "年龄越大越容易发生",
+        "只有老人才会遇到",
+        "一年才发生一次",
+        "说明记忆力下降了"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "나이가 많을수록 더 자주 생긴다.",
+        "en": "It happens more with age."
+       },
+       "why": [
+        {
+         "ko": "“年龄越大，发生的频率越高”라고 했어요.",
+         "en": "It says it grows more frequent with age."
+        },
+        {
+         "ko": "거의 모든 사람이 겪는다고 했어요.",
+         "en": "Almost everyone has it."
+        },
+        {
+         "ko": "평균 일주일에 한 번쯤이라고 했어요.",
+         "en": "About once a week on average."
+        },
+        {
+         "ko": "기억력 문제가 아니라고 했어요.",
+         "en": "It isn’t a memory problem."
+        }
+       ]
+      },
+      {
+       "q": "为什么人名、地名最容易被“卡住”？",
+       "opts": [
+        "这些词太长了",
+        "人们不常使用这些词",
+        "它们和其他信息的联系比较单一",
+        "这些词的发音很难"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "고유명사는 다른 정보와의 연결이 단순해서 다른 길을 찾기 어렵다.",
+        "en": "Proper names have few links to other information."
+       },
+       "why": [
+        {
+         "ko": "길이 이야기는 없어요.",
+         "en": "Length isn’t mentioned."
+        },
+        {
+         "ko": "사용 빈도 이야기는 없어요.",
+         "en": "Frequency of use isn’t mentioned."
+        },
+        {
+         "ko": "“专有名词和其他信息之间的联系比较单一”이라고 했어요.",
+         "en": "It says proper nouns have single links."
+        },
+        {
+         "ko": "발음이 어렵다는 말은 없어요.",
+         "en": "Hard pronunciation isn’t mentioned."
+        }
+       ]
+      },
+      {
+       "q": "根据第三段，舌尖现象发生时：",
+       "opts": [
+        "大脑忘记了这个词的意思",
+        "大脑知道词义，但找不到发音",
+        "两个步骤都失败了",
+        "大脑里没有存这个词"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "뜻은 떠올렸지만 발음을 찾는 두 번째 단계에서 막힌다.",
+        "en": "The meaning is found but not the sound."
+       },
+       "why": [
+        {
+         "ko": "첫 단계는 이미 끝났다고 했어요.",
+         "en": "The first step is done."
+        },
+        {
+         "ko": "“大脑知道要找的是什么，却暂时打不开存放发音的那个‘抽屉’”라고 했어요.",
+         "en": "It says the brain knows the target but can’t open the sound drawer."
+        },
+        {
+         "ko": "두 번째 단계만 고장 났어요.",
+         "en": "Only step two fails."
+        },
+        {
+         "ko": "마지막 문단에서 저장되어 있다고 했어요.",
+         "en": "The last paragraph says it is stored."
+        }
+       ]
+      },
+      {
+       "q": "遇到舌尖现象时，专家建议怎么做？",
+       "opts": [
+        "拼命地回想",
+        "请别人帮忙",
+        "把想到的答案写下来",
+        "先放一放，做点儿别的事"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "잠시 내려놓고 다른 일을 하면 문득 떠오른다.",
+        "en": "Set it aside and do something else."
+       },
+       "why": [
+        {
+         "ko": "애쓸수록 더 안 떠오른다고 했어요.",
+         "en": "Trying harder makes it worse."
+        },
+        {
+         "ko": "남에게 묻는 이야기는 없어요.",
+         "en": "Asking others isn’t mentioned."
+        },
+        {
+         "ko": "적으라는 말은 없어요.",
+         "en": "Writing it down isn’t suggested."
+        },
+        {
+         "ko": "“不妨先放一放，去做点儿别的事情”이라고 했어요.",
+         "en": "It says set it aside for a while."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": [
+      "去医院挂号要在手机上预约，坐火车要扫码进站，就连在菜市场买菜，摊主也习惯了让人扫码付款。对很多年轻人来说，这些再普通不过的事情，却让不少老年人犯了难。在日新月异的技术面前，他们常常显得一筹莫展。",
+      "七十二岁的赵大爷就遇到过这样的尴尬。有一次，他去银行办事，工作人员告诉他要先在手机上取号。他拿着手机研究了半天，也没弄明白，只好站在一旁等着，最后还是排在后面的一位年轻人看出了他的窘迫，主动帮他取了号。“那一刻我觉得自己特别没用，好像被这个时代落下了。”赵大爷说。",
+      "像赵大爷这样的老人并不在少数，类似的尴尬屡屡发生。随着智能技术的快速发展，一些老年人因为不会使用智能手机，在出行、就医、消费等方面遇到了很多不便，这种现象被称为“数字鸿沟”。造成这一问题的原因是多方面的：有的老人视力和记忆力下降，看不清屏幕上的小字，记不住复杂的操作步骤；有的老人担心上当受骗，不敢在手机上输入个人信息；还有的老人觉得自己年纪大了，学不会，干脆选择放弃。久而久之，他们与外界的联系越来越少，孤独感也与日俱增。",
+      "为了帮助老年人跨过这道“鸿沟”，社会各方面都在努力。一些手机应用推出了“长辈模式”，字体更大，界面更简单，还增加了语音功能；不少医院、车站保留了人工窗口，方便不会用手机的老人；很多社区开办了智能手机培训班，由志愿者手把手地教老人如何视频聊天、网上挂号、识别诈骗信息。有的志愿者还把操作步骤编成了顺口溜，方便老人记忆。",
+      "赵大爷也报名参加了社区的培训班。现在，他不仅学会了用手机挂号、付款，还每天在家庭群里给孙子发语音。他说：“只要有人愿意教，有耐心，我们老年人也能跟上时代。”专家指出，解决数字鸿沟，既需要老年人自己迈出学习的第一步，更需要社会多一份理解和包容，在推进智能化的同时，别忘了给老人留一扇“慢门”。"
+     ],
+     "items": [
+      {
+       "q": "第二段中，赵大爷为什么觉得自己“特别没用”？",
+       "opts": [
+        "他忘了带银行卡",
+        "工作人员态度不好",
+        "他的手机坏了",
+        "他不会用手机取号"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "휴대폰으로 번호표를 뽑지 못해 젊은이의 도움을 받았다.",
+        "en": "He couldn’t get a queue number on his phone."
+       },
+       "why": [
+        {
+         "ko": "은행 카드 이야기는 없어요.",
+         "en": "A bank card isn’t mentioned."
+        },
+        {
+         "ko": "직원 태도 이야기는 없어요.",
+         "en": "Staff attitude isn’t mentioned."
+        },
+        {
+         "ko": "휴대폰이 고장 난 게 아니에요.",
+         "en": "His phone wasn’t broken."
+        },
+        {
+         "ko": "“他拿着手机研究了半天，也没弄明白”라고 했어요.",
+         "en": "It says he couldn’t work it out."
+        }
+       ]
+      },
+      {
+       "q": "下面哪一项不是造成“数字鸿沟”的原因？",
+       "opts": [
+        "视力和记忆力下降",
+        "手机价格太贵",
+        "担心上当受骗",
+        "觉得自己学不会"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "휴대폰 가격은 원인으로 나오지 않는다.",
+        "en": "Phone prices aren’t listed as a cause."
+       },
+       "why": [
+        {
+         "ko": "첫 번째 원인이에요.",
+         "en": "That is the first cause."
+        },
+        {
+         "ko": "휴대폰 값 이야기는 없어요.",
+         "en": "Phone prices aren’t mentioned."
+        },
+        {
+         "ko": "두 번째 원인이에요.",
+         "en": "That is the second cause."
+        },
+        {
+         "ko": "세 번째 원인이에요.",
+         "en": "That is the third cause."
+        }
+       ]
+      },
+      {
+       "q": "关于手机应用的“长辈模式”，可以知道什么？",
+       "opts": [
+        "字体更大，操作更简单",
+        "只能打电话",
+        "需要另外付费",
+        "由志愿者来操作"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "글자가 크고 화면이 단순하며 음성 기능이 있다.",
+        "en": "Larger text, simpler screens and voice features."
+       },
+       "why": [
+        {
+         "ko": "“字体更大，界面更简单，还增加了语音功能”이라고 했어요.",
+         "en": "It says bigger text and simpler layouts."
+        },
+        {
+         "ko": "통화만 된다는 말은 없어요.",
+         "en": "Calls only isn’t said."
+        },
+        {
+         "ko": "요금 이야기는 없어요.",
+         "en": "Fees aren’t mentioned."
+        },
+        {
+         "ko": "자원봉사자는 교육반에서 가르쳐요.",
+         "en": "Volunteers teach the classes."
+        }
+       ]
+      },
+      {
+       "q": "最后一段中，“给老人留一扇‘慢门’”是什么意思？",
+       "opts": [
+        "让老人慢慢走路",
+        "车站的门要开得慢一点儿",
+        "为不会用智能技术的老人保留其他方式",
+        "让老人晚一点儿学习手机"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "스마트 기술을 못 쓰는 노인을 위해 다른 방법도 남겨 두자는 뜻이다.",
+        "en": "Keep other options for those left behind."
+       },
+       "why": [
+        {
+         "ko": "걷는 이야기가 아니에요.",
+         "en": "It isn’t about walking."
+        },
+        {
+         "ko": "실제 문 이야기가 아니에요.",
+         "en": "It isn’t a real door."
+        },
+        {
+         "ko": "앞에서 말한 사람 창구 같은 방법을 비유해요.",
+         "en": "It refers to options like staffed counters."
+        },
+        {
+         "ko": "늦게 배우라는 뜻이 아니에요.",
+         "en": "It doesn’t mean learning later."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": [
+      "苏州园林堪称中国古典园林的代表，素有“园林甲天下”的美誉。和北京皇家园林的宏大壮观不同，苏州园林大多是古代文人、官员的私家花园，面积往往不大，却能在有限的空间里营造出山水相连、步移景异的效果。这其中的奥妙之一，就是“借景”。一九九七年，以拙政园为代表的苏州古典园林被列入《世界遗产名录》。",
+      "所谓“借景”，就是把园林外面的景色巧妙地“借”到园林里来，使园内园外浑然一体。比如，在苏州的拙政园里，站在某个特定的位置向西望去，可以看到几公里以外的北寺塔。这座塔本来不属于园林，可经过设计者的精心安排，它仿佛就是园中的一处风景，让人觉得园林的空间一下子变大了。这种处理手法，使园林的边界变得模糊，园内园外的景色相得益彰。",
+      "借景的方式有很多种。除了把远处的山、塔借进来，叫做“远借”以外，还有“邻借”，就是借用邻居家的树木、建筑；“仰借”，就是抬头借天上的白云、飞鸟；“俯借”，则是低头借水中的倒影、游鱼。还有一种叫“应时而借”，春天借花，夏天借荷，秋天借月，冬天借雪，同一处景色，在不同的季节会呈现出完全不同的面貌。这种顺应自然的做法，体现了古人“天人合一”的思想。",
+      "苏州园林里还有许多形状各异的窗户，有圆的、方的、六角形的，也有扇形、花瓶形的，这些窗户被称为“漏窗”或“花窗”。透过窗户看出去，外面的竹子、假山就像镶在画框里的一幅画。人在园中行走，每走几步，窗外的画面就会发生变化，这便是“步移景异”。设计者正是通过这种方式，让有限的空间产生了无限的意境，可谓匠心独运。",
+      "借景体现了中国古人的一种智慧：不追求占有，而是懂得欣赏和利用。正如一位园林专家所说：“园林的大小不在于围墙里有多少土地，而在于人的眼睛能看多远。”今天，这种理念也被越来越多地运用到现代建筑和城市设计中。"
+     ],
+     "items": [
+      {
+       "q": "和北京的皇家园林相比，苏州园林有什么特点？",
+       "opts": [
+        "面积更大",
+        "更加宏大壮观",
+        "都是皇帝修建的",
+        "多为私家园林，面积不大"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "대부분 문인·관리의 개인 정원이라 면적이 크지 않다.",
+        "en": "Mostly small private gardens."
+       },
+       "why": [
+        {
+         "ko": "면적이 크지 않다고 했어요.",
+         "en": "They are small."
+        },
+        {
+         "ko": "웅장함은 황실 정원의 특징이에요.",
+         "en": "Grandeur belongs to imperial gardens."
+        },
+        {
+         "ko": "문인과 관리의 정원이에요.",
+         "en": "Scholars and officials built them."
+        },
+        {
+         "ko": "“大多是古代文人、官员的私家花园，面积往往不大”라고 했어요.",
+         "en": "It says mostly private gardens, often small."
+        }
+       ]
+      },
+      {
+       "q": "在拙政园看到北寺塔的例子，说明了什么？",
+       "opts": [
+        "北寺塔属于拙政园",
+        "拙政园的面积非常大",
+        "借景能让园林空间显得更大",
+        "古人喜欢在园林里建塔"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "정원 밖 탑을 끌어들여 공간이 넓어 보이게 한다.",
+        "en": "Borrowed scenery makes the garden feel bigger."
+       },
+       "why": [
+        {
+         "ko": "탑은 원래 정원에 속하지 않는다고 했어요.",
+         "en": "The pagoda isn’t part of the garden."
+        },
+        {
+         "ko": "면적이 크다는 말은 없어요.",
+         "en": "Size isn’t claimed."
+        },
+        {
+         "ko": "“让人觉得园林的空间一下子变大了”라고 했어요.",
+         "en": "It says the space suddenly feels bigger."
+        },
+        {
+         "ko": "탑을 지었다는 말은 없어요.",
+         "en": "Building pagodas isn’t mentioned."
+        }
+       ]
+      },
+      {
+       "q": "抬头看天上的白云、飞鸟，属于哪种借景方式？",
+       "opts": [
+        "远借",
+        "仰借",
+        "俯借",
+        "邻借"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "고개를 들어 하늘의 구름과 새를 빌리는 것은 “仰借”다.",
+        "en": "Looking up at clouds and birds is 仰借."
+       },
+       "why": [
+        {
+         "ko": "먼 산이나 탑을 빌리는 거예요.",
+         "en": "远借 borrows distant hills."
+        },
+        {
+         "ko": "“‘仰借’，就是抬头借天上的白云、飞鸟”라고 했어요.",
+         "en": "It says 仰借 borrows clouds and birds above."
+        },
+        {
+         "ko": "고개를 숙여 물속을 보는 거예요.",
+         "en": "俯借 looks down into water."
+        },
+        {
+         "ko": "이웃의 나무나 건물을 빌리는 거예요.",
+         "en": "邻借 borrows from neighbours."
+        }
+       ]
+      },
+      {
+       "q": "那位园林专家的话是什么意思？",
+       "opts": [
+        "园林越大越好",
+        "园林的意境取决于视野，而不是土地多少",
+        "围墙应该修得矮一些",
+        "园林里要多种树"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "정원의 크기는 땅이 아니라 눈이 얼마나 멀리 보느냐에 달려 있다.",
+        "en": "A garden’s size lies in how far the eye can see."
+       },
+       "why": [
+        {
+         "ko": "크기를 강조한 말이 아니에요.",
+         "en": "It doesn’t praise size."
+        },
+        {
+         "ko": "“不在于围墙里有多少土地，而在于人的眼睛能看多远”이라고 했어요.",
+         "en": "It says size is about sight, not land."
+        },
+        {
+         "ko": "담장 높이 이야기가 아니에요.",
+         "en": "Wall height isn’t the point."
+        },
+        {
+         "ko": "나무 이야기는 없어요.",
+         "en": "Trees aren’t mentioned."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": [
+      "周末，你花了整整一个下午，对着说明书，把一堆木板和螺丝组装成了一个书架。虽然书架有点儿歪，抽屉也不太好拉，可你看着它，心里却充满了成就感，觉得它比商店里摆着的成品还要好。这种心理，被称为“宜家效应”。",
+      "这个名字来自一家以自己组装家具而闻名的公司。心理学家做过一个实验：让一组参与者自己动手折纸鹤、折青蛙，另一组则直接拿到别人折好的作品，然后问他们愿意花多少钱买下这些作品。结果发现，自己动手折的人，愿意出的价格几乎是另一组的五倍，尽管他们的作品明显更粗糙。这一结果耐人寻味。他们还以为别人也会像自己一样看重这些作品。",
+      "为什么会这样呢？研究者认为，当我们为一件东西付出了时间和精力，它就不再是一件普通的物品，而是包含了我们的努力，甚至成了自我的一部分。付出越多，这种情感上的联系往往就越牢固。我们对它的喜爱，在很大程度上是对自己付出的肯定。不过，这种效应有一个前提：任务必须最终完成。如果书架装到一半就放弃了，或者装好以后很快就散了架，人们对它的评价就会大打折扣。",
+      "宜家效应在生活中随处可见，乃至影响了不少企业的经营策略。一些食品公司推出的蛋糕粉，最初只要加水搅拌就能烤出蛋糕，销量却很一般；不料，后来公司把配方改成需要顾客自己加一个鸡蛋，销量反而大大增加了。因为多了一个步骤，人们觉得这是“自己做”的蛋糕，而不是“现成”的蛋糕。如今，很多亲子农场、手工作坊也利用了这一点，让顾客亲自参与制作，从而提高他们的满意度。从这个角度看，适当地“麻烦”一下顾客，有时反而能赢得他们的青睐。",
+      "当然，宜家效应也可能让我们看不清事实。比如，在工作中，人们常常会高估自己提出的方案，而对别人的意见不够重视。因此，在为自己的劳动成果感到骄傲的同时，我们也要提醒自己，保持客观的判断。毕竟，自己的心血固然珍贵，但别人的智慧同样值得尊重。"
+     ],
+     "items": [
+      {
+       "q": "在折纸实验中，自己动手折的人：",
+       "opts": [
+        "愿意出更高的价格买自己的作品",
+        "折得比别人更好",
+        "不愿意卖自己的作品",
+        "认为别人的作品更好"
+       ],
+       "a": 0,
+       "tr": {
+        "ko": "직접 접은 사람은 남의 작품보다 거의 다섯 배 값을 주려 했다.",
+        "en": "Makers would pay nearly five times as much."
+       },
+       "why": [
+        {
+         "ko": "“自己动手折的人，愿意出的价格几乎是另一组的五倍”라고 했어요.",
+         "en": "It says makers would pay almost five times more."
+        },
+        {
+         "ko": "오히려 더 거칠다고 했어요.",
+         "en": "Their work was rougher."
+        },
+        {
+         "ko": "팔지 않겠다는 말은 없어요.",
+         "en": "Refusing to sell isn’t mentioned."
+        },
+        {
+         "ko": "남도 자기처럼 볼 거라고 생각했어요.",
+         "en": "They assumed others valued theirs too."
+        }
+       ]
+      },
+      {
+       "q": "根据第三段，宜家效应产生的前提是什么？",
+       "opts": [
+        "东西必须很贵",
+        "必须和别人一起完成",
+        "任务必须最终完成",
+        "东西必须是家具"
+       ],
+       "a": 2,
+       "tr": {
+        "ko": "일을 끝까지 완성해야 한다.",
+        "en": "The task must be finished."
+       },
+       "why": [
+        {
+         "ko": "값 이야기는 없어요.",
+         "en": "Price isn’t mentioned."
+        },
+        {
+         "ko": "함께 해야 한다는 말은 없어요.",
+         "en": "Teamwork isn’t required."
+        },
+        {
+         "ko": "“这种效应有一个前提：任务必须最终完成”이라고 했어요.",
+         "en": "It says the task must be completed."
+        },
+        {
+         "ko": "가구는 예의 하나예요.",
+         "en": "Furniture is only an example."
+        }
+       ]
+      },
+      {
+       "q": "蛋糕粉的例子说明了什么？",
+       "opts": [
+        "鸡蛋能让蛋糕更好吃",
+        "让顾客参与制作能提高他们的喜爱",
+        "蛋糕粉的价格太高",
+        "人们不喜欢自己做蛋糕"
+       ],
+       "a": 1,
+       "tr": {
+        "ko": "달걀 하나를 넣는 단계 때문에 “내가 만든” 케이크라고 느낀다.",
+        "en": "Adding an egg made it feel home-made."
+       },
+       "why": [
+        {
+         "ko": "맛 이야기는 없어요.",
+         "en": "Taste isn’t mentioned."
+        },
+        {
+         "ko": "“人们觉得这是‘自己做’的蛋糕”라고 했어요.",
+         "en": "It says people felt they made it themselves."
+        },
+        {
+         "ko": "가격 이야기는 없어요.",
+         "en": "Price isn’t mentioned."
+        },
+        {
+         "ko": "오히려 직접 하는 단계가 늘자 더 팔렸어요.",
+         "en": "More effort sold more."
+        }
+       ]
+      },
+      {
+       "q": "作者在最后一段提醒我们什么？",
+       "opts": [
+        "不要自己动手做东西",
+        "要多听别人的方案",
+        "工作中不要骄傲",
+        "要客观地看待自己的成果"
+       ],
+       "a": 3,
+       "tr": {
+        "ko": "자기 성과를 자랑스러워하면서도 객관적인 판단을 유지해야 한다.",
+        "en": "Stay objective about your own work."
+       },
+       "why": [
+        {
+         "ko": "직접 만들지 말라는 말은 없어요.",
+         "en": "Making things isn’t discouraged."
+        },
+        {
+         "ko": "남의 의견을 무시하지 말라는 것이 핵심은 아니에요.",
+         "en": "Listening to others is only an example."
+        },
+        {
+         "ko": "자랑스러워해도 된다고 했어요.",
+         "en": "Pride is allowed."
+        },
+        {
+         "ko": "“保持客观的判断”이라고 했어요.",
+         "en": "It says keep an objective view."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "writing",
+   "type": "essay",
+   "items": [
+    {
+     "q": "你是大学时的班长。明年夏天是你们班毕业十周年，你打算组织一次同学聚会。请你写一份通知，告诉同学们聚会的时间、地点、活动安排和报名方式等。（不少于150字）",
+     "min": 150,
+     "a": [
+      "毕业十周年同学聚会通知\n亲爱的同学们：\n时光飞逝，转眼间我们已经毕业十年了。为了让大家重温大学时光，叙叙旧情，经过几位同学商量，决定举办一次毕业十周年同学聚会。具体安排如下：\n一、时间：明年7月18日（星期六）上午9点至晚上9点。\n二、地点：母校中文系三楼报告厅，晚宴在学校附近的阳光酒店举行。\n三、活动安排：上午参观校园，看望当年的老师；中午在学校食堂吃一顿“怀旧午餐”；下午举行座谈会，每人分享这十年的经历；晚上聚餐，一起观看大家当年的照片和视频。\n四、报名方式：请在5月31日前回复本通知，或在班级群里接龙报名，注明是否带家属。外地同学如需安排住宿，请提前告诉我。\n每人费用约三百元，多退少补。期待与大家相聚！\n班长 李华\n2026年12月16日"
+     ],
+     "tr": {
+      "ko": "대학 시절 반장으로서 내년 여름 졸업 10주년 동창회를 엽니다. 시간·장소·일정·신청 방법을 담은 안내문을 150자 이상 쓰세요.",
+      "en": "As class monitor, write a notice for a 10-year reunion with time, place, programme and how to sign up, in at least 150 characters."
+     }
+    }
+   ]
+  },
+  {
+   "cont": true,
+   "section": "writing",
+   "type": "essay",
+   "items": [
+    {
+     "q": "随着人工智能的发展，有人认为，将来人工智能可以代替老师给学生上课；也有人认为，人工智能再发达，也代替不了老师。你怎么看？请谈谈你的观点。（不少于300字）",
+     "min": 300,
+     "a": [
+      "人工智能能代替老师吗？\n这几年，人工智能的发展速度让人惊叹：它能回答各种问题，能批改作业，还能根据每个学生的水平推荐练习。于是，有人预言，将来的课堂上可能不再需要老师。对此，我的看法是：人工智能可以成为老师的好帮手，但永远代替不了老师。\n首先，人工智能确实有它的长处。它不知疲倦，随时随地都能回答学生的提问；它能记录每个学生的学习数据，找出薄弱的地方，提供有针对性的练习。这些工作如果交给人工智能，老师就能从重复的劳动中解放出来，把更多精力放在真正需要的地方。\n但是，教育不只是传授知识。一个好老师，能从学生的眼神里看出他今天是不是有心事，能在学生失去信心的时候说一句鼓励的话，能用自己的为人处世影响学生一辈子。我至今还记得，中学时有一次考试失利，班主任把我叫到办公室，没有批评我，只是陪我聊了一个小时。正是那一次谈话，让我重新振作起来。这种温度，是机器给不了的。\n其次，学生在学校里不仅要学会做题，还要学会与人相处、合作、表达。这些能力，需要在真实的人际交往中培养，而不是对着屏幕就能学会。\n所以，我认为，未来的教育应该是人工智能和老师各展所长：让机器做机器擅长的事，让老师做只有人才能做的事。这样，我们的教育才能既有效率，又有温度。"
+     ],
+     "tr": {
+      "ko": "인공지능이 미래에 교사를 대신할 수 있다는 의견과 그럴 수 없다는 의견이 있습니다. 자신의 생각을 300자 이상으로 쓰세요.",
+      "en": "Can AI replace teachers? Give your view in at least 300 characters."
+     }
+    }
+   ]
+  }
+ ]
+}
