@@ -7,10 +7,13 @@
 // Papers on the picker. To add one: put mock/<id>.json in place and add a line here.
 const EXAMS=[{id:'hsk1-1',level:'1',no:1,items:40,minutes:35,total:200},{id:'hsk2-1',level:'2',no:1,items:60,minutes:55,total:300},
  {id:'hsk3-1',level:'3',no:1,items:70,minutes:78,total:300},{id:'hsk4-1',level:'4',no:1,items:70,minutes:80,total:300},{id:'hsk5-1',level:'5',no:1,items:72,minutes:105,total:300},{id:'hsk5-2',level:'5',no:2,items:72,minutes:105,total:300},
- {id:'hsk6-1',level:'6',no:1,items:82,minutes:120,total:300},{id:'hsk7-9-1',level:'7-9',no:1,items:91,minutes:200,total:500},{id:'hsk7-9-2',level:'7-9',no:2,items:91,minutes:200,total:500}];
+ {id:'hsk6-1',level:'6',no:1,items:82,minutes:120,total:300},{id:'hsk7-9-1',level:'7-9',no:1,items:91,minutes:200,total:500},{id:'hsk7-9-2',level:'7-9',no:2,items:91,minutes:200,total:500},
+ {id:'hsk5s-1',level:'5',no:1,items:5,minutes:23,total:100,oral:true},{id:'hsk6s-1',level:'6',no:1,items:5,minutes:23,total:100,oral:true}];
 // Level 1: listening 20 (about 12 min), reading 20 (20 min), 200 points, 120 to pass — chinesetest.cn/HSK/1, checked 2026-12-13.
 // Level 2: listening 25 (about 17 min), reading 25 (25 min), writing 10 (10 min), 300 points, 180 to pass — chinesetest.cn/HSK/2, checked 2026-12-13.
 // Levels 3–9: items and minutes from chinesetest.cn/HSK/3 … /7-9 (checked 2026-12-13); 3 and 4 pass at 180, no pass mark is published for 5 and up.
+// Speaking 5 and 6 (a test of its own): retell 2, picture 1, questions 2; 23 min including 10 min to prepare, 100 points, 60 to pass — chinesetest.cn/HSKK/3 and /4, checked 2026-12-16.
+// Time per item from the official sample papers (HSK9_yj_1110.pdf, HSK10_yj_1110.pdf, checked 2026-12-16): retell 1:30; picture 3:00 to prepare + 2:00; questions 3:30 + 2:30 each.
 // Grouping of questions, number of plays and checking time compared with the official demo (hsk3demo.chinesetest.cn) on 2026-12-14.
 const RESULTS='hsk-mock-results',RUN='hsk-mock-run',NAME='hsk-mock-name',SIZE='hsk-mock-size',PINYIN='hsk-mock-pinyin',GAP=8;
 const store={get(s,k){try{return JSON.parse(s.getItem(k));}catch{return null;}},set(s,k,v){try{if(v==null)s.removeItem(k);else s.setItem(k,JSON.stringify(v));}catch{}}};
@@ -33,7 +36,7 @@ async function load(id){
  d.sections=[...new Set(d.parts.map(p=>p.section))];
  d.items=d.parts.flatMap(p=>p.items);return cache[id]=d;
 }
-const title=m=>tx(`HSK ${m.level.replace('-','~')}급 모의고사 ${m.no}회`,`HSK Level ${m.level} mock test ${m.no}`,`HSK ${m.level}级模拟考试（${m.no}）`);
+const title=m=>m.oral?tx(`HSK 스피킹 ${m.level}급 모의고사 ${m.no}회`,`HSK Speaking Level ${m.level} mock test ${m.no}`,`HSK口语（${LEVEL[m.level]}）模拟考试（${m.no}）`):tx(`HSK ${m.level.replace('-','~')}급 모의고사 ${m.no}회`,`HSK Level ${m.level} mock test ${m.no}`,`HSK ${m.level}级模拟考试（${m.no}）`);
 const SEC={listening:['듣기','Listening','听力'],reading:['독해','Reading','阅读'],writing:['쓰기','Writing','书写'],translation:['번역','Translation','翻译'],speaking:['말하기','Speaking','口语']};
 const secZh=s=>s==='writing'&&!/^[123]$/.test(meta.level)?'写作':SEC[s][2]; // 书写 up to level 3, 写作 from level 4
 const secName=s=>tx(...SEC[s]);
@@ -61,7 +64,11 @@ const GUIDE={
   essay:g('조건에 맞게 글을 쓰세요.','Write a text that meets the requirements.','按要求写短文。')},
  translation:{essay:g('다음 글을 중국어로 번역해 쓰세요.','Translate the text into written Chinese.','请将下列材料译写成中文。'),
   speak:g('다음 글을 중국어로 말해 보세요.','Interpret the text into spoken Chinese.','口译：请用中文说出下列材料的内容。')},
- speaking:{speak:g('자료를 보고 물음에 중국어로 말해 보세요.','Use the material and answer aloud in Chinese.','根据材料，用中文口头回答。')}};
+ speaking:{speak:g('자료를 보고 물음에 중국어로 말해 보세요.','Use the material and answer aloud in Chinese.','根据材料，用中文口头回答。'),
+  retell:g('이야기를 듣고 들은 내용을 중국어로 다시 말하세요.','Listen, then retell what you heard in Chinese.','听后复述：请听录音，然后复述所听到的内容。'),
+  picture:g('그림을 보고 중국어로 말하세요.','Look at the picture and speak in Chinese.','看图说话：请根据图片说一段话。'),
+  answer:g('질문을 읽고 중국어로 대답하세요.','Read the question and answer in Chinese.','回答问题：请读问题并回答。')}};
+const guide=p=>GUIDE[p.section][p.task||p.type]; // speaking tests name the task, since every item there is of the type 'speak'
 
 /* ---------- text with pinyin, pictures ---------- */
 const plain=t=>t.replace(/ /g,'');
@@ -137,8 +144,8 @@ const save=()=>{if(run&&screen==='exam')store.set(sessionStorage,RUN,{...run,lef
 const clock=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
 function begin(mode){
  hush();const old=store.get(sessionStorage,RUN),resume=mode==='resume'&&old?.id===exam.id;
- run=resume?old:{id:exam.id,mode,phase:mode==='exam'?'listen':'free',i:0,ai:0,ans:{},star:{},self:{},end:0,total:0};screen='exam';root.scrollTop=0;
- if(run.phase==='check'||exam.sections.includes(run.phase))startPhase(run.phase,run.left);else{draw();if(run.phase==='listen')runListening();}
+ run=resume?old:{id:exam.id,mode,phase:mode!=='exam'?'free':exam.oral?'oral':'listen',i:0,ai:0,ans:{},star:{},self:{},end:0,total:0};screen='exam';root.scrollTop=0;
+ if(run.phase==='check'||exam.sections.includes(run.phase))startPhase(run.phase,run.left);else{draw();if(run.phase==='listen')runListening();if(run.phase==='oral')runOral();}
  clearInterval(timer);timer=setInterval(tick,500);
 }
 function startPhase(phase,secs){
@@ -152,9 +159,9 @@ function tick(){
  if(s<=0){closeDialog();if(after())startPhase(after());else submit();}
 }
 // Phases of exam mode: listen → check → each later section in order.
-const here=()=>run.phase==='listen'||run.phase==='check'?'listening':run.phase;
+const here=()=>run.phase==='oral'?'speaking':run.phase==='listen'||run.phase==='check'?'listening':run.phase;
 const after=()=>run.phase==='listen'&&exam.checkMinutes?null:exam.sections[exam.sections.indexOf(here())+1]||null;
-const locked=q=>run.mode==='exam'&&q.part.section!==here();
+const locked=q=>run.phase==='oral'?q.n-1!==run.ai:run.mode==='exam'&&q.part.section!==here(); // the speaking test moves on by itself, one question at a time
 // How an item is answered: choice, tf, or typed/spoken. Sentences, essays, short answers and speech are marked by the learner.
 const SELF=['short','sent','essay','speak'];
 const kind=q=>q.part.type==='mix'?(typeof q.a==='string'?'fill':'choice'):['tf','hanzi',...SELF].includes(q.part.type)?q.part.type:'choice';
@@ -167,11 +174,11 @@ const mark=q=>given(q)==null?'':kind(q)==='hanzi'?given(q):kind(q)==='tf'?'√×
 const mates=q=>q.group?q.group.items:q.part.pool||q.part.pics?q.part.items:[q];
 const label=list=>list.length>1?`${list[0].n}-${list.at(-1).n}`:String(list[0].n);
 const pagesOf=items=>items.filter(q=>mates(q)[0]===q).map(mates);
-function go(i){const q=exam.items[i];if(!q||locked(q))return;if(run.mode==='free')hush();stopTape();run.i=i;if(run.phase==='listen')run.follow=q.n===playing?.n;save();draw();}
+function go(i){const q=exam.items[i];if(!q||locked(q)||run.phase==='oral')return;if(run.mode==='free')hush();stopTape();run.i=i;if(run.phase==='listen')run.follow=q.n===playing?.n;save();draw();}
 function focusOn(q){run.i=drawn=q.n-1;if(run.phase==='listen')run.follow=q.n===playing?.n;stage.querySelectorAll('.ex-one').forEach(n=>n.classList.toggle('now',+n.dataset.n===q.n));}
 function answer(q,a){run.ans[q.n]=a;focusOn(q);save();draw();stage.querySelector(`.ex-one[data-n="${q.n}"] [data-a="${a}"]`)?.focus({preventScroll:true});}
 function submit(){
- hush();stopTape();clearInterval(timer);closeDialog();
+ hush();stopTape();freeMic();clearInterval(timer);closeDialog();
  exam.items.forEach(q=>{if(kind(q)==='short'&&given(q)!=null&&norm(given(q))===norm(q.a))(run.self||={})[q.n]=1;}); // same words as the sample answer
  tally(true);
  store.set(sessionStorage,RUN,null);screen='result';reviewAll=false;draw();root.scrollTop=0;
@@ -188,14 +195,18 @@ const btn=(label,fn,cls='')=>el('button',{type:'button',class:'ex-btn '+cls,oncl
 function closeDialog(){root?.querySelector('dialog')?.remove();}
 function dialog(head,body,...buttons){closeDialog();const d=el('dialog',{class:'ex-dialog','aria-label':head},el('h2',{},head),body,el('div',{class:'ex-dialog-foot'},...buttons));d.addEventListener('close',()=>d.remove());root.append(d);d.showModal();}
 const shut=()=>btn(tx('닫기','Close','关闭'),closeDialog);
-function notes(free=false){return el('ul',{class:'ex-notes'},[
+function notes(free=false){const keep=tx('답안과 점수는 이 기기의 브라우저에만 저장됩니다.','Answers and scores are stored only in this browser.','答案和分数仅保存在本浏览器中。');return el('ul',{class:'ex-notes'},(exam.oral?[
+ free?tx('시간 제한 없이 한 문제씩 녹음하고 들어 볼 수 있습니다.','Record and replay one question at a time, with no timer.','没有时间限制，可以逐题录音并回放。'):tx('실전처럼 풀면 문제가 저절로 넘어가며 앞뒤로 옮겨 다닐 수 없습니다. 녹음은 한 번만 나옵니다. 준비 시간이 있는 문제는 준비가 끝난 뒤 삐 소리가 나면 말하세요.','In the real-test mode the questions move on by themselves and you cannot go back or skip ahead. Recordings play once. Where there is time to prepare, speak after the beep that follows it.','模拟实考会自动进入下一题，不能前后切换。录音只播放一遍。有准备时间的题目，准备结束后听到“嘀”声再回答。'),
+ tx('문항 수와 준비·답변 시간은 공식 샘플 시험지와 같습니다.','The number of questions and the time to prepare and answer match the official sample paper.','题量、准备时间和答题时间与官方样卷相同。'),
+ tx('마이크 사용을 허용해 주세요. 녹음은 저장하거나 보내지 않으며 화면을 닫으면 사라집니다.','Please allow the microphone. Recordings are not saved or sent, and are gone when you close the page.','请允许使用麦克风。录音不会保存或上传，关闭页面后即消失。'),
+ tx('끝나면 내 녹음과 예시 답안을 비교해 직접 채점합니다.','Afterwards you compare your recording with a sample answer and mark it yourself.','结束后对照参考答案，自行评分。'),keep]:[
  free?tx('듣기는 원하는 만큼 다시 들을 수 있습니다.','You can replay the listening items as often as you like.','听力可以反复播放。'):exam.plays===1?tx('듣기는 자동으로 한 번만 재생되고, 다시 들을 수 없습니다.','The listening plays once automatically and cannot be replayed.','听力自动播放一遍，不能重听。'):tx('듣기는 문항마다 두 번 자동으로 재생되고, 다시 들을 수 없습니다.','Each listening item plays twice automatically and cannot be replayed.','听力每题自动播放两遍，不能重听。'),
  free?tx('시간 제한이 없고, 영역을 자유롭게 오갈 수 있습니다.','There is no time limit, and you can move freely between sections.','没有时间限制，各部分之间可以自由切换。'):(r=>tx(`${exam.checkMinutes?`듣기가 끝나면 ${exam.checkMinutes}분 동안 답을 확인합니다. `:''}${r.map(([s,m])=>`${s} ${m}분`).join(', ')}이며, 다음 영역으로 넘어가면 앞 영역으로 돌아갈 수 없습니다.`,`${exam.checkMinutes?`After listening you have ${exam.checkMinutes} minutes to check your answers. `:''}Then: ${r.map(([s,m])=>`${s} ${m} min`).join(', ')}. You cannot go back to a section you have left.`,`${exam.checkMinutes?`听力结束后有${exam.checkMinutes}分钟检查答案。`:''}${r.map(([s,m])=>`${s}${m}分钟`).join('，')}。进入下一部分后不能返回。`))(exam.sections.slice(1).map(s=>[secName(s),exam.times[s]])),
  exam.sections.includes('writing')?tx('한자를 직접 입력하는 문제가 있으니 중국어 입력기를 미리 켜 두세요.','Some items ask you to type Chinese, so set up a Chinese keyboard first.','部分题目需要输入汉字，请提前准备中文输入法。'):null,
  exam.items.some(bySelf)?tx('문장·작문·말하기는 제출한 뒤 예시 답안을 보고 직접 채점합니다.','You mark your own sentences, essays and speaking against sample answers after submitting.','造句、作文和口语在交卷后对照参考答案自行评分。'):null,
  exam.sections.includes('speaking')?tx('말하기는 마이크로 녹음해 들어 볼 수 있습니다. 녹음은 저장하거나 보내지 않으며 화면을 닫으면 사라집니다.','You can record your speaking and play it back. Recordings are not saved or sent, and are gone when you close the page.','口语可以用麦克风录音并回放。录音不会保存或上传，关闭页面后即消失。'):null,
  tx('별표를 누르면 다시 볼 문제로 표시됩니다.','Use the star to mark a question for review.','点击星号可标记需要复查的题目。'),
- tx('답안과 점수는 이 기기의 브라우저에만 저장됩니다.','Answers and scores are stored only in this browser.','答案和分数仅保存在本浏览器中。')].filter(Boolean).map(t=>el('li',{},t)));}
+ keep]).filter(Boolean).map(t=>el('li',{},t)));}
 function sheet(){const all=exam.items,rows=Math.ceil(all.length/2),cell=q=>q?[el('td',{},el('button',{type:'button',disabled:locked(q)?'':null,onclick:()=>{closeDialog();go(q.n-1);}},q.n)),el('td',{class:given(q)!=null?'on':''},given(q)!=null?'●':'○',run.star[mates(q)[0].n]?el('i',{},' ★'):null)]:[el('td'),el('td')];
  dialog('答题卡',el('table',{class:'ex-sheet',lang:'zh-CN'},el('thead',{},el('tr',{},['题号','状态','题号','状态'].map(t=>el('th',{scope:'col'},t)))),el('tbody',{},Array.from({length:rows},(_,i)=>el('tr',{},cell(all[i*2]),cell(all[i*2+1]))))),shut());}
 function askSubmit(){const miss=exam.items.filter(q=>run.ans[q.n]==null).length;
@@ -217,7 +228,7 @@ function intro(){
 }
 const choices=q=>q.opts||q.pics||(q.part.type==='tf'?['√','×','〇']:null)||q.group?.pool||q.part.pics||q.part.pool;
 function options(q,p,mark){
- const k=kind(q);if(k==='essay'||k==='speak'||k==='short'||k==='fill'||k==='sent')return k==='speak'?tape(q):typed(q);
+ const k=kind(q);if(k==='essay'||k==='speak'||k==='short'||k==='fill'||k==='sent')return k!=='speak'?typed(q):run.phase==='oral'?oralBox(q):tape(q);
  if(k==='hanzi')return mark?el('p',{class:'ex-line'},el('span',{},tx('정답','Answer','答案')),han(q.a)):typed(q);
  const list=choices(q),pics=!!(q.pics||p.pics),pool=k!=='tf'&&!q.opts&&!q.pics;
  if(mark&&(pool||!pics))return el('p',{class:'ex-given'},list.map((o,a)=>el('span',{},el('b',{},LET[a]),pool?null:han(o),q.a===a?el('em',{},'✓'):null)));
@@ -237,7 +248,7 @@ const noted=q=>{const c=stage.querySelector('.ex-count');stage.querySelector(`.e
 let mic=null;
 function stopTape(){if(mic)mic.stop();}
 function tape(q){
- const note=el('p',{class:'ex-sound','aria-live':'polite'},tx(`답할 시간 ${clock(q.secs)}`,`Time to answer ${clock(q.secs)}`,`答题时间${clock(q.secs)}`)),box=el('div',{class:'ex-tape'}),done=()=>{run.ans[q.n]='spoken';save();noted(q);};
+ const note=el('p',{class:'ex-sound','aria-live':'polite'},q.prep?tx(`준비 시간 ${clock(q.prep)} · `,`Preparation ${clock(q.prep)} · `,`准备时间${clock(q.prep)} · `):'',tx(`답할 시간 ${clock(q.secs)}`,`Time to answer ${clock(q.secs)}`,`答题时间${clock(q.secs)}`)),box=el('div',{class:'ex-tape'}),done=()=>{run.ans[q.n]='spoken';save();noted(q);};
  const idle=()=>{const x=tapes[exam.id+q.n];box.replaceChildren(btn(x?tx('다시 녹음','Record again','重新录音'):tx('녹음 시작','Start recording','开始录音'),start,'go'),x?el('audio',{controls:'',src:x}):'');};
  async function start(){
   stopTape();let stream;
@@ -246,10 +257,47 @@ function tape(q){
   const id=exam.id+q.n,bits=[],rec=new MediaRecorder(stream);let s=q.secs;
   const count=setInterval(()=>{s--;note.textContent=tx(`녹음 중 · 남은 시간 ${clock(Math.max(0,s))}`,`Recording · ${clock(Math.max(0,s))} left`,`录音中 · 剩余${clock(Math.max(0,s))}`);if(s<=0)stopTape();},1000);
   rec.ondataavailable=e=>bits.push(e.data);
-  rec.onstop=()=>{clearInterval(count);stream.getTracks().forEach(x=>x.stop());if(tapes[id])URL.revokeObjectURL(tapes[id]);tapes[id]=URL.createObjectURL(new Blob(bits,{type:rec.mimeType}));if(box.isConnected){note.textContent=tx('녹음했습니다.','Recorded.','录音完成。');idle();}};
+  rec.onstop=()=>{clearInterval(count);stream.getTracks().forEach(x=>x.stop());if(tapes[id])URL.revokeObjectURL(tapes[id]);if(!run)return;tapes[id]=URL.createObjectURL(new Blob(bits,{type:rec.mimeType}));if(screen==='result')draw();if(box.isConnected){note.textContent=tx('녹음했습니다.','Recorded.','录音完成。');idle();}};
   mic={stop(){mic=null;if(rec.state!=='inactive')rec.stop();}};rec.start();done();note.textContent=tx('녹음 중','Recording','录音中');box.replaceChildren(btn(tx('녹음 끝내기','Stop','结束录音'),stopTape,'submit'));
  }
  idle();return [note,box];
+}
+// Speaking test in exam mode: for each question play its recording once (said), give time to prepare (prep, seconds), beep, then record the answer (secs).
+let live=null; // the microphone, kept open for the whole test
+function freeMic(){live?.getTracks().forEach(x=>x.stop());live=null;}
+function beep(){try{const c=beep.c||=new AudioContext(),o=c.createOscillator(),v=c.createGain();c.resume();o.frequency.value=880;v.gain.value=.2;o.connect(v).connect(c.destination);o.start();o.stop(c.currentTime+.3);}catch{}}
+const until=async(secs,t,show,over)=>{const end=Date.now()+secs*1000;for(;;){const s=Math.ceil((end-Date.now())/1000);if(t!==token||s<=0||over())return;show(s);sound();await wait(250);}};
+async function runOral(){
+ hush();const t=token;freeMic();
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:true});if(t!==token){s.getTracks().forEach(x=>x.stop());return;}live=s;}catch{if(t!==token)return;}
+ for(;run.ai<exam.items.length;run.ai++){
+  const q=exam.items[run.ai];
+  playing={n:q.n,pass:1};run.i=q.n-1;save();draw();
+  await say(`第${q.n}题`,'f');if(t!==token)return;await wait(500);if(t!==token)return;
+  if(q.said){await tell(q.said,t);if(t!==token)return;await wait(600);if(t!==token)return;}
+  if(q.prep){
+   run.ready=false;playing={n:q.n,prep:run.prep||=q.prep};sound(); // run.prep: what is left after leaving and resuming
+   await until(run.prep,t,s=>{playing.prep=s;if(run.prep!==s){run.prep=s;save();}},()=>run.ready);if(t!==token)return;playing={n:q.n,pass:1};sound();
+  }
+  beep();await wait(450);if(t!==token)return;
+  await oralAnswer(q,t);if(t!==token)return;run.prep=0;await wait(700);if(t!==token)return;
+ }
+ submit();
+}
+async function oralAnswer(q,t){
+ const id=exam.id+q.n,bits=[];let over=false,rec=null,ended=null;
+ if(live?.active)try{rec=new MediaRecorder(live);rec.ondataavailable=e=>bits.push(e.data);ended=new Promise(r=>{rec.onstop=()=>{if(run&&bits.length){if(tapes[id])URL.revokeObjectURL(tapes[id]);tapes[id]=URL.createObjectURL(new Blob(bits,{type:rec.mimeType}));if(screen==='result')draw();}r();};});rec.start();}catch{rec=null;}
+ mic={stop(){mic=null;over=true;if(rec&&rec.state!=='inactive')rec.stop();}};run.ans[q.n]='spoken';save();noted(q);playing={n:q.n,say:q.secs,mute:!rec};
+ await until(q.secs,t,s=>{playing.say=s;},()=>over);stopTape();if(rec)await ended;
+}
+const oralBox=q=>el('div',{class:'ex-oral','data-oral':q.n},el('p',{class:'ex-sound'}),el('div'));
+function paintOral(){
+ const box=stage.querySelector('.ex-oral');if(!box||!playing)return;const state=playing.prep?'prep':playing.say?'say':'wait',[note,keys]=box.children,q=exam.items[run.i];
+ note.textContent=state==='prep'?tx(`준비 시간 ${clock(playing.prep)} · 메모는 종이에 하세요.`,`Preparation ${clock(playing.prep)} · Make notes on paper.`,`准备时间${clock(playing.prep)} · 请在纸上做笔记。`)
+  :state==='say'?(playing.mute?tx(`말하는 시간 · 남은 시간 ${clock(playing.say)} (마이크를 쓸 수 없어 녹음되지 않습니다)`,`Speak now · ${clock(playing.say)} left (no microphone, so nothing is recorded)`,`请回答 · 剩余${clock(playing.say)}（无法使用麦克风，不会录音）`):tx(`녹음 중 · 남은 시간 ${clock(playing.say)}`,`Recording · ${clock(playing.say)} left`,`录音中 · 剩余${clock(playing.say)}`))
+  :q.said?tx('잘 들으세요. 삐 소리가 나면 말하세요.','Listen, then speak after the beep.','请听录音，听到“嘀”声后开始回答。'):tx('삐 소리가 나면 말하세요.','Speak after the beep.','听到“嘀”声后开始回答。');
+ if(box.dataset.state===state)return;box.dataset.state=state; // the button is made once per state, so a tap is never lost
+ keys.replaceChildren(state==='prep'?btn(tx('준비를 끝내고 답하기','I am ready to answer','结束准备，开始回答'),()=>{run.ready=true;},'go'):state==='say'?btn(tx('답변 끝내기','Finish this answer','结束回答'),stopTape,'submit'):'');
 }
 const counted=()=>`${Object.keys(run.ans).length} / ${exam.items.length}`;
 const poolText=(p,o)=>p.type==='component'?el('span',{class:'ex-zh',lang:'zh-CN'},o):han(o); // character parts carry no pinyin
@@ -281,12 +329,13 @@ const script=(q,names)=>el('div',{class:'ex-text'},spoken(q).map(([who,t])=>el('
 const example=p=>el('div',{class:'ex-card ex-example'},el('span',{class:'ex-tag',lang:'zh-CN'},'例'),p.ex.said?script(p.ex,true):stem(p.ex),options(p.ex,p,true));
 function status(){
  if(run.mode==='free')return el('div',{class:'ex-state'},'练习 · 不限时');
- if(run.phase==='listen')return el('div',{class:'ex-state'},el('span',{class:'ex-now'}),el('div',{class:'ex-bar'},el('i')));
+ if(run.phase==='listen'||run.phase==='oral')return el('div',{class:'ex-state'},el('span',{class:'ex-now'}),el('div',{class:'ex-bar'},el('i')));
  return el('div',{class:'ex-state'},run.phase==='check'?'检查听力 ':`${secZh(run.phase)}剩余时间 `,el('b',{class:'ex-clock'},clock(left())),el('div',{class:'ex-bar'},el('i',{style:`width:${100-100*left()/run.total}%`})));
 }
 function sound(){ // reflect what is playing without redrawing the page
  if(!stage)return;const now=stage.querySelector('.ex-now');
- if(now&&playing){const who=playing.to>playing.n?`${playing.n}-${playing.to}`:playing.n,of=exam.plays||2;now.replaceChildren(`第${who}题 `,el('b',{class:'ex-clock'},playing.look?clock(playing.look):playing.gap?clock(playing.gap):of>1?`播放 ${playing.pass}/${of}`:'播放中'));
+ if(now&&playing&&run.phase==='oral'){now.replaceChildren(playing.prep?'准备时间 ':`第${playing.n}题 `,el('b',{class:'ex-clock'},playing.prep||playing.say?clock(playing.prep||playing.say):'请听'));stage.querySelector('.ex-bar i').style.width=100*run.ai/exam.items.length+'%';paintOral();}
+ else if(now&&playing){const who=playing.to>playing.n?`${playing.n}-${playing.to}`:playing.n,of=exam.plays||2;now.replaceChildren(`第${who}题 `,el('b',{class:'ex-clock'},playing.look?clock(playing.look):playing.gap?clock(playing.gap):of>1?`播放 ${playing.pass}/${of}`:'播放中'));
   stage.querySelector('.ex-bar i').style.width=100*(playing.n-(playing.gap?0:1))/exam.items.filter(x=>x.part.section==='listening').length+'%';}
  stage.querySelectorAll('.ex-q,[data-replay]').forEach(b=>b.classList.toggle('playing',!!playing&&(b.dataset.replay?Number(b.dataset.replay)===playing.n:playing.n>=+b.dataset.n&&playing.n<=+b.dataset.to)));
 }
@@ -297,7 +346,7 @@ const pinyin=()=>store.get(localStorage,PINYIN)!==false;
 const LEVEL={1:'一级',2:'二级',3:'三级',4:'四级',5:'五级',6:'六级','7-9':'七至九级'};
 // Directions printed beside the question numbers. The official paper prints them from level 4 up.
 const DIRECT={listening:{ask3:'请选出正确答案。',talk:'请选出与所听内容一致的一项。',mix:'请选出或填上正确答案。',tf:'请判断下列句子是否符合原文：符合选“√”，不符合选“×”，没提到选“〇”。'}};
-const direct=p=>/^[123]$/.test(meta.level)?'':DIRECT[p.section]?.[p.type]||GUIDE[p.section][p.type].zh;
+const direct=p=>/^[123]$/.test(meta.level)?'':DIRECT[p.section]?.[p.type]||guide(p).zh;
 const ICON={listening:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/>',reading:'<path d="M12 6v14M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1z"/>',writing:'<path d="M20 12v8H4V4h9M9 15l1-4 9-9 3 3-9 9z"/>',translation:'<path d="M4 6h9M8 4v2c0 5-3 8-5 9M6 10c1 3 4 5 6 5M13 20l4-10 4 10M14.500 17h5"/>',speaking:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',face:'<circle cx="12" cy="9" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>'};
 const drawing=k=>{const x=el('span',{class:'ex-icon','aria-hidden':'true'});x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICON[k]+'</svg>';return x;};
 function test(){
@@ -307,19 +356,19 @@ function test(){
   open?exam.heads.filter(x=>x.section===s).map(x=>{const here=x===p.head;return [
    el('button',{type:'button',class:'ex-part'+(here?' open':''),'aria-expanded':String(here),onclick:()=>go(x.from-1)},'第'+ZHN[x.no]+'部分'),
    here?el('div',{class:'ex-qs'},pagesOf(x.items).map(y=>el('button',{type:'button',class:'ex-q'+(y===list||y[0]===list[0]?' now':'')+(y.every(z=>given(z)!=null)?' done':''),'data-n':y[0].n,'data-to':y.at(-1).n,'aria-current':y[0]===list[0]?'true':null,onclick:()=>go(y[0].n-1)},label(y),el('span',{class:'ex-flag'+(run.star[y[0].n]?' on':'')},'★')))):null];}):null);}));
- const play=x=>p.section==='listening'&&free?replayBtn(x):null;
+ const play=x=>(p.section==='listening'||x.said)&&free?replayBtn(x):null;
  // A page is one card with the number tab; pages with several questions list them in rows below it.
  const card=el('div',{class:'ex-card'+(many?' ex-shared':' ex-one now'),'data-n':many?null:q.n},el('div',{class:'ex-tab'},label(list)),starBtn(list[0]),
   many?[poolBox(p),q.group?(p.section==='listening'?null:q.group.said?replayBtn(q,'播放材料'):passage(q.group)):null,slots(q.group)]:[play(q),stem(q),options(q,p)]);
  const row=x=>el('div',{class:'ex-item ex-one'+(x===q?' now':''),'data-n':x.n},el('div',{class:'ex-item-head'},el('span',{class:'ex-no'},x.n),stem(x),play(x)),options(x,p));
  const main=el('section',{class:'ex-main',lang:'zh-CN'},el('header',{class:'ex-head'},el('h1',{},'第'+span(p.head).toString().replace('–','-')+'题',direct(p)?el('small',{},direct(p)):null),status()),
-  free&&currentLang!=='zh'?el('p',{class:'ex-guide',lang:currentLang},L(GUIDE[p.section][p.type])):null,p.ex&&list.includes(p.items[0])?example(p):null,card,many?list.map(row):null);
+  free&&currentLang!=='zh'?el('p',{class:'ex-guide',lang:currentLang},L(guide(p))):null,p.ex&&list.includes(p.items[0])?example(p):null,card,many?list.map(row):null);
  const foot=el('div',{class:'ex-foot'},prev&&!locked(prev)&&(free||prev.part.section===p.section)?btn('上一题',()=>go(mates(prev)[0].n-1),'back'):null,
-  next&&!locked(next)?btn('下一题',()=>go(next.n-1),'go'):run.mode==='exam'&&after()?nextPhase():!next?btn('提交',askSubmit,'submit'):null);
+  next&&!locked(next)?btn('下一题',()=>go(next.n-1),'go'):run.mode==='exam'&&after()?nextPhase():!next&&run.phase!=='oral'?btn('提交',askSubmit,'submit'):null);
  const line=(k,v,c)=>el('p',{},k+'：',el('span',{class:c},v));
  const info=el('aside',{class:'ex-info',lang:'zh-CN'},
-  el('div',{class:'ex-who-card'},el('span',{class:'ex-face'},drawing('face')),line('考试科目','HSK'+LEVEL[meta.level]),name?line('姓名',name):null,line('已答题数',counted(),'ex-count')),
-  el('div',{class:'ex-tools'},btn('考场须知',()=>dialog(tx('유의 사항','Notes','考场须知'),notes(free),shut())),btn('考试提示',()=>dialog(tx('이 부분 푸는 방법','How to answer this part','考试提示'),el('p',{},L(GUIDE[p.section][p.type])),shut())),btn('答题卡',sheet),btn('字体大小',()=>{store.set(localStorage,SIZE,((store.get(localStorage,SIZE)||0)+1)%3);draw();})),
+  el('div',{class:'ex-who-card'},el('span',{class:'ex-face'},drawing('face')),line('考试科目',exam.oral?`HSK口语（${LEVEL[meta.level]}）`:'HSK'+LEVEL[meta.level]),name?line('姓名',name):null,line('已答题数',counted(),'ex-count')),
+  el('div',{class:'ex-tools'},btn('考场须知',()=>dialog(tx('유의 사항','Notes','考场须知'),notes(free),shut())),btn('考试提示',()=>dialog(tx('이 부분 푸는 방법','How to answer this part','考试提示'),el('p',{},L(guide(p))),shut())),btn('答题卡',sheet),btn('字体大小',()=>{store.set(localStorage,SIZE,((store.get(localStorage,SIZE)||0)+1)%3);draw();})),
   btn('提交',askSubmit,'submit'),el('div',{class:'ex-extra'},Object.keys(exam.pinyin).length?btn(pinyin()?'隐藏拼音':'显示拼音',()=>{store.set(localStorage,PINYIN,!pinyin());draw();}):null,btn('退出',leave)));
  return el('div',{class:'ex-grid'},side,el('div',{class:'ex-mid'},main,foot),info);
 }
@@ -327,9 +376,9 @@ function result(){
  const total=Object.values(run.score).reduce((a,b)=>a+b,0),pass=total>=exam.pass,list=exam.items.filter(q=>reviewAll||bySelf(q)||!isRight(q)),todo=exam.items.filter(q=>bySelf(q)&&given(q)!=null&&run.self?.[q.n]==null).length;
  const choice=(q,a)=>{if(a==null)return tx('답하지 않음','No answer','未作答');if(typeof a==='string')return han(a);const o=choices(q)[a];if(kind(q)==='tf')return o;if(q.part.type==='order')return [el('b',{},LET[a]),el('span',{class:'ex-zh',lang:'zh-CN'},o.slice(0,22)+'…')];return [el('b',{},LET[a]),q.pics||(!q.opts&&q.part.pics)?picture(o):q.opts?han(o):poolText(q.part,o)];};
  return el('div',{class:'ex-page wide'},el('h1',{},tx('시험 결과','Your result','考试结果')),
-  el('div',{class:'ex-score'},el('div',{},el('strong',{},total),` / ${exam.total}`,!exam.pass?null:el('p',{class:pass?'pass':''},pass?tx('합격 기준을 넘었습니다','Above the pass mark','达到合格线'):tx(`합격 기준 ${exam.pass}점까지 ${exam.pass-total}점 남았습니다`,`${exam.pass-total} points short of the pass mark (${exam.pass})`,`距离合格线${exam.pass}分还差${exam.pass-total}分`))),
+  el('div',{class:'ex-score'},el('div',{},el('strong',{},total),` / ${exam.total}`,!exam.pass||exam.oral&&todo?null:el('p',{class:pass?'pass':''},pass?tx('합격 기준을 넘었습니다','Above the pass mark','达到合格线'):tx(`합격 기준 ${exam.pass}점까지 ${exam.pass-total}점 남았습니다`,`${exam.pass-total} points short of the pass mark (${exam.pass})`,`距离合格线${exam.pass}分还差${exam.pass-total}分`))),
    el('table',{},el('tbody',{},exam.sections.map(s=>[el('tr',{class:'sum'},el('th',{scope:'row'},secName(s)),el('td',{},`${run.score[s]} / 100`)),exam.heads.filter(p=>p.section===s).map(p=>el('tr',{},el('th',{scope:'row'},partName(p)),el('td',{},`${p.items.reduce((a,q)=>a+credit(q),0)} / ${p.items.length}`)))])))),
-  el('p',{class:'ex-sub'},tx('영역마다 맞힌 비율을 100점으로 계산한 연습용 점수이며 공식 성적과는 다를 수 있습니다.','A practice score: the share of correct answers in each section, out of 100. Official scoring may differ.','各部分按答对比例折算为100分的练习分数，可能与正式成绩不同。')),
+  el('p',{class:'ex-sub'},exam.oral?tx('직접 매긴 점수를 100점으로 계산한 연습용 점수이며 공식 채점 기준과 다릅니다.','A practice score from your own marks, out of 100. It does not follow the official scoring.','根据自行评分折算为100分的练习分数，与正式评分标准不同。'):tx('영역마다 맞힌 비율을 100점으로 계산한 연습용 점수이며 공식 성적과는 다를 수 있습니다.','A practice score: the share of correct answers in each section, out of 100. Official scoring may differ.','各部分按答对比例折算为100分的练习分数，可能与正式成绩不同。')),
   todo?el('p',{class:'ex-todo'},tx(`직접 채점할 답이 ${todo}개 있습니다. 예시 답안과 비교해 점수를 고르면 총점에 더해집니다.`,`${todo} answer(s) to mark yourself. Compare with the sample answer and choose a score; it is added to your total.`,`还有${todo}道题需要自行评分。对照参考答案选择得分后会计入总分。`)):null,
   el('div',{class:'ex-review-head'},el('h2',{},reviewAll?tx('전체 문제','All questions','全部题目'):list.length?tx(`다시 볼 문제 ${list.length}개`,`${list.length} to review`,`需复习${list.length}道`):tx('틀린 문제가 없습니다','No mistakes','没有错题')),btn(reviewAll?tx('틀린 문제만 보기','Show mistakes only','只看错题'):tx('전체 보기','Show all','查看全部'),()=>{reviewAll=!reviewAll;hush();const y=root.scrollTop;draw();root.scrollTop=y;})),
   list.map(q=>{const ok=isRight(q),own=bySelf(q),g0=q.group,heardText=spoken(q)&&q.part.section!=='translation';return el('div',{class:'ex-card ex-rev','data-n':q.n},el('div',{class:'ex-card-head'},el('span',{class:'ex-no'+(ok||own&&run.self?.[q.n]==null?'':' no')},q.n),el('span',{class:'ex-sub'},`${secName(q.part.section)} ${partName(q.part)}`),heardText?replayBtn(q):null),
@@ -346,7 +395,7 @@ function draw(){
  if(screen==='review'){window.HSKReview.draw(kit);return;}
  const top=stage.querySelector('.ex-main')?.scrollTop||0,sideTop=stage.querySelector('.ex-side')?.scrollTop||0;
  root.className=`exam ${screen==='exam'?'ex-testing ':''}size-${store.get(localStorage,SIZE)||0}${pinyin()?'':' nopy'}`;
- stage.replaceChildren(el('header',{class:'ex-top'},el('span',{class:'brand-mark'},'HSK',el('span',{class:'brand-dot'})),screen==='exam'?el('span',{lang:'zh-CN'},`HSK${LEVEL[meta.level]} 模拟考试（${meta.no}）`):[el('span',{},title(meta)),btn(tx('나가기','Exit','退出'),leave)]),screen==='intro'?intro():screen==='exam'?test():result());
+ stage.replaceChildren(el('header',{class:'ex-top'},el('span',{class:'brand-mark'},'HSK',el('span',{class:'brand-dot'})),screen==='exam'?el('span',{lang:'zh-CN'},(meta.oral?`HSK口语（${LEVEL[meta.level]}）`:`HSK${LEVEL[meta.level]} `)+`模拟考试（${meta.no}）`):[el('span',{},title(meta)),btn(tx('나가기','Exit','退出'),leave)]),screen==='intro'?intro():screen==='exam'?test():result());
  if(screen!=='exam')return;
  const keepTop=drawn===run.i||mates(exam.items[run.i]).includes(exam.items[drawn]);if(keepTop)stage.querySelector('.ex-main').scrollTop=top;if(drawn!==run.i&&mates(exam.items[run.i]).length>1&&(keepTop||mates(exam.items[run.i])[0].n-1!==run.i))stage.querySelector('.ex-one.now').scrollIntoView({block:'nearest'});drawn=run.i;sound();
  const now=stage.querySelector('.ex-q.now'),side=stage.querySelector('.ex-side');if(side.scrollWidth>side.clientWidth)side.scrollLeft=now.offsetLeft-side.offsetLeft-side.clientWidth/2;else{const a=now.getBoundingClientRect(),b=side.getBoundingClientRect();side.scrollTop=sideTop;if(a.bottom-sideTop>b.bottom||a.top-sideTop<b.top)side.scrollTop=a.top-b.top-b.height/2;}
@@ -354,7 +403,7 @@ function draw(){
 
 /* ---------- entry points used by app.js ---------- */
 function close(){
- if(!root)return;save();hush();stopTape();for(const k in tapes){URL.revokeObjectURL(tapes[k]);delete tapes[k];}drawn=-1;clearInterval(timer);if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=null;
+ if(!root)return;save();hush();stopTape();freeMic();for(const k in tapes){URL.revokeObjectURL(tapes[k]);delete tapes[k];}drawn=-1;clearInterval(timer);if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=null;
  if(screen==='review')window.HSKReview.close();pace=.8;
  root.remove();root=stage=run=null;screen='intro';document.body.classList.remove('exam-open','review-open');document.querySelectorAll('body>[inert]').forEach(n=>{n.inert=false;});
 }
@@ -368,13 +417,14 @@ async function route(page){
  try{const [d]=await Promise.all([load(m.id),loadVoices()]);if(root!==mine)return;exam=d;draw();document.title=title(m)+' | HSK';}
  catch(error){console.error(error);if(root===mine)stage.replaceChildren(el('div',{class:'ex-page'},el('p',{},tx('문제를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.','Could not load the test. Please try again.','无法加载试题，请稍后重试。')),link('#mock',tx('돌아가기','Back','返回'),'ex-btn')));}
 }
-function panel(){const all=store.get(localStorage,RESULTS)||{};return [
- el('div',{class:'mock-panel-head'},el('h2',{},tx('실전 모의고사','Mock tests','模拟考试')),el('p',{},tx('HSK 3.0 시험 순서대로 풀고 바로 채점합니다.','Follow the HSK 3.0 test order and get your score right away.','按HSK 3.0考试顺序作答，即时评分。'))),
- el('div',{class:'mock-grid'},EXAMS.map(m=>{const r=all[m.id]?.[0],studied=window.HSKReview.progress(m.id);return el('div',{class:'mock-card'},[el('strong',{class:'mock-card-title'},tx(`${m.level.replace('-','~')}급 ${m.no}회`,`Level ${m.level} · Test ${m.no}`,`${m.level}级 第${m.no}套`)),el('span',{class:'mock-card-meta'},icon('list'),tx(`${m.items}문항`,`${m.items} questions`,`${m.items}题`)),el('span',{class:'mock-card-meta'},icon('clock'),tx(`${m.minutes}분 안팎`,`About ${m.minutes} min`,`约${m.minutes}分钟`)),el('span',{class:'mock-card-result'},icon('checkCircle'),r?tx(`최근 점수 ${r.total??r.l+r.r} / ${m.total}`,`Last score ${r.total??r.l+r.r} / ${m.total}`,`最近成绩 ${r.total??r.l+r.r} / ${m.total}`):tx('결과 즉시 확인 가능','Instant results','即时查看结果')),
+function panel(oral=false){const all=store.get(localStorage,RESULTS)||{};return [
+ oral?el('div',{class:'mock-panel-head'},el('h2',{},tx('스피킹 모의고사','Speaking mock tests','口语模拟考试')),el('p',{},tx('이 사이트에서 녹음하며 풀고 예시 답안과 비교합니다.','Record your answers on this site and compare them with sample answers.','在本站录音作答，并对照参考答案。')))
+  :el('div',{class:'mock-panel-head'},el('h2',{},tx('실전 모의고사','Mock tests','模拟考试')),el('p',{},tx('HSK 3.0 시험 순서대로 풀고 바로 채점합니다.','Follow the HSK 3.0 test order and get your score right away.','按HSK 3.0考试顺序作答，即时评分。'))),
+ el('div',{class:'mock-grid'},EXAMS.filter(m=>!!m.oral===oral).map(m=>{const r=all[m.id]?.[0],studied=window.HSKReview.progress(m.id);return el('div',{class:'mock-card'},[el('strong',{class:'mock-card-title'},m.oral?tx(`스피킹 ${m.level}급 ${m.no}회`,`Speaking ${m.level} · Test ${m.no}`,`口语${m.level}级 第${m.no}套`):tx(`${m.level.replace('-','~')}급 ${m.no}회`,`Level ${m.level} · Test ${m.no}`,`${m.level}级 第${m.no}套`)),el('span',{class:'mock-card-meta'},icon('list'),tx(`${m.items}문항`,`${m.items} questions`,`${m.items}题`)),el('span',{class:'mock-card-meta'},icon('clock'),tx(`${m.minutes}분 안팎`,`About ${m.minutes} min`,`约${m.minutes}分钟`)),el('span',{class:'mock-card-result'},icon('checkCircle'),r?tx(`최근 점수 ${r.total??r.l+r.r} / ${m.total}`,`Last score ${r.total??r.l+r.r} / ${m.total}`,`最近成绩 ${r.total??r.l+r.r} / ${m.total}`):m.oral?tx('예시 답안으로 직접 채점','Self-marked with sample answers','对照参考答案自评'):tx('결과 즉시 확인 가능','Instant results','即时查看结果')),
   el('div',{class:'mock-card-go'},link('#exam-'+m.id,tx('모의고사','Mock test','模拟考试'),'go'),link('#review-'+m.id,[tx('복습용','Study','复习'),studied?el('small',{},`${studied}/${m.items}`):null]))]);}))];}
 addEventListener('pagehide',save);
 // What review.js needs. exam, meta, root and stage are read through getters because they change with every paper.
-const kit={get exam(){return exam;},get meta(){return meta;},get root(){return root;},get stage(){return stage;},store,LET,LEVEL,ZHN,GUIDE,title,secName,secZh,partName,kind,bySelf,choices,spoken,plain,norm,clock,
+const kit={get exam(){return exam;},get meta(){return meta;},get root(){return root;},get stage(){return stage;},store,LET,LEVEL,ZHN,guide,title,secName,secZh,partName,kind,bySelf,choices,spoken,plain,norm,clock,
  han,picture,poolText,chart,tiles,tape,script,hush,dialog,closeDialog,btn,pinyin,setPinyin:v=>store.set(localStorage,PINYIN,v),
  hasVoice:canSpeak,setPace(v){pace=v;},
  async play(q){hush();const t=token;await once(q,t);return t===token;},

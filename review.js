@@ -47,7 +47,7 @@ function material(q){
  if(x)return [x.said?[player(q),rec(q).done?transcript(q):null]:null,x.title?el('h2',{class:'ex-title',lang:'zh-CN'},x.title):null,
   x.text?.map(t=>el('p',{class:'ex-zh rv-para',lang:'zh-CN'},blanks(t,x,q))),
   order(q)?[slots(x,q),el('div',{class:'ex-paras'},x.pool.map((o,a)=>el('div',{},el('b',{},k.LET[a]),el('span',{class:'ex-zh',lang:'zh-CN'},o))))]:null];
- return [q.cells?k.tiles(q):null,q.shots?el('div',{class:'ex-shots'+(q.shots.length>1?' many':'')},q.shots.map((s,i)=>el('div',{},k.picture(s),q.shots.length>1?el('small',{},i+1):null))):null,q.chart?k.chart(q.chart):null,
+ return [q.said?[player(q),rec(q).done?transcript(q):null]:null,q.cells?k.tiles(q):null,q.shots?el('div',{class:'ex-shots'+(q.shots.length>1?' many':'')},q.shots.map((s,i)=>el('div',{},k.picture(s),q.shots.length>1?el('small',{},i+1):null))):null,q.chart?k.chart(q.chart):null,
   q.src?el('p',{class:'rv-source'},currentLang==='ko'?q.src.ko:q.src.en):null,q.word&&!q.cells?el('p',{class:'ex-word',lang:'zh-CN'},q.word):null,
   q.text?.map(t=>el('p',{class:'rv-para'},k.han(t,q.py))),asks(q)?null:q.q?el('p',{class:'rv-para'},k.han(q.q)):null];
 }
@@ -84,7 +84,7 @@ function question(q){
  const r=rec(q),p=q.part,last=st.i===items().length-1,next=items()[st.i+1],turn=next&&next.part.section!==p.section;
  return el('section',{class:'rv-pane rv-qpane'},
   el('div',{class:'rv-qhead'},el('span',{class:'rv-qnum'},q.n),el('span',{class:'rv-tag'},k.secName(p.section)+' '+k.partName(p))),
-  el('p',{class:'rv-guide'},L(k.GUIDE[p.section][p.type])),
+  el('p',{class:'rv-guide'},L(k.guide(p))),
   (q.group||p.section==='listening')&&q.text?q.text.map(t=>el('p',{class:'rv-stem'},k.han(t))):null,asks(q)&&p.section!=='listening'?el('p',{class:'rv-stem'},k.han(q.q)):null,
   answerBox(q),verdict(q),
   el('div',{class:'rv-row'},el('button',{type:'button',class:'rv-btn',disabled:st.i?null:'',onclick:()=>go(st.i-1)},'← ',tx('이전','Previous','上一题')),
@@ -220,11 +220,11 @@ function paper(answers){
   if(q.part.section==='listening'||!x.text&&!x.pool)return x.said&&answers?k.script({...q,q:null,text:null}):null;
   return el('div',{class:'pr-passage'},x.title?el('h4',{},x.title):null,x.text?.map(t=>el('p',{class:'ex-zh'},t.replace(/\{(\d)\}/g,(m,i)=>`（ ${x.items[+i].n} ）`))),x.pool?.map((o,a)=>el('p',{class:'ex-zh'},k.LET[a]+'  '+o)));};
  const one=q=>{const own=q.opts||q.pics,kind=k.kind(q);return el('div',{class:'pr-q'},el('b',{class:'pr-no'},q.n),el('div',{},
-   answers&&q.part.section==='listening'&&!q.group?k.script({...q,text:null}):null,q.group?null:[q.cells?k.tiles(q):null,q.shots?el('div',{class:'pr-shots'},q.shots.map(k.picture)):null,q.chart?k.chart(q.chart):null,q.src?el('p',{class:'rv-source'},currentLang==='ko'?q.src.ko:q.src.en):null,q.word&&!q.cells?el('p',{class:'ex-word'},q.word):null],
+   answers&&q.said&&!q.group?k.script({...q,text:null}):null,q.group?null:[q.cells?k.tiles(q):null,q.shots?el('div',{class:'pr-shots'},q.shots.map(k.picture)):null,q.chart?k.chart(q.chart):null,q.src?el('p',{class:'rv-source'},currentLang==='ko'?q.src.ko:q.src.en):null,q.word&&!q.cells?el('p',{class:'ex-word'},q.word):null],
    q.text?.map(t=>el('p',{},k.han(t,q.py))),q.q&&(q.part.section!=='listening'||answers&&q.group)?el('p',{},k.han(q.q)):null,
    own?el('div',{class:'pr-opts'+(q.pics?' pics':'')},own.map((o,a)=>el('span',{class:answers&&a===q.a?'hit':''},el('b',{},k.LET[a]),q.pics?k.picture(o):k.han(o)))):kind==='tf'?el('p',{},'√　×　〇'):typeof q.a!=='number'?kind!=='speak'&&!answers?blank(q):null:answers?null:el('p',{},'（　　　）'),
    answers?el('div',{class:'pr-ans'},el('p',{},el('b',{},open(q)?tx('예시 답안 ','Sample ','参考答案 '):tx('정답 ','Answer ','答案 ')),[].concat(q.a).length>1?q.a.map(t=>el('span',{class:'ex-zh'},t)):el('span',{class:'ex-zh'},answerText(q))),gloss(q)):null));};
- return el('div',{},el('h1',{},k.title(k.meta)+(answers?' · '+tx('정답 및 해설','Answers','答案与解析'):'')),k.exam.heads.map(h=>el('section',{},el('h2',{},`${k.secName(h.section)} ${k.partName(h)}`,el('small',{},L(k.GUIDE[h.section][h.items[0].part.type]))),h.items.map(q=>[shared(q),one(q)]))));
+ return el('div',{},el('h1',{},k.title(k.meta)+(answers?' · '+tx('정답 및 해설','Answers','答案与解析'):'')),k.exam.heads.map(h=>el('section',{},el('h2',{},`${k.secName(h.section)} ${k.partName(h)}`,el('small',{},L(k.guide(h.items[0].part)))),h.items.map(q=>[shared(q),one(q)]))));
 }
 function notesPaper(){
  const list=items().filter(q=>strokes(q).length),back=st.i;if(!list.length)return null;
@@ -288,6 +288,6 @@ window.HSKReview={
  // What the AI tutor is told about the question on screen; the answer only once it has been shown.
  context(){if(!st||!k?.exam)return null;const q=now(),r=rec(q),list=k.kind(q)==='tf'?['√','×','〇']:optionTexts(q),shown=r.done;
   const body=[...(k.spoken(q)||[]).map(([w,t])=>(w==='m'?'男：':'女：')+k.plain(t)),q.group?.title,...(q.group?.text||[]).map(t=>t.replace(/\{(\d)\}/g,(m,i)=>`(${q.group.items[+i].n})`)),...(q.text||[]).map(k.plain),q.src?.ko,q.word,q.q&&'问题：'+k.plain(q.q),...(order(q)?q.group.pool:list).map((o,a)=>k.LET[a]+'. '+k.plain(o))].filter(Boolean).join('\n');
-  return {where:`${k.title(k.meta)} · ${q.n}${tx('번','','题')}`,text:`유형: ${k.GUIDE[q.part.section][q.part.type].ko}\n${body}`.slice(0,4000),answer:shown?answerText(q):null,pick:r.pick==null?null:typeof r.pick==='number'?(k.kind(q)==='tf'?'√×〇'[r.pick]:k.LET[r.pick]):String(r.pick).slice(0,1500)};}
+  return {where:`${k.title(k.meta)} · ${q.n}${tx('번','','题')}`,text:`유형: ${k.guide(q.part).ko}\n${body}`.slice(0,4000),answer:shown?answerText(q):null,pick:r.pick==null?null:typeof r.pick==='number'?(k.kind(q)==='tf'?'√×〇'[r.pick]:k.LET[r.pick]):String(r.pick).slice(0,1500)};}
 };
 })();
