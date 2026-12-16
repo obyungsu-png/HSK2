@@ -5,7 +5,7 @@ Source lines:
  # <section> <type> [cont]      new part
  = [title]                      new group (optional title)
  S m|f 文本                      spoken line (group level before the first item, else item level)
- X 文本 / P 文本 / L 0,1,2,3,4    group text paragraph / pool entry / slots
+ H 标题 / X 文本 / P 文本 / L 0,1,2,3,4   group title / text paragraph / pool entry / slots
  -                              new item
  Q 问题  O a | *b | c | d  A n  T ko || en  W ko || en  I img…  M 100  E line (joined with \n)
 """
@@ -36,6 +36,7 @@ def parse(path):
             elif k=='S':
                 who,_,t=v.partition(' ');assert who in('m','f'),'speaker'
                 (item if item is not None else grp).setdefault('said',[]).append([who,t.strip()])
+            elif k=='H':grp['title']=v
             elif k=='X':grp.setdefault('text',[]).append(v)
             elif k=='P':grp.setdefault('pool',[]).append(v)
             elif k=='L':grp['slots']=[int(x) for x in v.split(',')]
