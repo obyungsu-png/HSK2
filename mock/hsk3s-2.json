@@ -1,0 +1,252 @@
+{
+ "id": "hsk3s-2",
+ "level": "3",
+ "oral": true,
+ "total": 100,
+ "pass": 60,
+ "parts": [
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "repeat",
+   "items": [
+    {
+     "said": [
+      [
+       "f",
+       "我家附近有一个公园。"
+      ]
+     ],
+     "secs": 10,
+     "a": [
+      "我家附近有一个公园。"
+     ],
+     "tr": {
+      "ko": "우리 집 근처에 공원이 하나 있어요.",
+      "en": "There is a park near my home."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "请把手机放在桌子上。"
+      ]
+     ],
+     "secs": 10,
+     "a": [
+      "请把手机放在桌子上。"
+     ],
+     "tr": {
+      "ko": "휴대폰을 책상 위에 놓아 주세요.",
+      "en": "Please put your phone on the desk."
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "弟弟跑得比我快多了。"
+      ]
+     ],
+     "secs": 10,
+     "a": [
+      "弟弟跑得比我快多了。"
+     ],
+     "tr": {
+      "ko": "남동생은 저보다 훨씬 빨리 달려요.",
+      "en": "My younger brother runs much faster than I do."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "你晚饭想吃米饭还是面条？"
+      ]
+     ],
+     "secs": 10,
+     "a": [
+      "你晚饭想吃米饭还是面条？"
+     ],
+     "tr": {
+      "ko": "저녁에 밥 먹고 싶어요, 국수 먹고 싶어요?",
+      "en": "Would you like rice or noodles for dinner?"
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "因为下大雨，所以我迟到了。"
+      ]
+     ],
+     "secs": 10,
+     "a": [
+      "因为下大雨，所以我迟到了。"
+     ],
+     "tr": {
+      "ko": "비가 많이 와서 지각했어요.",
+      "en": "I was late because it was raining hard."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "这本书我已经看完了，很有意思。"
+      ]
+     ],
+     "secs": 10,
+     "a": [
+      "这本书我已经看完了，很有意思。"
+     ],
+     "tr": {
+      "ko": "이 책은 벌써 다 읽었는데 아주 재미있어요.",
+      "en": "I have already finished this book. It is very interesting."
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "上个周末，我和同事一起去爬山了。"
+      ]
+     ],
+     "secs": 10,
+     "a": [
+      "上个周末，我和同事一起去爬山了。"
+     ],
+     "tr": {
+      "ko": "지난 주말에 동료와 함께 등산을 갔어요.",
+      "en": "Last weekend I went hiking with my colleagues."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "如果明天天气好，我们就骑自行车去学校。"
+      ]
+     ],
+     "secs": 10,
+     "a": [
+      "如果明天天气好，我们就骑自行车去学校。"
+     ],
+     "tr": {
+      "ko": "내일 날씨가 좋으면 우리 자전거 타고 학교에 가요.",
+      "en": "If the weather is good tomorrow, we will cycle to school."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "picture",
+   "items": [
+    {
+     "shots": [
+      "mock/img/drive.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "a": [
+      "他正在开车，穿着一件衬衫，戴着手表。我觉得他要去上班。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 무엇을 하는지, 어디에 가는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what he is doing and where he may be going."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/sleep.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "a": [
+      "这个孩子很小，他睡着了，非常可爱。我们说话要小声一点儿。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 누가 무엇을 하는지, 어때 보이는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say who it is, what he is doing and how he looks."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/headache.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "a": [
+      "这个男人头很疼，看起来很不舒服。他可能昨天晚上没睡好。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 어디가 아픈지, 왜 그런지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what is wrong and why."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/run.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "a": [
+      "今天天气很好，他一个人在外面跑步。他每天都锻炼，所以身体很健康。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 날씨가 어떤지, 무엇을 하는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what the weather is like and what he is doing."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/class.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "a": [
+      "学生们在教室里上课。这个女孩儿坐在椅子上，她好像不太想学习。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 어디인지, 앞에 있는 여학생은 어때 보이는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say where they are and how the girl in front seems to feel."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "answer",
+   "items": [
+    {
+     "q": "周末的时候，你一般做什么？（准备时间3分钟，回答时间1.5分钟）",
+     "prep": 180,
+     "secs": 90,
+     "a": [
+      "周末的时候，我一般先睡个懒觉，九点左右才起床。吃完早饭，我会打扫房间，洗洗衣服。下午我常常跟朋友见面，我们一起喝咖啡，看电影，有时候也去公园走一走。晚上我在家跟爸爸妈妈一起吃饭。星期天我会复习中文，因为星期一有中文课。我很喜欢周末，因为可以休息，也可以做自己喜欢的事。"
+     ],
+     "tr": {
+      "ko": "주말에 보통 무엇을 하나요? (준비 3분, 답변 1분 30초) 시간 순서로 말하면 쉽습니다.",
+      "en": "What do you usually do at weekends? (3 min to prepare, 1 min 30 s to answer) Going through the day in order makes it easy."
+     }
+    },
+    {
+     "q": "请介绍一下你最好的朋友。（准备时间3分钟，回答时间1.5分钟）",
+     "prep": 180,
+     "secs": 90,
+     "a": [
+      "我最好的朋友叫小美，她是我的大学同学，我们认识五年了。她个子不高，头发长长的，眼睛很大。她非常热情，也很喜欢帮助别人。我刚到这个城市的时候，谁都不认识，是她带我去买东西，告诉我怎么坐地铁。我们的爱好一样，都喜欢唱歌和旅游。现在她在一家银行工作，很忙，但是我们每个星期都打电话。我希望我们一直是好朋友。"
+     ],
+     "tr": {
+      "ko": "가장 친한 친구를 소개하세요. (준비 3분, 답변 1분 30초) 누구인지 → 생김새와 성격 → 함께 있었던 일 순서로 말해 보세요.",
+      "en": "Introduce your best friend. (3 min to prepare, 1 min 30 s to answer) Try: who it is → looks and character → something you did together."
+     }
+    }
+   ]
+  }
+ ]
+}

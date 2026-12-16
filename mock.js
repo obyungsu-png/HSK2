@@ -8,12 +8,14 @@
 const EXAMS=[{id:'hsk1-1',level:'1',no:1,items:40,minutes:35,total:200},{id:'hsk2-1',level:'2',no:1,items:60,minutes:55,total:300},
  {id:'hsk3-1',level:'3',no:1,items:70,minutes:78,total:300},{id:'hsk4-1',level:'4',no:1,items:70,minutes:80,total:300},{id:'hsk5-1',level:'5',no:1,items:72,minutes:105,total:300},{id:'hsk5-2',level:'5',no:2,items:72,minutes:105,total:300},
  {id:'hsk6-1',level:'6',no:1,items:82,minutes:120,total:300},{id:'hsk7-9-1',level:'7-9',no:1,items:91,minutes:200,total:500},{id:'hsk7-9-2',level:'7-9',no:2,items:91,minutes:200,total:500},
- {id:'hsk5s-1',level:'5',no:1,items:5,minutes:23,total:100,oral:true},{id:'hsk6s-1',level:'6',no:1,items:5,minutes:23,total:100,oral:true}];
+ {id:'hsk3s-2',level:'3',no:2,items:15,minutes:15,total:100,oral:true},{id:'hsk4s-2',level:'4',no:2,items:5,minutes:20,total:100,oral:true},
+ {id:'hsk5s-1',level:'5',no:1,items:5,minutes:23,total:100,oral:true},{id:'hsk5s-2',level:'5',no:2,items:5,minutes:23,total:100,oral:true},{id:'hsk6s-1',level:'6',no:1,items:5,minutes:23,total:100,oral:true},{id:'hsk6s-2',level:'6',no:2,items:5,minutes:23,total:100,oral:true}];
 // Level 1: listening 20 (about 12 min), reading 20 (20 min), 200 points, 120 to pass — chinesetest.cn/HSK/1, checked 2026-12-13.
 // Level 2: listening 25 (about 17 min), reading 25 (25 min), writing 10 (10 min), 300 points, 180 to pass — chinesetest.cn/HSK/2, checked 2026-12-13.
 // Levels 3–9: items and minutes from chinesetest.cn/HSK/3 … /7-9 (checked 2026-12-13); 3 and 4 pass at 180, no pass mark is published for 5 and up.
 // Speaking 5 and 6 (a test of its own): retell 2, picture 1, questions 2; 23 min including 10 min to prepare, 100 points, 60 to pass — chinesetest.cn/HSKK/3 and /4, checked 2026-12-16.
 // Time per item from the official sample papers (HSK9_yj_1110.pdf, HSK10_yj_1110.pdf, checked 2026-12-16): retell 1:30; picture 3:00 to prepare + 2:00; questions 3:30 + 2:30 each.
+// Speaking 3: repeat 8 (0:10 each), pictures 5 (0:15 each), questions 2 (3:00 to prepare + 1:30), 15 min. Speaking 4: retell 2 (0:40), picture 1 (3:00 + 2:00), questions 2 (3:30 + 2:00), 20 min — chinesetest.cn/HSKK/1, /2 and the official sample papers, checked 2026-12-16.
 // Grouping of questions, number of plays and checking time compared with the official demo (hsk3demo.chinesetest.cn) on 2026-12-14.
 const RESULTS='hsk-mock-results',RUN='hsk-mock-run',NAME='hsk-mock-name',SIZE='hsk-mock-size',PINYIN='hsk-mock-pinyin',GAP=8;
 const store={get(s,k){try{return JSON.parse(s.getItem(k));}catch{return null;}},set(s,k,v){try{if(v==null)s.removeItem(k);else s.setItem(k,JSON.stringify(v));}catch{}}};
@@ -65,6 +67,7 @@ const GUIDE={
  translation:{essay:g('다음 글을 중국어로 번역해 쓰세요.','Translate the text into written Chinese.','请将下列材料译写成中文。'),
   speak:g('다음 글을 중국어로 말해 보세요.','Interpret the text into spoken Chinese.','口译：请用中文说出下列材料的内容。')},
  speaking:{speak:g('자료를 보고 물음에 중국어로 말해 보세요.','Use the material and answer aloud in Chinese.','根据材料，用中文口头回答。'),
+  repeat:g('문장을 듣고 그대로 따라 말하세요.','Listen to each sentence and repeat it.','听后重复：请听句子，然后重复一遍。'),
   retell:g('이야기를 듣고 들은 내용을 중국어로 다시 말하세요.','Listen, then retell what you heard in Chinese.','听后复述：请听录音，然后复述所听到的内容。'),
   picture:g('그림을 보고 중국어로 말하세요.','Look at the picture and speak in Chinese.','看图说话：请根据图片说一段话。'),
   answer:g('질문을 읽고 중국어로 대답하세요.','Read the question and answer in Chinese.','回答问题：请读问题并回答。')}};
