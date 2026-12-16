@@ -77,3 +77,8 @@ body.exam-open{overflow:hidden}body.exam-open:not(.review-open) :is(.tutor-fab,.
  .ex-opts.shown{gap:10px;margin-left:0}.ex-opts.shown .ex-photo{width:90px;height:68px}.ex-pool.pics>div{gap:8px}.ex-pool.pics .ex-photo{width:min(112px,32vw);height:84px}.ex-pool:not(.pics):not(.words){grid-template-columns:1fr}.ex-pool.words{grid-template-columns:repeat(2,1fr)}.ex-opts.letters .ex-opt{width:33%;min-width:84px}.ex-radio{margin-right:10px}.ex-shots.many{grid-template-columns:repeat(2,1fr)}
  .ex-foot{gap:10px;padding-top:8px;height:46px}.ex-foot .ex-btn{flex:1;width:auto}.ex-score{grid-template-columns:1fr;padding:20px}.ex-start .ex-btn{width:100%}
 }
+
+/* level buttons above the paper list */
+.mocklv-panel .mock-grid+.mock-panel-head,.mocklv-panel+.mock-panel-head{margin-top:38px}.mocklv-panel .mock-grid+h2{margin-top:38px}
+.mock-panel .tab-row{gap:8px;margin:18px 0 30px}.mock-panel .tab-row .button{flex:1;min-width:84px;padding-left:8px;padding-right:8px;font-size:16px}
+@media(max-width:600px){.mock-panel .tab-row{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 26px}.mock-panel .tab-row .button{min-width:0;font-size:14px}}

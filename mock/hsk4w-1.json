@@ -1,0 +1,104 @@
+{
+ "id": "hsk4w-1",
+ "level": "4",
+ "times": {
+  "writing": 25
+ },
+ "total": 100,
+ "parts": [
+  {
+   "section": "writing",
+   "type": "sent",
+   "items": [
+    {
+     "shots": [
+      "mock/img/pills.jpg"
+     ],
+     "word": "按时",
+     "a": [
+      "医生提醒我要按时吃药。"
+     ],
+     "tr": {
+      "ko": "예시: 의사 선생님이 제시간에 약을 먹으라고 하셨어요.",
+      "en": "Sample: The doctor reminded me to take my medicine on time."
+     },
+     "w": 1
+    },
+    {
+     "shots": [
+      "mock/img/sing.jpg"
+     ],
+     "word": "演出",
+     "a": [
+      "她今天晚上的演出非常精彩。"
+     ],
+     "tr": {
+      "ko": "예시: 그녀의 오늘 저녁 공연은 정말 훌륭했어요.",
+      "en": "Sample: Her performance tonight was wonderful."
+     },
+     "w": 1
+    },
+    {
+     "shots": [
+      "mock/img/jiaozi.jpg"
+     ],
+     "word": "味道",
+     "a": [
+      "妈妈包的饺子味道好极了，我一口气吃了二十个。"
+     ],
+     "tr": {
+      "ko": "예시: 엄마가 빚은 만두는 맛이 최고라 단숨에 스무 개를 먹었어요.",
+      "en": "Sample: Mum’s dumplings taste great. I ate twenty in one go."
+     },
+     "w": 1
+    },
+    {
+     "shots": [
+      "mock/img/chef.jpg"
+     ],
+     "word": "厨师",
+     "a": [
+      "这位厨师做菜的时候特别认真。"
+     ],
+     "tr": {
+      "ko": "예시: 이 요리사는 요리할 때 아주 진지해요.",
+      "en": "Sample: This chef is very careful when he cooks."
+     },
+     "w": 1
+    },
+    {
+     "shots": [
+      "mock/img/clothes.jpg"
+     ],
+     "word": "适合",
+     "a": [
+      "她逛了半天，终于找到了一件适合自己的衣服。"
+     ],
+     "tr": {
+      "ko": "예시: 그녀는 한참 돌아다니다 마침내 자기에게 어울리는 옷을 찾았어요.",
+      "en": "Sample: After looking around for ages, she finally found something that suits her."
+     },
+     "w": 1
+    }
+   ]
+  },
+  {
+   "section": "writing",
+   "type": "essay",
+   "items": [
+    {
+     "q": "请写一篇不少于80字的短文，介绍一位对你影响很大的人。",
+     "min": 80,
+     "w": 5,
+     "a": [
+      "对我影响最大的人是我的中学老师张老师。刚上中学的时候，我性格比较害羞，上课从来不敢回答问题。张老师发现以后，没有批评我，而是经常鼓励我，还让我参加了学校的演讲比赛。虽然那次我没有获奖，但是我变得越来越自信了。张老师常说：“只要努力，什么时候都不晚。”这句话我一直记在心里。现在，我也想当一名像她一样的老师，去帮助更多的学生。"
+     ],
+     "tr": {
+      "ko": "자신에게 큰 영향을 준 사람을 80자 이상으로 소개하세요. 누구인지 → 무슨 일이 있었는지 → 어떤 영향을 받았는지 순서로 쓰면 쉽습니다.",
+      "en": "In at least 80 characters, introduce a person who has influenced you a lot. Try: who → what happened → how it changed you."
+     }
+    }
+   ]
+  }
+ ]
+}

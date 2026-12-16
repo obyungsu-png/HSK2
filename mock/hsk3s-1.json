@@ -1,0 +1,267 @@
+{
+ "id": "hsk3s-1",
+ "level": "3",
+ "oral": true,
+ "total": 100,
+ "pass": 60,
+ "parts": [
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "repeat",
+   "items": [
+    {
+     "said": [
+      [
+       "f",
+       "我的房间在三楼。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "我的房间在三楼。"
+     ],
+     "tr": {
+      "ko": "제 방은 3층에 있어요.",
+      "en": "My room is on the third floor."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "外面很冷，你多穿点儿衣服。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "外面很冷，你多穿点儿衣服。"
+     ],
+     "tr": {
+      "ko": "밖이 추우니 옷을 좀 더 입으세요.",
+      "en": "It is cold outside. Put on some more clothes."
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "这个菜有点儿咸，你尝尝。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "这个菜有点儿咸，你尝尝。"
+     ],
+     "tr": {
+      "ko": "이 요리는 좀 짜요. 한번 먹어 보세요.",
+      "en": "This dish is a bit salty. Have a taste."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "请问，附近有没有银行？"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "请问，附近有没有银行？"
+     ],
+     "tr": {
+      "ko": "실례지만 근처에 은행이 있나요?",
+      "en": "Excuse me, is there a bank nearby?"
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "他除了会说汉语，还会说法语。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "他除了会说汉语，还会说法语。"
+     ],
+     "tr": {
+      "ko": "그는 중국어 말고 프랑스어도 할 줄 알아요.",
+      "en": "Besides Chinese, he can also speak French."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "我把护照忘在宾馆的房间里了。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "我把护照忘在宾馆的房间里了。"
+     ],
+     "tr": {
+      "ko": "여권을 호텔 방에 두고 왔어요.",
+      "en": "I left my passport in the hotel room."
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "大家都觉得，这次考试比上次简单。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "大家都觉得，这次考试比上次简单。"
+     ],
+     "tr": {
+      "ko": "모두 이번 시험이 지난번보다 쉬웠다고 생각해요.",
+      "en": "Everyone thinks this exam was easier than the last one."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "虽然工作很忙，但是他每天都给妈妈打电话。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "虽然工作很忙，但是他每天都给妈妈打电话。"
+     ],
+     "tr": {
+      "ko": "일이 바쁘지만 그는 매일 어머니께 전화해요.",
+      "en": "Although he is busy at work, he calls his mother every day."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "picture",
+   "items": [
+    {
+     "shots": [
+      "mock/img/homework.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "小女孩儿正在桌子旁边写作业。她写得很认真，桌子上还有一只小熊。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 누가 무엇을 하는지, 책상 위에 무엇이 있는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what she is doing and what is on the desk."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/clothes.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "她在商店里选衣服。这里的衣服很多，她还没决定买哪一件。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 어디에 있는지, 무엇을 고르는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say where she is and what she is choosing."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/chef.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "这位先生在饭馆的厨房里工作。他正在切菜，准备给客人做饭。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 직업이 무엇인지, 지금 무엇을 하는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what his job is and what he is doing now."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/pizza.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "他们坐在地上，一边吃东西，一边看电脑。小狗也在沙发上看着他们。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 두 사람이 무엇을 하는지, 강아지는 어디에 있는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what the two people are doing and where the dog is."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/camera.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "他站在海边，用相机照相。今天天气很好，天很蓝，照片一定很漂亮。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 어디에서 무엇을 하는지, 날씨는 어떤지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say where he is, what he is doing and what the weather is like."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "answer",
+   "items": [
+    {
+     "q": "请介绍一个你常常去的地方。（准备时间3分钟，回答时间1.5分钟）",
+     "prep": 180,
+     "secs": 90,
+     "w": 3.5,
+     "a": [
+      "我常常去我家附近的图书馆。从我家走路去，只要十分钟，非常方便。\n这个图书馆不太大，一共有三层。一层是孩子们看书的地方，二层和三层有很多不同的书，还有报纸和杂志。我最喜欢坐在三层的窗户旁边，因为那里很安静，还能看到外面的公园。\n我一般周末上午去，有时候看小说，有时候复习中文。累了的时候，我就去楼下的花园里走一走，或者喝一杯咖啡。\n图书馆里的工作人员也很热情。有一次，我找不到想看的书，一位阿姨帮我找了很长时间，最后终于找到了。我特别感谢她。\n所以，每次去图书馆，我都觉得很开心。"
+     ],
+     "tr": {
+      "ko": "자주 가는 곳을 소개하세요. (준비 3분, 답변 1분 30초) 어디인지 → 어떻게 생겼는지 → 가서 무엇을 하는지 → 왜 좋은지 순서로 말하면 쉽습니다.",
+      "en": "Introduce a place you often go to. (3 min to prepare, 1 min 30 s to answer) Try: where it is → what it is like → what you do there → why you like it."
+     }
+    },
+    {
+     "q": "你喜欢在家吃饭，还是去饭馆吃饭？为什么？（准备时间3分钟，回答时间1.5分钟）",
+     "prep": 180,
+     "secs": 90,
+     "w": 3.5,
+     "a": [
+      "我更喜欢在家吃饭。\n第一，在家做饭比较健康。我可以自己选新鲜的菜和水果，也可以少放一点儿盐和糖。饭馆的菜虽然很好吃，但是有时候太咸了。\n第二，在家吃饭比较便宜。一个人去饭馆吃一次饭，花的钱够我在家吃两三天。\n第三，做饭很有意思。我会做鸡蛋面，还会做几个中国菜。周末的时候，我和姐姐一起做饭，一边做一边聊天儿，特别高兴。\n当然，我有时候也去饭馆。比如朋友过生日，或者工作太忙、没有时间做饭的时候。\n但是，如果每天都能选择，我还是愿意在家吃，因为家里的饭最好吃。"
+     ],
+     "tr": {
+      "ko": "집에서 먹는 것과 식당에서 먹는 것 중 무엇이 좋은가요? 이유는요? (준비 3분, 답변 1분 30초)",
+      "en": "Do you prefer eating at home or in a restaurant? Why? (3 min to prepare, 1 min 30 s to answer)"
+     }
+    }
+   ]
+  }
+ ]
+}

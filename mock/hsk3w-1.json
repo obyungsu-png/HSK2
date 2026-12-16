@@ -1,0 +1,154 @@
+{
+ "id": "hsk3w-1",
+ "level": "3",
+ "times": {
+  "writing": 20
+ },
+ "total": 100,
+ "parts": [
+  {
+   "section": "writing",
+   "type": "hanzi",
+   "ex": {
+    "text": [
+     "我的 （ ） 机没电了。"
+    ],
+    "py": "shǒu",
+    "a": "手"
+   },
+   "items": [
+    {
+     "text": [
+      "请把门 （ ） 上，外面太冷了。"
+     ],
+     "py": "guān",
+     "a": "关",
+     "tr": {
+      "ko": "문을 닫아 주세요. 밖이 너무 추워요.",
+      "en": "Please close the door. It is too cold outside."
+     }
+    },
+    {
+     "text": [
+      "我每天 （ ） 自行车去上班。"
+     ],
+     "py": "qí",
+     "a": "骑",
+     "tr": {
+      "ko": "저는 매일 자전거를 타고 출근해요.",
+      "en": "I cycle to work every day."
+     }
+    },
+    {
+     "text": [
+      "这个问题太难了，没有人会回 （ ） 。"
+     ],
+     "py": "dá",
+     "a": "答",
+     "tr": {
+      "ko": "이 문제는 너무 어려워서 대답할 수 있는 사람이 없어요.",
+      "en": "This question is so hard that nobody can answer it."
+     }
+    },
+    {
+     "text": [
+      "考试的时候，请用铅 （ ） 写。"
+     ],
+     "py": "bǐ",
+     "a": "笔",
+     "tr": {
+      "ko": "시험 볼 때는 연필로 써 주세요.",
+      "en": "Please write in pencil during the exam."
+     }
+    },
+    {
+     "text": [
+      "他对中国历 （ ） 很感兴趣。"
+     ],
+     "py": "shǐ",
+     "a": "史",
+     "tr": {
+      "ko": "그는 중국 역사에 관심이 많아요.",
+      "en": "He is very interested in Chinese history."
+     }
+    }
+   ]
+  },
+  {
+   "section": "writing",
+   "type": "sent",
+   "items": [
+    {
+     "shots": [
+      "mock/img/cake.jpg"
+     ],
+     "word": "蛋糕",
+     "a": [
+      "今天是妈妈的生日，我给她买了一个蛋糕。"
+     ],
+     "tr": {
+      "ko": "예시: 오늘은 엄마 생신이라 케이크를 하나 샀어요.",
+      "en": "Sample: It is Mum’s birthday today, so I bought her a cake."
+     },
+     "w": 1
+    },
+    {
+     "shots": [
+      "mock/img/sick.jpg"
+     ],
+     "word": "感冒",
+     "a": [
+      "她感冒了，需要在家休息两天。"
+     ],
+     "tr": {
+      "ko": "예시: 그녀는 감기에 걸려서 집에서 이틀 쉬어야 해요.",
+      "en": "Sample: She has a cold and needs to rest at home for two days."
+     },
+     "w": 1
+    },
+    {
+     "shots": [
+      "mock/img/bike.jpg"
+     ],
+     "word": "自行车",
+     "a": [
+      "我的自行车就放在楼下。"
+     ],
+     "tr": {
+      "ko": "예시: 제 자전거는 건물 아래에 있어요.",
+      "en": "Sample: My bicycle is parked downstairs."
+     },
+     "w": 1
+    },
+    {
+     "shots": [
+      "mock/img/dress.jpg"
+     ],
+     "word": "裙子",
+     "a": [
+      "这条红色的裙子真漂亮，你穿一定很好看。"
+     ],
+     "tr": {
+      "ko": "예시: 이 빨간 치마 정말 예쁘네요. 당신이 입으면 분명 잘 어울릴 거예요.",
+      "en": "Sample: This red dress is lovely. It would look great on you."
+     },
+     "w": 1
+    },
+    {
+     "shots": [
+      "mock/img/plane.jpg"
+     ],
+     "word": "起飞",
+     "a": [
+      "飞机马上就要起飞了，请把手机关上。"
+     ],
+     "tr": {
+      "ko": "예시: 비행기가 곧 이륙하니 휴대폰을 꺼 주세요.",
+      "en": "Sample: The plane is about to take off. Please turn off your phone."
+     },
+     "w": 1
+    }
+   ]
+  }
+ ]
+}

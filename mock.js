@@ -8,8 +8,12 @@
 const EXAMS=[{id:'hsk1-1',level:'1',no:1,items:40,minutes:35,total:200},{id:'hsk2-1',level:'2',no:1,items:60,minutes:55,total:300},
  {id:'hsk3-1',level:'3',no:1,items:70,minutes:78,total:300},{id:'hsk4-1',level:'4',no:1,items:70,minutes:80,total:300},{id:'hsk5-1',level:'5',no:1,items:72,minutes:105,total:300},{id:'hsk5-2',level:'5',no:2,items:72,minutes:105,total:300},
  {id:'hsk6-1',level:'6',no:1,items:82,minutes:120,total:300},{id:'hsk7-9-1',level:'7-9',no:1,items:91,minutes:200,total:500},{id:'hsk7-9-2',level:'7-9',no:2,items:91,minutes:200,total:500},
- {id:'hsk3s-2',level:'3',no:2,items:15,minutes:15,total:100,oral:true},{id:'hsk4s-2',level:'4',no:2,items:5,minutes:20,total:100,oral:true},
- {id:'hsk5s-1',level:'5',no:1,items:5,minutes:23,total:100,oral:true},{id:'hsk5s-2',level:'5',no:2,items:5,minutes:23,total:100,oral:true},{id:'hsk6s-1',level:'6',no:1,items:5,minutes:23,total:100,oral:true},{id:'hsk6s-2',level:'6',no:2,items:5,minutes:23,total:100,oral:true}];
+ {id:'hsk3s-1',level:'3',no:1,items:15,minutes:15,total:100,oral:true},{id:'hsk3s-2',level:'3',no:2,items:15,minutes:15,total:100,oral:true},{id:'hsk4s-1',level:'4',no:1,items:5,minutes:20,total:100,oral:true},{id:'hsk4s-2',level:'4',no:2,items:5,minutes:20,total:100,oral:true},
+ {id:'hsk5s-1',level:'5',no:1,items:5,minutes:23,total:100,oral:true},{id:'hsk5s-2',level:'5',no:2,items:5,minutes:23,total:100,oral:true},{id:'hsk6s-1',level:'6',no:1,items:5,minutes:23,total:100,oral:true},{id:'hsk6s-2',level:'6',no:2,items:5,minutes:23,total:100,oral:true},
+ {id:'hsk2w-1',level:'2',no:1,items:10,minutes:10,total:100,only:'writing'},{id:'hsk3w-1',level:'3',no:1,items:10,minutes:20,total:100,only:'writing'},{id:'hsk4w-1',level:'4',no:1,items:6,minutes:25,total:100,only:'writing'},{id:'hsk5w-1',level:'5',no:1,items:2,minutes:40,total:100,only:'writing'},{id:'hsk6w-1',level:'6',no:1,items:2,minutes:45,total:100,only:'writing'}];
+// Papers marked only:'writing' are the writing section of a level by itself, for practice (there is no such separate test).
+// Items, types, minutes and minimum lengths from the official sample papers (HSK2_yj_1110.pdf … HSK6_yj_1110.pdf, checked 2026-12-16):
+// 2: 5+5, 10 min; 3: 5+5, 20 min; 4: 5 sentences + 80 characters, 25 min; 5: four pictures 100 + topic 200, 40 min; 6: practical text 150 + opinion 300, 45 min.
 // Level 1: listening 20 (about 12 min), reading 20 (20 min), 200 points, 120 to pass — chinesetest.cn/HSK/1, checked 2026-12-13.
 // Level 2: listening 25 (about 17 min), reading 25 (25 min), writing 10 (10 min), 300 points, 180 to pass — chinesetest.cn/HSK/2, checked 2026-12-13.
 // Levels 3–9: items and minutes from chinesetest.cn/HSK/3 … /7-9 (checked 2026-12-13); 3 and 4 pass at 180, no pass mark is published for 5 and up.
@@ -38,7 +42,7 @@ async function load(id){
  d.sections=[...new Set(d.parts.map(p=>p.section))];
  d.items=d.parts.flatMap(p=>p.items);return cache[id]=d;
 }
-const title=m=>m.oral?tx(`HSK 스피킹 ${m.level}급 모의고사 ${m.no}회`,`HSK Speaking Level ${m.level} mock test ${m.no}`,`HSK口语（${LEVEL[m.level]}）模拟考试（${m.no}）`):tx(`HSK ${m.level.replace('-','~')}급 모의고사 ${m.no}회`,`HSK Level ${m.level} mock test ${m.no}`,`HSK ${m.level}级模拟考试（${m.no}）`);
+const title=m=>m.only?tx(`HSK ${m.level}급 쓰기 ${m.no}회`,`HSK Level ${m.level} writing test ${m.no}`,`HSK ${m.level}级${/^[23]$/.test(m.level)?'书写':'写作'}（${m.no}）`):m.oral?tx(`HSK 스피킹 ${m.level}급 모의고사 ${m.no}회`,`HSK Speaking Level ${m.level} mock test ${m.no}`,`HSK口语（${LEVEL[m.level]}）模拟考试（${m.no}）`):tx(`HSK ${m.level.replace('-','~')}급 모의고사 ${m.no}회`,`HSK Level ${m.level} mock test ${m.no}`,`HSK ${m.level}级模拟考试（${m.no}）`);
 const SEC={listening:['듣기','Listening','听力'],reading:['독해','Reading','阅读'],writing:['쓰기','Writing','书写'],translation:['번역','Translation','翻译'],speaking:['말하기','Speaking','口语']};
 const secZh=s=>s==='writing'&&!/^[123]$/.test(meta.level)?'写作':SEC[s][2]; // 书写 up to level 3, 写作 from level 4
 const secName=s=>tx(...SEC[s]);
@@ -147,7 +151,7 @@ const save=()=>{if(run&&screen==='exam')store.set(sessionStorage,RUN,{...run,lef
 const clock=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
 function begin(mode){
  hush();const old=store.get(sessionStorage,RUN),resume=mode==='resume'&&old?.id===exam.id;
- run=resume?old:{id:exam.id,mode,phase:mode!=='exam'?'free':exam.oral?'oral':'listen',i:0,ai:0,ans:{},star:{},self:{},end:0,total:0};screen='exam';root.scrollTop=0;
+ run=resume?old:{id:exam.id,mode,phase:mode!=='exam'?'free':exam.oral?'oral':exam.sections[0]==='writing'?'writing':'listen',i:0,ai:0,ans:{},star:{},self:{},end:0,total:0};screen='exam';root.scrollTop=0;
  if(run.phase==='check'||exam.sections.includes(run.phase))startPhase(run.phase,run.left);else{draw();if(run.phase==='listen')runListening();if(run.phase==='oral')runOral();}
  clearInterval(timer);timer=setInterval(tick,500);
 }
@@ -203,8 +207,8 @@ function notes(free=false){const keep=tx('답안과 점수는 이 기기의 브�
  tx('문항 수와 준비·답변 시간은 공식 샘플 시험지와 같습니다.','The number of questions and the time to prepare and answer match the official sample paper.','题量、准备时间和答题时间与官方样卷相同。'),
  tx('마이크 사용을 허용해 주세요. 녹음은 저장하거나 보내지 않으며 화면을 닫으면 사라집니다.','Please allow the microphone. Recordings are not saved or sent, and are gone when you close the page.','请允许使用麦克风。录音不会保存或上传，关闭页面后即消失。'),
  tx('끝나면 내 녹음과 예시 답안을 비교해 직접 채점합니다.','Afterwards you compare your recording with a sample answer and mark it yourself.','结束后对照参考答案，自行评分。'),keep]:[
- free?tx('듣기는 원하는 만큼 다시 들을 수 있습니다.','You can replay the listening items as often as you like.','听力可以反复播放。'):exam.plays===1?tx('듣기는 자동으로 한 번만 재생되고, 다시 들을 수 없습니다.','The listening plays once automatically and cannot be replayed.','听力自动播放一遍，不能重听。'):tx('듣기는 문항마다 두 번 자동으로 재생되고, 다시 들을 수 없습니다.','Each listening item plays twice automatically and cannot be replayed.','听力每题自动播放两遍，不能重听。'),
- free?tx('시간 제한이 없고, 영역을 자유롭게 오갈 수 있습니다.','There is no time limit, and you can move freely between sections.','没有时间限制，各部分之间可以自由切换。'):(r=>tx(`${exam.checkMinutes?`듣기가 끝나면 ${exam.checkMinutes}분 동안 답을 확인합니다. `:''}${r.map(([s,m])=>`${s} ${m}분`).join(', ')}이며, 다음 영역으로 넘어가면 앞 영역으로 돌아갈 수 없습니다.`,`${exam.checkMinutes?`After listening you have ${exam.checkMinutes} minutes to check your answers. `:''}Then: ${r.map(([s,m])=>`${s} ${m} min`).join(', ')}. You cannot go back to a section you have left.`,`${exam.checkMinutes?`听力结束后有${exam.checkMinutes}分钟检查答案。`:''}${r.map(([s,m])=>`${s}${m}分钟`).join('，')}。进入下一部分后不能返回。`))(exam.sections.slice(1).map(s=>[secName(s),exam.times[s]])),
+ exam.sections[0]==='writing'?null:free?tx('듣기는 원하는 만큼 다시 들을 수 있습니다.','You can replay the listening items as often as you like.','听力可以反复播放。'):exam.plays===1?tx('듣기는 자동으로 한 번만 재생되고, 다시 들을 수 없습니다.','The listening plays once automatically and cannot be replayed.','听力自动播放一遍，不能重听。'):tx('듣기는 문항마다 두 번 자동으로 재생되고, 다시 들을 수 없습니다.','Each listening item plays twice automatically and cannot be replayed.','听力每题自动播放两遍，不能重听。'),
+ free?tx('시간 제한이 없고, 영역을 자유롭게 오갈 수 있습니다.','There is no time limit, and you can move freely between sections.','没有时间限制，各部分之间可以自由切换。'):exam.sections[0]==='writing'?tx(`제한 시간은 ${exam.times.writing}분이고, 시간이 끝나면 저절로 제출됩니다. 문항 수와 시간은 공식 샘플 시험지와 같습니다.`,`You have ${exam.times.writing} minutes; your answers are submitted when time is up. The items and time match the official sample paper.`,`限时${exam.times.writing}分钟，时间到后自动交卷。题量和时间与官方样卷相同。`):(r=>tx(`${exam.checkMinutes?`듣기가 끝나면 ${exam.checkMinutes}분 동안 답을 확인합니다. `:''}${r.map(([s,m])=>`${s} ${m}분`).join(', ')}이며, 다음 영역으로 넘어가면 앞 영역으로 돌아갈 수 없습니다.`,`${exam.checkMinutes?`After listening you have ${exam.checkMinutes} minutes to check your answers. `:''}Then: ${r.map(([s,m])=>`${s} ${m} min`).join(', ')}. You cannot go back to a section you have left.`,`${exam.checkMinutes?`听力结束后有${exam.checkMinutes}分钟检查答案。`:''}${r.map(([s,m])=>`${s}${m}分钟`).join('，')}。进入下一部分后不能返回。`))(exam.sections.slice(1).map(s=>[secName(s),exam.times[s]])),
  exam.sections.includes('writing')?tx('한자를 직접 입력하는 문제가 있으니 중국어 입력기를 미리 켜 두세요.','Some items ask you to type Chinese, so set up a Chinese keyboard first.','部分题目需要输入汉字，请提前准备中文输入法。'):null,
  exam.items.some(bySelf)?tx('문장·작문·말하기는 제출한 뒤 예시 답안을 보고 직접 채점합니다.','You mark your own sentences, essays and speaking against sample answers after submitting.','造句、作文和口语在交卷后对照参考答案自行评分。'):null,
  exam.sections.includes('speaking')?tx('말하기는 마이크로 녹음해 들어 볼 수 있습니다. 녹음은 저장하거나 보내지 않으며 화면을 닫으면 사라집니다.','You can record your speaking and play it back. Recordings are not saved or sent, and are gone when you close the page.','口语可以用麦克风录音并回放。录音不会保存或上传，关闭页面后即消失。'):null,
@@ -224,7 +228,7 @@ function intro(){
  tell();if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{if(check.isConnected)tell();};
  const name=el('input',{type:'text',maxlength:'30',autocomplete:'off',value:store.get(localStorage,NAME)||'',placeholder:tx('비워 두어도 됩니다','Optional','可不填'),oninput:e=>store.set(localStorage,NAME,e.target.value.trim()||null)});
  return el('div',{class:'ex-page'},el('h1',{},title(meta)),el('p',{class:'ex-sub'},(c=>tx(`HSK 3.0 · ${c.map(([s,n])=>`${s} ${n}문항`).join(', ')} · ${exam.total}점 만점${exam.pass?`, ${exam.pass}점 이상 합격`:''}`,`HSK 3.0 · ${c.map(([s,n])=>`${s} ${n}`).join(', ')} · ${exam.total} points${exam.pass?`, ${exam.pass} to pass`:''}`,`HSK 3.0 · ${c.map(([s,n])=>`${s}${n}题`).join('，')} · 满分${exam.total}分${exam.pass?`，${exam.pass}分合格`:''}`))(exam.sections.map(s=>[secName(s),exam.items.filter(q=>q.part.section===s).length]))),
-  el('section',{},el('h2',{},tx('소리 확인','Sound check','声音检查')),check,btn(tx('소리 들어 보기','Play a test sound','试听'),async()=>{hush();await say('你好！我们现在开始。','f');heard=true;tell();})),
+  exam.sections[0]==='writing'?null:el('section',{},el('h2',{},tx('소리 확인','Sound check','声音检查')),check,btn(tx('소리 들어 보기','Play a test sound','试听'),async()=>{hush();await say('你好！我们现在开始。','f');heard=true;tell();})),
   el('section',{},el('label',{},el('h2',{},tx('이름 (선택)','Name (optional)','姓名（选填）')),name)),
   el('section',{},el('h2',{},tx('유의 사항','Before you start','注意事项')),notes()),
   el('div',{class:'ex-start'},resume?btn(tx('풀던 시험 이어서 하기','Resume your test','继续上次的考试'),()=>begin('resume'),'go'):null,btn(tx('실전처럼 풀기','Take it as a real test','模拟实考'),()=>begin('exam'),resume?'':'go'),btn(tx('시간 제한 없이 연습','Practise without a timer','不限时练习'),()=>begin('free'))));
@@ -398,7 +402,7 @@ function draw(){
  if(screen==='review'){window.HSKReview.draw(kit);return;}
  const top=stage.querySelector('.ex-main')?.scrollTop||0,sideTop=stage.querySelector('.ex-side')?.scrollTop||0;
  root.className=`exam ${screen==='exam'?'ex-testing ':''}size-${store.get(localStorage,SIZE)||0}${pinyin()?'':' nopy'}`;
- stage.replaceChildren(el('header',{class:'ex-top'},el('span',{class:'brand-mark'},'HSK',el('span',{class:'brand-dot'})),screen==='exam'?el('span',{lang:'zh-CN'},(meta.oral?`HSK口语（${LEVEL[meta.level]}）`:`HSK${LEVEL[meta.level]} `)+`模拟考试（${meta.no}）`):[el('span',{},title(meta)),btn(tx('나가기','Exit','退出'),leave)]),screen==='intro'?intro():screen==='exam'?test():result());
+ stage.replaceChildren(el('header',{class:'ex-top'},el('span',{class:'brand-mark'},'HSK',el('span',{class:'brand-dot'})),screen==='exam'?el('span',{lang:'zh-CN'},(meta.oral?`HSK口语（${LEVEL[meta.level]}）`:`HSK${LEVEL[meta.level]} `+(meta.only?secZh(meta.only):''))+`模拟考试（${meta.no}）`):[el('span',{},title(meta)),btn(tx('나가기','Exit','退出'),leave)]),screen==='intro'?intro():screen==='exam'?test():result());
  if(screen!=='exam')return;
  const keepTop=drawn===run.i||mates(exam.items[run.i]).includes(exam.items[drawn]);if(keepTop)stage.querySelector('.ex-main').scrollTop=top;if(drawn!==run.i&&mates(exam.items[run.i]).length>1&&(keepTop||mates(exam.items[run.i])[0].n-1!==run.i))stage.querySelector('.ex-one.now').scrollIntoView({block:'nearest'});drawn=run.i;sound();
  const now=stage.querySelector('.ex-q.now'),side=stage.querySelector('.ex-side');if(side.scrollWidth>side.clientWidth)side.scrollLeft=now.offsetLeft-side.offsetLeft-side.clientWidth/2;else{const a=now.getBoundingClientRect(),b=side.getBoundingClientRect();side.scrollTop=sideTop;if(a.bottom-sideTop>b.bottom||a.top-sideTop<b.top)side.scrollTop=a.top-b.top-b.height/2;}
@@ -420,10 +424,15 @@ async function route(page){
  try{const [d]=await Promise.all([load(m.id),loadVoices()]);if(root!==mine)return;exam=d;draw();document.title=title(m)+' | HSK';}
  catch(error){console.error(error);if(root===mine)stage.replaceChildren(el('div',{class:'ex-page'},el('p',{},tx('문제를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.','Could not load the test. Please try again.','无法加载试题，请稍后重试。')),link('#mock',tx('돌아가기','Back','返回'),'ex-btn')));}
 }
-function panel(oral=false){const all=store.get(localStorage,RESULTS)||{};return [
- oral?el('div',{class:'mock-panel-head'},el('h2',{},tx('스피킹 모의고사','Speaking mock tests','口语模拟考试')),el('p',{},tx('이 사이트에서 녹음하며 풀고 예시 답안과 비교합니다.','Record your answers on this site and compare them with sample answers.','在本站录音作答，并对照参考答案。')))
+// The list shows one level at a time; the last level chosen (or opened) is remembered on this device.
+const PICKED='hsk-mock-level',kindOf=m=>m.only||!!m.oral,levels=(...kinds)=>[...new Set(EXAMS.filter(m=>kinds.includes(kindOf(m))).map(m=>m.level))].sort();
+const chosen={get:()=>store.get(localStorage,PICKED)||'1',set:v=>store.set(localStorage,PICKED,v)};
+// kind: false = full tests, true = speaking tests, 'writing' = the writing section by itself
+function panel(kind,level){const oral=kind===true,all=store.get(localStorage,RESULTS)||{},list=EXAMS.filter(m=>kindOf(m)===kind&&m.level===level);return !list.length?[]:[
+ kind==='writing'?el('div',{class:'mock-panel-head'},el('h2',{},tx('쓰기만 풀기','Writing only','书写·写作专项')),el('p',{},tx('HSK 쓰기 영역만 따로 풀어 봅니다. 실제 시험에서는 듣기·독해와 함께 봅니다.','Practise the HSK writing section by itself. In the real test it comes after listening and reading.','单独练习HSK书写（写作）部分。正式考试中与听力、阅读一起进行。')))
+  :oral?el('div',{class:'mock-panel-head'},el('h2',{},tx('스피킹 모의고사','Speaking mock tests','口语模拟考试')),el('p',{},tx('이 사이트에서 녹음하며 풀고 예시 답안과 비교합니다.','Record your answers on this site and compare them with sample answers.','在本站录音作答，并对照参考答案。')))
   :el('div',{class:'mock-panel-head'},el('h2',{},tx('실전 모의고사','Mock tests','模拟考试')),el('p',{},tx('HSK 3.0 시험 순서대로 풀고 바로 채점합니다.','Follow the HSK 3.0 test order and get your score right away.','按HSK 3.0考试顺序作答，即时评分。'))),
- el('div',{class:'mock-grid'},EXAMS.filter(m=>!!m.oral===oral).map(m=>{const r=all[m.id]?.[0],studied=window.HSKReview.progress(m.id);return el('div',{class:'mock-card'},[el('strong',{class:'mock-card-title'},m.oral?tx(`스피킹 ${m.level}급 ${m.no}회`,`Speaking ${m.level} · Test ${m.no}`,`口语${m.level}级 第${m.no}套`):tx(`${m.level.replace('-','~')}급 ${m.no}회`,`Level ${m.level} · Test ${m.no}`,`${m.level}级 第${m.no}套`)),el('span',{class:'mock-card-meta'},icon('list'),tx(`${m.items}문항`,`${m.items} questions`,`${m.items}题`)),el('span',{class:'mock-card-meta'},icon('clock'),tx(`${m.minutes}분 안팎`,`About ${m.minutes} min`,`约${m.minutes}分钟`)),el('span',{class:'mock-card-result'},icon('checkCircle'),r?tx(`최근 점수 ${r.total??r.l+r.r} / ${m.total}`,`Last score ${r.total??r.l+r.r} / ${m.total}`,`最近成绩 ${r.total??r.l+r.r} / ${m.total}`):m.oral?tx('예시 답안으로 직접 채점','Self-marked with sample answers','对照参考答案自评'):tx('결과 즉시 확인 가능','Instant results','即时查看结果')),
+ el('div',{class:'mock-grid'},list.map(m=>{const r=all[m.id]?.[0],studied=window.HSKReview.progress(m.id);return el('div',{class:'mock-card'},[el('strong',{class:'mock-card-title'},m.only?tx(`쓰기 ${m.level}급 ${m.no}회`,`Writing ${m.level} · Test ${m.no}`,`写作${m.level}级 第${m.no}套`):m.oral?tx(`스피킹 ${m.level}급 ${m.no}회`,`Speaking ${m.level} · Test ${m.no}`,`口语${m.level}级 第${m.no}套`):tx(`${m.level.replace('-','~')}급 ${m.no}회`,`Level ${m.level} · Test ${m.no}`,`${m.level}级 第${m.no}套`)),el('span',{class:'mock-card-meta'},icon('list'),tx(`${m.items}문항`,`${m.items} questions`,`${m.items}题`)),el('span',{class:'mock-card-meta'},icon('clock'),tx(`${m.minutes}분 안팎`,`About ${m.minutes} min`,`约${m.minutes}分钟`)),el('span',{class:'mock-card-result'},icon('checkCircle'),r?tx(`최근 점수 ${r.total??r.l+r.r} / ${m.total}`,`Last score ${r.total??r.l+r.r} / ${m.total}`,`最近成绩 ${r.total??r.l+r.r} / ${m.total}`):m.oral||m.only&&m.level!=='2'?tx('예시 답안으로 직접 채점','Self-marked with sample answers','对照参考答案自评'):tx('결과 즉시 확인 가능','Instant results','即时查看结果')),
   el('div',{class:'mock-card-go'},link('#exam-'+m.id,tx('모의고사','Mock test','模拟考试'),'go'),link('#review-'+m.id,[tx('복습용','Study','复习'),studied?el('small',{},`${studied}/${m.items}`):null]))]);}))];}
 addEventListener('pagehide',save);
 // What review.js needs. exam, meta, root and stage are read through getters because they change with every paper.
@@ -432,5 +441,6 @@ const kit={get exam(){return exam;},get meta(){return meta;},get root(){return r
  hasVoice:canSpeak,setPace(v){pace=v;},
  async play(q){hush();const t=token;await once(q,t);return t===token;},
  async read(text,who){hush();const t=token;await tell([[who||'f',text]],t);return t===token;}};
-window.HSKMock={route,panel,isExam:page=>EXAMS.some(x=>'exam-'+x.id===page||'review-'+x.id===page)};
+const examOf=page=>EXAMS.find(x=>'exam-'+x.id===page||'review-'+x.id===page);
+window.HSKMock={route,panel,levels,pick:chosen,isExam:page=>!!examOf(page),levelOf:page=>examOf(page).level};
 })();

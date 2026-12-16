@@ -1,0 +1,214 @@
+{
+ "id": "hsk2w-1",
+ "level": "2",
+ "times": {
+  "writing": 10
+ },
+ "total": 100,
+ "pinyin": {
+  "银行": "yínháng",
+  "喝水": "hē shuǐ",
+  "米饭": "mǐfàn",
+  "电话": "diànhuà",
+  "学校": "xuéxiào",
+  "睡觉": "shuìjiào",
+  "今天": "jīntiān",
+  "天气": "tiānqì",
+  "很": "hěn",
+  "我": "wǒ",
+  "每天": "měi tiān",
+  "七": "qī",
+  "点": "diǎn",
+  "起": "qǐ",
+  "外面": "wàimiàn",
+  "下": "xià",
+  "了": "le",
+  "别": "bié",
+  "出去": "chūqù",
+  "这": "zhè",
+  "那": "nà",
+  "件": "jiàn",
+  "衣服": "yīfu",
+  "比": "bǐ",
+  "妈妈": "māma",
+  "给": "gěi",
+  "买": "mǎi",
+  "一": "yī",
+  "个": "gè",
+  "新": "xīn",
+  "手": "shǒu",
+  "请": "qǐng",
+  "说": "shuō",
+  "一点儿": "yìdiǎnr"
+ },
+ "parts": [
+  {
+   "section": "writing",
+   "type": "component",
+   "pool": [
+    "口",
+    "木",
+    "饣",
+    "目",
+    "钅",
+    "讠"
+   ],
+   "ex": {
+    "word": "银行",
+    "cells": [
+     [
+      "?",
+      "艮"
+     ],
+     "行"
+    ],
+    "a": 4
+   },
+   "items": [
+    {
+     "word": "学校",
+     "cells": [
+      "学",
+      [
+       "?",
+       "交"
+      ]
+     ],
+     "a": 1,
+     "tr": {
+      "ko": "학교",
+      "en": "school"
+     }
+    },
+    {
+     "word": "喝水",
+     "cells": [
+      [
+       "?",
+       "曷"
+      ],
+      "水"
+     ],
+     "a": 0,
+     "tr": {
+      "ko": "물을 마시다",
+      "en": "to drink water"
+     }
+    },
+    {
+     "word": "睡觉",
+     "cells": [
+      [
+       "?",
+       "垂"
+      ],
+      "觉"
+     ],
+     "a": 3,
+     "tr": {
+      "ko": "잠을 자다",
+      "en": "to sleep"
+     }
+    },
+    {
+     "word": "电话",
+     "cells": [
+      "电",
+      [
+       "?",
+       "舌"
+      ]
+     ],
+     "a": 5,
+     "tr": {
+      "ko": "전화",
+      "en": "telephone"
+     }
+    },
+    {
+     "word": "米饭",
+     "cells": [
+      "米",
+      [
+       "?",
+       "反"
+      ]
+     ],
+     "a": 2,
+     "tr": {
+      "ko": "쌀밥",
+      "en": "cooked rice"
+     }
+    }
+   ]
+  },
+  {
+   "section": "writing",
+   "type": "hanzi",
+   "ex": {
+    "text": [
+     "今天 天气 很 （ ） 。"
+    ],
+    "py": "rè",
+    "a": "热"
+   },
+   "items": [
+    {
+     "text": [
+      "我 每天 七 点 起 （ ） 。"
+     ],
+     "py": "chuáng",
+     "a": "床",
+     "tr": {
+      "ko": "저는 매일 7시에 일어나요.",
+      "en": "I get up at seven every day."
+     }
+    },
+    {
+     "text": [
+      "外面 下 （ ） 了 ， 别 出去 。"
+     ],
+     "py": "yǔ",
+     "a": "雨",
+     "tr": {
+      "ko": "밖에 비가 와요. 나가지 마세요.",
+      "en": "It is raining outside. Don’t go out."
+     }
+    },
+    {
+     "text": [
+      "这 件 衣服 比 那 件 （ ） 。"
+     ],
+     "py": "guì",
+     "a": "贵",
+     "tr": {
+      "ko": "이 옷은 저 옷보다 비싸요.",
+      "en": "This piece of clothing is more expensive than that one."
+     }
+    },
+    {
+     "text": [
+      "妈妈 给 我 买 了 一 个 新 手 （ ） 。"
+     ],
+     "py": "jī",
+     "a": "机",
+     "tr": {
+      "ko": "엄마가 새 휴대폰을 사 주셨어요.",
+      "en": "Mum bought me a new mobile phone."
+     }
+    },
+    {
+     "text": [
+      "请 说 （ ） 一点儿 。"
+     ],
+     "py": "màn",
+     "a": "慢",
+     "tr": {
+      "ko": "조금 천천히 말씀해 주세요.",
+      "en": "Please speak a little more slowly."
+     }
+    }
+   ]
+  }
+ ]
+}
