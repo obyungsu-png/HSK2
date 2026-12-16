@@ -7,7 +7,7 @@
 // Papers on the picker. To add one: put mock/<id>.json in place and add a line here.
 const EXAMS=[{id:'hsk1-1',level:'1',no:1,items:40,minutes:35,total:200},{id:'hsk2-1',level:'2',no:1,items:60,minutes:55,total:300},
  {id:'hsk3-1',level:'3',no:1,items:70,minutes:78,total:300},{id:'hsk4-1',level:'4',no:1,items:70,minutes:80,total:300},{id:'hsk5-1',level:'5',no:1,items:72,minutes:105,total:300},{id:'hsk5-2',level:'5',no:2,items:72,minutes:105,total:300},
- {id:'hsk6-1',level:'6',no:1,items:82,minutes:120,total:300},{id:'hsk7-9-1',level:'7-9',no:1,items:91,minutes:200,total:500}];
+ {id:'hsk6-1',level:'6',no:1,items:82,minutes:120,total:300},{id:'hsk7-9-1',level:'7-9',no:1,items:91,minutes:200,total:500},{id:'hsk7-9-2',level:'7-9',no:2,items:91,minutes:200,total:500}];
 // Level 1: listening 20 (about 12 min), reading 20 (20 min), 200 points, 120 to pass — chinesetest.cn/HSK/1, checked 2026-12-13.
 // Level 2: listening 25 (about 17 min), reading 25 (25 min), writing 10 (10 min), 300 points, 180 to pass — chinesetest.cn/HSK/2, checked 2026-12-13.
 // Levels 3–9: items and minutes from chinesetest.cn/HSK/3 … /7-9 (checked 2026-12-13); 3 and 4 pass at 180, no pass mark is published for 5 and up.
@@ -261,11 +261,15 @@ const slots=x=>x?.slots?el('ol',{class:'ex-slots'},x.slots.map(s=>{const q=typeo
 const passage=x=>[x.title?el('h2',{class:'ex-title',lang:'zh-CN'},x.title):null,x.text?.map(t=>el('p',{class:'ex-zh ex-para',lang:'zh-CN'},fillIn(t,x))),
  x.pool?el('div',{class:'ex-paras'},x.pool.map((o,a)=>el('div',{},el('b',{},LET[a]),el('span',{class:'ex-zh',lang:'zh-CN'},o)))):null,
  screen==='result'?slots(x):null];
-// A simple line chart for the chart-description task, drawn as an SVG picture.
+// Charts for the chart-description task, drawn as SVG pictures: lines for changes over time, or one set of bars (type:'bar').
+function bars(c){
+ const W=640,H=56+c.labels.length*38,X=v=>v/c.max*(W-270);
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Noto Sans SC,Microsoft YaHei,sans-serif" font-size="15" fill="#233b31"><rect width="${W}" height="${H}" fill="#fff"/><text x="${W/2}" y="28" text-anchor="middle" font-size="17" font-weight="700">${c.title}</text>${c.labels.map((l,i)=>{const y=48+i*38,v=c.series[0].data[i];return `<text x="186" y="${y+18}" text-anchor="end">${l}</text><rect x="196" y="${y}" width="${X(v)}" height="26" fill="#07845a"/><text x="${204+X(v)}" y="${y+18}">${v}${c.unit||''}</text>`;}).join('')}<path d="M196 42V${H-8}" stroke="#9fb3a9"/></svg>`;
+}
 function chart(c){
  const W=640,H=340,lo=c.min||0,X=i=>70+i*(W-110)/(c.labels.length-1),Y=v=>H-70-(v-lo)/(c.max-lo)*(H-130),ink=['#07845a','#b4530a','#3b5b92'],mid='text-anchor="middle"';
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Noto Sans SC,Microsoft YaHei,sans-serif" font-size="13" fill="#233b31"><rect width="${W}" height="${H}" fill="#fff"/><text x="${W/2}" y="24" ${mid} font-size="16" font-weight="700">${c.title}</text><path d="M50 ${H-70}H${W-20}" stroke="#9fb3a9"/>${c.labels.map((l,i)=>`<text x="${X(i)}" y="${H-50}" ${mid}>${l}</text>`).join('')}${c.series.map((s,k)=>`<polyline points="${s.data.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${ink[k]}" stroke-width="2.5"/>${s.data.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${ink[k]}"/><text x="${X(i)}" y="${Y(v)+(c.series.some(o=>o.data[i]>v&&Y(v)-Y(o.data[i])<24)?20:-10)}" ${mid}>${v}${c.unit||''}</text>`).join('')}<rect x="${130+k*210}" y="${H-29}" width="20" height="4" fill="${ink[k]}"/><text x="${156+k*210}" y="${H-20}">${s.name}</text>`).join('')}</svg>`;
- return el('img',{class:'ex-chart',alt:c.title+'：'+c.series.map(s=>s.name+' '+s.data.map((v,i)=>c.labels[i]+' '+v+(c.unit||'')).join('，')).join('；'),src:'data:image/svg+xml,'+encodeURIComponent(svg)});
+ return el('img',{class:'ex-chart',alt:c.title+'：'+c.series.map(s=>s.name+' '+s.data.map((v,i)=>c.labels[i]+' '+v+(c.unit||'')).join('，')).join('；'),src:'data:image/svg+xml,'+encodeURIComponent(c.type==='bar'?bars(c):svg)});
 }
 // '?' marks the missing half of a character drawn as left + right
 const tiles=q=>el('div',{class:'ex-tiles',lang:'zh-CN'},el('p',{},exam.pinyin[q.word]),el('div',{},q.cells.map(c=>Array.isArray(c)?el('span',{class:'ex-tile split'},c.map(x=>el('i',{class:x==='?'?'gap':''},x))):el('span',{class:'ex-tile'},c))));
