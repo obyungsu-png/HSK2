@@ -7,7 +7,7 @@
 // Papers on the picker. To add one: put mock/<id>.json in place and add a line here.
 const EXAMS=[{id:'hsk1-1',level:'1',no:1,items:40,minutes:35,total:200},{id:'hsk2-1',level:'2',no:1,items:60,minutes:55,total:300},
  {id:'hsk3-1',level:'3',no:1,items:70,minutes:78,total:300},{id:'hsk4-1',level:'4',no:1,items:70,minutes:80,total:300},{id:'hsk5-1',level:'5',no:1,items:72,minutes:105,total:300},{id:'hsk5-2',level:'5',no:2,items:72,minutes:105,total:300},
- {id:'hsk6-1',level:'6',no:1,items:82,minutes:120,total:300},{id:'hsk7-9-1',level:'7-9',no:1,items:91,minutes:200,total:500},{id:'hsk7-9-2',level:'7-9',no:2,items:91,minutes:200,total:500},
+ {id:'hsk6-1',level:'6',no:1,items:82,minutes:120,total:300},{id:'hsk6-2',level:'6',no:2,items:82,minutes:120,total:300},{id:'hsk7-9-1',level:'7-9',no:1,items:91,minutes:200,total:500},{id:'hsk7-9-2',level:'7-9',no:2,items:91,minutes:200,total:500},
  {id:'hsk3s-1',level:'3',no:1,items:15,minutes:15,total:100,oral:true},{id:'hsk3s-2',level:'3',no:2,items:15,minutes:15,total:100,oral:true},{id:'hsk4s-1',level:'4',no:1,items:5,minutes:20,total:100,oral:true},{id:'hsk4s-2',level:'4',no:2,items:5,minutes:20,total:100,oral:true},
  {id:'hsk5s-1',level:'5',no:1,items:5,minutes:23,total:100,oral:true},{id:'hsk5s-2',level:'5',no:2,items:5,minutes:23,total:100,oral:true},{id:'hsk6s-1',level:'6',no:1,items:5,minutes:23,total:100,oral:true},{id:'hsk6s-2',level:'6',no:2,items:5,minutes:23,total:100,oral:true},
  {id:'hsk2w-1',level:'2',no:1,items:10,minutes:10,total:100,only:'writing'},{id:'hsk3w-1',level:'3',no:1,items:10,minutes:20,total:100,only:'writing'},{id:'hsk4w-1',level:'4',no:1,items:6,minutes:25,total:100,only:'writing'},{id:'hsk5w-1',level:'5',no:1,items:2,minutes:40,total:100,only:'writing'},{id:'hsk6w-1',level:'6',no:1,items:2,minutes:45,total:100,only:'writing'}];
@@ -61,7 +61,7 @@ const GUIDE={
   blank:g('빈칸에 들어갈 단어를 A~F 중에서 고르세요.','Choose the word for the blank from A–F.','从A–F中选择合适的词语填空。'),
   ask3:g('글을 읽고 질문에 알맞은 답을 고르세요.','Read the passage and answer the question.','读短文，选择正确的答案。'),
   cloze:g('빈칸에 들어갈 알맞은 말을 고르세요.','Choose the right words for each blank.','选择合适的词语或句子填空。'),
-  insert:g('빈칸에 들어갈 문장을 A~E 중에서 고르세요.','Choose the sentence for each blank from A–E.','从A–E中选择合适的句子填空。'),
+  insert:g('빈칸에 들어갈 문장을 보기에서 고르세요. 보기가 빈칸보다 많으면 하나는 쓰지 않습니다.','Choose the sentence for each blank. If there is one sentence too many, it is not used.','选句填空。如果选项比空格多，其中一句为干扰项，需排除。'),
   order:g('단락의 순서가 섞여 있습니다. 바른 순서로 맞추세요.','The paragraphs are out of order. Put them in the right order.','下列语段的顺序已被打乱，请重新排序。'),
   short:g('글을 읽고 10자 이내로 답하세요.','Read the passage and answer in 10 characters or fewer.','读文章，回答问题，答案不超过十个字。')},
  writing:{component:g('병음을 보고 한자의 빠진 부분을 A~F 중에서 고르세요.','Look at the pinyin and choose the missing part of the character from A–F.','看拼音，从A–F中选择汉字缺少的部分。'),
