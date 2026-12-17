@@ -631,12 +631,12 @@
    "section": "reading",
    "type": "pool",
    "pics": [
-    "mock/img/rice.jpg",
+    "mock/img/womanlaptop.jpg",
     "mock/img/phone.jpg",
     "mock/img/cake.jpg",
-    "mock/img/womanlaptop.jpg",
+    "mock/img/egg.jpg",
     "mock/img/park-play.jpg",
-    "mock/img/egg.jpg"
+    "mock/img/rice.jpg"
    ],
    "ex": {
     "text": [
@@ -649,7 +649,7 @@
      "text": [
       "中午 我 想 吃 米饭 。"
      ],
-     "a": 0,
+     "a": 5,
      "tr": {
       "ko": "점심에 쌀밥을 먹고 싶어요.",
       "en": "I want rice for lunch."
@@ -669,7 +669,7 @@
      "text": [
       "她 在 用 电脑 工作 。"
      ],
-     "a": 3,
+     "a": 0,
      "tr": {
       "ko": "그녀는 컴퓨터로 일하고 있어요.",
       "en": "She is working on a computer."
@@ -689,7 +689,7 @@
      "text": [
       "早饭 我 吃 了 两 个 鸡蛋 。"
      ],
-     "a": 5,
+     "a": 3,
      "tr": {
       "ko": "아침으로 달걀 두 개를 먹었어요.",
       "en": "I had two eggs for breakfast."

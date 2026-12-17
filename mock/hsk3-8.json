@@ -15,12 +15,12 @@
    "section": "listening",
    "type": "pool",
    "pics": [
-    "mock/img/chef.jpg",
+    "mock/img/doctor.jpg",
     "mock/img/walk.jpg",
     "mock/img/cinema.jpg",
-    "mock/img/phone.jpg",
-    "mock/img/doctor.jpg",
-    "mock/img/park-read.jpg"
+    "mock/img/chef.jpg",
+    "mock/img/park-read.jpg",
+    "mock/img/phone.jpg"
    ],
    "ex": {
     "said": [
@@ -33,7 +33,7 @@
       "我是做菜的，我做的鱼大家都喜欢吃。"
      ]
     ],
-    "a": 0
+    "a": 3
    },
    "items": [
     {
@@ -47,7 +47,7 @@
        "对，旧的那个坏了，这个是上个星期才买的，比原来的大多了。"
       ]
      ],
-     "a": 3,
+     "a": 5,
      "tr": {
       "ko": "휴대폰 새로 샀죠? — 네, 예전 게 고장 나서 지난주에 샀는데 전보다 훨씬 커요.",
       "en": "Is that phone new? — Yes, the old one broke; I bought this last week and it’s much bigger."
@@ -98,7 +98,7 @@
        "没什么大问题，注意多休息，少喝酒。"
       ]
      ],
-     "a": 4,
+     "a": 0,
      "tr": {
       "ko": "선생님, 검사 결과가 어때요? — 큰 문제는 없어요, 푹 쉬고 술은 줄이세요.",
       "en": "Doctor, how are my results? — Nothing serious; rest more and drink less."
@@ -115,7 +115,7 @@
        "去家附近的公园，他爸爸常坐在那儿给他讲故事。"
       ]
      ],
-     "a": 5,
+     "a": 4,
      "tr": {
       "ko": "주말에 아이를 데리고 주로 어디 가요? — 집 근처 공원이요, 아이 아빠가 거기 앉아서 이야기를 자주 들려줘요.",
       "en": "Where do you take your child at weekends? — The park nearby; his dad often sits there telling him stories."
@@ -694,25 +694,25 @@
    "section": "reading",
    "type": "reply",
    "pool": [
-    "好啊，我正好也想去。",
-    "不用了，我自己能拿。",
-    "他去医院了，听说他妈妈病了。",
-    "是吗？我怎么没听说？",
     "太贵了，能便宜一点儿吗？",
-    "八点，你别忘了。"
+    "是吗？我怎么没听说？",
+    "不用了，我自己能拿。",
+    "八点，你别忘了。",
+    "他去医院了，听说他妈妈病了。",
+    "好啊，我正好也想去。"
    ],
    "ex": {
     "text": [
      "我们晚上去看电影吧？"
     ],
-    "a": 0
+    "a": 5
    },
    "items": [
     {
      "text": [
       "这个包很重，我帮你吧。"
      ],
-     "a": 1,
+     "a": 2,
      "tr": {
       "ko": "이 가방 무거운데 도와줄게요. — 괜찮아요, 혼자 들 수 있어요.",
       "en": "That bag’s heavy; let me help. — No need, I can carry it."
@@ -722,7 +722,7 @@
      "text": [
       "小张今天怎么没来上班？"
      ],
-     "a": 2,
+     "a": 4,
      "tr": {
       "ko": "샤오장은 오늘 왜 출근 안 했어요? — 병원에 갔어요, 어머니가 편찮으시대요.",
       "en": "Why isn’t Xiao Zhang at work? — He went to hospital; his mother is ill."
@@ -732,7 +732,7 @@
      "text": [
       "明天学校要来一位新校长。"
      ],
-     "a": 3,
+     "a": 1,
      "tr": {
       "ko": "내일 학교에 새 교장 선생님이 오신대요. — 그래요? 저는 왜 못 들었죠?",
       "en": "A new head teacher arrives tomorrow. — Really? Why hadn’t I heard?"
@@ -742,7 +742,7 @@
      "text": [
       "这件衬衫卖三百八十块。"
      ],
-     "a": 4,
+     "a": 0,
      "tr": {
       "ko": "이 셔츠는 380위안이에요. — 너무 비싸요, 좀 깎아 줄 수 있어요?",
       "en": "This shirt is 380 yuan. — Too dear; can you go lower?"
@@ -752,7 +752,7 @@
      "text": [
       "明天几点出发？"
      ],
-     "a": 5,
+     "a": 3,
      "tr": {
       "ko": "내일 몇 시에 출발해요? — 8시요, 잊지 마세요.",
       "en": "What time do we leave tomorrow? — Eight; don’t forget."

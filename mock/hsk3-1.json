@@ -84,7 +84,7 @@
    "cont": true,
    "section": "listening",
    "type": "pool",
-   "pics": ["mock/img/ticket.jpg","mock/img/flower.jpg","mock/img/dog.jpg","mock/img/noodles.jpg","mock/img/plane.jpg"],
+   "pics": ["mock/img/dog.jpg","mock/img/plane.jpg","mock/img/cinema.jpg","mock/img/flower.jpg","mock/img/noodles.jpg"],
    "items": [
     {
      "said": [
@@ -95,7 +95,7 @@
       "ko": "비행기가 곧 이륙합니다. 휴대폰을 꺼 주세요. — 네, 지금 끌게요.",
       "en": "The plane is about to take off. Please turn off your phone. — OK, I’ll do it now."
      },
-     "a": 4
+     "a": 1
     },
     {
      "said": [
@@ -106,7 +106,7 @@
       "ko": "젓가락질을 정말 잘하네요! — 국수를 자주 먹어서 연습할 기회가 많아요.",
       "en": "You’re good with chopsticks! — I eat noodles a lot, so I get plenty of practice."
      },
-     "a": 3
+     "a": 4
     },
     {
      "said": [
@@ -117,7 +117,7 @@
       "ko": "이 강아지 너무 귀여워요! 몇 살이에요? — 이제 3개월 됐어요. 친구가 줬어요.",
       "en": "This puppy is so cute! How old is it? — Just three months. A friend gave it to me."
      },
-     "a": 2
+     "a": 0
     },
     {
      "said": [
@@ -128,18 +128,18 @@
       "ko": "이 꽃은 누구에게 줄 거예요? — 엄마께요. 오늘이 엄마를 위한 날이거든요.",
       "en": "Who are these flowers for? — My mum. Today is her day."
      },
-     "a": 1
+     "a": 3
     },
     {
      "said": [
-      ["f","比赛几点开始？"],
+      ["f","电影几点开始？"],
       ["m","票上写着七点四十五，咱们还有一个小时。"]
      ],
      "tr": {
-      "ko": "경기는 몇 시에 시작해요? — 표에 7시 45분이라고 적혀 있어요. 아직 한 시간 남았어요.",
-      "en": "What time does the match start? — The ticket says 7:45. We still have an hour."
+      "ko": "영화는 몇 시에 시작해요? — 표에 7시 45분이라고 적혀 있어요. 아직 한 시간 남았어요.",
+      "en": "What time does the film start? — The ticket says 7:45. We still have an hour."
      },
-     "a": 0
+     "a": 2
     }
    ]
   },

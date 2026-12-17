@@ -15,12 +15,12 @@
    "section": "listening",
    "type": "pool",
    "pics": [
+    "mock/img/bird.jpg",
     "mock/img/coffee.jpg",
-    "mock/img/bake-roll.jpg",
-    "mock/img/meet-talk.jpg",
     "mock/img/ear-check.jpg",
     "mock/img/homework.jpg",
-    "mock/img/bird.jpg"
+    "mock/img/meet-talk.jpg",
+    "mock/img/bake-roll.jpg"
    ],
    "ex": {
     "said": [
@@ -33,7 +33,7 @@
       "是啊，早上不喝一杯，上班的时候就想睡觉。"
      ]
     ],
-    "a": 0
+    "a": 1
    },
    "items": [
     {
@@ -47,7 +47,7 @@
        "我在教孙子做饼干，他学得可认真了。"
       ]
      ],
-     "a": 1,
+     "a": 5,
      "tr": {
       "ko": "부엌에서 뭐 해요? 시끌벅적하네요. — 손자한테 쿠키 만드는 걸 가르치는데 아주 열심이에요.",
       "en": "What’s going on in the kitchen? — I’m teaching my grandson to make biscuits; he’s very keen."
@@ -64,7 +64,7 @@
        "李经理，他已经准备了一个星期了。"
       ]
      ],
-     "a": 2,
+     "a": 4,
      "tr": {
       "ko": "오후 회의에서 누가 새 계획을 소개해요? — 이 팀장님이요, 일주일 동안 준비했어요.",
       "en": "Who’s presenting the new plan this afternoon? — Manager Li; he’s prepared for a week."
@@ -81,7 +81,7 @@
        "别着急，让医生给你检查一下就知道了。"
       ]
      ],
-     "a": 3,
+     "a": 2,
      "tr": {
       "ko": "요즘 귀가 잘 안 들려요. — 걱정 마요, 의사 선생님께 검사받으면 알 거예요.",
       "en": "I can’t hear well lately. — Don’t worry; let the doctor check."
@@ -98,7 +98,7 @@
        "还差一点儿，最后两道数学题有点儿难。"
       ]
      ],
-     "a": 4,
+     "a": 3,
      "tr": {
       "ko": "숙제 다 했어요? — 조금 남았어요, 마지막 수학 두 문제가 좀 어려워요.",
       "en": "Finished your homework? — Almost; the last two maths questions are hard."
@@ -115,7 +115,7 @@
        "是啊，春天到了，鸟也越来越多了。"
       ]
      ],
-     "a": 5,
+     "a": 0,
      "tr": {
       "ko": "들어 봐요, 나무 위 새소리가 참 좋네요. — 그러네요, 봄이 와서 새도 점점 많아져요.",
       "en": "Listen to the birds in the tree. — Yes, spring is here and there are more of them."
@@ -694,25 +694,25 @@
    "section": "reading",
    "type": "reply",
    "pool": [
-    "太好了，我正想找人一起去。",
+    "他去上海出差了，下周回来。",
     "可以，不过明天要还给我。",
     "不好意思，我走错了。",
-    "别担心，我们还有时间。",
-    "他去上海出差了，下周回来。",
-    "是我爸爸教我的。"
+    "是我爸爸教我的。",
+    "太好了，我正想找人一起去。",
+    "别担心，我们还有时间。"
    ],
    "ex": {
     "text": [
      "你的自行车骑得真好，谁教你的？"
     ],
-    "a": 5
+    "a": 3
    },
    "items": [
     {
      "text": [
       "快点儿，我们要迟到了！"
      ],
-     "a": 3,
+     "a": 5,
      "tr": {
       "ko": "빨리요, 늦겠어요! — 걱정 마요, 아직 시간 있어요.",
       "en": "Hurry, we’ll be late! — Don’t worry, there’s still time."
@@ -722,7 +722,7 @@
      "text": [
       "这个周末有个音乐会，你想去吗？"
      ],
-     "a": 0,
+     "a": 4,
      "tr": {
       "ko": "이번 주말에 음악회가 있는데 갈래요? — 좋아요, 같이 갈 사람을 찾던 참이에요.",
       "en": "There’s a concert this weekend. Want to go? — Great, I was looking for someone to go with."
@@ -752,7 +752,7 @@
      "text": [
       "怎么好几天没看见王经理？"
      ],
-     "a": 4,
+     "a": 0,
      "tr": {
       "ko": "왜 며칠째 왕 팀장님이 안 보이죠? — 상하이로 출장 갔고 다음 주에 와요.",
       "en": "Why haven’t we seen Manager Wang for days? — He’s on a trip to Shanghai, back next week."
@@ -829,17 +829,17 @@
    "type": "blank",
    "pool": [
     "终于",
-    "习惯",
+    "照顾",
     "清楚",
+    "习惯",
     "解决",
-    "安静",
-    "照顾"
+    "安静"
    ],
    "ex": {
     "text": [
      "图书馆里很 （ ） ，大家都在看书。"
     ],
-    "a": 4
+    "a": 5
    },
    "items": [
     {
@@ -856,7 +856,7 @@
      "text": [
       "我刚来北京的时候，很不 （ ） 这里的天气。"
      ],
-     "a": 1,
+     "a": 3,
      "tr": {
       "ko": "베이징에 막 왔을 때 이곳 날씨에 익숙하지 않았어요. (习惯)",
       "en": "When I first came to Beijing I wasn’t used to the weather. (习惯)"
@@ -876,7 +876,7 @@
      "text": [
       "这个问题很难，我们得一起想办法 （ ） 。"
      ],
-     "a": 3,
+     "a": 4,
      "tr": {
       "ko": "이 문제는 어려워서 같이 방법을 찾아 해결해야 해요. (解决)",
       "en": "This is a hard problem; we need to solve it together. (解决)"
@@ -886,7 +886,7 @@
      "text": [
       "妈妈生病了，这几天我得回家 （ ） 她。"
      ],
-     "a": 5,
+     "a": 1,
      "tr": {
       "ko": "어머니가 아프셔서 요 며칠 집에 가서 돌봐 드려야 해요. (照顾)",
       "en": "Mum is ill; I need to go home and look after her. (照顾)"

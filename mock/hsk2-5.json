@@ -400,12 +400,12 @@
    "section": "listening",
    "type": "pool",
    "pics": [
+    "mock/img/soccer.jpg",
     "mock/img/fish.jpg",
-    "mock/img/dress.jpg",
+    "mock/img/sing.jpg",
     "mock/img/subway.jpg",
     "mock/img/ear-check.jpg",
-    "mock/img/soccer.jpg",
-    "mock/img/sing.jpg"
+    "mock/img/dress.jpg"
    ],
    "ex": {
     "said": [
@@ -418,7 +418,7 @@
       "是 我 女儿 买 的 。"
      ]
     ],
-    "a": 0
+    "a": 1
    },
    "items": [
     {
@@ -432,7 +432,7 @@
        "很 漂亮 ， 我 想 买 。"
       ]
      ],
-     "a": 1,
+     "a": 5,
      "tr": {
       "ko": "봐요, 이 빨간 옷 어때요? — 예뻐요, 사고 싶어요.",
       "en": "Look, how’s this red dress? — Lovely, I want it."
@@ -449,7 +449,7 @@
        "好 ， 地铁 站 就 在 前面 。"
       ]
      ],
-     "a": 2,
+     "a": 3,
      "tr": {
       "ko": "지하철 타고 가요, 차보다 빨라요. — 좋아요, 역이 바로 앞이에요.",
       "en": "Let’s take the subway; it’s quicker. — OK, the station is just ahead."
@@ -466,7 +466,7 @@
        "别 着急 ， 我 看看 ， 没 什么 问题 。"
       ]
      ],
-     "a": 3,
+     "a": 4,
      "tr": {
       "ko": "선생님, 제 귀가 어떻게 된 거예요? — 걱정 마세요, 별문제 없어요.",
       "en": "Doctor, what’s wrong with my ear? — Don’t worry, nothing serious."
@@ -483,7 +483,7 @@
        "我 喜欢 踢 足球 ， 每 个 星期 踢 两 次 。"
       ]
      ],
-     "a": 4,
+     "a": 0,
      "tr": {
       "ko": "무슨 운동 좋아해요? — 축구요, 일주일에 두 번 해요.",
       "en": "What sport do you like? — Football, twice a week."
@@ -500,7 +500,7 @@
        "会 ， 她 唱 得 非常 好 。"
       ]
      ],
-     "a": 5,
+     "a": 2,
      "tr": {
       "ko": "언니는 노래 잘해요? — 네, 아주 잘 불러요.",
       "en": "Can your sister sing? — Yes, beautifully."
@@ -867,12 +867,12 @@
    "section": "reading",
    "type": "pool",
    "pics": [
-    "mock/img/book.jpg",
-    "mock/img/egg.jpg",
-    "mock/img/run.jpg",
     "mock/img/clothes.jpg",
-    "mock/img/park-play.jpg",
-    "mock/img/ear-happy.jpg"
+    "mock/img/book.jpg",
+    "mock/img/run.jpg",
+    "mock/img/ear-happy.jpg",
+    "mock/img/egg.jpg",
+    "mock/img/park-play.jpg"
    ],
    "ex": {
     "text": [
@@ -885,7 +885,7 @@
      "text": [
       "这 本 书 很 有意思 ， 而且 很 容易 懂 ， 我 想 再 看 一 次 。"
      ],
-     "a": 0,
+     "a": 1,
      "tr": {
       "ko": "이 책은 재미있고 이해하기도 쉬워서 한 번 더 읽고 싶어요.",
       "en": "This book is interesting; I want to read it again."
@@ -895,7 +895,7 @@
      "text": [
       "妈妈 让 我 去 附近 的 商店 买 鸡蛋 。"
      ],
-     "a": 1,
+     "a": 4,
      "tr": {
       "ko": "엄마가 가게에 가서 달걀을 사 오라고 했어요.",
       "en": "Mum asked me to buy eggs at the shop."
@@ -905,7 +905,7 @@
      "text": [
       "她 在 商店 里 认真 地 选 衣服 。"
      ],
-     "a": 3,
+     "a": 0,
      "tr": {
       "ko": "그녀는 가게에서 꼼꼼하게 옷을 고르고 있어요.",
       "en": "She is carefully choosing clothes in a shop."
@@ -915,7 +915,7 @@
      "text": [
       "爸爸 和 儿子 在 外面 玩 得 很 高兴 。"
      ],
-     "a": 4,
+     "a": 5,
      "tr": {
       "ko": "아빠와 아들이 밖에서 신나게 놀고 있어요.",
       "en": "Dad and his son are having fun outside."
@@ -925,7 +925,7 @@
      "text": [
       "医生 说 他 的 身体 没 问题 ， 不 用 担心 ， 他 笑 了 。"
      ],
-     "a": 5,
+     "a": 3,
      "tr": {
       "ko": "의사가 몸에 문제가 없다고 하자 그가 웃었어요.",
       "en": "The doctor said he was fine, and he laughed."
@@ -1241,12 +1241,12 @@
    "section": "writing",
    "type": "component",
    "pool": [
-    "扌",
-    "艹",
-    "忄",
+    "火",
     "宀",
+    "忄",
     "门",
-    "火"
+    "艹",
+    "扌"
    ],
    "ex": {
     "word": "找到",
@@ -1257,7 +1257,7 @@
      ],
      "到"
     ],
-    "a": 0
+    "a": 5
    },
    "items": [
     {
@@ -1269,7 +1269,7 @@
       ],
       "单"
      ],
-     "a": 1,
+     "a": 4,
      "tr": {
       "ko": "메뉴판",
       "en": "menu"
@@ -1299,7 +1299,7 @@
        "至"
       ]
      ],
-     "a": 3,
+     "a": 1,
      "tr": {
       "ko": "교실",
       "en": "classroom"
@@ -1314,7 +1314,7 @@
        "日"
       ]
      ],
-     "a": 4,
+     "a": 3,
      "tr": {
       "ko": "시간",
       "en": "time"
@@ -1329,7 +1329,7 @@
        "丁"
       ]
      ],
-     "a": 5,
+     "a": 0,
      "tr": {
       "ko": "전등",
       "en": "electric light"

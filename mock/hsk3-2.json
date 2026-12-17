@@ -16,10 +16,10 @@
    "type": "pool",
    "pics": [
     "mock/img/chef.jpg",
-    "mock/img/fish.jpg",
-    "mock/img/headache.jpg",
-    "mock/img/camera.jpg",
     "mock/img/tea.jpg",
+    "mock/img/fish.jpg",
+    "mock/img/camera.jpg",
+    "mock/img/headache.jpg",
     "mock/img/subway.jpg"
    ],
    "ex": {
@@ -47,7 +47,7 @@
        "快两年了，我每天早上都给它们换水。"
       ]
      ],
-     "a": 1,
+     "a": 2,
      "tr": {
       "ko": "물고기가 정말 예쁘네요. 얼마나 키웠어요? — 거의 2년이요.",
       "en": "Your fish are lovely. — I’ve had them nearly two years."
@@ -64,7 +64,7 @@
        "我头疼得厉害，昨天晚上一点儿也没睡好。"
       ]
      ],
-     "a": 2,
+     "a": 4,
      "tr": {
       "ko": "왜 그래요? — 머리가 너무 아파요.",
       "en": "What’s wrong? — I have a bad headache."
@@ -98,7 +98,7 @@
        "谢谢，真香啊！我很少喝这么好的茶。"
       ]
      ],
-     "a": 4,
+     "a": 1,
      "tr": {
       "ko": "차 드세요. 친구가 남쪽에서 가져온 거예요. — 정말 향기롭네요.",
       "en": "Have some tea. — It smells wonderful."
@@ -828,25 +828,25 @@
    "section": "reading",
    "type": "blank",
    "pool": [
-    "着急",
-    "一定",
-    "节目",
     "愿望",
-    "公园",
-    "而且"
+    "而且",
+    "着急",
+    "节目",
+    "一定",
+    "公园"
    ],
    "ex": {
     "text": [
      "别 （ ） ，火车还有二十分钟才开呢。"
     ],
-    "a": 0
+    "a": 2
    },
    "items": [
     {
      "text": [
       "明天考试，你今天晚上 （ ） 要早点儿睡觉。"
      ],
-     "a": 1,
+     "a": 4,
      "tr": {
       "ko": "내일 시험이니 오늘 밤엔 꼭 일찍 자요. (一定)",
       "en": "Be sure to sleep early. (一定)"
@@ -856,7 +856,7 @@
      "text": [
       "这个电视 （ ） 很有意思，我每个星期都看。"
      ],
-     "a": 2,
+     "a": 3,
      "tr": {
       "ko": "이 TV 프로그램은 재미있어서 매주 봐요. (节目)",
       "en": "This TV show is fun. (节目)"
@@ -866,7 +866,7 @@
      "text": [
       "爷爷每天早上都去 （ ） 里跑步。"
      ],
-     "a": 4,
+     "a": 5,
      "tr": {
       "ko": "할아버지는 매일 아침 공원에서 달려요. (公园)",
       "en": "Grandpa jogs in the park. (公园)"
@@ -876,7 +876,7 @@
      "text": [
       "这家饭馆的菜很好吃， （ ） 也不贵。"
      ],
-     "a": 5,
+     "a": 1,
      "tr": {
       "ko": "이 식당은 맛있고 게다가 비싸지도 않아요. (而且)",
       "en": "Tasty, and not expensive either. (而且)"
@@ -886,7 +886,7 @@
      "text": [
       "我的 （ ） 是以后能当一名医生。"
      ],
-     "a": 3,
+     "a": 0,
      "tr": {
       "ko": "제 바람은 나중에 의사가 되는 거예요. (愿望)",
       "en": "My wish is to become a doctor. (愿望)"

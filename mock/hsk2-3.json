@@ -406,12 +406,12 @@
    "section": "listening",
    "type": "pool",
    "pics": [
-    "mock/img/pizza.jpg",
-    "mock/img/laptop.jpg",
-    "mock/img/park-read.jpg",
-    "mock/img/bake-mix.jpg",
+    "mock/img/hand.jpg",
     "mock/img/milk.jpg",
-    "mock/img/hand.jpg"
+    "mock/img/laptop.jpg",
+    "mock/img/pizza.jpg",
+    "mock/img/bake-mix.jpg",
+    "mock/img/park-read.jpg"
    ],
    "ex": {
     "said": [
@@ -424,7 +424,7 @@
       "我 在 写 明天 要 用 的 东西 。"
      ]
     ],
-    "a": 1
+    "a": 2
    },
    "items": [
     {
@@ -438,7 +438,7 @@
        "我们 在 做 面包 呢 。"
       ]
      ],
-     "a": 3,
+     "a": 4,
      "tr": {
       "ko": "할머니랑 뭐 하고 있어? — 빵 만들고 있어요.",
       "en": "What are you and Grandma doing? — Making bread."
@@ -455,7 +455,7 @@
        "我们 在 家 里 一边 看 电视 一边 吃 吧 。"
       ]
      ],
-     "a": 0,
+     "a": 3,
      "tr": {
       "ko": "저녁에 뭐 먹어요? — 집에서 TV 보면서 먹어요.",
       "en": "What’s for dinner? — Let’s eat at home in front of the TV."
@@ -472,7 +472,7 @@
        "对 ， 她 最 喜欢 听 我 读 。"
       ]
      ],
-     "a": 2,
+     "a": 5,
      "tr": {
       "ko": "매일 딸에게 책을 읽어 줘요? — 네, 제가 읽어 주는 걸 제일 좋아해요.",
       "en": "Do you read to your daughter every day? — Yes, she loves it."
@@ -489,7 +489,7 @@
        "好 ， 我 再 吃 一 个 鸡蛋 。"
       ]
      ],
-     "a": 4,
+     "a": 1,
      "tr": {
       "ko": "아침에 우유 한 잔 마셔요, 몸에 좋아요. — 네, 달걀도 하나 먹을게요.",
       "en": "Have a glass of milk; it’s good for you. — OK, and an egg too."
@@ -506,7 +506,7 @@
        "真 不错 ！"
       ]
      ],
-     "a": 5,
+     "a": 0,
      "tr": {
       "ko": "이번 시험 잘 봤어요! — 정말 잘했네요!",
       "en": "I did really well in the exam! — Great!"
@@ -519,11 +519,11 @@
    "section": "listening",
    "type": "pool",
    "pics": [
-    "mock/img/jiaozi.jpg",
     "mock/img/park-sit.jpg",
+    "mock/img/plane.jpg",
     "mock/img/sleep.jpg",
     "mock/img/feet.jpg",
-    "mock/img/plane.jpg"
+    "mock/img/jiaozi.jpg"
    ],
    "items": [
     {
@@ -554,7 +554,7 @@
        "回 ， 我 已经 买 好 机票 了 。"
       ]
      ],
-     "a": 4,
+     "a": 1,
      "tr": {
       "ko": "설에 집에 가요? — 가요, 벌써 비행기표를 샀어요.",
       "en": "Are you going home for Spring Festival? — Yes, I’ve bought my plane ticket."
@@ -588,7 +588,7 @@
        "好 啊 ， 你 看 ， 那边 有 很 多 花 。"
       ]
      ],
-     "a": 1,
+     "a": 0,
      "tr": {
       "ko": "오늘 날씨 좋네요, 잔디에 좀 앉아요. — 좋아요, 저기 꽃이 많아요.",
       "en": "What a nice day; let’s sit on the grass. — Sure, look at all the flowers."
@@ -605,7 +605,7 @@
        "会 ， 是 我 妈妈 教 我 的 。"
       ]
      ],
-     "a": 0,
+     "a": 4,
      "tr": {
       "ko": "만두 빚을 줄 알아요? — 네, 엄마가 가르쳐 주셨어요.",
       "en": "Can you make dumplings? — Yes, my mum taught me."

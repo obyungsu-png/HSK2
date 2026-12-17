@@ -396,12 +396,12 @@
    "section": "listening",
    "type": "pool",
    "pics": [
-    "mock/img/tv.jpg",
-    "mock/img/taxi.jpg",
-    "mock/img/hand.jpg",
+    "mock/img/snow.jpg",
     "mock/img/jiaozi.jpg",
+    "mock/img/hand.jpg",
     "mock/img/bake-eat.jpg",
-    "mock/img/snow.jpg"
+    "mock/img/tv.jpg",
+    "mock/img/taxi.jpg"
    ],
    "ex": {
     "said": [
@@ -414,7 +414,7 @@
       "那 我们 别 出去 了 。"
      ]
     ],
-    "a": 5
+    "a": 0
    },
    "items": [
     {
@@ -428,7 +428,7 @@
        "八 点 有 一 个 电影 。"
       ]
      ],
-     "a": 0,
+     "a": 4,
      "tr": {
       "ko": "저녁에 볼 만한 TV 있어요? — 8시에 영화가 하나 있어요.",
       "en": "Anything good on TV tonight? — A film at eight."
@@ -445,7 +445,7 @@
        "时间 不 多 了 ， 打车 去 吧 。"
       ]
      ],
-     "a": 1,
+     "a": 5,
      "tr": {
       "ko": "공항에 어떻게 가요? — 시간이 없으니 택시 타요.",
       "en": "How do we get to the airport? — We’re short of time; let’s take a taxi."
@@ -479,7 +479,7 @@
        "吃 过 ， 我 最 喜欢 吃 饺子 了 。"
       ]
      ],
-     "a": 3,
+     "a": 1,
      "tr": {
       "ko": "중국 만두 먹어 봤어요? — 네, 만두를 제일 좋아해요.",
       "en": "Have you had Chinese dumplings? — Yes, I love them."
@@ -496,7 +496,7 @@
        "好吃 就 多 吃 点儿 。"
       ]
      ],
-     "a": 4,
+     "a": 3,
      "tr": {
       "ko": "할머니가 만든 거 정말 맛있어요! — 맛있으면 많이 먹어.",
       "en": "Grandma’s food is delicious! — Then have more."

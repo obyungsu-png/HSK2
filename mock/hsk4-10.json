@@ -895,19 +895,19 @@
    "section": "reading",
    "type": "blank",
    "pool": [
-    "坚持",
-    "仔细",
-    "抱歉",
-    "交流",
     "保护",
-    "优秀"
+    "坚持",
+    "抱歉",
+    "仔细",
+    "优秀",
+    "交流"
    ],
    "items": [
     {
      "text": [
       "学外语要 （ ） 每天练习，不能今天学了明天就不学了。"
      ],
-     "a": 0,
+     "a": 1,
      "tr": {
       "ko": "외국어는 매일 꾸준히 연습해야지 오늘 하고 내일 안 하면 안 돼요. (坚持)",
       "en": "Keep practising every day; you can’t study one day and stop the next. (坚持)"
@@ -917,7 +917,7 @@
      "text": [
       "这份合同很重要，签字以前一定要 （ ） 看清楚。"
      ],
-     "a": 1,
+     "a": 3,
      "tr": {
       "ko": "이 계약서는 중요하니 서명 전에 꼭 꼼꼼히 보세요. (仔细)",
       "en": "This contract matters; read it carefully before signing. (仔细)"
@@ -937,7 +937,7 @@
      "text": [
       "留学生活让我有机会和来自不同国家的人 （ ） 。"
      ],
-     "a": 3,
+     "a": 5,
      "tr": {
       "ko": "유학 생활 덕분에 여러 나라 사람들과 교류할 기회가 생겼어요. (交流)",
       "en": "Studying abroad let me interact with people from many countries. (交流)"
@@ -947,7 +947,7 @@
      "text": [
       "我们每个人都应该 （ ） 环境，不要乱扔垃圾。"
      ],
-     "a": 4,
+     "a": 0,
      "tr": {
       "ko": "우리 모두 환경을 보호하고 쓰레기를 함부로 버리지 말아야 해요. (保护)",
       "en": "We should all protect the environment and not litter. (保护)"

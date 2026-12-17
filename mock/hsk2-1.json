@@ -295,7 +295,7 @@
     "said": [
      ["m","他 在 踢 足球 呢 。"]
     ],
-    "pics": ["mock/img/soccer.jpg","mock/img/basket.jpg","mock/img/swim.jpg"],
+    "pics": ["mock/img/soccer.jpg","mock/img/walk.jpg","mock/img/swim.jpg"],
     "a": 0
    },
    "items": [
@@ -314,7 +314,7 @@
      "said": [
       ["m","她 正在 跳舞 。"]
      ],
-     "pics": ["mock/img/sing.jpg","mock/img/basket.jpg","mock/img/dance.jpg"],
+     "pics": ["mock/img/sing.jpg","mock/img/park-play.jpg","mock/img/dance.jpg"],
      "a": 2,
      "tr": {
       "ko": "그녀는 춤을 추고 있어요.",
@@ -359,7 +359,7 @@
   {
    "section": "listening",
    "type": "pool",
-   "pics": ["mock/img/plane.jpg","mock/img/dog.jpg","mock/img/pills.jpg","mock/img/phone.jpg","mock/img/pants.jpg","mock/img/ticket.jpg"],
+   "pics": ["mock/img/plane.jpg","mock/img/dog.jpg","mock/img/pills.jpg","mock/img/phone.jpg","mock/img/pants.jpg","mock/img/cinema.jpg"],
    "ex": {
     "said": [
      ["f","你 的 小 狗 真 有意思 。"],
@@ -429,14 +429,14 @@
    "cont": true,
    "section": "listening",
    "type": "pool",
-   "pics": ["mock/img/swim.jpg","mock/img/jiaozi.jpg","mock/img/openbook.jpg","mock/img/bus.jpg","mock/img/doctor.jpg"],
+   "pics": ["mock/img/swim.jpg","mock/img/doctor.jpg","mock/img/bus.jpg","mock/img/openbook.jpg","mock/img/jiaozi.jpg"],
    "items": [
     {
      "said": [
       ["f","你 是 怎么 来 的 ？"],
       ["m","我 坐 公交车 来 的 ， 路上 人 很 多 。"]
      ],
-     "a": 3,
+     "a": 2,
      "tr": {
       "ko": "어떻게 왔어요? — 버스를 타고 왔어요. 길에 사람이 많았어요.",
       "en": "How did you get here? — By bus. There were a lot of people on the way."
@@ -458,7 +458,7 @@
       ["f","饺子 做 好 了 ， 快 来 吃 吧 。"],
       ["m","太 好 了 ， 我 最 喜欢 吃 饺子 。"]
      ],
-     "a": 1,
+     "a": 4,
      "tr": {
       "ko": "만두 다 됐어요, 어서 와서 먹어요. — 잘됐다, 저 만두 제일 좋아해요.",
       "en": "The dumplings are ready. Come and eat. — Great, dumplings are my favourite."
@@ -469,7 +469,7 @@
       ["m","你 在 看 什么 书 ？"],
       ["f","一 本 介绍 中国 的 书 ， 非常 有意思 。"]
      ],
-     "a": 2,
+     "a": 3,
      "tr": {
       "ko": "무슨 책 보고 있어요? — 중국을 소개하는 책인데 아주 재미있어요.",
       "en": "What book are you reading? — One about China. It’s very interesting."
@@ -480,7 +480,7 @@
       ["f","医生 ， 我 的 眼睛 有点儿 疼 。"],
       ["m","别 动 ， 我 看 一下 。"]
      ],
-     "a": 4,
+     "a": 1,
      "tr": {
       "ko": "선생님, 눈이 조금 아파요. — 움직이지 마세요, 한번 볼게요.",
       "en": "Doctor, my eye hurts a bit. — Don’t move, let me have a look."
@@ -688,15 +688,15 @@
   {
    "section": "reading",
    "type": "blank",
-   "pool": ["因为","比","记得","从","着","经常"],
+   "pool": ["比","着","因为","从","记得","经常"],
    "ex": {
     "text": ["他 （ ） 我 高 一点儿 。"],
-    "a": 1
+    "a": 0
    },
    "items": [
     {
      "text": ["我 （ ） 生病 了 ， 所以 没 去 上课 。"],
-     "a": 0,
+     "a": 2,
      "tr": {
       "ko": "저는 병이 나서 수업에 가지 않았어요.",
       "en": "I was ill, so I didn’t go to class."
@@ -704,7 +704,7 @@
     },
     {
      "text": ["你 还 （ ） 我 吗 ？ 我们 是 小学 同学 。"],
-     "a": 2,
+     "a": 4,
      "tr": {
       "ko": "저 아직 기억해요? 우리 초등학교 동창이에요.",
       "en": "Do you still remember me? We were at primary school together."
@@ -712,7 +712,7 @@
     },
     {
      "text": ["老师 笑 （ ） 跟 我们 说话 。"],
-     "a": 4,
+     "a": 1,
      "tr": {
       "ko": "선생님은 웃으면서 우리와 이야기하세요.",
       "en": "The teacher talks with us, smiling."

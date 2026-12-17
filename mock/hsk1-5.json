@@ -411,12 +411,12 @@
    "section": "listening",
    "type": "pool",
    "pics": [
+    "mock/img/sing.jpg",
+    "mock/img/egg.jpg",
+    "mock/img/chef.jpg",
     "mock/img/taxi.jpg",
     "mock/img/bread.jpg",
-    "mock/img/park-sit.jpg",
-    "mock/img/egg.jpg",
-    "mock/img/sing.jpg",
-    "mock/img/chef.jpg"
+    "mock/img/park-sit.jpg"
    ],
    "ex": {
     "said": [
@@ -429,7 +429,7 @@
       "坐 出租车 去 吧 。"
      ]
     ],
-    "a": 0
+    "a": 3
    },
    "items": [
     {
@@ -443,7 +443,7 @@
        "我 吃 了 面包 。"
       ]
      ],
-     "a": 1,
+     "a": 4,
      "tr": {
       "ko": "아침에 뭐 먹었어요? — 빵 먹었어요.",
       "en": "What did you have for breakfast? — Bread."
@@ -460,7 +460,7 @@
        "我 和 女儿 在 外边 玩 。"
       ]
      ],
-     "a": 2,
+     "a": 5,
      "tr": {
       "ko": "일요일에 뭐 해요? — 딸이랑 밖에서 놀아요.",
       "en": "What do you do on Sunday? — I play outside with my daughter."
@@ -477,7 +477,7 @@
        "我 买 了 鸡蛋 。"
       ]
      ],
-     "a": 3,
+     "a": 1,
      "tr": {
       "ko": "마트에서 뭐 샀어요? — 달걀 샀어요.",
       "en": "What did you buy at the supermarket? — Eggs."
@@ -494,7 +494,7 @@
        "她 喜欢 唱 歌 。"
       ]
      ],
-     "a": 4,
+     "a": 0,
      "tr": {
       "ko": "여자 친구는 뭘 좋아해요? — 노래 부르는 걸 좋아해요.",
       "en": "What does your girlfriend like doing? — Singing."
@@ -511,7 +511,7 @@
        "他 在 饭店 做饭 。"
       ]
      ],
-     "a": 5,
+     "a": 2,
      "tr": {
       "ko": "오빠는 어디서 일해요? — 식당에서 요리해요.",
       "en": "Where does your brother work? — He cooks at a restaurant."
@@ -639,25 +639,25 @@
    "section": "reading",
    "type": "pool",
    "pics": [
+    "mock/img/doctor.jpg",
     "mock/img/class.jpg",
-    "mock/img/tea.jpg",
-    "mock/img/dog.jpg",
     "mock/img/rain.jpg",
+    "mock/img/dog.jpg",
     "mock/img/apple.jpg",
-    "mock/img/doctor.jpg"
+    "mock/img/tea.jpg"
    ],
    "ex": {
     "text": [
      "下雨 了 ， 我们 不 去 了 。"
     ],
-    "a": 3
+    "a": 2
    },
    "items": [
     {
      "text": [
       "我 每 天 早上 都 喝 茶 。"
      ],
-     "a": 1,
+     "a": 5,
      "tr": {
       "ko": "저는 매일 아침 차를 마셔요.",
       "en": "I drink tea every morning."
@@ -667,7 +667,7 @@
      "text": [
       "这 是 我 家 的 狗 ， 它 很 小 ， 我 每 天 都 和 它 一起 玩 。"
      ],
-     "a": 2,
+     "a": 3,
      "tr": {
       "ko": "이건 우리 집 개예요, 아주 작고 매일 같이 놀아요.",
       "en": "This is our dog; it’s small and I play with it every day."
@@ -687,7 +687,7 @@
      "text": [
       "我 生病 了 ， 下午 去 医院 看病 。"
      ],
-     "a": 5,
+     "a": 0,
      "tr": {
       "ko": "아파서 오후에 병원에 진료받으러 가요.",
       "en": "I’m ill; I’m seeing a doctor this afternoon."
@@ -697,7 +697,7 @@
      "text": [
       "我们 在 教室 上课 ， 老师 是 李 老师 。"
      ],
-     "a": 0,
+     "a": 1,
      "tr": {
       "ko": "우리는 교실에서 수업해요, 선생님은 리 선생님이에요.",
       "en": "We have classes at school; our teacher is Teacher Li."
@@ -709,18 +709,18 @@
    "section": "reading",
    "type": "reply",
    "pool": [
-    "不客气 。",
-    "在 商店 买 的 。",
-    "两 个 小时 。",
-    "好 ， 我们 几 点 去 ？",
     "他 在 睡觉 。",
-    "我 不 认识 她 。"
+    "在 商店 买 的 。",
+    "好 ， 我们 几 点 去 ？",
+    "我 不 认识 她 。",
+    "不客气 。",
+    "两 个 小时 。"
    ],
    "ex": {
     "text": [
      "谢谢 你 ！"
     ],
-    "a": 0
+    "a": 4
    },
    "items": [
     {
@@ -737,7 +737,7 @@
      "text": [
       "你 每 天 学习 几 个 小时 ？"
      ],
-     "a": 2,
+     "a": 5,
      "tr": {
       "ko": "매일 몇 시간 공부해요? — 두 시간이요.",
       "en": "How many hours do you study a day? — Two."
@@ -747,7 +747,7 @@
      "text": [
       "明天 我们 一起 去 看 电影 吧 。"
      ],
-     "a": 3,
+     "a": 2,
      "tr": {
       "ko": "내일 영화 보러 가요. — 좋아요, 몇 시에 가요?",
       "en": "Let’s see a film tomorrow. — OK, what time?"
@@ -757,7 +757,7 @@
      "text": [
       "你 儿子 呢 ？"
      ],
-     "a": 4,
+     "a": 0,
      "tr": {
       "ko": "아드님은요? — 자고 있어요.",
       "en": "Where’s your son? — He’s asleep."
@@ -767,7 +767,7 @@
      "text": [
       "那 个 女 的 是 谁 ？"
      ],
-     "a": 5,
+     "a": 3,
      "tr": {
       "ko": "저 여자는 누구예요? — 저도 모르는 사람이에요.",
       "en": "Who is that woman? — I don’t know her."
@@ -779,25 +779,25 @@
    "section": "reading",
    "type": "blank",
    "pool": [
-    "本",
-    "坐",
-    "和",
-    "呢",
     "几",
-    "回"
+    "和",
+    "坐",
+    "回",
+    "呢",
+    "本"
    ],
    "ex": {
     "text": [
      "我 买 了 两 （ ） 书 。"
     ],
-    "a": 0
+    "a": 5
    },
    "items": [
     {
      "text": [
       "我 想 （ ） 飞机 去 北京 。"
      ],
-     "a": 1,
+     "a": 2,
      "tr": {
       "ko": "비행기를 타고 베이징에 가고 싶어요.",
       "en": "I want to fly to Beijing."
@@ -807,7 +807,7 @@
      "text": [
       "我 （ ） 妈妈 去 商店 。"
      ],
-     "a": 2,
+     "a": 1,
      "tr": {
       "ko": "저는 엄마와 가게에 가요.",
       "en": "I’m going to the shop with Mum."
@@ -817,7 +817,7 @@
      "text": [
       "我 的 手机 （ ） ？"
      ],
-     "a": 3,
+     "a": 4,
      "tr": {
       "ko": "내 휴대폰은요?",
       "en": "Where’s my phone?"
@@ -828,7 +828,7 @@
       "女 ： 你 （ ） 点 下班 ？",
       "男 ： 六 点 。"
      ],
-     "a": 4,
+     "a": 0,
      "tr": {
       "ko": "몇 시에 퇴근해요? — 6시요.",
       "en": "What time do you finish work? — Six."
@@ -839,7 +839,7 @@
       "男 ： 你 什么 时候 （ ） 家 ？",
       "女 ： 明天 。"
      ],
-     "a": 5,
+     "a": 3,
      "tr": {
       "ko": "언제 집에 돌아가요? — 내일이요.",
       "en": "When are you going home? — Tomorrow."

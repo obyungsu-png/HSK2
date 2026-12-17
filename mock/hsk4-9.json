@@ -895,19 +895,19 @@
    "section": "reading",
    "type": "blank",
    "pool": [
-    "粗心",
-    "熟悉",
-    "推迟",
-    "鼓励",
     "浪费",
-    "准时"
+    "准时",
+    "推迟",
+    "熟悉",
+    "鼓励",
+    "粗心"
    ],
    "items": [
     {
      "text": [
       "他太 （ ） 了，考试的时候把自己的名字都写错了。"
      ],
-     "a": 0,
+     "a": 5,
      "tr": {
       "ko": "그는 너무 덜렁대서 시험 때 자기 이름까지 틀리게 썼어요. (粗心)",
       "en": "He’s so careless he even misspelled his own name in the exam. (粗心)"
@@ -917,7 +917,7 @@
      "text": [
       "刚来的时候，我对这个城市一点儿也不 （ ） 。"
      ],
-     "a": 1,
+     "a": 3,
      "tr": {
       "ko": "처음 왔을 때는 이 도시가 전혀 낯설었어요. (熟悉)",
       "en": "When I first came, the city was completely unfamiliar. (熟悉)"
@@ -937,7 +937,7 @@
      "text": [
       "在老师的 （ ） 下，他终于敢在大家面前说汉语了。"
      ],
-     "a": 3,
+     "a": 4,
      "tr": {
       "ko": "선생님의 격려로 그는 마침내 사람들 앞에서 중국어를 말할 용기를 냈어요. (鼓励)",
       "en": "With his teacher’s encouragement, he finally dared to speak Chinese in front of everyone. (鼓励)"
@@ -947,7 +947,7 @@
      "text": [
       "吃不完的菜可以打包带走，别 （ ） 。"
      ],
-     "a": 4,
+     "a": 0,
      "tr": {
       "ko": "다 못 먹은 음식은 포장해 가면 되니 낭비하지 마세요. (浪费)",
       "en": "Take leftovers home; don’t waste them. (浪费)"
@@ -960,12 +960,12 @@
    "section": "reading",
    "type": "blank",
    "pool": [
+    "对于",
     "到底",
-    "恐怕",
-    "既然",
-    "随便",
     "好像",
-    "对于"
+    "随便",
+    "既然",
+    "恐怕"
    ],
    "items": [
     {
@@ -973,7 +973,7 @@
       "A：明天的会你能参加吗？",
       "B：我明天要出差， （ ） 去不了了。"
      ],
-     "a": 1,
+     "a": 5,
      "tr": {
       "ko": "내일 출장이라 아마 못 갈 것 같아요. (恐怕)",
       "en": "I’m travelling tomorrow; I’m afraid I can’t make it. (恐怕)"
@@ -984,7 +984,7 @@
       "A：你 （ ） 想去哪儿？我们都等半天了。",
       "B：我还没想好。"
      ],
-     "a": 0,
+     "a": 1,
      "tr": {
       "ko": "도대체 어디 가고 싶은 거예요? 한참 기다렸어요. (到底)",
       "en": "Where on earth do you want to go? We’ve been waiting ages. (到底)"
@@ -995,7 +995,7 @@
       "A：我不想去了。",
       "B： （ ） 你不想去，那就别去了。"
      ],
-     "a": 2,
+     "a": 4,
      "tr": {
       "ko": "가기 싫다면 가지 마세요. (既然)",
       "en": "Since you don’t want to go, don’t. (既然)"
@@ -1017,7 +1017,7 @@
       "A：小王今天怎么没来？",
       "B：他 （ ） 生病了，昨天就说不舒服。"
      ],
-     "a": 4,
+     "a": 2,
      "tr": {
       "ko": "아픈 것 같아요, 어제부터 몸이 안 좋다고 했어요. (好像)",
       "en": "He seems to be ill; he said he felt unwell yesterday. (好像)"
