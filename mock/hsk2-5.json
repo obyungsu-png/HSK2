@@ -19,9 +19,9 @@
   "医生": "yīshēng",
   "我们": "wǒmen",
   "坐": "zuò",
-  "飞机": "fēijī",
+  "公共汽车": "gōnggòng",
   "去": "qù",
-  "北京": "Běijīng",
+  "吧": "ba",
   "这": "zhè",
   "新": "xīn",
   "买": "mǎi",
@@ -52,7 +52,6 @@
   "很": "hěn",
   "想": "xiǎng",
   "地铁": "dìtiě",
-  "吧": "ba",
   "比": "bǐ",
   "车": "chē",
   "快": "kuài",
@@ -113,7 +112,6 @@
   "女": "nǚ",
   "十": "shí",
   "来": "lái",
-  "公共汽车": "gōnggòng",
   "男": "nán",
   "开": "kāi",
   "走路": "zǒulù",
@@ -218,6 +216,7 @@
   "对不起": "duìbuqǐ",
   "晚": "wǎn",
   "照片": "zhàopiàn",
+  "北京": "Běijīng",
   "住": "zhù",
   "长": "cháng",
   "时间": "shíjiān",
@@ -327,18 +326,18 @@
      "said": [
       [
        "m",
-       "我们 坐 飞机 去 北京 。"
+       "我们 坐 公共汽车 去 吧 。"
       ]
      ],
      "pics": [
-      "mock/img/bus.jpg",
       "mock/img/taxi.jpg",
-      "mock/img/plane.jpg"
+      "mock/img/bike.jpg",
+      "mock/img/bus.jpg"
      ],
      "a": 2,
      "tr": {
-      "ko": "우리는 비행기를 타고 베이징에 가요.",
-      "en": "We’re flying to Beijing."
+      "ko": "우리 버스 타고 가요.",
+      "en": "Let’s take the bus."
      }
     },
     {
