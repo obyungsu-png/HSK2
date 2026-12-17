@@ -37,7 +37,25 @@
      "tr": {
       "ko": "비행기표만 사면 돼요.",
       "en": "She only needs to buy the ticket."
-     }
+     },
+     "why": [
+      {
+       "ko": "“签证也拿到了，就等着买机票了”라고 했어요.",
+       "en": "She says “签证也拿到了，就等着买机票了”."
+      },
+      {
+       "ko": "비자는 “也拿到了”라고 했어요.",
+       "en": "The visa is already done (“也拿到了”)."
+      },
+      {
+       "ko": "여권은 “办好了”라고 했어요.",
+       "en": "The passport is done (“办好了”)."
+      },
+      {
+       "ko": "호텔 예약 이야기는 없어요.",
+       "en": "Booking a hotel is not mentioned."
+      }
+     ]
     },
     {
      "said": [
@@ -61,7 +79,25 @@
      "tr": {
       "ko": "여자 친구가 내일 와요.",
       "en": "His girlfriend is coming."
-     }
+     },
+     "why": [
+      {
+       "ko": "이사 이야기는 없어요.",
+       "en": "Moving is not mentioned."
+      },
+      {
+       "ko": "“我女朋友明天要来”라고 했어요. 整齐는 가지런하다예요.",
+       "en": "He says “我女朋友明天要来”."
+      },
+      {
+       "ko": "부모님이 아니라 여자 친구가 와요.",
+       "en": "His girlfriend is coming, not his parents."
+      },
+      {
+       "ko": "손님을 대접한다는 말은 없어요.",
+       "en": "Hosting a dinner is not mentioned."
+      }
+     ]
     },
     {
      "said": [
@@ -85,7 +121,25 @@
      "tr": {
       "ko": "고장 났어요.",
       "en": "It’s broken."
-     }
+     },
+     "why": [
+      {
+       "ko": "“空调坏了”라고 했어요.",
+       "en": "She says “空调坏了”."
+      },
+      {
+       "ko": "오래됐다는 말은 없어요.",
+       "en": "Age is not mentioned."
+      },
+      {
+       "ko": "소리가 크다는 말은 없어요.",
+       "en": "Noise is not mentioned."
+      },
+      {
+       "ko": "정전 이야기는 없어요.",
+       "en": "A power cut is not mentioned."
+      }
+     ]
     },
     {
      "said": [
@@ -109,7 +163,25 @@
      "tr": {
       "ko": "요즘 위가 안 좋아요.",
       "en": "His stomach is upset."
-     }
+     },
+     "why": [
+      {
+       "ko": "거리 이야기는 없어요.",
+       "en": "Distance is not mentioned."
+      },
+      {
+       "ko": "가격 이야기는 없어요.",
+       "en": "Price is not mentioned."
+      },
+      {
+       "ko": "“新开的”(새로 연) 가게이고, 이미 먹어 봤다는 말은 없어요.",
+       "en": "It is newly opened (“新开的”); no earlier visit is mentioned."
+      },
+      {
+       "ko": "“我最近胃不太舒服，不能吃辣的”라고 했어요.",
+       "en": "He says “我最近胃不太舒服，不能吃辣的”."
+      }
+     ]
     },
     {
      "said": [
@@ -133,7 +205,25 @@
      "tr": {
       "ko": "지난번보다 20점 올랐어요.",
       "en": "Twenty points higher than last time."
-     }
+     },
+     "why": [
+      {
+       "ko": "낮아진 게 아니라 “提高了二十分”이에요.",
+       "en": "It went up: “提高了二十分”."
+      },
+      {
+       "ko": "같지 않고 20점 올랐어요.",
+       "en": "It is not the same; it rose by 20."
+      },
+      {
+       "ko": "“我比上次提高了二十分”이라고 했어요. 提高는 높아지다예요.",
+       "en": "She says “我比上次提高了二十分”."
+      },
+      {
+       "ko": "성적은 “出来了”라고 했어요.",
+       "en": "The results are out (“出来了”)."
+      }
+     ]
     },
     {
      "said": [
@@ -157,7 +247,25 @@
      "tr": {
       "ko": "일찍 가면 지하철에 사람이 적어요.",
       "en": "The subway is less crowded."
-     }
+     },
+     "why": [
+      {
+       "ko": "“地铁太挤了，早点儿走人少一些”라고 했어요. 挤는 붐비다예요.",
+       "en": "He says “地铁太挤了，早点儿走人少一些”."
+      },
+      {
+       "ko": "회의 이야기는 없어요.",
+       "en": "A meeting is not mentioned."
+      },
+      {
+       "ko": "아이 이야기는 없어요.",
+       "en": "Children are not mentioned."
+      },
+      {
+       "ko": "아침밥 이야기는 없어요.",
+       "en": "Breakfast is not mentioned."
+      }
+     ]
     },
     {
      "said": [
@@ -181,7 +289,25 @@
      "tr": {
       "ko": "색이 너무 진해요.",
       "en": "Too dark."
-     }
+     },
+     "why": [
+      {
+       "ko": "“就是颜色太深了”라고 했어요. 深은 색이 진하다예요.",
+       "en": "He says “就是颜色太深了”."
+      },
+      {
+       "ko": "크기 이야기는 없어요.",
+       "en": "Size is not mentioned."
+      },
+      {
+       "ko": "값 이야기는 없어요.",
+       "en": "Price is not mentioned."
+      },
+      {
+       "ko": "앉아 봤다는 말은 없고 “看起来不错”라고 했어요.",
+       "en": "He says it “看起来不错”; comfort is not discussed."
+      }
+     ]
     },
     {
      "said": [
@@ -205,7 +331,25 @@
      "tr": {
       "ko": "면접을 봐요.",
       "en": "A job interview."
-     }
+     },
+     "why": [
+      {
+       "ko": "회의가 아니라 면접이에요.",
+       "en": "It is an interview, not a meeting."
+      },
+      {
+       "ko": "“下午有个面试”라고 했어요. 面试는 면접이에요.",
+       "en": "He says “下午有个面试”."
+      },
+      {
+       "ko": "결혼식 이야기는 없어요.",
+       "en": "A wedding is not mentioned."
+      },
+      {
+       "ko": "고객 이야기는 없어요.",
+       "en": "Clients are not mentioned."
+      }
+     ]
     },
     {
      "said": [
@@ -229,7 +373,25 @@
      "tr": {
       "ko": "기차역에 가려고 해요.",
       "en": "The railway station."
-     }
+     },
+     "why": [
+      {
+       "ko": "공항이 아니라 기차역을 물었어요.",
+       "en": "He asks for the train station, not the airport."
+      },
+      {
+       "ko": "병원 이야기는 없어요.",
+       "en": "A hospital is not mentioned."
+      },
+      {
+       "ko": "공원 이야기는 없어요.",
+       "en": "A park is not mentioned."
+      },
+      {
+       "ko": "“从这儿到火车站怎么走？”라고 물었어요.",
+       "en": "He asks “从这儿到火车站怎么走？”."
+      }
+     ]
     },
     {
      "said": [
@@ -253,7 +415,25 @@
      "tr": {
       "ko": "많이 나아졌어요.",
       "en": "Much better."
-     }
+     },
+     "why": [
+      {
+       "ko": "반대로 “好多了”라고 했어요.",
+       "en": "The opposite: “好多了”."
+      },
+      {
+       "ko": "“好多了，医生开的药很有效”라고 했어요.",
+       "en": "He says “好多了，医生开的药很有效”."
+      },
+      {
+       "ko": "“再吃两天就没事了”라고 했으니 아직 다 낫지 않았어요.",
+       "en": "“再吃两天就没事了”: he is not fully well yet."
+      },
+      {
+       "ko": "의사가 약을 처방했으니 진료를 받았어요.",
+       "en": "The doctor gave him medicine, so he saw one."
+      }
+     ]
     },
     {
      "said": [
@@ -277,7 +457,25 @@
      "tr": {
       "ko": "어머니를 모시고 병원에 가요.",
       "en": "Take her mother to hospital."
-     }
+     },
+     "why": [
+      {
+       "ko": "가고 싶지만 토요일에는 다른 일이 있어요.",
+       "en": "She would like to, but she is busy on Saturday."
+      },
+      {
+       "ko": "출근 이야기는 없어요.",
+       "en": "Work is not mentioned."
+      },
+      {
+       "ko": "집에서 쉰다는 말은 없어요.",
+       "en": "Resting at home is not mentioned."
+      },
+      {
+       "ko": "“周六要陪妈妈去医院检查身体”라고 했어요. 陪는 모시고 가다예요.",
+       "en": "She says “周六要陪妈妈去医院检查身体”."
+      }
+     ]
     },
     {
      "said": [
@@ -301,7 +499,25 @@
      "tr": {
       "ko": "값이 오를 거예요.",
       "en": "The price is going up."
-     }
+     },
+     "why": [
+      {
+       "ko": "싸진 게 아니라 “要贵了”라고 했어요.",
+       "en": "It will cost more: “要贵了”."
+      },
+      {
+       "ko": "“下个月开始地铁票要贵了”라고 했어요.",
+       "en": "She says “下个月开始地铁票要贵了”."
+      },
+      {
+       "ko": "“学生还是可以打折”라고 했어요. 打折는 할인이에요.",
+       "en": "He says “学生还是可以打折”."
+      },
+      {
+       "ko": "두 위안이 아니라 “每张多一块钱”이에요.",
+       "en": "It is “每张多一块钱”, not two yuan."
+      }
+     ]
     },
     {
      "said": [
@@ -325,7 +541,25 @@
      "tr": {
       "ko": "5년 가까이 됐어요.",
       "en": "Almost five years."
-     }
+     },
+     "why": [
+      {
+       "ko": "1년이 아니라 “快五年了”예요.",
+       "en": "It is “快五年了”, not one year."
+      },
+      {
+       "ko": "3년이 아니라 “快五年了”예요.",
+       "en": "It is “快五年了”, not three years."
+      },
+      {
+       "ko": "“快五年了”(곧 5년)라고 했어요.",
+       "en": "She says “快五年了”."
+      },
+      {
+       "ko": "10년이 아니라 “快五年了”예요.",
+       "en": "It is “快五年了”, not ten years."
+      }
+     ]
     },
     {
      "said": [
@@ -349,7 +583,25 @@
      "tr": {
       "ko": "메일을 다시 보내요.",
       "en": "Resend the email."
-     }
+     },
+     "why": [
+      {
+       "ko": "전화 이야기는 없어요.",
+       "en": "Phoning is not mentioned."
+      },
+      {
+       "ko": "“我重新发一遍”이라고 했어요. 重新은 다시예요.",
+       "en": "He says “我重新发一遍”."
+      },
+      {
+       "ko": "문제는 컴퓨터가 아니라 파일이 안 열리는 거예요.",
+       "en": "The file won’t open; the computer is not the issue."
+      },
+      {
+       "ko": "여자를 찾아간다는 말은 없어요.",
+       "en": "Going to see her is not mentioned."
+      }
+     ]
     }
    ]
   },
@@ -388,7 +640,25 @@
      "tr": {
       "ko": "한 치수 커요.",
       "en": "One size too big."
-     }
+     },
+     "why": [
+      {
+       "ko": "색 이야기는 없어요.",
+       "en": "Colour is not mentioned."
+      },
+      {
+       "ko": "품질 문제는 없고 치수가 맞지 않아요.",
+       "en": "Quality is fine; the size is wrong."
+      },
+      {
+       "ko": "“回家发现大了一号”라고 했어요.",
+       "en": "He says “回家发现大了一号”."
+      },
+      {
+       "ko": "가격 이야기는 없어요.",
+       "en": "Price is not mentioned."
+      }
+     ]
     },
     {
      "said": [
@@ -420,7 +690,25 @@
      "tr": {
       "ko": "매일 저녁 수영해요.",
       "en": "Swimming every evening."
-     }
+     },
+     "why": [
+      {
+       "ko": "“我每天晚上都去游泳”이라고 했어요.",
+       "en": "He says “我每天晚上都去游泳”."
+      },
+      {
+       "ko": "달리기 이야기는 없어요.",
+       "en": "Running is not mentioned."
+      },
+      {
+       "ko": "저녁을 안 먹는다는 말은 없고 저녁에 수영해요.",
+       "en": "He swims in the evening; skipping dinner is not mentioned."
+      },
+      {
+       "ko": "농구 이야기는 없어요.",
+       "en": "Basketball is not mentioned."
+      }
+     ]
     },
     {
      "said": [
@@ -452,7 +740,25 @@
      "tr": {
       "ko": "길이 막혀요.",
       "en": "Traffic jam."
-     }
+     },
+     "why": [
+      {
+       "ko": "늦잠 이야기는 없어요.",
+       "en": "Oversleeping is not mentioned."
+      },
+      {
+       "ko": "“路上堵车堵得厉害”라고 했어요. 堵车는 차가 막히다예요.",
+       "en": "She says “路上堵车堵得厉害”."
+      },
+      {
+       "ko": "길을 잘못 들었다는 말은 없어요.",
+       "en": "Taking a wrong turn is not mentioned."
+      },
+      {
+       "ko": "차 고장 이야기는 없어요.",
+       "en": "A breakdown is not mentioned."
+      }
+     ]
     },
     {
      "said": [
@@ -484,7 +790,25 @@
      "tr": {
       "ko": "지하철역에서 좀 멀어요.",
       "en": "Far from the subway."
-     }
+     },
+     "why": [
+      {
+       "ko": "“房间很大”라고 했어요.",
+       "en": "He says “房间很大”."
+      },
+      {
+       "ko": "“也很安静”이라고 했어요.",
+       "en": "He says it is “也很安静”."
+      },
+      {
+       "ko": "값 이야기는 없어요.",
+       "en": "Price is not mentioned."
+      },
+      {
+       "ko": "“就是离地铁站有点儿远”이라고 했어요. 就是는 다만이에요.",
+       "en": "She says “就是离地铁站有点儿远”."
+      }
+     ]
     },
     {
      "said": [
@@ -516,7 +840,25 @@
      "tr": {
       "ko": "노래를 불러요.",
       "en": "A song."
-     }
+     },
+     "why": [
+      {
+       "ko": "춤 이야기는 없어요.",
+       "en": "Dancing is not mentioned."
+      },
+      {
+       "ko": "“我和小李一起唱一首歌”라고 했어요.",
+       "en": "She says “我和小李一起唱一首歌”."
+      },
+      {
+       "ko": "피아노 이야기는 없어요.",
+       "en": "Piano is not mentioned."
+      },
+      {
+       "ko": "농담 이야기는 없어요.",
+       "en": "Jokes are not mentioned."
+      }
+     ]
     },
     {
      "said": [
@@ -548,7 +890,25 @@
      "tr": {
       "ko": "공항이에요.",
       "en": "At the airport."
-     }
+     },
+     "why": [
+      {
+       "ko": "“行李超重了”(짐 무게 초과)는 공항에서 짐을 부칠 때 하는 말이에요.",
+       "en": "“行李超重了” is what you hear at airport check-in."
+      },
+      {
+       "ko": "기차역에서는 보통 짐 무게를 재지 않아요.",
+       "en": "Train stations do not usually weigh luggage."
+      },
+      {
+       "ko": "은행 일 이야기는 없어요.",
+       "en": "Nothing about banking is said."
+      },
+      {
+       "ko": "장 보는 이야기는 없어요.",
+       "en": "Nothing about shopping is said."
+      }
+     ]
     },
     {
      "said": [
@@ -580,7 +940,25 @@
      "tr": {
       "ko": "아주 재미있어요.",
       "en": "Gripping."
-     }
+     },
+     "why": [
+      {
+       "ko": "반대로 “非常精彩”라고 했어요.",
+       "en": "The opposite: “非常精彩”."
+      },
+      {
+       "ko": "길다는 말은 없고 하룻밤에 다 읽었어요.",
+       "en": "She read it in one night; length is not a complaint."
+      },
+      {
+       "ko": "“非常精彩”라고 했어요. 精彩는 훌륭하다예요.",
+       "en": "She says “非常精彩”."
+      },
+      {
+       "ko": "이해 못 했다는 말은 없어요.",
+       "en": "She does not say it was hard to understand."
+      }
+     ]
     },
     {
      "said": [
@@ -612,7 +990,25 @@
      "tr": {
       "ko": "보고서를 써야 해요.",
       "en": "He has a report to finish."
-     }
+     },
+     "why": [
+      {
+       "ko": "회의 이야기는 없어요.",
+       "en": "A meeting is not mentioned."
+      },
+      {
+       "ko": "“明天要交一份报告，还没写完”이라고 했어요.",
+       "en": "He says “明天要交一份报告，还没写完”."
+      },
+      {
+       "ko": "출장 이야기는 없어요.",
+       "en": "A business trip is not mentioned."
+      },
+      {
+       "ko": "고객 이야기는 없어요.",
+       "en": "Clients are not mentioned."
+      }
+     ]
     },
     {
      "said": [
@@ -644,7 +1040,25 @@
      "tr": {
       "ko": "지금은 스스로 연습해요.",
       "en": "He practises on his own now."
-     }
+     },
+     "why": [
+      {
+       "ko": "“现在他自己特别喜欢，每天都主动练”이라고 했어요. 主动은 스스로예요.",
+       "en": "She says “每天都主动练”."
+      },
+      {
+       "ko": "지금은 “特别喜欢”이라고 했어요.",
+       "en": "He now “特别喜欢” it."
+      },
+      {
+       "ko": "막 시작한 게 아니라 “三年了”예요.",
+       "en": "He has learned for “三年了”, not just started."
+      },
+      {
+       "ko": "5년이 아니라 3년이에요.",
+       "en": "It is three years, not five."
+      }
+     ]
     },
     {
      "said": [
@@ -676,7 +1090,25 @@
      "tr": {
       "ko": "감기에 걸렸어요.",
       "en": "He had a cold."
-     }
+     },
+     "why": [
+      {
+       "ko": "야근 이야기는 없어요.",
+       "en": "Overtime is not mentioned."
+      },
+      {
+       "ko": "잊었다는 말은 없어요.",
+       "en": "He did not forget."
+      },
+      {
+       "ko": "출장 이야기는 없어요.",
+       "en": "A business trip is not mentioned."
+      },
+      {
+       "ko": "“我感冒了，在家躺了两天”이라고 했어요.",
+       "en": "He says “我感冒了，在家躺了两天”."
+      }
+     ]
     },
     {
      "said": [
@@ -708,7 +1140,25 @@
      "tr": {
       "ko": "인터넷 영상을 보고 배웠어요.",
       "en": "From an online video."
-     }
+     },
+     "why": [
+      {
+       "ko": "엄마 이야기는 없어요.",
+       "en": "Her mother is not mentioned."
+      },
+      {
+       "ko": "수업을 들었다는 말은 없어요.",
+       "en": "A class is not mentioned."
+      },
+      {
+       "ko": "메뉴판 이야기는 없어요.",
+       "en": "A menu is not mentioned."
+      },
+      {
+       "ko": "“是我跟着网上的视频学的”라고 했어요. 视频은 영상이에요.",
+       "en": "She says “是我跟着网上的视频学的”."
+      }
+     ]
     },
     {
      "said": [
@@ -740,7 +1190,25 @@
      "tr": {
       "ko": "옛 친구를 만나러 가요.",
       "en": "To see old friends."
-     }
+     },
+     "why": [
+      {
+       "ko": "“开完会就去”라고 했으니 회의를 마치고 가요.",
+       "en": "He goes “开完会就去”, after the meeting."
+      },
+      {
+       "ko": "출장 이야기는 없고 친구를 보러 가요.",
+       "en": "He goes to see friends, not on business."
+      },
+      {
+       "ko": "“主要是去看看老朋友”라고 했어요.",
+       "en": "He says “主要是去看看老朋友”."
+      },
+      {
+       "ko": "여행이 주목적이라는 말은 없어요.",
+       "en": "Sightseeing is not his main aim."
+      }
+     ]
     },
     {
      "said": [
@@ -772,7 +1240,25 @@
      "tr": {
       "ko": "여자 집에서 조금 멀어져요.",
       "en": "A bit further from her home."
-     }
+     },
+     "why": [
+      {
+       "ko": "가까워지지 않고 “远了一点儿”이라고 했어요.",
+       "en": "It is “远了一点儿”, not closer."
+      },
+      {
+       "ko": "“是远了一点儿”이라고 했어요.",
+       "en": "She says “是远了一点儿”."
+      },
+      {
+       "ko": "“有地铁可以直接到”라고 했어요.",
+       "en": "She says “有地铁可以直接到”."
+      },
+      {
+       "ko": "새 건물(新大楼)로 옮겨요.",
+       "en": "They move to a new building (“新大楼”)."
+      }
+     ]
     },
     {
      "said": [
@@ -804,7 +1290,25 @@
      "tr": {
       "ko": "자료를 인쇄하래요.",
       "en": "Print the documents."
-     }
+     },
+     "why": [
+      {
+       "ko": "검사는 샤오왕이 이미 “检查过了”예요.",
+       "en": "He has already checked it (“检查过了”)."
+      },
+      {
+       "ko": "숫자는 샤오왕이 이미 “已经改了”예요.",
+       "en": "He has already fixed the numbers (“已经改了”)."
+      },
+      {
+       "ko": "“那你打印十份”이라고 했어요. 打印은 인쇄하다예요.",
+       "en": "She says “那你打印十份”."
+      },
+      {
+       "ko": "“下午开会用”은 자료를 쓸 때일 뿐이고, 시킨 일은 인쇄예요.",
+       "en": "“下午开会用” is when it is needed; she asks him to print."
+      }
+     ]
     }
    ]
   },
@@ -833,7 +1337,25 @@
        "tr": {
         "ko": "물을 더 마셔야 해요.",
         "en": "Drink more water."
-       }
+       },
+       "why": [
+        {
+         "ko": "반대로 땀을 흘리면 더 마시라고 했어요.",
+         "en": "The opposite: drink more after sweating."
+        },
+        {
+         "ko": "“运动出了很多汗，就要多喝一些”라고 했어요. 汗은 땀이에요.",
+         "en": "It says “运动出了很多汗，就要多喝一些”."
+        },
+        {
+         "ko": "샤워 이야기는 없어요.",
+         "en": "Showering is not mentioned."
+        },
+        {
+         "ko": "먹는 이야기는 없어요.",
+         "en": "Eating is not mentioned."
+        }
+       ]
       },
       {
        "q": "关于喝水，下面哪个说法是对的？",
@@ -847,7 +1369,25 @@
        "tr": {
         "ko": "조금씩 여러 번 마셔요.",
         "en": "Little and often."
-       }
+       },
+       "why": [
+        {
+         "ko": "“一次少喝一点儿，多喝几次”라고 했어요.",
+         "en": "It says “一次少喝一点儿，多喝几次”."
+        },
+        {
+         "ko": "“不要等到口渴了才喝”라고 했어요. 口渴는 목마르다예요.",
+         "en": "It says “不要等到口渴了才喝”."
+        },
+        {
+         "ko": "“喝水越多越好”는 “其实不是这样的”라고 했어요.",
+         "en": "“越多越好” is wrong: “其实不是这样的”."
+        },
+        {
+         "ko": "한 번에 많이가 아니라 조금씩 마시라고 했어요.",
+         "en": "Drink a little at a time, not a lot at once."
+        }
+       ]
       }
      ]
     },
@@ -871,7 +1411,25 @@
        "tr": {
         "ko": "택시 기사예요.",
         "en": "A taxi driver."
-       }
+       },
+       "why": [
+        {
+         "ko": "“我是一名出租车司机”라고 했어요.",
+         "en": "He says “我是一名出租车司机”."
+        },
+        {
+         "ko": "버스가 아니라 택시 기사예요.",
+         "en": "He drives a taxi, not a bus."
+        },
+        {
+         "ko": "경찰 이야기는 없어요.",
+         "en": "The police are not mentioned."
+        },
+        {
+         "ko": "택배 이야기는 없어요.",
+         "en": "Delivery work is not mentioned."
+        }
+       ]
       },
       {
        "q": "老人为什么写感谢信？",
@@ -885,7 +1443,25 @@
        "tr": {
         "ko": "물건을 돌려줘서요.",
         "en": "He returned her things."
-       }
+       },
+       "why": [
+        {
+         "ko": "빨리 달렸다는 말은 없어요.",
+         "en": "Fast driving is not mentioned."
+        },
+        {
+         "ko": "승객이 말을 건다는 이야기는 있지만 감사 편지의 이유가 아니에요.",
+         "en": "Chatty passengers are mentioned, but not as the reason."
+        },
+        {
+         "ko": "돈을 안 받았다는 말은 없어요.",
+         "en": "Not charging her is not mentioned."
+        },
+        {
+         "ko": "“我按照她说的地址送了回去”라고 했어요.",
+         "en": "He says “我按照她说的地址送了回去”."
+        }
+       ]
       }
      ]
     }
@@ -911,6 +1487,10 @@
      "tr": {
       "ko": "그에 대한 첫인상이 좋아요. (印象)",
       "en": "My first impression of him is good. (印象)"
+     },
+     "note": {
+      "ko": "“第一”와 짝을 이뤄 “第一印象”(첫인상)이 돼요.",
+      "en": "With “第一” it forms “第一印象” (first impression)."
      }
     },
     {
@@ -921,6 +1501,10 @@
      "tr": {
       "ko": "내일 오전 9시 정시에 참석하세요. (准时)",
       "en": "Please attend on time at nine tomorrow. (准时)"
+     },
+     "note": {
+      "ko": "시간 “九点” 뒤 “参加”를 꾸미는 말로 “准时”(정시에)가 와요.",
+      "en": "After the time “九点”, “准时” (on time) modifies “参加”."
      }
     },
     {
@@ -931,6 +1515,10 @@
      "tr": {
       "ko": "외국에 막 갔을 때 그곳 음식에 적응하지 못했어요. (适应)",
       "en": "When I first went abroad I couldn’t get used to the food. (适应)"
+     },
+     "note": {
+      "ko": "외국에 막 가서 그곳 음식에 익숙하지 않다는 뜻이라 “不适应”(적응하지 못하다)이 돼요.",
+      "en": "New to the food abroad, he did not “适应” (adapt to) it."
      }
     },
     {
@@ -941,6 +1529,10 @@
      "tr": {
       "ko": "문제를 발견하면 제때 해결해야 해요. (及时)",
       "en": "Deal with problems promptly. (及时)"
+     },
+     "note": {
+      "ko": "뒤 “不要等到最后”와 대비되어 “及时解决”(제때 해결하다)가 와요.",
+      "en": "Against “不要等到最后”, “及时” (promptly) fits “解决”."
      }
     },
     {
@@ -951,6 +1543,10 @@
      "tr": {
       "ko": "다 못 먹은 음식은 싸 가고 낭비하지 마세요. (浪费)",
       "en": "Take leftovers home; don’t waste food. (浪费)"
+     },
+     "note": {
+      "ko": "남은 음식을 싸 가라는 말 뒤라 “不要浪费”(낭비하지 마라)가 와요.",
+      "en": "After taking leftovers home, “不要浪费” (don’t waste)."
      }
     }
    ]
@@ -977,6 +1573,10 @@
      "tr": {
       "ko": "내일 아침에 저한테 한 번 알려 주세요. (提醒)",
       "en": "Remind me tomorrow morning. (提醒)"
+     },
+     "note": {
+      "ko": "“我怕忘了”가 이유라 “提醒我一下”(일깨워 주다)가 와요.",
+      "en": "“我怕忘了” calls for “提醒” (remind me)."
      }
     },
     {
@@ -988,6 +1588,10 @@
      "tr": {
       "ko": "아마 좀 늦게 올 거예요. (估计)",
       "en": "He’ll probably be a bit late. (估计)"
+     },
+     "note": {
+      "ko": "비가 와서 늦을 거라는 추측이라 “估计”(아마 ~일 것이다)가 와요.",
+      "en": "A guess from the rain, so “估计” (probably)."
      }
     },
     {
@@ -999,6 +1603,10 @@
      "tr": {
       "ko": "여기서는 담배를 피울 수 없어요. (允许)",
       "en": "Smoking isn’t allowed here. (允许)"
+     },
+     "note": {
+      "ko": "흡연을 묻는 말에 “不允许”(허락하지 않다)로 답해요.",
+      "en": "Asked about smoking, “不允许” (not allowed)."
      }
     },
     {
@@ -1010,6 +1618,10 @@
      "tr": {
       "ko": "가는 김에 뭐 좀 사다 줄까요? (顺便)",
       "en": "Shall I get you something while I’m there? (顺便)"
+     },
+     "note": {
+      "ko": "마트 가는 김에 사다 준다는 뜻이라 “顺便”(~하는 김에)이 와요.",
+      "en": "Since he is going anyway: “顺便” (while you’re at it)."
      }
     },
     {
@@ -1021,6 +1633,10 @@
      "tr": {
       "ko": "다시 꼼꼼히 한 번 보세요. (仔细)",
       "en": "Read it through carefully once more. (仔细)"
+     },
+     "note": {
+      "ko": "동사 “看” 앞에서 “再仔细看一遍”(다시 꼼꼼히 보다)이 돼요.",
+      "en": "Before “看”: “再仔细看一遍” (check carefully again)."
      }
     }
    ]
@@ -1044,7 +1660,25 @@
      "tr": {
       "ko": "친구들과 장기를 둬요.",
       "en": "Plays chess with friends."
-     }
+     },
+     "why": [
+      {
+       "ko": "공원에서 다른 사람들이 하는 운동이고, 할아버지는 “不是去锻炼的”예요.",
+       "en": "Others run; grandpa “不是去锻炼的”."
+      },
+      {
+       "ko": "태극권도 다른 사람들이 하는 운동이에요.",
+       "en": "Tai chi is what others do."
+      },
+      {
+       "ko": "춤도 다른 사람들이 하는 운동이에요.",
+       "en": "Dancing is what others do."
+      },
+      {
+       "ko": "“和他的老朋友们一起下棋”라고 했어요. 下棋는 장기를 두다예요.",
+       "en": "It says “和他的老朋友们一起下棋”."
+      }
+     ]
     },
     {
      "text": [
@@ -1061,7 +1695,25 @@
      "tr": {
       "ko": "노인들이 편하게요.",
       "en": "For older people."
-     }
+     },
+     "why": [
+      {
+       "ko": "현금이 더 안전하다는 말은 없어요.",
+       "en": "Nothing says cash is safer."
+      },
+      {
+       "ko": "휴대폰이 고장 난다는 말은 없어요.",
+       "en": "Phones breaking is not mentioned."
+      },
+      {
+       "ko": "노인에게 휴대폰 결제가 “并不容易”라서 “所以” 현금도 받아요.",
+       "en": "Phone pay is “并不容易” for the elderly, “所以” cash is accepted."
+      },
+      {
+       "ko": "젊은이 이야기는 이유로 나오지 않아요.",
+       "en": "Young people are not the reason."
+      }
+     ]
     },
     {
      "text": [
@@ -1078,7 +1730,25 @@
      "tr": {
       "ko": "인터넷으로 과일을 팔아요.",
       "en": "He sells fruit online."
-     }
+     },
+     "why": [
+      {
+       "ko": "대도시 대신 “回到了自己的家乡农村”이라고 했어요.",
+       "en": "Instead he “回到了自己的家乡农村”."
+      },
+      {
+       "ko": "“通过网络，把家乡的特色水果卖到了全国各地”라고 했어요.",
+       "en": "He sells local fruit online (“通过网络”)."
+      },
+      {
+       "ko": "이미 “大学毕业”했어요.",
+       "en": "He has graduated (“大学毕业”)."
+      },
+      {
+       "ko": "“自己赚了钱”이라고 했으니 수입이 낮지 않아요.",
+       "en": "He has “自己赚了钱”, so his income is not low."
+      }
+     ]
     },
     {
      "text": [
@@ -1095,7 +1765,25 @@
      "tr": {
       "ko": "많이 읽은 학생은 상을 받아요.",
       "en": "Top readers get a prize."
-     }
+     },
+     "why": [
+      {
+       "ko": "“读书最多的十名同学，可以获得学校的奖”이라고 했어요.",
+       "en": "The ten top readers “可以获得学校的奖”."
+      },
+      {
+       "ko": "“还要写一篇读书笔记”라고 했어요.",
+       "en": "They must “写一篇读书笔记”."
+      },
+      {
+       "ko": "한 권이 아니라 “至少要读两本书”예요.",
+       "en": "It is “至少要读两本书”, not one."
+      },
+      {
+       "ko": "선생님 이야기는 없어요.",
+       "en": "Teachers are not mentioned."
+      }
+     ]
     },
     {
      "text": [
@@ -1112,7 +1800,25 @@
      "tr": {
       "ko": "가져갈 물건을 적어 둬요.",
       "en": "Writes down what to pack."
-     }
+     },
+     "why": [
+      {
+       "ko": "공항 이야기는 없어요.",
+       "en": "The airport is not mentioned."
+      },
+      {
+       "ko": "동료에게 부탁한다는 말은 없어요.",
+       "en": "Asking colleagues for help is not mentioned."
+      },
+      {
+       "ko": "돈 이야기는 없어요.",
+       "en": "Money is not mentioned."
+      },
+      {
+       "ko": "“把要带的东西写在纸上”라고 했어요.",
+       "en": "It says “把要带的东西写在纸上”."
+      }
+     ]
     },
     {
      "text": [
@@ -1129,7 +1835,25 @@
      "tr": {
       "ko": "한 시간마다 일어나 걸으래요.",
       "en": "Stand up and walk every hour."
-     }
+     },
+     "why": [
+      {
+       "ko": "적게 먹으라는 말은 없어요.",
+       "en": "Eating less is not suggested."
+      },
+      {
+       "ko": "커피 이야기는 없어요.",
+       "en": "Coffee is not mentioned."
+      },
+      {
+       "ko": "“每过一个小时就站起来走一走”라고 했어요.",
+       "en": "It says “每过一个小时就站起来走一走”."
+      },
+      {
+       "ko": "퇴근 후 달리기 이야기는 없어요.",
+       "en": "Running after work is not mentioned."
+      }
+     ]
     },
     {
      "text": [
@@ -1146,7 +1870,25 @@
      "tr": {
       "ko": "사과를 이웃에게 나눠 줬어요.",
       "en": "Gave apples to the neighbours."
-     }
+     },
+     "why": [
+      {
+       "ko": "“买了十斤苹果，送给邻居们尝尝”이라고 했어요.",
+       "en": "It says “买了十斤苹果，送给邻居们尝尝”."
+      },
+      {
+       "ko": "케이크 이야기는 없어요.",
+       "en": "Baking a cake is not mentioned."
+      },
+      {
+       "ko": "마트가 아니라 과수원에서 사과를 샀어요.",
+       "en": "They bought apples at the orchard, not a supermarket."
+      },
+      {
+       "ko": "다시 갔다는 말은 없어요.",
+       "en": "Going back is not mentioned."
+      }
+     ]
     },
     {
      "text": [
@@ -1163,7 +1905,25 @@
      "tr": {
       "ko": "흥미예요.",
       "en": "Interest in the work."
-     }
+     },
+     "why": [
+      {
+       "ko": "월급이 가장 중요하다는 건 “有人说”일 뿐이에요.",
+       "en": "High pay is only what “有人说”."
+      },
+      {
+       "ko": "거리 이야기는 없어요.",
+       "en": "Distance is not mentioned."
+      },
+      {
+       "ko": "“但我觉得，兴趣更重要”라고 했어요. 兴趣는 흥미예요.",
+       "en": "The writer says “但我觉得，兴趣更重要”."
+      },
+      {
+       "ko": "근무 시간 이야기는 없어요.",
+       "en": "Working hours are not mentioned."
+      }
+     ]
     }
    ]
   },
@@ -1189,7 +1949,25 @@
        "tr": {
         "ko": "노인 대학에 다녀요.",
         "en": "She attends a senior college."
-       }
+       },
+       "why": [
+        {
+         "ko": "손주를 돌본다는 말은 없어요.",
+         "en": "Looking after grandchildren is not mentioned."
+        },
+        {
+         "ko": "“她报名参加了老年大学”라고 했어요.",
+         "en": "It says “她报名参加了老年大学”."
+        },
+        {
+         "ko": "일을 구했다는 말은 없어요.",
+         "en": "Taking a job is not mentioned."
+        },
+        {
+         "ko": "이사가 아니라 주말마다 여행을 다녀요.",
+         "en": "She travels at weekends; she did not move."
+        }
+       ]
       },
       {
        "q": "王阿姨认为什么样的生活最好？",
@@ -1203,7 +1981,25 @@
        "tr": {
         "ko": "매일 즐겁게 사는 거예요.",
         "en": "Being happy every day."
-       }
+       },
+       "why": [
+        {
+         "ko": "“只要每天都过得开心，就是最好的生活”라고 했어요.",
+         "en": "She says “只要每天都过得开心，就是最好的生活”."
+        },
+        {
+         "ko": "건강을 최고라고 말하지는 않았어요.",
+         "en": "She does not call health the best."
+        },
+        {
+         "ko": "20여 도시를 다녔지만 그게 최고의 삶이라고 하지는 않았어요.",
+         "en": "She has seen many cities, but does not call that the best."
+        },
+        {
+         "ko": "그림과 피아노를 배우지만 그게 최고라고 하지는 않았어요.",
+         "en": "She learns painting and piano, but does not call that the best."
+        }
+       ]
       }
      ]
     },
@@ -1224,7 +2020,25 @@
        "tr": {
         "ko": "일을 자꾸 미루는 거예요.",
         "en": "Putting things off."
-       }
+       },
+       "why": [
+        {
+         "ko": "늦잠은 미루는 습관의 예일 뿐이에요.",
+         "en": "Not getting up is only an example."
+        },
+        {
+         "ko": "“明明计划好了”라고 했으니 계획은 있어요.",
+         "en": "There is a plan: “明明计划好了”."
+        },
+        {
+         "ko": "계획한 일을 “总是说‘明天再做吧’”라는 문제예요.",
+         "en": "The problem is “总是说‘明天再做吧’” (putting things off)."
+        },
+        {
+         "ko": "반대로 큰 목표를 작게 나누라고 했어요.",
+         "en": "The opposite: split big goals into small ones."
+        }
+       ]
       },
       {
        "q": "专家建议怎么做？",
@@ -1238,7 +2052,25 @@
        "tr": {
         "ko": "큰 목표를 작은 목표로 나눠요.",
         "en": "Break big goals into small ones."
-       }
+       },
+       "why": [
+        {
+         "ko": "일찍 자라는 말은 없어요.",
+         "en": "Going to bed early is not suggested."
+        },
+        {
+         "ko": "친구에게 부탁하라는 말은 없어요.",
+         "en": "Asking friends is not suggested."
+        },
+        {
+         "ko": "목표를 세우지 말라는 게 아니라 나누라고 했어요.",
+         "en": "Not no goals: split them up."
+        },
+        {
+         "ko": "“先把大目标分成几个小目标”라고 했어요.",
+         "en": "It says “先把大目标分成几个小目标”."
+        }
+       ]
       }
      ]
     },
@@ -1259,7 +2091,25 @@
        "tr": {
         "ko": "길을 잃을까 봐 걱정했어요.",
         "en": "Getting lost."
-       }
+       },
+       "why": [
+        {
+         "ko": "돈 걱정은 없어요.",
+         "en": "Money is not a worry mentioned."
+        },
+        {
+         "ko": "날씨 걱정은 없어요.",
+         "en": "Weather is not a worry mentioned."
+        },
+        {
+         "ko": "“担心语言不通，也担心迷路”라고 했어요. 迷路는 길을 잃다예요.",
+         "en": "It says “担心语言不通，也担心迷路”."
+        },
+        {
+         "ko": "음식이 아니라 말과 길을 걱정했어요.",
+         "en": "The worries were language and getting lost, not food."
+        }
+       ]
       },
       {
        "q": "那位老人做了什么？",
@@ -1273,7 +2123,25 @@
        "tr": {
         "ko": "호텔까지 데려다줬어요.",
         "en": "Walked him to the hotel."
-       }
+       },
+       "why": [
+        {
+         "ko": "밥을 사 줬다는 말은 없어요.",
+         "en": "A meal is not mentioned."
+        },
+        {
+         "ko": "예약해 준 게 아니라 길을 알려 주고 데려다줬어요.",
+         "en": "He showed the way; he did not book it."
+        },
+        {
+         "ko": "“还亲自把我送到了酒店门口”라고 했어요. 亲自는 직접이에요.",
+         "en": "It says “还亲自把我送到了酒店门口”."
+        },
+        {
+         "ko": "지도가 아니라 직접 길을 알려 줬어요.",
+         "en": "He showed the way himself, not with a map."
+        }
+       ]
       },
       {
        "q": "通过这次旅行，说话人明白了什么？",
@@ -1287,7 +2155,25 @@
        "tr": {
         "ko": "직접 해 봐야 안다는 것이에요.",
         "en": "You have to try things yourself."
-       }
+       },
+       "why": [
+        {
+         "ko": "반대로 혼자 여행해서 더 용감해졌어요.",
+         "en": "The opposite: going alone made him braver."
+        },
+        {
+         "ko": "말이 안 통할까 걱정했지만 외국어를 배우라는 말은 없어요.",
+         "en": "He feared the language gap, but no lesson about languages."
+        },
+        {
+         "ko": "현지 사람들이 “非常友好”라고 했어요.",
+         "en": "The locals were “非常友好”."
+        },
+        {
+         "ko": "“很多事情只有自己去试一试，才知道并没有想象的那么难”이라고 했어요.",
+         "en": "He learned “很多事情只有自己去试一试”."
+        }
+       ]
       }
      ]
     }
@@ -1312,6 +2198,10 @@
        "tr": {
         "ko": "흰옷 입은 사람만 보면 도망가고 싶었다.",
         "en": "I wanted to run from anyone in white."
+       },
+       "note": {
+        "ko": "“特别怕打针”에 이어 흰옷 입은 사람만 봐도 도망치고 싶었다는 예가 와요.",
+        "en": "After “特别怕打针”, an example: he ran from anyone in white."
        }
       },
       {
@@ -1319,6 +2209,10 @@
        "tr": {
         "ko": "울면서 주사를 거부했다.",
         "en": "I refused the injection."
+       },
+       "note": {
+        "ko": "“我一听就哭了” 뒤에 “怎么也不愿意”(아무리 해도 싫다)가 이어져요.",
+        "en": "After “我一听就哭了” comes “怎么也不愿意让医生打针”."
        }
       },
       {
@@ -1326,6 +2220,10 @@
        "tr": {
         "ko": "제대로 보기도 전에 주사가 끝났다.",
         "en": "It was over before I’d looked properly."
+       },
+       "note": {
+        "ko": "창밖을 보는 사이 끝났다는 뜻으로 “还没等我看清楚，针已经打完了”가 돼요.",
+        "en": "While he looked out: “还没等我看清楚，针已经打完了”."
        }
       }
      ]
@@ -1346,6 +2244,10 @@
        "tr": {
         "ko": "시장에 가는 것보다 시간이 절약된다.",
         "en": "It saves time compared with the market."
+       },
+       "note": {
+        "ko": "뒤 “在手机上点几下，半个小时就能送到”가 시간을 아끼는 예예요.",
+        "en": "“在手机上点几下，半个小时就能送到” shows the time saved."
        }
       },
       {
@@ -1353,6 +2255,10 @@
        "tr": {
         "ko": "종류가 많아 원하는 걸 살 수 있다.",
         "en": "There’s a wide choice."
+       },
+       "note": {
+        "ko": "뒤 “不用担心买不到想要的”의 이유로 “种类很多”(종류가 많다)가 와요.",
+        "en": "“种类很多” (wide range) explains “不用担心买不到想要的”."
        }
       },
       {
@@ -1360,6 +2266,10 @@
        "tr": {
         "ko": "채소를 직접 볼 수 없다.",
         "en": "You can’t see the vegetables."
+       },
+       "note": {
+        "ko": "“缺点：” 뒤 원인 “因为看不到菜”가 오고 결과 “不够新鲜”이 이어져요.",
+        "en": "After “缺点：”, the cause “因为看不到菜” leads to “不够新鲜”."
        }
       },
       {
@@ -1367,6 +2277,10 @@
        "tr": {
         "ko": "시간이 많으면 직접 고르라.",
         "en": "If you have time, choose them yourself."
+       },
+       "note": {
+        "ko": "“所以” 뒤 조건 “如果时间多”가 오고 “最好还是自己去菜市场”로 이어져요.",
+        "en": "After “所以”, the condition “如果时间多” leads to going to the market."
        }
       }
      ]
