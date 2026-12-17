@@ -82,6 +82,15 @@ def parse(path):
         except Exception as e:errs.append(f'{ln}: {e!r} :: {line[:60]}')
     d['parts']=parts;return d,errs
 def han(t):return len(re.findall(r'[一-鿿]',t))
+def inorder(a):
+    # four or more answers in a row going up or down (B C D E) give the pattern away
+    if len(a)<4 or not all(isinstance(x,int) for x in a):return False
+    for sgn in(1,-1):
+        run=1
+        for x,y in zip(a,a[1:]):
+            run=run+1 if (y-x)*sgn>0 else 1
+            if run>=4:return True
+    return False
 def check(d,errs):
     lay=LAYOUT[d['level']];P=d['parts']
     if len(P)!=len(lay):errs.append(f'parts {len(P)} != {len(lay)}')
@@ -97,6 +106,7 @@ def check(d,errs):
             if any(not isinstance(a,int) or not 0<=a<len(src) for a in ans):errs.append(f'{sec} {typ}: answer out of pool {ans}')
             if len(set(ans))!=len(ans):errs.append(f'{sec} {typ}: repeated answer {ans}')
             if 'ex' in p and p['ex'].get('a') in ans:errs.append(f'{sec} {typ}: example answer reused')
+            if inorder(ans):errs.append(f'{sec} {typ}: answers run in order {ans}, reorder the pool')
             if sec=='reading':lens.append((typ,sum(han(''.join(i.get('text',[]))) for i in p.get('items',[]))//max(len(ans),1)))
         for g in p.get('groups',[None]):
             its=g['items'] if g else p['items']
@@ -111,6 +121,7 @@ def check(d,errs):
                 if typ=='insert':
                     want=6 if d['level']=='6' else len(its)
                     if len(g.get('pool',[]))!=want or len({i['a'] for i in its})!=len(its):errs.append('insert pool/answers')
+                    if inorder([i['a'] for i in its]):errs.append(f"insert answers run in order {[i['a'] for i in its]}, reorder the pool")
                 if sec=='reading':lens.append((typ,han(txt+''.join(g.get('pool',[])))))
                 if sec=='listening' and not g.get('said'):errs.append('listening group without said')
             for it in its:
@@ -126,6 +137,7 @@ def check(d,errs):
                     if len(it.get('pics',[]))!=3 or not it.get('said') or not isinstance(it.get('a'),int):errs.append(f'pic3 {n} needs 3 pics, said, a')
                     dist[it['a']]+=1;continue
                 if typ=='component':
+                    if it is its[-1] and inorder([i.get('a') for i in its]):errs.append('component answers run in order, reorder the pool')
                     if not it.get('word') or not it.get('cells') or not isinstance(it.get('a'),int) or not 0<=it['a']<len(p.get('pool',[])):errs.append(f'component {n} needs word, cells, a in pool')
                     continue
                 if typ=='hanzi':
