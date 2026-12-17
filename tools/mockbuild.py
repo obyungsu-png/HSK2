@@ -8,6 +8,8 @@ Source lines:
  H 标题 / X 文本 / P 文本 / L 0,1,2,3,4   group title / text paragraph / pool entry / slots
  -                              new item
  Q 问题  O a | *b | c | d  A n  T ko || en  W ko || en  I img…  M 100  E line (joined with \n)
+ W = reason for one option (one W per option, in order); N ko || en = one explanation of the answer
+   (picture, true/false and shared-pool questions, shown as 정답 이유 on the review screen)
 Levels 3-4 also use:
  x                              the part's example item (lines after it fill part.ex)
  G img img…                     picture pool of the part (listening pool)
@@ -73,6 +75,7 @@ def parse(path):
             elif k=='A':item['a']=int(v) if v.lstrip('-').isdigit() else v
             elif k=='T':item['tr']=tr(v)
             elif k=='W':item.setdefault('why',[]).append(tr(v))
+            elif k=='N':item['note']=tr(v)
             elif k=='I':item['shots']=v.split()
             elif k=='M':item['min']=int(v)
             elif k=='E':

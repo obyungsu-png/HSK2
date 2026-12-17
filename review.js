@@ -157,9 +157,12 @@ const askTutor=text=>el('button',{type:'button',class:'rv-btn',onclick:()=>{st.t
 const gate=q=>rec(q).done?null:el('div',{class:'rv-empty'},el('p',{},tx('아직 풀지 않은 문제입니다.','You have not answered this question yet.','这道题还没有作答。')),el('button',{type:'button',class:'rv-btn primary',onclick:()=>{reveal(q);}},tx('정답 보고 열기','Show the answer','查看答案')));
 const block=(head,...body)=>el('section',{class:'rv-block'},el('h3',{},head),...body);
 const gloss=q=>q.tr&&currentLang!=='zh'?el('p',{},L(q.tr)):null;
+const reason=q=>q.note||(typeof q.a==='number'&&q.why?.[q.a])||null; // "note" for picture, true/false and shared-choice questions, else the answer's own "why"
+const Lx=o=>currentLang==='zh'?(o.zh||o.en||o.ko):L(o); // explanations are written in Korean and English; Chinese readers get the English
 function explain(q){
  const closed=gate(q);if(closed)return closed;const list=k.choices(q),num=typeof q.a==='number',pics=q.pics||(!q.opts&&q.part.pics);
  return [block(open(q)?tx('예시 답안','Sample answer','参考答案'):tx('정답','Answer','正确答案'),num&&k.kind(q)!=='tf'?el('div',{class:'rv-ans'},el('span',{class:'l'},k.LET[q.a]),order(q)?el('span',{class:'ex-zh'},list[q.a]):pics?k.picture(list[q.a]):k.han(list[q.a])):num?el('p',{class:'rv-big'},answerText(q)):[].concat(q.a).map(t=>el('p',{class:'ex-zh rv-para',lang:'zh-CN'},t))),
+  reason(q)?block(tx('정답 이유','Why this answer','答案理由'),el('p',{},Lx(reason(q)))):null,
   gloss(q)?block(tx('풀이','Explanation','解析'),gloss(q)):null,
   k.spoken(q)?block(tx('듣기 원문','Script','听力原文'),k.script({...q,text:null})):null,
   q.q&&q.group?.said?block(tx('질문','Question','问题'),el('p',{},k.han(q.q))):null,
@@ -169,7 +172,7 @@ function analyse(q){
  const closed=gate(q);if(closed)return closed;if(!words)return waiting();
  const opts=optionTexts(q),easy=Math.max(1,rank(k.meta.level)-1),chips=t=>{const l=split(t);return l.length?el('ul',{class:'rv-chiplist'},l.map(w=>el('li',{},el('b',{lang:'zh-CN'},w),el('span',{class:'py'},pinyinOf(w)),meaningOf(w)))):null;};
  const lines=linesOf(q).filter(t=>t!==q.q).flatMap(t=>k.plain(t).match(cuts)||[]);
- return [opts.length?block(tx('보기 뜯어보기','The choices','选项分析'),el('ul',{class:'rv-why'},opts.map((o,a)=>el('li',{class:a===q.a?'is-ans':''},el('span',{class:'l'},k.LET[a]),el('div',{},el('p',{class:'ct'},k.han(o),a===q.a?el('em',{},tx('정답','answer','答案')):null),q.why?.[a]?el('p',{},L(q.why[a])):null,chips(o)))))):null,
+ return [opts.length?block(tx('보기 뜯어보기','The choices','选项分析'),el('ul',{class:'rv-why'},opts.map((o,a)=>el('li',{class:a===q.a?'is-ans':''},el('span',{class:'l'},k.LET[a]),el('div',{},el('p',{class:'ct'},k.han(o),a===q.a?el('em',{},tx('정답','answer','答案')):null),q.why?.[a]?el('p',{},Lx(q.why[a])):null,chips(o)))))):null,
   lines.length?block(tx('문장별로 보기','Sentence by sentence','逐句分析'),el('ol',{class:'rv-lines'},lines.map((t,i)=>{const hard=split(t).filter(w=>rank(first(w).level)>=easy);return el('li',{},el('p',{class:'ct'},sayBtn('l'+i,'',()=>k.read(t)),el('span',{class:'ex-zh',lang:'zh-CN'},t)),hard.length?el('ul',{class:'rv-chiplist'},hard.map(w=>el('li',{},el('b',{lang:'zh-CN'},w),el('span',{class:'py'},pinyinOf(w)),meaningOf(w)))):null);}))):null,
   el('div',{class:'rv-asktutor'},askTutor(tx('보기마다 왜 맞고 틀린지 분석해 줘','Explain why each choice is right or wrong','请分析每个选项对错的原因')))];
 }
