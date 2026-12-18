@@ -525,5 +525,5 @@ const kit={get exam(){return exam;},get meta(){return meta;},get root(){return r
  async play(q){hush();const t=token;await once(q,t);return t===token;},
  async read(text,who){hush();const t=token;await tell([[who||'f',text]],t);return t===token;}};
 const examOf=page=>EXAMS.find(x=>'exam-'+x.id===page||'review-'+x.id===page);
-window.HSKMock={route,panel,levels,pick:chosen,isExam:page=>!!examOf(page),levelOf:page=>examOf(page).level};
+window.HSKMock={route,panel,levels,pick:chosen,count:level=>EXAMS.filter(m=>!kindOf(m)&&m.level===level).length,isExam:page=>!!examOf(page),levelOf:page=>examOf(page).level};
 })();
