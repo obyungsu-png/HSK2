@@ -162,7 +162,8 @@
   "冷": "lěng",
   "怎么样": "zěnmeyàng",
   "热": "rè",
-  "苹果": "píngguǒ"
+  "苹果": "píngguǒ",
+  "看": "kàn"
  },
  "parts": [
   {
@@ -813,16 +814,16 @@
    "items": [
     {
      "text": [
-      "妈妈 在 打电话 ， 她 在 和 朋友 说话 呢 。"
+      "妈妈 坐 在 椅子 上 看 手机 。"
      ],
      "a": 3,
      "tr": {
-      "ko": "엄마는 친구와 통화하고 계세요.",
-      "en": "Mum is on the phone with a friend."
+      "ko": "엄마는 의자에 앉아서 휴대폰을 보고 계세요.",
+      "en": "Mum is sitting on a chair looking at her phone."
      },
      "note": {
-      "ko": "“打电话”(전화하다)가 휴대폰을 든 여자 그림 D와 맞아요.",
-      "en": "“打电话” (make a phone call) matches picture D, a woman holding a phone."
+      "ko": "엄마가 “坐在椅子上看手机”(의자에 앉아 휴대폰을 보다)라고 해서 휴대폰을 보는 여자 그림 D예요. 휴대폰만 있는 그림 F는 23번(“我的手机呢？”)이에요.",
+      "en": "Mum “坐在椅子上看手机” (sits on a chair looking at her phone), so it is picture D, a woman looking at a phone. Picture F, just a phone, is for question 23."
      }
     },
     {

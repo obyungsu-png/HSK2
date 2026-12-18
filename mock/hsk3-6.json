@@ -102,11 +102,11 @@
     {
      "said": [
       [
-       "f",
+       "m",
        "作业写完了吗？"
       ],
       [
-       "m",
+       "f",
        "还差一点儿，最后两道数学题有点儿难。"
       ]
      ],
@@ -116,8 +116,8 @@
       "en": "Finished your homework? — Almost; the last two maths questions are hard."
      },
      "note": {
-      "ko": "“作业写完了吗”의 “作业”(숙제)가 숙제하는 그림 D와 맞아요.",
-      "en": "“作业” (homework) matches picture D."
+      "ko": "“作业写完了吗”의 “作业”(숙제)와 대답하는 여자아이 목소리가 숙제하는 여자아이 그림 D와 맞아요.",
+      "en": "“作业” (homework) matches picture D, a girl doing her homework."
      }
     },
     {

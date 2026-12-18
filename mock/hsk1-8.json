@@ -157,7 +157,8 @@
   "面条": "miàntiáo",
   "下": "xià",
   "要": "yào",
-  "学习": "xuéxí"
+  "学习": "xuéxí",
+  "手机": "shǒujī"
  },
  "parts": [
   {
@@ -248,22 +249,22 @@
      "said": [
       [
        "f",
-       "她 在 打电话"
+       "她 在 看 手机"
       ]
      ],
      "pics": [
       "mock/img/sing.jpg",
       "mock/img/call.jpg",
-      "mock/img/womanlaptop.jpg"
+      "mock/img/dance.jpg"
      ],
      "a": 1,
      "tr": {
-      "ko": "그녀는 전화하고 있어요.",
-      "en": "She’s on the phone."
+      "ko": "그녀는 휴대폰을 보고 있어요.",
+      "en": "She is looking at her phone."
      },
      "note": {
-      "ko": "“打电话”(전화하다)가 휴대폰을 든 여자 그림 B와 맞아요.",
-      "en": "“打电话” (make a phone call) matches picture B, a woman holding a phone."
+      "ko": "“看手机”(휴대폰을 보다)가 휴대폰을 보는 여자 그림 B와 맞아요.",
+      "en": "“看手机” (look at the phone) matches picture B, a woman looking at her phone."
      }
     },
     {
@@ -541,7 +542,7 @@
      "said": [
       [
        "f",
-       "星期天 你 和 女儿 去 哪儿 了 ？"
+       "星期天 你 和 女儿 做 什么 了 ？"
       ],
       [
        "m",
@@ -550,8 +551,8 @@
      ],
      "a": 5,
      "tr": {
-      "ko": "일요일에 딸이랑 어디 갔어요? — 밖에 앉아서 책을 읽었어요.",
-      "en": "Where did you and your daughter go on Sunday? — We sat outside reading."
+      "ko": "일요일에 딸이랑 뭐 했어요? — 밖에 앉아서 책을 읽었어요.",
+      "en": "What did you and your daughter do on Sunday? — We sat outside reading."
      },
      "note": {
       "ko": "딸과 “坐在外面看书”(밖에 앉아 책을 보다)라고 해서 벤치에서 책을 읽는 그림 F예요.",

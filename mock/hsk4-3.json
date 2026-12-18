@@ -983,7 +983,7 @@
      "opts": [
       "上大学时",
       "上小学时",
-      "工作以后",
+      "上中学时",
       "每个周末"
      ],
      "a": 1,
@@ -1001,8 +1001,8 @@
        "en": "He practised calligraphy (书法) for five years in primary school."
       },
       {
-       "ko": "일한 뒤로는 바빠서 가끔만 써요.",
-       "en": "Since starting work he is too busy and only writes now and then."
+       "ko": "중학교 이야기는 없어요.",
+       "en": "Middle school is not mentioned."
       },
       {
        "ko": "“偶尔周末”는 가끔 주말이지 매주가 아니에요.",

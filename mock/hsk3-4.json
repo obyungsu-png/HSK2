@@ -159,7 +159,7 @@
      "said": [
       [
        "m",
-       "电影快开始了，我们的座位在哪儿？"
+       "比赛快开始了，我们的座位在哪儿？"
       ],
       [
        "f",
@@ -168,12 +168,12 @@
      ],
      "a": 1,
      "tr": {
-      "ko": "영화가 곧 시작해요, 우리 자리는 어디예요? — 여덟째 줄 가운데 두 자리예요.",
-      "en": "The film’s starting; where are our seats? — Row eight, the two in the middle."
+      "ko": "경기가 곧 시작해요, 우리 자리는 어디예요? — 여덟째 줄 가운데 두 자리예요.",
+      "en": "The match is about to start; where are our seats? — Row eight, the two in the middle."
      },
      "note": {
-      "ko": "“电影快开始了”, “座位”(좌석), “第八排”(여덟째 줄)가 줄지어 있는 좌석 그림 B와 맞아요.",
-      "en": "“座位” and “第八排” (seat, row eight) match the rows of seats in picture B."
+      "ko": "“比赛”(경기), “座位”(좌석), “第八排”(여덟째 줄)가 번호가 붙은 경기장 좌석 그림 B와 맞아요.",
+      "en": "“比赛” (match), “座位” (seat) and “第八排” (row eight) match the numbered stadium seats in picture B."
      }
     },
     {
@@ -1072,16 +1072,16 @@
     },
     {
      "text": [
-      "听说周末有个画画儿比赛，你参加吗？"
+      "明天有个画画儿比赛，我想去看看，你去吗？"
      ],
      "a": 2,
      "tr": {
-      "ko": "주말 그림 대회 나가요? — 가고 싶은데 내일 출근해야 해요.",
-      "en": "Entering the drawing contest? — I’d like to, but I work tomorrow."
+      "ko": "내일 그림 대회가 있는데 보러 가고 싶어요. 같이 갈래요? — 나도 가고 싶은데 내일 출근해야 해요.",
+      "en": "There’s a drawing contest tomorrow and I want to go and watch. Are you coming? — I’d like to, but I work tomorrow."
      },
      "note": {
-      "ko": "“你参加吗”라는 물음에 가고 싶지만 출근해야 한다고 답한 C가 맞아요.",
-      "en": "Asked if he will take part, C says he’d like to but must work."
+      "ko": "“我想去看看，你去吗”라는 물음에 “我也想去”(나도 가고 싶다)라고 하고 “明天要上班”(내일 출근해야 한다)이라서 못 간다고 한 C가 맞아요.",
+      "en": "Asked “你去吗”, C answers “我也想去” (I’d like to go too) but has to work “明天” (tomorrow)."
      }
     },
     {

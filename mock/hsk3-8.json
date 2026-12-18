@@ -184,13 +184,13 @@
       ],
       [
        "m",
-       "没关系，我带伞了，地铁站也不远。"
+       "没关系，我带伞了，我家离这儿不远。"
       ]
      ],
      "a": 0,
      "tr": {
-      "ko": "비가 이렇게 많이 오는데 어떻게 가요? — 괜찮아요, 우산도 있고 지하철역도 멀지 않아요.",
-      "en": "It’s pouring — how will you get home? — It’s fine, I’ve an umbrella and the station’s close."
+      "ko": "비가 이렇게 많이 오는데 어떻게 가요? — 괜찮아요, 우산을 가져왔고 집도 여기서 멀지 않아요.",
+      "en": "It’s pouring — how will you get home? — It’s fine, I’ve brought an umbrella and I live close by."
      },
      "note": {
       "ko": "“雨下得这么大”(비가 이렇게 많이 온다)가 비 오는 거리 그림 A와 맞아요.",

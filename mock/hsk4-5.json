@@ -359,7 +359,7 @@
       ],
       [
        "f",
-       "没有，你坐吧。"
+       "没有，你坐吧。我下一站就下车了。"
       ]
      ],
      "q": "他们最可能在哪儿？",
@@ -371,25 +371,25 @@
      ],
      "a": 0,
      "tr": {
-      "ko": "버스 안일 가능성이 커요.",
+      "ko": "버스 안이에요.",
       "en": "On a bus."
      },
      "why": [
       {
-       "ko": "모르는 사람에게 “这个座位有人吗？”라고 묻는 곳으로는 버스 안이 가장 자연스러워요.",
-       "en": "Asking a stranger “这个座位有人吗？” fits a bus best."
+       "ko": "“下一站就下车”(다음 정류장에서 내린다)라고 했으니 버스 안이에요.",
+       "en": "“下一站就下车” (I get off at the next stop) means they are on a bus."
       },
       {
-       "ko": "사무실은 보통 자리가 정해져 있어서 이렇게 묻지 않아요.",
-       "en": "Office seats are usually fixed, so no one asks this."
+       "ko": "사무실에서는 “下车”(차에서 내리다)라고 하지 않아요.",
+       "en": "You do not “下车” (get off) in an office."
       },
       {
-       "ko": "집에서는 모르는 사람에게 빈자리를 묻지 않아요.",
-       "en": "At home you would not ask a stranger about a seat."
+       "ko": "집에서는 “下一站”(다음 정류장)이 없어요.",
+       "en": "There is no “下一站” (next stop) at home."
       },
       {
-       "ko": "병원이라는 단서는 없어요.",
-       "en": "Nothing points to a hospital."
+       "ko": "병원이라는 단서는 없고, “下车”라고 했어요.",
+       "en": "Nothing points to a hospital; she says “下车”."
       }
      ]
     },
@@ -1360,15 +1360,15 @@
       {
        "q": "根据这段话，可以知道什么？",
        "opts": [
-        "人们都想回家过年",
+        "在外地工作的人会回家过年",
         "人们春节去外地",
         "春节不太重要",
         "除夕晚上去饭馆"
        ],
        "a": 0,
        "tr": {
-        "ko": "모두 집에 가서 설을 쇠고 싶어 해요.",
-        "en": "People want to go home for New Year."
+        "ko": "외지에서 일하는 사람들도 집에 가서 설을 쇠요.",
+        "en": "People working away from home go back for New Year."
        },
        "why": [
         {

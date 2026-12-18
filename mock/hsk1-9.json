@@ -494,11 +494,11 @@
     {
      "said": [
       [
-       "f",
+       "m",
        "你 怎么 了 ？"
       ],
       [
-       "m",
+       "f",
        "我 不 舒服 ， 想 睡觉 。"
       ]
      ],
@@ -832,16 +832,16 @@
     },
     {
      "text": [
-      "我 爸爸 很 会 做 饭 ， 他 做 的 菜 都 很 好吃 。"
+      "我 爸爸 在 饭店 工作 ， 他 做 的 菜 都 很 好吃 。"
      ],
      "a": 5,
      "tr": {
-      "ko": "우리 아빠는 요리를 잘해서 만든 음식이 다 맛있어요.",
-      "en": "My dad cooks well; everything he makes is tasty."
+      "ko": "우리 아빠는 식당에서 일하는데, 만든 음식이 다 맛있어요.",
+      "en": "My dad works at a restaurant; everything he cooks is tasty."
      },
      "note": {
-      "ko": "아빠가 “做饭”(밥을 하다)을 잘한다고 해서 요리하는 남자 그림 F예요.",
-      "en": "Dad is good at “做饭” (cooking), so it is picture F, a man cooking."
+      "ko": "아빠가 “饭店”(식당)에서 일하고 “做的菜”(만든 요리)가 맛있다고 해서 주방에서 요리하는 남자 그림 F예요.",
+      "en": "Dad works at a “饭店” (restaurant) and his dishes are tasty, so it is picture F, a man cooking in a kitchen."
      }
     },
     {

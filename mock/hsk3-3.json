@@ -243,21 +243,21 @@
      "said": [
       [
        "m",
-       "奶奶在给谁打电话呢？"
+       "奶奶拿着手机在看什么呢？"
       ],
       [
        "f",
-       "给你姑姑，她们每个星期都要聊一个小时。"
+       "你姑姑给她发了几张照片，她正在看呢。"
       ]
      ],
      "a": 1,
      "tr": {
-      "ko": "할머니는 누구랑 통화해요? — 고모랑요, 매주 한 시간씩 이야기해요.",
-      "en": "Who is Grandma calling? — Your aunt."
+      "ko": "할머니는 휴대폰으로 뭘 보세요? — 고모가 사진을 몇 장 보내 줘서 보고 계세요.",
+      "en": "What is Grandma looking at on her phone? — Your aunt sent her some photos."
      },
      "note": {
-      "ko": "“奶奶在给谁打电话”(할머니가 누구에게 전화해요)가 휴대폰을 든 할머니 그림 B와 맞아요.",
-      "en": "“奶奶在给谁打电话” (who is grandma calling) matches the older woman with a phone in B."
+      "ko": "“奶奶拿着手机在看”(할머니가 휴대폰을 들고 보다)이 휴대폰을 보는 할머니 그림 B와 맞아요.",
+      "en": "“奶奶拿着手机在看” (Grandma is looking at her phone) matches the older woman with a phone in B."
      }
     }
    ]

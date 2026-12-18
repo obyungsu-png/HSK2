@@ -647,11 +647,11 @@
     {
      "said": [
       [
-       "f",
+       "m",
        "你 在 看 什么 呢 ？"
       ],
       [
-       "m",
+       "f",
        "我 在 看 手机 上 的 新闻 。"
       ]
      ],
@@ -661,8 +661,8 @@
       "en": "What are you looking at? — The news on my phone."
      },
      "note": {
-      "ko": "“看手机上的新闻”(휴대폰으로 뉴스를 보다)이라서 휴대폰을 보는 그림 D예요.",
-      "en": "He is reading news “手机上” (on his phone), so it is picture D, someone looking at a phone."
+      "ko": "“看手机上的新闻”(휴대폰으로 뉴스를 보다)이라서 휴대폰을 보는 여자 그림 D예요.",
+      "en": "She is reading news “手机上” (on her phone), so it is picture D, a woman looking at a phone."
      }
     }
    ]

@@ -174,7 +174,8 @@
   "天气": "tiānqì",
   "冷": "lěng",
   "下雨": "xià yǔ",
-  "同学": "tóngxué"
+  "同学": "tóngxué",
+  "饭店": "fàndiàn"
  },
  "parts": [
   {
@@ -516,21 +517,21 @@
      "said": [
       [
        "m",
-       "你 妈妈 呢 ？"
+       "你 爸爸 做 什么 工作 ？"
       ],
       [
        "f",
-       "她 在 做 饭 。"
+       "他 在 饭店 做 饭 。"
       ]
      ],
      "a": 5,
      "tr": {
-      "ko": "어머니는요? — 밥하고 계세요.",
-      "en": "Where’s your mum? — Cooking."
+      "ko": "아버지는 무슨 일을 하세요? — 식당에서 요리하세요.",
+      "en": "What does your dad do? — He cooks at a restaurant."
      },
      "note": {
-      "ko": "엄마가 “做饭”(밥을 하다)하고 있다고 해서 요리하는 그림 F예요.",
-      "en": "Mom is “做饭” (cooking), so it is picture F, someone cooking."
+      "ko": "아빠가 “在饭店做饭”(식당에서 요리하다)이라고 해서 주방에서 요리하는 남자 그림 F예요.",
+      "en": "Dad “在饭店做饭” (cooks at a restaurant), so it is picture F, a man cooking in a kitchen."
      }
     },
     {

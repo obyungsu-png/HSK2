@@ -78,7 +78,7 @@
     },
     {
      "q": "他们最可能在哪儿？",
-     "opts": ["派出所","机场","大使馆","银行"],
+     "opts": ["派出所","图书馆","大使馆","银行"],
      "tr": {
       "ko": "외화를 위안으로 바꾸고 있으니 은행이에요.",
       "en": "He is changing foreign money, so they are in a bank."
@@ -94,8 +94,8 @@
        "en": "Money isn’t changed at a police station."
       },
       {
-       "ko": "공항이라는 말은 없어요.",
-       "en": "An airport is not mentioned."
+       "ko": "도서관에서는 돈을 바꾸지 않아요.",
+       "en": "Money isn’t changed at a library."
       },
       {
        "ko": "대사관에서는 돈을 바꾸지 않아요.",

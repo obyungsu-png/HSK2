@@ -1626,17 +1626,17 @@
     },
     {
      "text": [
-      "A：小王今天怎么没来？",
-      "B：他 （ ） 生病了，昨天就说不舒服。"
+      "A：你们那儿的冬天冷吗？",
+      "B：一点儿也不冷，暖和得 （ ） 春天一样。"
      ],
      "a": 2,
      "tr": {
-      "ko": "아픈 것 같아요, 어제부터 몸이 안 좋다고 했어요. (好像)",
-      "en": "He seems to be ill; he said he felt unwell yesterday. (好像)"
+      "ko": "전혀 안 추워요, 봄처럼 따뜻해요. (好像)",
+      "en": "Not at all; it’s as warm as spring. (好像)"
      },
      "note": {
-      "ko": "어제부터 아프다고 했으니 짐작하는 “好像”(~인 것 같다)이 맞아요.",
-      "en": "He felt unwell yesterday, so 好像 (seems) fits."
+      "ko": "“好像……一样”(마치 ~ 같다)으로 겨울 날씨를 봄에 빗대요. “恐怕”(아마)는 “一样”과 함께 비유하는 데 쓰지 않아요.",
+      "en": "“好像……一样” (just like) compares the winter to spring. “恐怕” (I’m afraid) is not used with “一样” for comparisons."
      }
     }
    ]
@@ -2114,7 +2114,7 @@
       {
        "q": "周末马丁常常和朋友做什么？",
        "opts": [
-        "学法语",
+        "去旅游",
         "去上课",
         "一起爬山吃饭",
         "参加考试"
@@ -2126,8 +2126,8 @@
        },
        "why": [
         {
-         "ko": "프랑스어는 마르탱이 친구들에게 가르치는 거예요.",
-         "en": "Martin teaches them French; he doesn’t learn it."
+         "ko": "여행 이야기는 없어요.",
+         "en": "Travel is not mentioned."
         },
         {
          "ko": "수업은 매일 학교에서 듣는 거예요.",

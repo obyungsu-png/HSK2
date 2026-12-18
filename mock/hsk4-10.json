@@ -533,7 +533,7 @@
      "q": "男的周末一般做什么？",
      "opts": [
       "加班",
-      "运动",
+      "游泳",
       "见朋友",
       "看书或散步"
      ],
@@ -548,8 +548,8 @@
        "en": "Overtime is not mentioned."
       },
       {
-       "ko": "운동이라는 말은 없고 공원을 걷는(走走) 거예요.",
-       "en": "He walks in the park; exercise is not mentioned."
+       "ko": "수영 이야기는 없어요.",
+       "en": "Swimming is not mentioned."
       },
       {
        "ko": "친구를 만난다는 말은 없어요.",
@@ -1403,7 +1403,7 @@
        "q": "他小时候为什么去书店看书？",
        "opts": [
         "喜欢老板",
-        "离家近",
+        "书店很安静",
         "买不起书",
         "老师要求"
        ],
@@ -1418,8 +1418,8 @@
          "en": "He is grateful to the old man, but that is not why he went."
         },
         {
-         "ko": "서점이 집 근처에 있었지만 이유는 책을 못 사서예요.",
-         "en": "The shop was nearby, but the reason was money."
+         "ko": "서점이 조용했다는 말은 없어요.",
+         "en": "Nothing says the shop was quiet."
         },
         {
          "ko": "“家里很穷，买不起书”라고 했어요. “买不起”는 살 형편이 안 되다예요.",

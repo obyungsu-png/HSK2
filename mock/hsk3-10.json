@@ -200,11 +200,11 @@
     {
      "said": [
       [
-       "m",
+       "f",
        "医生，我需要住院吗？"
       ],
       [
-       "f",
+       "m",
        "不用，回家按时吃药，多休息就行。"
       ]
      ],
@@ -221,29 +221,29 @@
     {
      "said": [
       [
-       "f",
-       "你在厨房里做什么呢？"
+       "m",
+       "奶奶在厨房里忙什么呢？"
       ],
       [
-       "m",
-       "我在做饺子，你也来帮帮忙吧。"
+       "f",
+       "她在教妹妹做面包，你也去帮帮忙吧。"
       ]
      ],
      "a": 2,
      "tr": {
-      "ko": "부엌에서 뭐 해요? — 만두를 빚고 있어요, 와서 좀 도와줘요.",
-      "en": "What are you doing in the kitchen? — Making dumplings; come and help."
+      "ko": "할머니는 부엌에서 뭘 하세요? — 여동생한테 빵 만드는 걸 가르쳐 주고 계세요. 너도 가서 좀 도와.",
+      "en": "What is Grandma busy with in the kitchen? — Teaching your little sister to make bread; go and help."
      },
      "note": {
-      "ko": "“在厨房”(부엌에서)과 “做饺子”(만두를 빚다)가 부엌에서 반죽을 미는 그림 C와 맞아요.",
-      "en": "“在厨房” and “做饺子” match the dough rolling in the kitchen in C."
+      "ko": "“奶奶”(할머니), “厨房”(부엌), “教妹妹做面包”(여동생에게 빵 만들기를 가르치다)가 할머니와 아이가 부엌에서 반죽을 미는 그림 C와 맞아요.",
+      "en": "“奶奶” (Grandma), “厨房” (kitchen) and “教妹妹做面包” (teaching the little sister to make bread) match the grandmother and child rolling dough in C."
      }
     },
     {
      "said": [
       [
        "m",
-       "我们坐哪儿？"
+       "比赛快开始了，我们坐哪儿？"
       ],
       [
        "f",
@@ -252,12 +252,12 @@
      ],
      "a": 4,
      "tr": {
-      "ko": "어디 앉을까요? — 가운데 앉아요, 여기가 제일 잘 보여요.",
-      "en": "Where shall we sit? — In the middle; you see best from here."
+      "ko": "경기가 곧 시작해요, 어디 앉을까요? — 가운데 앉아요, 여기가 제일 잘 보여요.",
+      "en": "The match is about to start; where shall we sit? — In the middle; you see best from here."
      },
      "note": {
-      "ko": "“坐中间”(가운데 앉다)과 “看得最清楚”(가장 잘 보인다)가 좌석이 줄지은 그림 E와 맞아요.",
-      "en": "“坐中间” and “看得最清楚” match the rows of seats in E."
+      "ko": "“比赛”(경기), “坐中间”(가운데 앉다), “看得最清楚”(가장 잘 보인다)가 경기장 좌석 그림 E와 맞아요.",
+      "en": "“比赛” (match), “坐中间” and “看得最清楚” match the stadium seats in E."
      }
     }
    ]
@@ -1479,7 +1479,7 @@
     },
     {
      "text": [
-      "现在很多年轻人不喜欢在家做饭，觉得既浪费时间又麻烦。他们常常在外面吃，或者在网上点菜送到家里。"
+      "现在很多年轻人不喜欢在家做饭，觉得又要买菜又要洗碗，太麻烦了。他们常常在外面吃，或者在网上点菜送到家里。"
      ],
      "q": "很多年轻人为什么不在家做饭？",
      "opts": [
@@ -1494,16 +1494,16 @@
      },
      "why": [
       {
-       "ko": "“既浪费时间又麻烦”(시간 낭비이고 귀찮다)이라고 했어요.",
-       "en": "The text says “既浪费时间又麻烦”."
+       "ko": "“又要买菜又要洗碗，太麻烦了”(장도 봐야 하고 설거지도 해야 해서 너무 귀찮다)라고 했어요.",
+       "en": "The text says “又要买菜又要洗碗，太麻烦了” (shopping and washing up — too much trouble)."
       },
       {
        "ko": "요리를 못한다는 말은 없어요.",
        "en": "Not knowing how to cook is not mentioned."
       },
       {
-       "ko": "“浪费时间”(시간 낭비)이라고 했지 시간이 없다고 하지는 않았어요.",
-       "en": "It says cooking “浪费时间” (wastes time), not that they have no time."
+       "ko": "시간이 없다는 말은 없어요.",
+       "en": "Having no time is not mentioned."
       }
      ]
     },
