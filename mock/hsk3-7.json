@@ -1246,7 +1246,7 @@
     },
     {
      "text": [
-      "每天运动半个小时，对身体 （ ） 很好。"
+      "每天运动半个小时，对 （ ） 很好。"
      ],
      "a": 4,
      "tr": {
@@ -1254,8 +1254,8 @@
       "en": "Half an hour of exercise a day is good for your health. (健康)"
      },
      "note": {
-      "ko": "“对” 뒤에는 명사가 와요. “身体健康”(몸 건강)이 되는 “健康”(건강)이 맞아요.",
-      "en": "“对” needs a noun; “身体健康” (health) fits."
+      "ko": "“对……很好”(…에 좋다) 사이에는 명사가 와요. 운동은 “健康”(건강)에 좋아요.",
+      "en": "“对……很好” (good for …) takes a noun; exercise is good for “健康” (health)."
      }
     },
     {
