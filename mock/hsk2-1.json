@@ -308,6 +308,10 @@
      "tr": {
       "ko": "저는 매일 지하철을 타고 출근해요.",
       "en": "I take the underground to work every day."
+     },
+     "note": {
+      "ko": "녹음의 “地铁”(지하철)이 그림 A와 맞아요.",
+      "en": "“地铁” (subway) in the recording matches picture A."
      }
     },
     {
@@ -319,6 +323,10 @@
      "tr": {
       "ko": "그녀는 춤을 추고 있어요.",
       "en": "She is dancing."
+     },
+     "note": {
+      "ko": "녹음의 “跳舞”(춤추다)가 그림 C와 맞아요.",
+      "en": "“跳舞” (dance) in the recording matches picture C."
      }
     },
     {
@@ -330,6 +338,10 @@
      "tr": {
       "ko": "머리가 아파요.",
       "en": "I have a bad headache."
+     },
+     "note": {
+      "ko": "“头很疼”(머리가 아파요)라고 했으니 머리가 아픈 그림 B예요.",
+      "en": "She says “头很疼” (my head hurts): picture B."
      }
     },
     {
@@ -341,6 +353,10 @@
      "tr": {
       "ko": "이 물고기는 정말 예뻐요.",
       "en": "This fish is really pretty."
+     },
+     "note": {
+      "ko": "녹음의 “鱼”(물고기)가 그림 C와 맞아요.",
+      "en": "“鱼” (fish) in the recording matches picture C."
      }
     },
     {
@@ -352,6 +368,10 @@
      "tr": {
       "ko": "책상 위에 커피가 한 잔 있어요.",
       "en": "There is a cup of coffee on the table."
+     },
+     "note": {
+      "ko": "녹음의 “咖啡”(커피)가 그림 B와 맞아요.",
+      "en": "“咖啡” (coffee) in the recording matches picture B."
      }
     }
    ]
@@ -377,6 +397,10 @@
      "tr": {
       "ko": "이 바지 어때요? — 색은 좋은데 조금 길어요.",
       "en": "How are these trousers? — Nice colour, but a little long."
+     },
+     "note": {
+      "ko": "“裤子”(바지)가 조금 길다고 했으니 바지 그림 E예요.",
+      "en": "They talk about “裤子” (trousers): picture E."
      }
     },
     {
@@ -388,6 +412,10 @@
      "tr": {
       "ko": "이 약은 하루에 몇 번 먹나요? — 하루 세 번, 식후에 드세요.",
       "en": "How many times a day do I take this medicine? — Three times a day, after meals."
+     },
+     "note": {
+      "ko": "“药”(약)을 하루 세 번 먹으라고 했으니 약 그림 C예요.",
+      "en": "They talk about “药” (medicine): picture C."
      }
     },
     {
@@ -399,6 +427,10 @@
      "tr": {
       "ko": "영화표 샀어요? — 샀어요, 저녁 7시 거예요.",
       "en": "Did you buy the film tickets? — Yes, for seven in the evening."
+     },
+     "note": {
+      "ko": "“电影票”(영화표)를 샀다고 했으니 영화관 그림 F예요.",
+      "en": "She bought “电影票” (movie tickets): picture F, the cinema."
      }
     },
     {
@@ -410,6 +442,10 @@
      "tr": {
       "ko": "여보세요, 공항에 도착했어요? — 도착했어요, 비행기는 9시에 떠요.",
       "en": "Hello, are you at the airport yet? — Yes, the plane leaves at nine."
+     },
+     "note": {
+      "ko": "“机场”(공항)과 “飞机”(비행기)가 나오니 비행기 그림 A예요.",
+      "en": "“机场” (airport) and “飞机” (plane): picture A."
      }
     },
     {
@@ -421,6 +457,10 @@
      "tr": {
       "ko": "휴대폰 새로 산 거예요? — 네, 남편이 선물해 줬어요.",
       "en": "Is your phone new? — Yes, my husband gave it to me."
+     },
+     "note": {
+      "ko": "새 “手机”(휴대폰)를 선물 받았다고 했으니 그림 D예요.",
+      "en": "Her new “手机” (phone) is a gift: picture D."
      }
     }
    ]
@@ -440,6 +480,10 @@
      "tr": {
       "ko": "어떻게 왔어요? — 버스를 타고 왔어요. 길에 사람이 많았어요.",
       "en": "How did you get here? — By bus. There were a lot of people on the way."
+     },
+     "note": {
+      "ko": "“坐公交车”(버스를 타다)라고 했으니 버스 그림 C예요.",
+      "en": "He came by “公交车” (bus): picture C."
      }
     },
     {
@@ -451,6 +495,10 @@
      "tr": {
       "ko": "운동 자주 해요? — 매주 수영하러 가요.",
       "en": "Do you exercise often? — I go swimming every week."
+     },
+     "note": {
+      "ko": "매주 “游泳”(수영)하러 간다고 했으니 그림 A예요.",
+      "en": "She goes “游泳” (swimming) every week: picture A."
      }
     },
     {
@@ -462,6 +510,10 @@
      "tr": {
       "ko": "만두 다 됐어요, 어서 와서 먹어요. — 잘됐다, 저 만두 제일 좋아해요.",
       "en": "The dumplings are ready. Come and eat. — Great, dumplings are my favourite."
+     },
+     "note": {
+      "ko": "“饺子”(만두)를 먹자고 했으니 만두 그림 E예요.",
+      "en": "They are about to eat “饺子” (dumplings): picture E."
      }
     },
     {
@@ -473,6 +525,10 @@
      "tr": {
       "ko": "무슨 책 보고 있어요? — 중국을 소개하는 책인데 아주 재미있어요.",
       "en": "What book are you reading? — One about China. It’s very interesting."
+     },
+     "note": {
+      "ko": "“看什么书”(무슨 책을 봐요)라고 물었으니 책 그림 D예요.",
+      "en": "She is reading a “书” (book): picture D."
      }
     },
     {
@@ -484,6 +540,10 @@
      "tr": {
       "ko": "선생님, 눈이 조금 아파요. — 움직이지 마세요, 한번 볼게요.",
       "en": "Doctor, my eye hurts a bit. — Don’t move, let me have a look."
+     },
+     "note": {
+      "ko": "“医生”(의사)에게 눈이 아프다고 했으니 그림 B예요.",
+      "en": "She tells the “医生” (doctor) her eyes hurt: picture B."
      }
     }
    ]
@@ -513,7 +573,21 @@
      "tr": {
       "ko": "이 옷은 얼마예요? — 빨간색은 300위안, 흰색은 200위안이에요. / 흰색은 얼마인가요?",
       "en": "How much is this? — The red one is 300 yuan, the white one 200. / How much is the white one?"
-     }
+     },
+     "why": [
+      {
+       "ko": "“白色的两百块”(흰색은 200위안)라고 했어요.",
+       "en": "She says the white one is 200 yuan."
+      },
+      {
+       "ko": "300위안은 빨간색 옷의 가격이에요.",
+       "en": "300 yuan is the price of the red one."
+      },
+      {
+       "ko": "500위안이라는 가격은 나오지 않아요.",
+       "en": "500 yuan is never mentioned."
+      }
+     ]
     },
     {
      "said": [
@@ -526,7 +600,21 @@
      "tr": {
       "ko": "아내분은 언제 돌아오세요? — 어제 출국했고 금요일에 와요. / 그의 아내는 언제 돌아오나요?",
       "en": "When is your wife coming back? — She went abroad yesterday and is back on Friday. / When does his wife come back?"
-     }
+     },
+     "why": [
+      {
+       "ko": "어제는 아내가 출국한 날이에요.",
+       "en": "Yesterday is when she left the country."
+      },
+      {
+       "ko": "수요일 이야기는 없어요.",
+       "en": "Wednesday isn’t mentioned."
+      },
+      {
+       "ko": "“星期五回来”(금요일에 돌아와요)라고 했어요.",
+       "en": "He says she comes back on Friday."
+      }
+     ]
     },
     {
      "said": [
@@ -539,7 +627,21 @@
      "tr": {
       "ko": "오늘 왜 달리기하러 안 갔어요? — 밖에 비가 와서 집에서 쉬려고요. / 그녀는 왜 달리기하러 가지 않았나요?",
       "en": "Why didn’t you go running today? — It’s raining, so I want to rest at home. / Why didn’t she go running?"
-     }
+     },
+     "why": [
+      {
+       "ko": "바쁘다는 말은 없어요.",
+       "en": "She doesn’t say she is busy."
+      },
+      {
+       "ko": "“外面下雨了”(밖에 비가 와요)라고 했어요.",
+       "en": "She says it is raining outside."
+      },
+      {
+       "ko": "아프다는 말은 없고 집에서 쉬고 싶다고 했어요.",
+       "en": "She isn’t ill; she just wants to rest at home."
+      }
+     ]
     },
     {
      "said": [
@@ -552,7 +654,21 @@
      "tr": {
       "ko": "이 글자는 무슨 뜻이에요? — 저도 몰라요, 왕 선생님께 여쭤보세요. / 여자는 무엇을 할까요?",
       "en": "What does this character mean? — I don’t know either. Ask Teacher Wang. / What will the woman probably do?"
-     }
+     },
+     "why": [
+      {
+       "ko": "“你问一下王老师吧”(왕 선생님께 물어봐요)라고 했어요.",
+       "en": "He tells her to ask Teacher Wang."
+      },
+      {
+       "ko": "공책을 산다는 이야기는 없어요.",
+       "en": "Buying a notebook isn’t mentioned."
+      },
+      {
+       "ko": "시험 이야기는 없어요.",
+       "en": "No exam is mentioned."
+      }
+     ]
     },
     {
      "said": [
@@ -565,7 +681,21 @@
      "tr": {
       "ko": "버스로 공항에 가면 너무 느리니 택시를 타요. — 좋아요, 택시가 좀 더 빨라요. / 그들은 공항에 어떻게 가나요?",
       "en": "The bus to the airport is too slow. Let’s take a taxi. — OK, a taxi is faster. / How are they getting to the airport?"
-     }
+     },
+     "why": [
+      {
+       "ko": "버스는 “太慢了”(너무 느려요)라고 해서 타지 않아요.",
+       "en": "The bus is “太慢了” (too slow), so they don’t take it."
+      },
+      {
+       "ko": "지하철 이야기는 없어요.",
+       "en": "The subway isn’t mentioned."
+      },
+      {
+       "ko": "“我们打车吧”(택시 타요)라고 했고 여자도 좋다고 했어요.",
+       "en": "He suggests a taxi and she agrees."
+      }
+     ]
     },
     {
      "said": [
@@ -578,7 +708,21 @@
      "tr": {
       "ko": "저 키 큰 남자아이가 남동생이에요? — 아니요, 제 형의 아들이에요. / 그 남자아이는 누구인가요?",
       "en": "Is that tall boy your younger brother? — No, he is my elder brother’s son. / Who is the boy?"
-     }
+     },
+     "why": [
+      {
+       "ko": "“不是”(아니에요)라며 남동생이 아니라고 했어요.",
+       "en": "He says no, the boy isn’t his younger brother."
+      },
+      {
+       "ko": "“他是我哥哥的儿子”(제 형의 아들이에요)라고 했어요.",
+       "en": "He says the boy is his older brother’s son."
+      },
+      {
+       "ko": "반 친구라는 말은 없어요.",
+       "en": "A classmate isn’t mentioned."
+      }
+     ]
     },
     {
      "said": [
@@ -591,7 +735,21 @@
      "tr": {
       "ko": "커피 마실래요, 차 마실래요? — 저녁에는 커피도 차도 안 마셔요. 우유 한 잔 주세요. / 여자는 무엇을 마시고 싶어 하나요?",
       "en": "Coffee or tea? — I don’t drink coffee or tea in the evening. A glass of milk, please. / What does the woman want to drink?"
-     }
+     },
+     "why": [
+      {
+       "ko": "“给我一杯牛奶吧”(우유 한 잔 주세요)라고 했어요.",
+       "en": "She asks for a glass of milk."
+      },
+      {
+       "ko": "저녁에는 커피를 안 마신다고 했어요.",
+       "en": "She says she doesn’t drink coffee in the evening."
+      },
+      {
+       "ko": "저녁에는 차도 안 마신다고 했어요.",
+       "en": "She doesn’t drink tea in the evening either."
+      }
+     ]
     },
     {
      "said": [
@@ -604,7 +762,21 @@
      "tr": {
       "ko": "집이 회사에서 멀어요? — 안 멀어요, 걸어서 10분이면 도착해요. / 그의 집에서 회사까지 얼마나 걸리나요?",
       "en": "Is your home far from the office? — No, it’s ten minutes on foot. / How long does it take from his home to the office?"
-     }
+     },
+     "why": [
+      {
+       "ko": "5분이 아니라 10분이에요.",
+       "en": "It takes ten minutes, not five."
+      },
+      {
+       "ko": "“走路十分钟就到”(걸어서 10분이면 도착해요)라고 했어요.",
+       "en": "He says it is a ten-minute walk."
+      },
+      {
+       "ko": "20분이 아니라 10분이에요.",
+       "en": "It takes ten minutes, not twenty."
+      }
+     ]
     },
     {
      "said": [
@@ -617,7 +789,21 @@
      "tr": {
       "ko": "중국어 책은요? — 죄송해요, 교실에 두고 왔어요. / 책은 어디에 있을까요?",
       "en": "Where is your Chinese book? — Sorry, I left it in the classroom. / Where is the book probably?"
-     }
+     },
+     "why": [
+      {
+       "ko": "집에 두었다는 말은 없어요.",
+       "en": "She didn’t leave it at home."
+      },
+      {
+       "ko": "차 이야기는 없어요.",
+       "en": "A car isn’t mentioned."
+      },
+      {
+       "ko": "“我忘在教室里了”(교실에 두고 왔어요)라고 했어요.",
+       "en": "She left it in the classroom."
+      }
+     ]
     },
     {
      "said": [
@@ -630,7 +816,21 @@
      "tr": {
       "ko": "당신도 농구하는 거 좋아해요? — 보는 건 좋아하지만 할 줄은 몰라요. 축구는 할 줄 알아요. / 남자는 무엇을 할 줄 아나요?",
       "en": "Do you like playing basketball too? — I like watching, but I can’t play. I can play football. / What can the man do?"
-     }
+     },
+     "why": [
+      {
+       "ko": "“我会踢足球”(축구를 할 줄 알아요)라고 했어요.",
+       "en": "He says he can play football."
+      },
+      {
+       "ko": "농구는 보는 것만 좋아하고 “不会打”(할 줄 몰라요)라고 했어요.",
+       "en": "He likes watching basketball but can’t play it."
+      },
+      {
+       "ko": "수영 이야기는 없어요.",
+       "en": "Swimming isn’t mentioned."
+      }
+     ]
     }
    ]
   },
@@ -649,6 +849,10 @@
      "tr": {
       "ko": "형은 매일 아침 밖에 나가 달리기를 해요.",
       "en": "My elder brother goes out running every morning."
+     },
+     "note": {
+      "ko": "“跑步”(달리기)가 달리는 그림 E와 맞아요.",
+      "en": "“跑步” (running) matches picture E."
      }
     },
     {
@@ -657,6 +861,10 @@
      "tr": {
       "ko": "봐요, 저 새 정말 예뻐요.",
       "en": "Look, that bird is really pretty."
+     },
+     "note": {
+      "ko": "“鸟”(새)가 그림 A와 맞아요.",
+      "en": "“鸟” (bird) matches picture A."
      }
     },
     {
@@ -665,6 +873,10 @@
      "tr": {
       "ko": "엄마가 만든 국수가 제일 맛있어요.",
       "en": "Mum’s noodles are the best."
+     },
+     "note": {
+      "ko": "“面条儿”(국수)가 그림 F와 맞아요.",
+      "en": "“面条儿” (noodles) matches picture F."
      }
     },
     {
@@ -673,6 +885,10 @@
      "tr": {
       "ko": "제 손목시계가 5분 느려요.",
       "en": "My watch is five minutes slow."
+     },
+     "note": {
+      "ko": "“手表”(손목시계)가 그림 D와 맞아요.",
+      "en": "“手表” (watch) matches picture D."
      }
     },
     {
@@ -681,6 +897,10 @@
      "tr": {
       "ko": "꽃 선물 고마워요, 아주 마음에 들어요.",
       "en": "Thank you for the flowers. I like them very much."
+     },
+     "note": {
+      "ko": "선물 받은 “花”(꽃)이 그림 B와 맞아요.",
+      "en": "The “花” (flowers) she got match picture B."
      }
     }
    ]
@@ -700,6 +920,10 @@
      "tr": {
       "ko": "저는 병이 나서 수업에 가지 않았어요.",
       "en": "I was ill, so I didn’t go to class."
+     },
+     "note": {
+      "ko": "뒤의 “所以”(그래서)와 짝을 이루는 “因为”(~때문에)가 맞아요.",
+      "en": "“因为” (because) pairs with “所以” (so) later in the sentence."
      }
     },
     {
@@ -708,6 +932,10 @@
      "tr": {
       "ko": "저 아직 기억해요? 우리 초등학교 동창이에요.",
       "en": "Do you still remember me? We were at primary school together."
+     },
+     "note": {
+      "ko": "초등학교 동창인 자기를 아는지 묻는 말이니 “记得”(기억하다)가 맞아요.",
+      "en": "She asks if he still remembers her: “记得” (remember)."
      }
     },
     {
@@ -716,6 +944,10 @@
      "tr": {
       "ko": "선생님은 웃으면서 우리와 이야기하세요.",
       "en": "The teacher talks with us, smiling."
+     },
+     "note": {
+      "ko": "동사 뒤 “着”는 ‘~하면서’를 나타내요. “笑着说话”는 웃으면서 말한다는 뜻이에요.",
+      "en": "Verb + “着” shows manner: “笑着说话” means talking with a smile."
      }
     },
     {
@@ -724,6 +956,10 @@
      "tr": {
       "ko": "이 식당에 자주 와요? — 네, 매주 와요.",
       "en": "Do you often come to this restaurant? — Yes, every week."
+     },
+     "note": {
+      "ko": "대답 “每个星期都来”(매주 와요)로 보아 “经常”(자주)가 맞아요.",
+      "en": "The reply “I come every week” points to “经常” (often)."
      }
     },
     {
@@ -732,6 +968,10 @@
      "tr": {
       "ko": "언제부터 중국어를 배우기 시작했어요? — 작년 9월이요.",
       "en": "When did you start learning Chinese? — Last September."
+     },
+     "note": {
+      "ko": "“从……开始”는 ‘~부터 시작하다’라서 “从”(~부터)가 맞아요.",
+      "en": "“从…开始” means “start from”, so “从” (from) fits."
      }
     }
    ]
@@ -751,6 +991,10 @@
      "tr": {
       "ko": "이 책가방 당신 거예요? — 아니요, 제 여동생 거예요.",
       "en": "Is this school bag yours? — No, it’s my younger sister’s."
+     },
+     "note": {
+      "ko": "“是你的吗”(당신 거예요?)에 누구 것인지로 답한 D가 맞아요.",
+      "en": "“Is it yours?” is answered with whose it is: D."
      }
     },
     {
@@ -759,6 +1003,10 @@
      "tr": {
       "ko": "역이 여기서 멀어요? — 안 멀어요, 바로 앞에 있어요.",
       "en": "Is the station far from here? — No, it’s just ahead."
+     },
+     "note": {
+      "ko": "“远吗”(멀어요?)에 “不远”(안 멀어요)로 답한 A가 맞아요.",
+      "en": "“Is it far?” is answered with “不远” (not far): A."
      }
     },
     {
@@ -767,6 +1015,10 @@
      "tr": {
       "ko": "내년에 우리 중국 여행 가요. — 정말 좋아요, 언제 가요?",
       "en": "Let’s travel to China next year. — Great! When shall we go?"
+     },
+     "note": {
+      "ko": "여행 가자는 말에 “太好了”(좋아요)라며 언제 갈지 물은 F가 맞아요.",
+      "en": "The trip idea is welcomed with “太好了” and a question about when: F."
      }
     },
     {
@@ -775,6 +1027,10 @@
      "tr": {
       "ko": "잠깐 기다려요, 5분 뒤에 나갈게요. — 네, 문 앞에서 기다릴게요.",
       "en": "Wait a moment, I’ll be out in five minutes. — OK, I’ll wait for you at the door."
+     },
+     "note": {
+      "ko": "“你等一下”(잠깐 기다려요)에 문 앞에서 기다리겠다고 한 C가 맞아요.",
+      "en": "“Wait a moment” is answered with “I’ll wait at the door”: C."
      }
     },
     {
@@ -783,6 +1039,10 @@
      "tr": {
       "ko": "왜 우리와 같이 안 가요? — 시간이 없어서요.",
       "en": "Why aren’t you coming with us? — Because I don’t have time."
+     },
+     "note": {
+      "ko": "“为什么”(왜)에 “因为”(~때문에)로 이유를 말한 E가 맞아요.",
+      "en": "“为什么” (why) is answered with “因为” (because): E."
      }
     }
    ]
@@ -799,6 +1059,10 @@
      "tr": {
       "ko": "오늘 밖이 추워요. — 그럼 옷을 좀 더 입어요.",
       "en": "It’s cold outside today. — Then put on more clothes."
+     },
+     "note": {
+      "ko": "밖이 춥다(“很冷”)는 말에 옷을 더 입으라고 한 C가 맞아요.",
+      "en": "“It’s cold outside” is answered with “wear more clothes”: C."
      }
     },
     {
@@ -807,6 +1071,10 @@
      "tr": {
       "ko": "몸은 좀 어때요? — 많이 좋아졌어요, 오늘은 출근할 수 있어요.",
       "en": "How are you feeling? — Much better. I can go to work today."
+     },
+     "note": {
+      "ko": "“身体怎么样”(몸은 어때요)에 “好多了”(많이 좋아졌어요)로 답한 A가 맞아요.",
+      "en": "“How are you feeling?” is answered with “好多了” (much better): A."
      }
     },
     {
@@ -815,6 +1083,10 @@
      "tr": {
       "ko": "실례지만 약국은 어떻게 가요? — 왼쪽으로 가면 슈퍼마켓 옆에 있어요.",
       "en": "Excuse me, how do I get to the pharmacy? — Go left. It’s next to the supermarket."
+     },
+     "note": {
+      "ko": "“怎么走”(어떻게 가요)에 길을 알려 준 E가 맞아요.",
+      "en": "“How do I get there?” is answered with directions: E."
      }
     },
     {
@@ -823,6 +1095,10 @@
      "tr": {
       "ko": "어제 왜 나한테 전화 안 했어요? — 미안해요, 잊었어요.",
       "en": "Why didn’t you call me yesterday? — Sorry, I forgot."
+     },
+     "note": {
+      "ko": "왜 전화를 안 했냐는 말에 “我忘了”(잊었어요)라고 사과한 B가 맞아요.",
+      "en": "Asked why he didn’t call, he says sorry, he forgot: B."
      }
     },
     {
@@ -831,6 +1107,10 @@
      "tr": {
       "ko": "저녁에 같이 식당에 가요. — 좋아요, 뭐 먹고 싶어요?",
       "en": "Let’s go to a restaurant together tonight. — Sure, what would you like to eat?"
+     },
+     "note": {
+      "ko": "식당에 가자는 말에 “好啊”(좋아요)라며 뭘 먹을지 물은 D가 맞아요.",
+      "en": "The dinner idea is answered with “Sure, what do you want to eat?”: D."
      }
     }
    ]
@@ -853,7 +1133,21 @@
      "tr": {
       "ko": "집에서 학교까지 버스로는 40분 걸리고 지하철로는 20분이면 도착해서, 저는 매일 지하철로 학교에 가요. / 그는 매일 어떻게 학교에 가나요?",
       "en": "From home to school it takes 40 minutes by bus but only 20 by underground, so I take the underground every day. / How does he get to school every day?"
-     }
+     },
+     "why": [
+      {
+       "ko": "걸어서 간다는 말은 없어요.",
+       "en": "Walking isn’t mentioned."
+      },
+      {
+       "ko": "버스는 40분이나 걸려서 타지 않아요.",
+       "en": "The bus takes forty minutes, so he doesn’t take it."
+      },
+      {
+       "ko": "“我每天坐地铁上学”(매일 지하철로 학교에 가요)라고 했어요.",
+       "en": "He says he takes the subway to school every day."
+      }
+     ]
     },
     {
      "text": ["那 件 黑色 的 衣服 虽然 便宜 ， 但是 有点儿 小 。 这 件 白色 的 好看 ， 穿 着 也 舒服 ， 我 就 买 白色 的 吧 。"],
@@ -863,7 +1157,21 @@
      "tr": {
       "ko": "저 검은색 옷은 싸지만 조금 작아요. 이 흰색은 예쁘고 입기도 편하니 흰색으로 살게요. / 그녀는 왜 흰색을 사나요?",
       "en": "The black one is cheap but a little small. The white one looks good and is comfortable, so I’ll take the white one. / Why does she buy the white one?"
-     }
+     },
+     "why": [
+      {
+       "ko": "싼 것은 검은색 옷이에요.",
+       "en": "It is the black one that is cheap."
+      },
+      {
+       "ko": "흰색 옷은 “穿着也舒服”(입기에도 편해요)라고 했어요.",
+       "en": "The white one is “穿着也舒服” (comfortable to wear)."
+      },
+      {
+       "ko": "조금 작은 것은 검은색 옷이에요.",
+       "en": "It is the black one that is a little small."
+      }
+     ]
     },
     {
      "text": ["小 王 ， 我 下午 要 去 机场 ， 不 能 跟 你 一起 去 看 电影 了 。 票 在 你 的 桌子 上 ， 你 和 小 李 去 吧 。"],
@@ -873,7 +1181,21 @@
      "tr": {
       "ko": "샤오왕, 나 오후에 공항에 가야 해서 같이 영화 보러 못 가. 표는 네 책상 위에 있으니 샤오리랑 가. / 이 글을 쓴 사람은 오후에 어디에 가나요?",
       "en": "Xiao Wang, I have to go to the airport this afternoon, so I can’t go to the cinema with you. The tickets are on your desk. Go with Xiao Li. / Where is the writer going this afternoon?"
-     }
+     },
+     "why": [
+      {
+       "ko": "“我下午要去机场”(오후에 공항에 가야 해요)라고 했어요.",
+       "en": "The writer says “I’m going to the airport this afternoon.”"
+      },
+      {
+       "ko": "영화는 샤오왕과 샤오리가 보러 가요.",
+       "en": "Xiao Wang and Xiao Li go to the movie, not the writer."
+      },
+      {
+       "ko": "쇼핑몰 이야기는 없어요.",
+       "en": "A shopping mall isn’t mentioned."
+      }
+     ]
     },
     {
      "text": ["姐姐 比 我 大 两 岁 。 她 喜欢 运动 ， 经常 去 打 篮球 。 我 不 喜欢 运动 ， 我 喜欢 在 家 听 歌 。"],
@@ -883,7 +1205,21 @@
      "tr": {
       "ko": "언니는 저보다 두 살 많아요. 언니는 운동을 좋아해서 자주 농구하러 가요. 저는 운동을 좋아하지 않고 집에서 노래 듣는 걸 좋아해요. / 말하는 사람은 무엇을 좋아하나요?",
       "en": "My elder sister is two years older than me. She likes sport and often plays basketball. I don’t like sport; I like listening to songs at home. / What does the speaker like doing?"
-     }
+     },
+     "why": [
+      {
+       "ko": "농구를 자주 하는 사람은 언니예요.",
+       "en": "It is the older sister who often plays basketball."
+      },
+      {
+       "ko": "달리기 이야기는 없어요.",
+       "en": "Running isn’t mentioned."
+      },
+      {
+       "ko": "“我喜欢在家听歌”(집에서 노래 듣는 걸 좋아해요)라고 했어요.",
+       "en": "The writer likes listening to songs at home."
+      }
+     ]
     },
     {
      "text": ["昨天 是 奶奶 的 生日 ， 我 和 爸爸 妈妈 一起 去 看 她 。 我 送 给 她 一些 花 ， 她 笑 着 说 花 很 漂亮 。"],
@@ -893,7 +1229,21 @@
      "tr": {
       "ko": "어제는 할머니 생신이라 부모님과 함께 뵈러 갔어요. 제가 꽃을 드리자 할머니는 웃으면서 꽃이 예쁘다고 하셨어요. / 그는 할머니께 무엇을 드렸나요?",
       "en": "Yesterday was Grandma’s birthday, and I went to see her with my parents. I gave her some flowers, and she smiled and said they were pretty. / What did he give Grandma?"
-     }
+     },
+     "why": [
+      {
+       "ko": "손목시계 이야기는 없어요.",
+       "en": "A watch isn’t mentioned."
+      },
+      {
+       "ko": "“我送给她一些花”(할머니께 꽃을 드렸어요)라고 했어요.",
+       "en": "The writer gave her some flowers."
+      },
+      {
+       "ko": "옷 이야기는 없어요.",
+       "en": "Clothes aren’t mentioned."
+      }
+     ]
     }
    ]
   },

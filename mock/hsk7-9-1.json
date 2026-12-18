@@ -16,11 +16,11 @@
       ["f","下面播送一条文化新闻。历时四年的老城区古戏楼修缮工程于昨日全部完工，戏楼将从下月一日起免费向公众开放。这座戏楼始建于清代中期，曾因年久失修，一度被用作仓库。此次修缮坚持“修旧如旧”的原则，百分之八十以上的木构件得以保留，只对无法继续承重的部分进行了更换。据项目负责人介绍，工程最大的难点并非木结构，而是屋顶的彩画。由于原有颜料的配方已经失传，团队走访了六个省份，才找到一位仍掌握传统工艺的老画师。戏楼开放后，每周六下午将安排地方戏演出，观众需提前三天预约，每场限二百人。"]
      ],
      "items": [
-      {"text":["古戏楼的修缮工程历时四年。"],"a":0,"tr":{"ko":"보수 공사에 4년이 걸렸다.","en":"The restoration took four years."}},
-      {"text":["戏楼曾经被当作仓库使用。"],"a":0,"tr":{"ko":"한때 창고로 쓰였다.","en":"The theatre was once used as a warehouse."}},
-      {"text":["大部分木构件在修缮中被更换了。"],"a":1,"tr":{"ko":"목재 부재의 80% 이상을 그대로 남겼다.","en":"Over 80% of the wooden parts were kept."}},
-      {"text":["工程中最难的是修复木结构。"],"a":1,"tr":{"ko":"가장 어려운 것은 목구조가 아니라 지붕의 채색 그림이었다.","en":"The hardest part was the roof paintings, not the wood."}},
-      {"text":["周六演出的门票由旅行社统一销售。"],"a":2,"tr":{"ko":"표를 누가 파는지는 언급되지 않았다. 사흘 전에 예약해야 한다고만 했다.","en":"Who sells the tickets is not mentioned, only that booking is needed."}}
+      {"text":["古戏楼的修缮工程历时四年。"],"a":0,"tr":{"ko":"보수 공사에 4년이 걸렸다.","en":"The restoration took four years."},"note":{"ko":"“历时四年的……修缮工程”이라고 해서 맞아요.","en":"The news says “历时四年的……修缮工程”, so it is true."}},
+      {"text":["戏楼曾经被当作仓库使用。"],"a":0,"tr":{"ko":"한때 창고로 쓰였다.","en":"The theatre was once used as a warehouse."},"note":{"ko":"“曾因年久失修，一度被用作仓库”라고 해서 맞아요.","en":"It says “一度被用作仓库” (was once used as a warehouse), so it is true."}},
+      {"text":["大部分木构件在修缮中被更换了。"],"a":1,"tr":{"ko":"목재 부재의 80% 이상을 그대로 남겼다.","en":"Over 80% of the wooden parts were kept."},"note":{"ko":"“百分之八十以上的木构件得以保留”이라 대부분 남겼으니 틀려요.","en":"“百分之八十以上的木构件得以保留”: most were kept, so it is false."}},
+      {"text":["工程中最难的是修复木结构。"],"a":1,"tr":{"ko":"가장 어려운 것은 목구조가 아니라 지붕의 채색 그림이었다.","en":"The hardest part was the roof paintings, not the wood."},"note":{"ko":"“最大的难点并非木结构，而是屋顶的彩画”라고 해서 틀려요.","en":"“最大的难点并非木结构，而是屋顶的彩画”, so it is false."}},
+      {"text":["周六演出的门票由旅行社统一销售。"],"a":2,"tr":{"ko":"표를 누가 파는지는 언급되지 않았다. 사흘 전에 예약해야 한다고만 했다.","en":"Who sells the tickets is not mentioned, only that booking is needed."},"note":{"ko":"“需提前三天预约”(사흘 전 예약)만 말하고 누가 표를 파는지는 나오지 않았어요.","en":"Only “需提前三天预约” is said; who sells tickets is not mentioned."}}
      ]
     },
     {
@@ -28,11 +28,11 @@
       ["m","再来关注一条科技消息。一支由海洋学家和工程师组成的联合团队近日宣布，他们研制的深海滑翔机完成了为期一百二十天的连续观测任务，累计航行三千二百公里。与传统的潜水器不同，滑翔机没有螺旋桨，它依靠改变自身的浮力来实现上升和下沉，再借助机翼向前滑行，因而耗电量极低，噪音也很小，不会惊扰鲸类等海洋动物。在此次任务中，滑翔机共传回四万多组温度和盐度数据，其中部分数据来自过去从未被观测过的海域。团队表示，下一步将让十台滑翔机同时作业，组成一张观测网。不过，如何让它们在强海流中保持队形，仍是有待攻克的难题。"]
      ],
      "items": [
-      {"text":["滑翔机连续工作了一百二十天。"],"a":0,"tr":{"ko":"120일 동안 쉬지 않고 관측했다.","en":"The glider worked for 120 days without a break."}},
-      {"text":["滑翔机靠螺旋桨前进。"],"a":1,"tr":{"ko":"프로펠러 없이 부력을 바꿔 움직인다.","en":"It has no propeller; it changes its buoyancy."}},
-      {"text":["研制这台滑翔机一共花了三年时间。"],"a":2,"tr":{"ko":"개발 기간은 언급되지 않았다.","en":"How long it took to develop is not mentioned."}},
-      {"text":["有些数据来自从未被观测过的海域。"],"a":0,"tr":{"ko":"일부 자료는 처음 관측한 바다에서 나왔다.","en":"Some of the data come from waters never observed before."}},
-      {"text":["十台滑翔机已经组成了观测网。"],"a":1,"tr":{"ko":"열 대로 관측망을 만드는 것은 다음 단계의 계획이다.","en":"The network of ten gliders is still a plan."}}
+      {"text":["滑翔机连续工作了一百二十天。"],"a":0,"tr":{"ko":"120일 동안 쉬지 않고 관측했다.","en":"The glider worked for 120 days without a break."},"note":{"ko":"“完成了为期一百二十天的连续观测任务”라고 해서 맞아요.","en":"It “完成了为期一百二十天的连续观测任务”, so it is true."}},
+      {"text":["滑翔机靠螺旋桨前进。"],"a":1,"tr":{"ko":"프로펠러 없이 부력을 바꿔 움직인다.","en":"It has no propeller; it changes its buoyancy."},"note":{"ko":"“滑翔机没有螺旋桨”이고 부력과 날개로 움직인다고 해서 틀려요.","en":"“滑翔机没有螺旋桨”: it uses buoyancy and wings, so it is false."}},
+      {"text":["研制这台滑翔机一共花了三年时间。"],"a":2,"tr":{"ko":"개발 기간은 언급되지 않았다.","en":"How long it took to develop is not mentioned."},"note":{"ko":"120일 관측과 3,200km 항해는 나오지만 개발 기간은 나오지 않았어요.","en":"The 120 days and 3,200 km are given, but not how long it took to build."}},
+      {"text":["有些数据来自从未被观测过的海域。"],"a":0,"tr":{"ko":"일부 자료는 처음 관측한 바다에서 나왔다.","en":"Some of the data come from waters never observed before."},"note":{"ko":"“部分数据来自过去从未被观测过的海域”라고 해서 맞아요.","en":"It says “部分数据来自过去从未被观测过的海域”, so it is true."}},
+      {"text":["十台滑翔机已经组成了观测网。"],"a":1,"tr":{"ko":"열 대로 관측망을 만드는 것은 다음 단계의 계획이다.","en":"The network of ten gliders is still a plan."},"note":{"ko":"“下一步将让十台滑翔机同时作业”라 아직 계획일 뿐이어서 틀려요.","en":"“下一步将……” shows the network is only the next plan, so it is false."}}
      ]
     }
    ]
@@ -55,11 +55,11 @@
       ["m","对，他们只是缺少一个喜欢的理由。"]
      ],
      "items": [
-      {"q":"沈教授怎么看方言的消失？","opts":["是好事，不必在意","难以阻挡，但值得惋惜","可以完全避免","是普通话造成的错误"],"tr":{"ko":"막을 수는 없지만 아쉬워할 만한 일이라고 본다.","en":"It can’t be stopped, but it is still worth regretting."},"a":1},
-      {"q":"沈教授举“麻影子”的例子，是想说明：","opts":["方言里保存着独特的观察方式","方言很难听懂","傍晚不适合出门","他的老家风景优美"],"tr":{"ko":"방언에는 세상을 보는 고유한 방식이 담겨 있다.","en":"Dialects hold their own ways of seeing the world."},"a":0},
-      {"q":"沈教授主张什么？","opts":["学校只教方言","停止推广普通话","老人也要学普通话","普通话和方言并存"],"tr":{"ko":"밖에서는 표준어, 집에서는 방언을 쓰자고 한다.","en":"Keep both: Mandarin outside, dialect at home."},"a":3},
-      {"q":"团队为什么不让老人念词表？","opts":["念词表花费太大","老人大多不识字","语言在真实生活里才是活的","词表还没有编好"],"tr":{"ko":"실제 생활 속의 말이라야 살아 있기 때문이다.","en":"Language is alive only in real life."},"a":2},
-      {"q":"那位音乐人做了什么？","opts":["买下了全部录音","教老人唱歌","开办了方言学校","把童谣写进了歌里"],"tr":{"ko":"할머니의 동요를 자기 노래에 넣었다.","en":"He put an old woman’s nursery rhyme in his song."},"a":3},
+      {"q":"沈教授怎么看方言的消失？","opts":["是好事，不必在意","难以阻挡，但值得惋惜","可以完全避免","是普通话造成的错误"],"tr":{"ko":"막을 수는 없지만 아쉬워할 만한 일이라고 본다.","en":"It can’t be stopped, but it is still worth regretting."},"a":1,"why":[{"ko":"“没有必要惋惜”는 다른 사람들의 말이고, 교수는 이에 동의하지 않았어요.","en":"“没有必要惋惜” is what others say; he does not agree."},{"ko":"변화는 “无法阻挡”이지만 “没有必要惋惜”와는 “两回事”라고 했어요.","en":"Change “无法阻挡”, but that and “没有必要惋惜” are “两回事”."},{"ko":"“语言的变化确实无法阻挡”이라 피할 수 없다고 봐요.","en":"He says “语言的变化确实无法阻挡”, so it cannot be avoided."},{"ko":"표준어 탓을 하지 않고 “从来不反对推广普通话”라고 했어요.","en":"He does not blame Mandarin: “从来不反对推广普通话”."}]},
+      {"q":"沈教授举“麻影子”的例子，是想说明：","opts":["方言里保存着独特的观察方式","方言很难听懂","傍晚不适合出门","他的老家风景优美"],"tr":{"ko":"방언에는 세상을 보는 고유한 방식이 담겨 있다.","en":"Dialects hold their own ways of seeing the world."},"a":0,"why":[{"ko":"그 말이 사라지면 “那种观察世界的方式也就跟着没了”라고 했어요.","en":"He says “那种观察世界的方式也就跟着没了”."},{"ko":"방언이 알아듣기 어렵다는 이야기가 아니에요.","en":"It is not about dialects being hard to understand."},{"ko":"“麻影子”는 해 질 녘을 부르는 말일 뿐, 외출 이야기는 없어요.","en":"“麻影子” just names dusk; going out is not discussed."},{"ko":"고향의 풍경 이야기는 없어요.","en":"His hometown’s scenery is not discussed."}]},
+      {"q":"沈教授主张什么？","opts":["学校只教方言","停止推广普通话","老人也要学普通话","普通话和方言并存"],"tr":{"ko":"밖에서는 표준어, 집에서는 방언을 쓰자고 한다.","en":"Keep both: Mandarin outside, dialect at home."},"a":3,"why":[{"ko":"방언만 가르치자는 말은 없어요.","en":"Teaching only dialect is not proposed."},{"ko":"“我从来不反对推广普通话”라고 했어요.","en":"He says “我从来不反对推广普通话”."},{"ko":"노인이 표준어를 배우자는 게 아니라 집에서 노인과 방언을 쓰자고 했어요.","en":"He wants dialect spoken with elders at home, not elders learning Mandarin."},{"ko":"“双语并存”, 즉 밖에서는 표준어, 집에서는 방언을 쓰자고 했어요.","en":"He calls for “双语并存”: Mandarin outside, dialect at home."}]},
+      {"q":"团队为什么不让老人念词表？","opts":["念词表花费太大","老人大多不识字","语言在真实生活里才是活的","词表还没有编好"],"tr":{"ko":"실제 생활 속의 말이라야 살아 있기 때문이다.","en":"Language is alive only in real life."},"a":2,"why":[{"ko":"비용 이야기는 없어요.","en":"Cost is not mentioned."},{"ko":"노인들이 글을 모른다는 말은 없어요.","en":"Literacy is not mentioned."},{"ko":"“只有在真实的生活里，语言才是活的”라고 했어요.","en":"He says “只有在真实的生活里，语言才是活的”."},{"ko":"단어표가 덜 만들어졌다는 말은 없어요.","en":"An unfinished word list is not mentioned."}]},
+      {"q":"那位音乐人做了什么？","opts":["买下了全部录音","教老人唱歌","开办了方言学校","把童谣写进了歌里"],"tr":{"ko":"할머니의 동요를 자기 노래에 넣었다.","en":"He put an old woman’s nursery rhyme in his song."},"a":3,"why":[{"ko":"녹음은 “全部公开，谁都可以用”이라 누가 사들인 게 아니에요.","en":"The recordings are “全部公开，谁都可以用”; no one bought them."},{"ko":"노인에게 노래를 가르쳤다는 말은 없어요.","en":"Teaching elders to sing is not mentioned."},{"ko":"방언 학교 이야기는 없어요.","en":"A dialect school is not mentioned."},{"ko":"“把老奶奶的童谣写进了自己的歌里”라고 했어요.","en":"The musician “把老奶奶的童谣写进了自己的歌里”."}]},
       {"text":["沈教授认为，年轻人只是缺少一个喜欢方言的 （ ） 。"],"a":"理由","ok":["原因"],"tr":{"ko":"젊은이들에게는 방언을 좋아할 이유가 부족할 뿐이다.","en":"Young people only lack a reason to like dialects."}}
      ]
     },
@@ -78,10 +78,10 @@
       ["m","也好，正好给我们多留几天，把合同条款再让法务过一遍。"]
      ],
      "items": [
-      {"q":"男的对方案的总体看法是什么？","opts":["认为可以马上签字","基本满意，但有顾虑","觉得没有合作价值","非常不满"],"tr":{"ko":"전체적으로 괜찮지만 두 가지가 걸린다.","en":"Good overall, with two concerns."},"a":1},
-      {"q":"对方为什么要求签五年？","opts":["产品更新慢","市场很稳定","前期投入大","法律有规定"],"tr":{"ko":"초기 투자가 커서 기간이 짧으면 본전을 못 건진다.","en":"They need time to recover a large initial investment."},"a":2},
-      {"q":"在什么情况下，男的一方可以提前终止合同？","opts":["连续两个季度销量不达标","对方更换代表","合作满三年","客户提出投诉"],"tr":{"ko":"두 분기 연속으로 약정 판매량의 70%를 못 채울 때다.","en":"If sales miss 70% of target two quarters running."},"a":0},
-      {"q":"男的认为售后服务条款有什么问题？","opts":["没有法律效力","要求太高","费用太贵","写得不明确"],"tr":{"ko":"\"쌍방이 협의해 해결\"이라고만 되어 있어 모호하다.","en":"It is too vague."},"a":3},
+      {"q":"男的对方案的总体看法是什么？","opts":["认为可以马上签字","基本满意，但有顾虑","觉得没有合作价值","非常不满"],"tr":{"ko":"전체적으로 괜찮지만 두 가지가 걸린다.","en":"Good overall, with two concerns."},"a":1,"why":[{"ko":"바로 서명하자는 게 아니라 걸리는 점 두 가지를 짚었어요.","en":"He does not want to sign yet; he raises two concerns."},{"ko":"“总体不错，但有两处我有顾虑”라고 했어요.","en":"He says “总体不错，但有两处我有顾虑”."},{"ko":"조건을 함께 다듬는 것을 보면 협력할 뜻이 있어요.","en":"He is refining the terms, so he does want the deal."},{"ko":"“总体不错”라고 했으니 크게 불만인 건 아니에요.","en":"“总体不错” shows he is not very unhappy."}]},
+      {"q":"对方为什么要求签五年？","opts":["产品更新慢","市场很稳定","前期投入大","法律有规定"],"tr":{"ko":"초기 투자가 커서 기간이 짧으면 본전을 못 건진다.","en":"They need time to recover a large initial investment."},"a":2,"why":[{"ko":"제품 교체 속도 이야기는 없어요.","en":"Product updates are not mentioned."},{"ko":"오히려 남자가 “市场变化这么快”라고 했어요.","en":"The man says “市场变化这么快”, the opposite."},{"ko":"“前期投入大，时间短了收不回成本”이라고 했어요.","en":"The reason given is “前期投入大，时间短了收不回成本”."},{"ko":"법 규정 이야기는 없어요.","en":"No legal rule is mentioned."}]},
+      {"q":"在什么情况下，男的一方可以提前终止合同？","opts":["连续两个季度销量不达标","对方更换代表","合作满三年","客户提出投诉"],"tr":{"ko":"두 분기 연속으로 약정 판매량의 70%를 못 채울 때다.","en":"If sales miss 70% of target two quarters running."},"a":0,"why":[{"ko":"“连续两个季度完不成约定销量的百分之七十”이면 해지할 수 있다고 했어요.","en":"He can end it if “连续两个季度完不成约定销量的百分之七十”."},{"ko":"대표가 바뀌는 게 아니라 오는 날짜가 다음 주 화요일로 바뀌었어요.","en":"Only the representative’s visit moved, to next Tuesday."},{"ko":"3년이라는 기간은 나오지 않았어요.","en":"Three years is not mentioned."},{"ko":"고객 불만 이야기는 없어요.","en":"Customer complaints are not mentioned."}]},
+      {"q":"男的认为售后服务条款有什么问题？","opts":["没有法律效力","要求太高","费用太贵","写得不明确"],"tr":{"ko":"\"쌍방이 협의해 해결\"이라고만 되어 있어 모호하다.","en":"It is too vague."},"a":3,"why":[{"ko":"법적 효력은 문제 삼지 않았어요. 법무 검토는 계약 전체를 위한 거예요.","en":"Legal force is not raised; the legal review is for the whole contract."},{"ko":"요구가 높다는 게 아니라 내용이 빠졌다는 거예요.","en":"The issue is missing detail, not high demands."},{"ko":"비싸다는 말은 없고, 부품값을 누가 낼지 등이 빠졌다는 거예요.","en":"Cost is not called high; who pays for what is just left out."},{"ko":"“只写了‘由双方协商解决’，太含糊了”라고 했어요.","en":"He says it “只写了‘由双方协商解决’，太含糊了”."}]},
       {"text":["按照惯例，机器坏了以后， （ ） 小时内要有人上门。"],"a":"四十八","ok":["48"],"tr":{"ko":"관례에 따라 48시간 안에 방문한다.","en":"Someone visits within 48 hours."}},
       {"text":["对方的代表改成下周 （ ） 到。"],"a":"二","ok":["周二","星期二","2"],"tr":{"ko":"대표는 다음 주 화요일에 온다.","en":"Their representative will now arrive next Tuesday."}}
      ]
@@ -97,11 +97,11 @@
       ["m","各位同学，今天我们来谈谈“幸存者偏差”。第二次世界大战期间，为了减少轰炸机的损失，军方统计了返航飞机上的弹孔，发现机翼上的最多，发动机附近的最少。于是有人提议，应该加固机翼。但统计学家瓦尔德提出了相反的意见：应该加固发动机。为什么呢？因为统计的对象只是那些飞回来的飞机。机翼中弹还能返航，恰恰说明机翼没有那么致命；而发动机中弹的飞机，大多已经坠毁，根本没有机会进入统计。这个故事提醒我们，看得见的数据背后，往往藏着看不见的数据。生活中这样的例子很多。媒体喜欢报道某某人大学没毕业就创业成功，于是有人得出结论，读书无用。可是，那些退学以后默默失败的人，又有谁去采访呢？再比如，我们常说老建筑质量好，几百年都不倒。其实，质量差的早就倒了，留到今天的，当然都是好的。所以，当你听到一个结论时，不妨多问一句：有没有哪些人、哪些事，没能来到我的面前？"]
      ],
      "items": [
-      {"q":"军方统计的是哪些飞机？","opts":["坠毁的飞机","成功返航的飞机","敌方的飞机","刚出厂的飞机"],"tr":{"ko":"돌아온 비행기만 조사했다.","en":"Only the planes that came back."},"a":1},
-      {"q":"瓦尔德建议加固哪里？","opts":["机翼","油箱","发动机","机尾"],"tr":{"ko":"그는 엔진을 보강해야 한다고 했다.","en":"He said to reinforce the engines."},"a":2},
-      {"q":"关于发动机中弹的飞机，可以知道：","opts":["大多没能返航","数量最少","修理费用高","驾驶员经验不足"],"tr":{"ko":"엔진에 맞은 비행기는 대부분 추락했다.","en":"Most of them crashed."},"a":0},
-      {"q":"说话人提到老建筑，是为了说明：","opts":["古人技术更先进","建筑应该多维修","旧房子不安全","质量差的早已不在了"],"tr":{"ko":"품질이 나쁜 건물은 이미 무너져 사라졌다.","en":"The badly built ones are long gone."},"a":3},
-      {"q":"说话人建议听到结论时怎么做？","opts":["想一想被忽略的情况","马上表示反对","自己重新统计","相信专家的话"],"tr":{"ko":"눈앞에 오지 못한 사례가 있는지 묻는다.","en":"Ask what is missing from view."},"a":0},
+      {"q":"军方统计的是哪些飞机？","opts":["坠毁的飞机","成功返航的飞机","敌方的飞机","刚出厂的飞机"],"tr":{"ko":"돌아온 비행기만 조사했다.","en":"Only the planes that came back."},"a":1,"why":[{"ko":"추락한 비행기는 “根本没有机会进入统计”라고 했어요.","en":"Crashed planes “根本没有机会进入统计”."},{"ko":"“统计的对象只是那些飞回来的飞机”라고 했어요.","en":"He says “统计的对象只是那些飞回来的飞机”."},{"ko":"적군 비행기 이야기는 없어요.","en":"Enemy aircraft are not mentioned."},{"ko":"새 비행기 이야기는 없고 모두 “返航飞机”(돌아온 비행기)예요.","en":"New planes are not mentioned; they were “返航飞机”."}]},
+      {"q":"瓦尔德建议加固哪里？","opts":["机翼","油箱","发动机","机尾"],"tr":{"ko":"그는 엔진을 보강해야 한다고 했다.","en":"He said to reinforce the engines."},"a":2,"why":[{"ko":"날개 보강은 “有人提议”(누군가의 제안)이고 발드는 반대했어요.","en":"Reinforcing the wings was “有人提议”; Wald disagreed."},{"ko":"연료 탱크는 나오지 않았어요.","en":"Fuel tanks are not mentioned."},{"ko":"발드는 “应该加固发动机”라고 했어요.","en":"Wald says “应该加固发动机”."},{"ko":"꼬리 이야기는 없어요.","en":"The tail is not mentioned."}]},
+      {"q":"关于发动机中弹的飞机，可以知道：","opts":["大多没能返航","数量最少","修理费用高","驾驶员经验不足"],"tr":{"ko":"엔진에 맞은 비행기는 대부분 추락했다.","en":"Most of them crashed."},"a":0,"why":[{"ko":"“发动机中弹的飞机，大多已经坠毁”라고 했어요.","en":"He says “发动机中弹的飞机，大多已经坠毁”."},{"ko":"돌아온 비행기의 엔진 쪽 탄흔이 적었을 뿐, 맞은 비행기 수가 적은 게 아니에요.","en":"Returning planes had few engine holes; that is not how many were hit."},{"ko":"수리비 이야기는 없어요.","en":"Repair costs are not mentioned."},{"ko":"조종사의 경험 이야기는 없어요.","en":"Pilot experience is not mentioned."}]},
+      {"q":"说话人提到老建筑，是为了说明：","opts":["古人技术更先进","建筑应该多维修","旧房子不安全","质量差的早已不在了"],"tr":{"ko":"품질이 나쁜 건물은 이미 무너져 사라졌다.","en":"The badly built ones are long gone."},"a":3,"why":[{"ko":"옛사람의 기술이 뛰어나다는 생각을 오히려 바로잡는 예예요.","en":"The example corrects this belief rather than supporting it."},{"ko":"보수 이야기는 없어요.","en":"Maintenance is not discussed."},{"ko":"옛 건물이 위험하다는 말은 없어요.","en":"Old buildings are not called unsafe."},{"ko":"“质量差的早就倒了，留到今天的，当然都是好的”라고 했어요.","en":"He says “质量差的早就倒了，留到今天的，当然都是好的”."}]},
+      {"q":"说话人建议听到结论时怎么做？","opts":["想一想被忽略的情况","马上表示反对","自己重新统计","相信专家的话"],"tr":{"ko":"눈앞에 오지 못한 사례가 있는지 묻는다.","en":"Ask what is missing from view."},"a":0,"why":[{"ko":"“有没有哪些人、哪些事，没能来到我的面前”을 물어보라고 했어요.","en":"He suggests asking “有没有哪些人、哪些事，没能来到我的面前”."},{"ko":"바로 반대하라는 게 아니라 “多问一句”(한 번 더 물어보라)라고 했어요.","en":"He says “多问一句” (ask one more question), not object at once."},{"ko":"직접 통계를 다시 내라는 말은 없어요.","en":"Redoing the statistics is not suggested."},{"ko":"전문가 말을 믿으라는 말은 없어요.","en":"Trusting experts is not suggested."}]},
       {"text":["这段话介绍的现象叫做“ （ ） 偏差”。"],"a":"幸存者","ok":[],"tr":{"ko":"이 현상을 \"생존자 편향\"이라고 한다.","en":"The phenomenon is called survivorship bias."}}
      ]
     },
@@ -110,11 +110,11 @@
       ["f","大家好，欢迎来到“匠人说”。我做的是古琴，从选料到完成，一张琴至少要两年。很多人问我，现在有了机器，为什么还要这么慢？我先说说木头。做琴的木头，最好是老房子拆下来的旧梁。新木头里有水分，有油脂，声音是闷的；放了上百年的木头，该走的都走了，敲上去，声音又松又透。可是，找到好木头只是开始。琴的面板有厚有薄，差一根头发丝，声音就不一样，这个没有图纸，只能一边刮一边听。我师傅教我的时候，从来不说“这里刮掉多少”，他只说：“你听，它还没说完。”我听了整整三年，才明白他的意思。上漆就更急不得了，前后要上几十遍，每一遍都要等它自己干透，碰上雨季，一个月也动不了一次手。去年有家公司找到我，说可以投资，一年做一千张。我算了算，我这辈子，大概也就做一百来张。我跟他们说，你们要的是产品，我做的是乐器，咱们不是一回事。我不是说机器不好，机器能让更多人买得起琴，这是好事。只是总得有人，愿意等木头把话说完。"]
      ],
      "items": [
-      {"q":"说话人认为做琴最好用什么木头？","opts":["刚砍下的新木头","老房子的旧梁","水边的木头","进口的木头"],"tr":{"ko":"오래된 집에서 나온 들보가 가장 좋다.","en":"Old beams from demolished houses."},"a":1},
-      {"q":"旧木头的优点是什么？","opts":["颜色更漂亮","容易加工","声音又松又透","价格便宜"],"tr":{"ko":"수분과 기름이 빠져 소리가 맑게 트인다.","en":"The sound is open and clear."},"a":2},
-      {"q":"师傅说“它还没说完”，意思是：","opts":["琴已经做坏了","面板还需要继续刮","木头还没有干","徒弟应该少说话"],"tr":{"ko":"소리를 들으며 더 깎아야 한다는 뜻이다.","en":"The board still needs more scraping."},"a":1},
-      {"q":"说话人为什么拒绝那家公司？","opts":["公司信誉不好","他打算退休","双方的追求不同","投资的钱太少"],"tr":{"ko":"회사는 제품을 원하지만 자신은 악기를 만든다.","en":"They want products; she makes instruments."},"a":2},
-      {"q":"说话人怎么看机器做琴？","opts":["能让更多人买得起","声音比手工的好","应该完全禁止","没有任何意义"],"tr":{"ko":"더 많은 사람이 악기를 살 수 있게 해 주는 좋은 점이 있다.","en":"It lets more people afford an instrument."},"a":0},
+      {"q":"说话人认为做琴最好用什么木头？","opts":["刚砍下的新木头","老房子的旧梁","水边的木头","进口的木头"],"tr":{"ko":"오래된 집에서 나온 들보가 가장 좋다.","en":"Old beams from demolished houses."},"a":1,"why":[{"ko":"“新木头里有水分，有油脂，声音是闷的”라고 했어요.","en":"She says “新木头里有水分，有油脂，声音是闷的”."},{"ko":"“最好是老房子拆下来的旧梁”이라고 했어요.","en":"She says “最好是老房子拆下来的旧梁”."},{"ko":"물가의 나무 이야기는 없어요.","en":"Wood from near water is not mentioned."},{"ko":"수입 나무 이야기는 없어요.","en":"Imported wood is not mentioned."}]},
+      {"q":"旧木头的优点是什么？","opts":["颜色更漂亮","容易加工","声音又松又透","价格便宜"],"tr":{"ko":"수분과 기름이 빠져 소리가 맑게 트인다.","en":"The sound is open and clear."},"a":2,"why":[{"ko":"색 이야기는 없어요.","en":"Colour is not mentioned."},{"ko":"다루기 쉽다는 말은 없고, 오히려 깎으며 들어야 한다고 했어요.","en":"Ease of working is not mentioned; it must be scraped while listening."},{"ko":"오래된 나무는 “声音又松又透”라고 했어요.","en":"Old wood sounds “又松又透” (loose and clear)."},{"ko":"값 이야기는 없어요.","en":"Price is not mentioned."}]},
+      {"q":"师傅说“它还没说完”，意思是：","opts":["琴已经做坏了","面板还需要继续刮","木头还没有干","徒弟应该少说话"],"tr":{"ko":"소리를 들으며 더 깎아야 한다는 뜻이다.","en":"The board still needs more scraping."},"a":1,"why":[{"ko":"망가졌다는 뜻이 아니라 아직 덜 됐다는 뜻이에요.","en":"It means the work is unfinished, not ruined."},{"ko":"면판은 “只能一边刮一边听”이라 소리가 덜 나왔으니 더 깎으라는 뜻이에요.","en":"The board is shaped “一边刮一边听”; the sound is not there yet, so keep scraping."},{"ko":"마르는 이야기는 옻칠할 때 나오고, 이 말은 면판을 깎을 때 했어요.","en":"Drying comes up with the lacquer; this was said while scraping the board."},{"ko":"“你听”은 말을 줄이라는 게 아니라 나무 소리를 들으라는 거예요.","en":"“你听” tells the apprentice to listen to the wood, not to talk less."}]},
+      {"q":"说话人为什么拒绝那家公司？","opts":["公司信誉不好","他打算退休","双方的追求不同","投资的钱太少"],"tr":{"ko":"회사는 제품을 원하지만 자신은 악기를 만든다.","en":"They want products; she makes instruments."},"a":2,"why":[{"ko":"회사의 신용 이야기는 없어요.","en":"The company’s reputation is not mentioned."},{"ko":"은퇴 이야기는 없어요.","en":"Retirement is not mentioned."},{"ko":"“你们要的是产品，我做的是乐器”라고 했어요.","en":"She says “你们要的是产品，我做的是乐器”."},{"ko":"투자 금액 이야기는 없어요.","en":"The amount of money is not mentioned."}]},
+      {"q":"说话人怎么看机器做琴？","opts":["能让更多人买得起","声音比手工的好","应该完全禁止","没有任何意义"],"tr":{"ko":"더 많은 사람이 악기를 살 수 있게 해 주는 좋은 점이 있다.","en":"It lets more people afford an instrument."},"a":0,"why":[{"ko":"“机器能让更多人买得起琴，这是好事”라고 했어요.","en":"She says “机器能让更多人买得起琴，这是好事”."},{"ko":"기계로 만든 소리가 더 좋다는 말은 없어요.","en":"Machine-made sound is not called better."},{"ko":"“我不是说机器不好”라고 했어요.","en":"She says “我不是说机器不好”."},{"ko":"“这是好事”라고 해서 의미를 인정했어요.","en":"She calls it “这是好事”, so she sees value in it."}]},
       {"text":["做一张琴至少需要 （ ） 年。"],"a":"两","ok":["二","2"],"tr":{"ko":"한 대를 만드는 데 적어도 2년이 걸린다.","en":"One instrument takes at least two years."}}
      ]
     },
@@ -123,11 +123,11 @@
       ["m","城市为什么会内涝？很多人的第一反应是下水道太小。这固然是原因之一，但如果只想着把管道修得更粗，问题未必能解决。我们来看一组数字。在自然的草地上，降雨的大约一半会渗入地下，只有一成形成地表径流；而在铺满水泥的市中心，渗入地下的不到两成，一半以上都变成了径流，一下子涌向管道。也就是说，城市失去了“喝水”的能力。近年来提出的“海绵城市”，就是想把这种能力还给城市。具体怎么做呢？屋顶可以种草，停车场可以换成透水砖，小区里的绿地可以做得比路面低一些，下雨时先把水存起来，过后再慢慢释放。当然，海绵城市不是万能的。它对付中小雨效果明显，可遇到百年一遇的特大暴雨，海绵也有吸满的时候，这时候仍然要靠管道、河道和应急预警。另外，海绵设施需要长期维护，透水砖的缝隙如果被泥沙堵住，两三年就会失效。有些地方重建设、轻维护，花了大价钱，效果却不理想，这个教训值得吸取。"]
      ],
      "items": [
-      {"q":"说话人怎么看加粗管道的做法？","opts":["完全没有用","是最好的办法","费用太低","有必要，但不够"],"tr":{"ko":"원인 중 하나지만 그것만으로는 해결되지 않는다.","en":"Useful, but not enough on its own."},"a":3},
-      {"q":"在铺满水泥的市中心，雨水主要怎么样了？","opts":["变成地表径流","被植物吸收","渗入地下","很快蒸发"],"tr":{"ko":"절반 넘게 지표로 흘러 관으로 몰린다.","en":"More than half runs off the surface."},"a":0},
-      {"q":"小区绿地比路面低，是为了：","opts":["方便行人休息","让草长得更快","下雨时存水","节省泥土"],"tr":{"ko":"비가 올 때 먼저 물을 가두려는 것이다.","en":"To hold rainwater for a while."},"a":2},
-      {"q":"遇到特大暴雨时，应该怎么办？","opts":["只靠海绵设施","关闭停车场","多铺水泥","还要依靠管道和预警"],"tr":{"ko":"큰비에는 관과 하천, 경보 체계가 함께 필요하다.","en":"Pipes, rivers and warnings are still needed."},"a":3},
-      {"q":"有些地方效果不理想，原因是：","opts":["资金不足","忽视维护","居民反对","雨水太少"],"tr":{"ko":"건설만 중시하고 유지 관리를 소홀히 했다.","en":"They built but neglected maintenance."},"a":1},
+      {"q":"说话人怎么看加粗管道的做法？","opts":["完全没有用","是最好的办法","费用太低","有必要，但不够"],"tr":{"ko":"원인 중 하나지만 그것만으로는 해결되지 않는다.","en":"Useful, but not enough on its own."},"a":3,"why":[{"ko":"“这固然是原因之一”이라 쓸모없다고 하지 않았어요.","en":"He says “这固然是原因之一”, so it is not useless."},{"ko":"관만 굵게 하면 “问题未必能解决”라고 했어요.","en":"With only bigger pipes, “问题未必能解决”."},{"ko":"비용이 낮다는 말은 없어요.","en":"Low cost is not mentioned."},{"ko":"원인 중 하나라고 인정하면서도 “未必能解决”라고 했어요.","en":"He grants it is one cause, but says it “未必能解决”."}]},
+      {"q":"在铺满水泥的市中心，雨水主要怎么样了？","opts":["变成地表径流","被植物吸收","渗入地下","很快蒸发"],"tr":{"ko":"절반 넘게 지표로 흘러 관으로 몰린다.","en":"More than half runs off the surface."},"a":0,"why":[{"ko":"“一半以上都变成了径流”라고 했어요.","en":"He says “一半以上都变成了径流”."},{"ko":"식물이 흡수한다는 말은 없어요.","en":"Absorption by plants is not mentioned."},{"ko":"땅에 스며드는 건 “不到两成”(20% 미만)이에요.","en":"Less than 20% (“不到两成”) soaks in."},{"ko":"증발 이야기는 없어요.","en":"Evaporation is not mentioned."}]},
+      {"q":"小区绿地比路面低，是为了：","opts":["方便行人休息","让草长得更快","下雨时存水","节省泥土"],"tr":{"ko":"비가 올 때 먼저 물을 가두려는 것이다.","en":"To hold rainwater for a while."},"a":2,"why":[{"ko":"쉬는 곳 이야기는 없어요.","en":"Resting is not mentioned."},{"ko":"풀이 빨리 자란다는 말은 없어요.","en":"Plant growth is not mentioned."},{"ko":"“下雨时先把水存起来，过后再慢慢释放”이라고 했어요.","en":"He says “下雨时先把水存起来，过后再慢慢释放”."},{"ko":"흙을 아낀다는 말은 없어요.","en":"Saving soil is not mentioned."}]},
+      {"q":"遇到特大暴雨时，应该怎么办？","opts":["只靠海绵设施","关闭停车场","多铺水泥","还要依靠管道和预警"],"tr":{"ko":"큰비에는 관과 하천, 경보 체계가 함께 필요하다.","en":"Pipes, rivers and warnings are still needed."},"a":3,"why":[{"ko":"“海绵也有吸满的时候”라고 해서 그것만으로는 안 돼요.","en":"“海绵也有吸满的时候”, so it is not enough on its own."},{"ko":"주차장은 투수 벽돌로 바꾸자고 했지 닫자고 하지 않았어요.","en":"Car parks are to get permeable bricks, not be closed."},{"ko":"시멘트를 더 깔면 오히려 물이 스며들지 못해요.","en":"More concrete would only make runoff worse."},{"ko":"“仍然要靠管道、河道和应急预警”라고 했어요.","en":"He says “仍然要靠管道、河道和应急预警”."}]},
+      {"q":"有些地方效果不理想，原因是：","opts":["资金不足","忽视维护","居民反对","雨水太少"],"tr":{"ko":"건설만 중시하고 유지 관리를 소홀히 했다.","en":"They built but neglected maintenance."},"a":1,"why":[{"ko":"오히려 “花了大价钱”(큰돈을 썼다)이라고 했어요.","en":"He says they “花了大价钱”, so money was not short."},{"ko":"“重建设、轻维护”(건설만 중시하고 관리는 소홀)라고 했어요.","en":"He says “重建设、轻维护” (build, then neglect upkeep)."},{"ko":"주민 반대 이야기는 없어요.","en":"Residents’ objections are not mentioned."},{"ko":"비가 적다는 말은 없어요.","en":"Lack of rain is not mentioned."}]},
       {"text":["为了恢复城市“喝水”的能力，人们提出了“ （ ） 城市”。"],"a":"海绵","ok":[],"tr":{"ko":"\"스펀지 도시\"라는 개념이 나왔다.","en":"This is the idea of the “sponge city”."}}
      ]
     }
