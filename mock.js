@@ -206,11 +206,11 @@ function notes(free=false){const keep=tx('답안과 점수는 이 기기의 브�
  free?tx('시간 제한 없이 한 문제씩 녹음하고 들어 볼 수 있습니다.','Record and replay one question at a time, with no timer.','没有时间限制，可以逐题录音并回放。'):tx('실전처럼 풀면 문제가 저절로 넘어가며 앞뒤로 옮겨 다닐 수 없습니다. 녹음은 한 번만 나옵니다. 준비 시간이 있는 문제는 준비가 끝난 뒤 삐 소리가 나면 말하세요.','In the real-test mode the questions move on by themselves and you cannot go back or skip ahead. Recordings play once. Where there is time to prepare, speak after the beep that follows it.','模拟实考会自动进入下一题，不能前后切换。录音只播放一遍。有准备时间的题目，准备结束后听到“嘀”声再回答。'),
  tx('문항 수와 준비·답변 시간은 공식 샘플 시험지와 같습니다.','The number of questions and the time to prepare and answer match the official sample paper.','题量、准备时间和答题时间与官方样卷相同。'),
  tx('마이크 사용을 허용해 주세요. 녹음은 저장하거나 보내지 않으며 화면을 닫으면 사라집니다.','Please allow the microphone. Recordings are not saved or sent, and are gone when you close the page.','请允许使用麦克风。录音不会保存或上传，关闭页面后即消失。'),
- tx('끝나면 내 녹음과 예시 답안을 비교해 직접 채점합니다.','Afterwards you compare your recording with a sample answer and mark it yourself.','结束后对照参考答案，自行评分。'),keep]:[
+ tx('끝나면 내 녹음과 예시 답안을 비교해 직접 채점합니다. 말한 내용을 글자로 옮기면 AI 채점도 받을 수 있습니다.','Afterwards you compare your recording with a sample answer and mark it yourself. With what you said written out, the AI can mark it too.','结束后对照参考答案自行评分。把说的内容转成文字后，也可以让AI评分。'),keep]:[
  exam.sections[0]==='writing'?null:free?tx('듣기는 원하는 만큼 다시 들을 수 있습니다.','You can replay the listening items as often as you like.','听力可以反复播放。'):exam.plays===1?tx('듣기는 자동으로 한 번만 재생되고, 다시 들을 수 없습니다.','The listening plays once automatically and cannot be replayed.','听力自动播放一遍，不能重听。'):tx('듣기는 문항마다 두 번 자동으로 재생되고, 다시 들을 수 없습니다.','Each listening item plays twice automatically and cannot be replayed.','听力每题自动播放两遍，不能重听。'),
  free?tx('시간 제한이 없고, 영역을 자유롭게 오갈 수 있습니다.','There is no time limit, and you can move freely between sections.','没有时间限制，各部分之间可以自由切换。'):exam.sections[0]==='writing'?tx(`제한 시간은 ${exam.times.writing}분이고, 시간이 끝나면 저절로 제출됩니다. 문항 수와 시간은 공식 샘플 시험지와 같습니다.`,`You have ${exam.times.writing} minutes; your answers are submitted when time is up. The items and time match the official sample paper.`,`限时${exam.times.writing}分钟，时间到后自动交卷。题量和时间与官方样卷相同。`):(r=>tx(`${exam.checkMinutes?`듣기가 끝나면 ${exam.checkMinutes}분 동안 답을 확인합니다. `:''}${r.map(([s,m])=>`${s} ${m}분`).join(', ')}이며, 다음 영역으로 넘어가면 앞 영역으로 돌아갈 수 없습니다.`,`${exam.checkMinutes?`After listening you have ${exam.checkMinutes} minutes to check your answers. `:''}Then: ${r.map(([s,m])=>`${s} ${m} min`).join(', ')}. You cannot go back to a section you have left.`,`${exam.checkMinutes?`听力结束后有${exam.checkMinutes}分钟检查答案。`:''}${r.map(([s,m])=>`${s}${m}分钟`).join('，')}。进入下一部分后不能返回。`))(exam.sections.slice(1).map(s=>[secName(s),exam.times[s]])),
  exam.sections.includes('writing')?tx('한자를 직접 입력하는 문제가 있으니 중국어 입력기를 미리 켜 두세요.','Some items ask you to type Chinese, so set up a Chinese keyboard first.','部分题目需要输入汉字，请提前准备中文输入法。'):null,
- exam.items.some(bySelf)?tx('문장·작문·말하기는 제출한 뒤 예시 답안을 보고 직접 채점합니다.','You mark your own sentences, essays and speaking against sample answers after submitting.','造句、作文和口语在交卷后对照参考答案自行评分。'):null,
+ exam.items.some(bySelf)?tx('문장·작문·말하기는 제출한 뒤 예시 답안을 보고 직접 채점하거나 AI 채점을 받습니다.','After submitting, you mark sentences, essays and speaking yourself against sample answers, or have the AI mark them.','造句、作文和口语在交卷后对照参考答案自行评分，或由AI评分。'):null,
  exam.sections.includes('speaking')?tx('말하기는 마이크로 녹음해 들어 볼 수 있습니다. 녹음은 저장하거나 보내지 않으며 화면을 닫으면 사라집니다.','You can record your speaking and play it back. Recordings are not saved or sent, and are gone when you close the page.','口语可以用麦克风录音并回放。录音不会保存或上传，关闭页面后即消失。'):null,
  tx('별표를 누르면 다시 볼 문제로 표시됩니다.','Use the star to mark a question for review.','点击星号可标记需要复查的题目。'),
  keep]).filter(Boolean).map(t=>el('li',{},t)));}
@@ -231,6 +231,7 @@ function intro(){
   exam.sections[0]==='writing'?null:el('section',{},el('h2',{},tx('소리 확인','Sound check','声音检查')),check,btn(tx('소리 들어 보기','Play a test sound','试听'),async()=>{hush();await say('你好！我们现在开始。','f');heard=true;tell();})),
   el('section',{},el('label',{},el('h2',{},tx('이름 (선택)','Name (optional)','姓名（选填）')),name)),
   el('section',{},el('h2',{},tx('유의 사항','Before you start','注意事项')),notes()),
+  STT&&exam.items.some(q=>kind(q)==='speak')?el('section',{},el('h2',{},tx('AI 채점','AI marking','AI评分')),el('label',{class:'ex-check'},el('input',{type:'checkbox',checked:sttOn()?'':null,onchange:e=>store.set(localStorage,STT_KEY,e.target.checked||null)}),tx('녹음하면서 말한 내용을 글자로 받아 적기','Write out what I say while recording','录音时把说的内容转成文字')),el('p',{class:'ex-sub'},tx('브라우저의 음성 인식을 쓰며, 이때 소리가 브라우저 회사의 음성 인식 서버로 보내집니다. 받아 적은 글은 제출한 뒤 AI 채점에 씁니다. 끄면 말한 내용을 직접 적어서 채점받을 수 있습니다.','This uses the browser’s speech recognition, which sends the sound to the browser maker’s speech service. The text is used for AI marking after you submit. If you leave it off, you can type what you said instead.','使用浏览器的语音识别，声音会发送到浏览器厂商的语音识别服务器。转写的文字在交卷后用于AI评分。不开启的话，也可以自己写下说的内容来评分。'))):null,
   el('div',{class:'ex-start'},resume?btn(tx('풀던 시험 이어서 하기','Resume your test','继续上次的考试'),()=>begin('resume'),'go'):null,btn(tx('실전처럼 풀기','Take it as a real test','模拟实考'),()=>begin('exam'),resume?'':'go'),btn(tx('시간 제한 없이 연습','Practise without a timer','不限时练习'),()=>begin('free'))));
 }
 const choices=q=>q.opts||q.pics||(q.part.type==='tf'?['√','×','〇']:null)||q.group?.pool||q.part.pics||q.part.pool;
@@ -254,6 +255,17 @@ const noted=q=>{const c=stage.querySelector('.ex-count');stage.querySelector(`.e
 // Spoken answers: record, play back, stop at the time limit. Without a microphone the learner can still mark the item as done.
 let mic=null;
 function stopTape(){if(mic)mic.stop();}
+// Speech to text, so spoken answers can be marked by the AI. Only when the learner turns it on: the browser's speech service receives the sound.
+const STT=window.SpeechRecognition||window.webkitSpeechRecognition,STT_KEY='hsk-mock-stt';
+const sttOn=()=>!!STT&&store.get(localStorage,STT_KEY)===true;
+function listen(q){
+ if(!sttOn())return {stop(){}};
+ const got=[];let on=true,r=null,tries=0;
+ const again=()=>{if(!on||tries++>30)return;try{r=new STT();r.lang='zh-CN';r.continuous=true;r.interimResults=false;
+  r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)got.push(e.results[i][0].transcript.trim());if(run){(run.heard||={})[q.n]=got.join('，').replace(/([，。！？、])，/g,'$1');save();}};
+  r.onerror=e=>{if(/not-allowed|service-not-allowed|language-not-supported/.test(e.error))on=false;};r.onend=()=>{if(on)again();};r.start();}catch{on=false;}}; // recognition stops by itself after a pause, so start it again
+ again();return {stop(){on=false;try{r?.stop();}catch{}}};
+}
 function tape(q){
  const note=el('p',{class:'ex-sound','aria-live':'polite'},q.prep?tx(`준비 시간 ${clock(q.prep)} · `,`Preparation ${clock(q.prep)} · `,`准备时间${clock(q.prep)} · `):'',tx(`답할 시간 ${clock(q.secs)}`,`Time to answer ${clock(q.secs)}`,`答题时间${clock(q.secs)}`)),box=el('div',{class:'ex-tape'}),done=()=>{run.ans[q.n]='spoken';save();noted(q);};
  const idle=()=>{const x=tapes[exam.id+q.n];box.replaceChildren(btn(x?tx('다시 녹음','Record again','重新录音'):tx('녹음 시작','Start recording','开始录音'),start,'go'),x?el('audio',{controls:'',src:x}):'');};
@@ -265,7 +277,8 @@ function tape(q){
   const count=setInterval(()=>{s--;note.textContent=tx(`녹음 중 · 남은 시간 ${clock(Math.max(0,s))}`,`Recording · ${clock(Math.max(0,s))} left`,`录音中 · 剩余${clock(Math.max(0,s))}`);if(s<=0)stopTape();},1000);
   rec.ondataavailable=e=>bits.push(e.data);
   rec.onstop=()=>{clearInterval(count);stream.getTracks().forEach(x=>x.stop());if(tapes[id])URL.revokeObjectURL(tapes[id]);if(!run)return;tapes[id]=URL.createObjectURL(new Blob(bits,{type:rec.mimeType}));if(screen==='result')draw();if(box.isConnected){note.textContent=tx('녹음했습니다.','Recorded.','录音完成。');idle();}};
-  mic={stop(){mic=null;if(rec.state!=='inactive')rec.stop();}};rec.start();done();note.textContent=tx('녹음 중','Recording','录音中');box.replaceChildren(btn(tx('녹음 끝내기','Stop','结束录音'),stopTape,'submit'));
+  (run.heard||={})[q.n]='';const ear=listen(q);
+  mic={stop(){mic=null;ear.stop();if(rec.state!=='inactive')rec.stop();}};rec.start();done();note.textContent=tx('녹음 중','Recording','录音中');box.replaceChildren(btn(tx('녹음 끝내기','Stop','结束录音'),stopTape,'submit'));
  }
  idle();return [note,box];
 }
@@ -294,7 +307,8 @@ async function runOral(){
 async function oralAnswer(q,t){
  const id=exam.id+q.n,bits=[];let over=false,rec=null,ended=null;
  if(live?.active)try{rec=new MediaRecorder(live);rec.ondataavailable=e=>bits.push(e.data);ended=new Promise(r=>{rec.onstop=()=>{if(run&&bits.length){if(tapes[id])URL.revokeObjectURL(tapes[id]);tapes[id]=URL.createObjectURL(new Blob(bits,{type:rec.mimeType}));if(screen==='result')draw();}r();};});rec.start();}catch{rec=null;}
- mic={stop(){mic=null;over=true;if(rec&&rec.state!=='inactive')rec.stop();}};run.ans[q.n]='spoken';save();noted(q);playing={n:q.n,say:q.secs,mute:!rec};
+ (run.heard||={})[q.n]='';const ear=listen(q);
+ mic={stop(){mic=null;over=true;ear.stop();if(rec&&rec.state!=='inactive')rec.stop();}};run.ans[q.n]='spoken';save();noted(q);playing={n:q.n,say:q.secs,mute:!rec};
  await until(q.secs,t,s=>{playing.say=s;},()=>over);stopTape();if(rec)await ended;
 }
 const oralBox=q=>el('div',{class:'ex-oral','data-oral':q.n},el('p',{class:'ex-sound'}),el('div'));
@@ -379,21 +393,90 @@ function test(){
   btn('提交',askSubmit,'submit'),el('div',{class:'ex-extra'},Object.keys(exam.pinyin).length?btn(pinyin()?'隐藏拼音':'显示拼音',()=>{store.set(localStorage,PINYIN,!pinyin());draw();}):null,btn('退出',leave)));
  return el('div',{class:'ex-grid'},side,el('div',{class:'ex-mid'},main,foot),info);
 }
+/* ---------- AI marking (writing, translation, speaking) ---------- */
+// The answer goes to the same AI proxy as the tutor (tutor.js, window.HSKTutor). Spoken answers are marked from their text:
+// what speech recognition wrote down while recording, or what the learner typed. The mark (0–10) counts in the total like a self mark.
+const marking=new Set(),markErr={};let markAll=false;
+const answerText=q=>String((kind(q)==='speak'?run.heard?.[q.n]:given(q))||'').trim();
+const canMark=q=>bySelf(q)&&given(q)!=null&&!!answerText(q);
+function brief(q){
+ const p=q.part,g=q.group,gd=guide(p),flat=s=>s.replace(/\s+/g,''),out=[`HSK level ${meta.level.replace('-','–')}${meta.oral?' speaking test':''}, ${p.section} section, task type: ${p.task||p.type}.`];
+ if(gd)out.push('Instructions: '+gd.zh);
+ if(spoken(q))out.push('Recording the learner heard: '+spoken(q).map(([,s])=>flat(s)).join(' / '));
+ if(g?.text)out.push('Passage:\n'+g.text.join('\n'));
+ if(q.src)out.push('Text to put into Chinese:\n'+(currentLang==='ko'?q.src.ko:q.src.en));
+ if(q.text)out.push('Material:\n'+q.text.join('\n'));
+ if(q.word)out.push('Word that must be used: '+q.word);
+ if(q.chart)out.push('Chart: '+q.chart.title+'. '+q.chart.series.map(s=>s.name+': '+s.data.map((v,i)=>`${q.chart.labels[i]} ${v}${q.chart.unit||''}`).join(', ')).join('; '));
+ if(q.shots)out.push(`${q.shots.length} picture(s) were shown. You cannot see them; the sample answer shows what they contain.`);
+ if(q.q)out.push('Question: '+q.q);
+ if(q.min)out.push(`Required length: at least ${q.min} characters. The answer has ${size(answerText(q))}.`);
+ if(q.secs)out.push(`Time to speak: ${q.secs} seconds.`);
+ out.push('Sample answer (one good answer, not the only one):\n'+[].concat(q.a).join('\n---\n'));
+ return out.join('\n');
+}
+const MARKER=lang=>`You are an experienced HSK examiner. Mark one answer from a practice test and give short, useful feedback to the learner.
+Score this item from 0 to 10: 10 = does the task fully, natural and correct for the level; 8–9 = does the task with small slips; 5–7 = does most of the task, or has several errors; 2–4 = only partly on task, or hard to follow; 0–1 = blank, off topic or not Chinese.
+Do not take points off for content that differs from the sample answer but does the task. A sentence with a given word must use that word correctly and fit the picture. For essays check length, that every required point is covered, organisation, grammar, vocabulary and characters. For translation check meaning, completeness and natural Chinese. Spoken answers come from speech recognition or the learner's own typing: ignore punctuation and likely homophone slips of the recogniser, judge content, length for the time given, grammar and vocabulary, and do not judge pronunciation.
+Reply with JSON only, no other text: {"score": integer 0-10, "summary": "one or two sentences", "corrected": "the learner's answer in Chinese with the mistakes fixed, keeping their content; empty if nothing needs fixing", "tips": ["up to 3 short, specific points"]}. Write summary and tips in ${{ko:'Korean',en:'English',zh:'Simplified Chinese'}[lang]||'Korean'}.`;
+function readMark(text){
+ const s=String(text||''),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)return null;
+ try{const j=JSON.parse(s.slice(a,b+1)),n=Math.round(Number(j.score));if(!Number.isFinite(n))return null;
+  return {score:Math.max(0,Math.min(10,n)),summary:String(j.summary||'').trim(),corrected:String(j.corrected||'').trim(),tips:(Array.isArray(j.tips)?j.tips:[]).map(x=>String(x).trim()).filter(Boolean).slice(0,3)};}catch{return null;}
+}
+function redraw(){ // keep the scroll position and the transcript box being typed in
+ if(!root||screen!=='result')return;const y=root.scrollTop,a=document.activeElement,h=a?.dataset?.heard,sel=h?[a.selectionStart,a.selectionEnd]:null;
+ draw();root.scrollTop=y;if(h){const b=root.querySelector(`[data-heard="${h}"]`);if(b){b.focus({preventScroll:true});b.setSelectionRange(...sel);}}
+}
+async function grade(q){
+ if(marking.has(q.n))return true;
+ if(!answerText(q)){markErr[q.n]=tx('말한 내용을 먼저 적어 주세요.','Write out what you said first.','请先写下你说的内容。');redraw();return true;}
+ if(!window.HSKTutor){markErr[q.n]=tx('AI 채점을 불러오지 못했습니다.','AI marking is not available.','无法使用AI评分。');redraw();return false;}
+ const mine=run;marking.add(q.n);delete markErr[q.n];redraw();
+ try{
+  const out=await window.HSKTutor.complete([{role:'system',content:MARKER(currentLang)},{role:'user',content:brief(q)+'\n\nLearner\'s answer:\n'+answerText(q)}],{max_tokens:1400});
+  if(run!==mine)return false;const m=readMark(out);if(!m)throw new Error('unreadable mark: '+String(out).slice(0,120));
+  (run.graded||={})[q.n]={...m,for:answerText(q)};(run.self||={})[q.n]=m.score/10;tally(false);return true;
+ }catch(e){
+  console.warn('[mock AI marking]',e);if(run!==mine)return false;const off=window.HSKTutor.notConfigured(e);
+  markErr[q.n]=off?tx('AI 채점이 아직 연결되지 않았습니다. 사이트 관리자가 서버에 API 키(CLAUDE_API_KEY)를 등록하면 쓸 수 있습니다.','AI marking is not connected yet. It will work once the site administrator adds the API key (CLAUDE_API_KEY) on the server.','AI评分尚未连接。网站管理员在服务器上设置API密钥（CLAUDE_API_KEY）后即可使用。')
+   :tx('지금은 AI 채점을 받지 못했습니다. 잠시 후 다시 시도해 주세요.','Could not get an AI mark right now. Please try again in a moment.','暂时无法获取AI评分，请稍后再试。');
+  return !off;
+ }finally{marking.delete(q.n);if(run===mine)redraw();}
+}
+async function gradeAll(){
+ if(markAll)return;markAll=true;const mine=run;redraw();
+ try{for(const q of exam.items.filter(x=>canMark(x)&&!run.graded?.[x.n])){if(run!==mine||screen!=='result')break;if(!await grade(q))break;}}
+ finally{markAll=false;if(run===mine)redraw();}
+}
+const toMark=()=>exam.items.filter(q=>canMark(q)&&!run.graded?.[q.n]);
+function allBtn(){const n=toMark().length,b=btn(markAll?tx('AI 채점 중…','Marking…','AI评分中…'):tx(`AI로 모두 채점 (${n})`,`Mark all with AI (${n})`,`全部AI评分（${n}）`),gradeAll,'go');b.disabled=markAll||!n;return b;}
+const markBtn=q=>{const r=run.graded?.[q.n],busy=marking.has(q.n),same=r&&r.for===answerText(q);
+ return el('button',{type:'button',class:'ex-btn ex-ai-btn',disabled:busy||markAll?'':null,onclick:()=>grade(q)},busy?tx('AI 채점 중…','Marking…','AI评分中…'):r&&same?tx('AI 다시 채점','Mark again with AI','AI重新评分'):tx('AI 채점','Mark with AI','AI评分'));};
+const markBox=q=>{const r=run.graded?.[q.n],err=markErr[q.n];if(!r&&!err)return null;
+ return el('div',{class:'ex-ai','aria-live':'polite'},r?[el('p',{class:'ex-ai-head'},el('b',{},tx('AI 채점','AI mark','AI评分')),el('strong',{},`${r.score} / 10`)),r.summary?el('p',{},r.summary):null,
+  r.corrected&&r.corrected!==r.for?[el('p',{class:'ex-sub'},tx('고친 답','Corrected','修改后')),el('p',{class:'ex-zh ex-para',lang:'zh-CN'},r.corrected)]:null,r.tips.length?el('ul',{},r.tips.map(x=>el('li',{},x))):null]:null,
+  err?el('p',{class:'ex-ai-err'},err):null);};
+const heardBox=q=>el('label',{class:'ex-heard'},el('span',{class:'ex-sub'},tx('말한 내용 (AI 채점용)','What you said (for AI marking)','说的内容（用于AI评分）')),
+ el('textarea',{rows:'3',lang:'zh-CN','data-heard':q.n,maxlength:'2000',placeholder:tx('말한 내용을 중국어로 적어 주세요. 받아 적기를 켰다면 자동으로 채워집니다.','Type what you said, in Chinese. If you turned on writing it out, it is filled in for you.','请用中文写下你说的内容。如果开启了转写，会自动填入。'),oninput:e=>{(run.heard||={})[q.n]=e.target.value;root.querySelector('.ex-ai-all button')?.replaceWith(allBtn());}},run.heard?.[q.n]||''));
 function result(){
  const total=Object.values(run.score).reduce((a,b)=>a+b,0),pass=total>=exam.pass,list=exam.items.filter(q=>reviewAll||bySelf(q)||!isRight(q)),todo=exam.items.filter(q=>bySelf(q)&&given(q)!=null&&run.self?.[q.n]==null).length;
  const choice=(q,a)=>{if(a==null)return tx('답하지 않음','No answer','未作答');if(typeof a==='string')return han(a);const o=choices(q)[a];if(kind(q)==='tf')return o;if(q.part.type==='order')return [el('b',{},LET[a]),el('span',{class:'ex-zh',lang:'zh-CN'},o.slice(0,22)+'…')];return [el('b',{},LET[a]),q.pics||(!q.opts&&q.part.pics)?picture(o):q.opts?han(o):poolText(q.part,o)];};
  return el('div',{class:'ex-page wide'},el('h1',{},tx('시험 결과','Your result','考试结果')),
   el('div',{class:'ex-score'},el('div',{},el('strong',{},total),` / ${exam.total}`,!exam.pass||exam.oral&&todo?null:el('p',{class:pass?'pass':''},pass?tx('합격 기준을 넘었습니다','Above the pass mark','达到合格线'):tx(`합격 기준 ${exam.pass}점까지 ${exam.pass-total}점 남았습니다`,`${exam.pass-total} points short of the pass mark (${exam.pass})`,`距离合格线${exam.pass}分还差${exam.pass-total}分`))),
    el('table',{},el('tbody',{},exam.sections.map(s=>[el('tr',{class:'sum'},el('th',{scope:'row'},secName(s)),el('td',{},`${run.score[s]} / 100`)),exam.heads.filter(p=>p.section===s).map(p=>el('tr',{},el('th',{scope:'row'},partName(p)),el('td',{},`${p.items.reduce((a,q)=>a+credit(q),0)} / ${p.items.length}`)))])))),
-  el('p',{class:'ex-sub'},exam.oral?tx('직접 매긴 점수를 100점으로 계산한 연습용 점수이며 공식 채점 기준과 다릅니다.','A practice score from your own marks, out of 100. It does not follow the official scoring.','根据自行评分折算为100分的练习分数，与正式评分标准不同。'):tx('영역마다 맞힌 비율을 100점으로 계산한 연습용 점수이며 공식 성적과는 다를 수 있습니다.','A practice score: the share of correct answers in each section, out of 100. Official scoring may differ.','各部分按答对比例折算为100分的练习分数，可能与正式成绩不同。')),
-  todo?el('p',{class:'ex-todo'},tx(`직접 채점할 답이 ${todo}개 있습니다. 예시 답안과 비교해 점수를 고르면 총점에 더해집니다.`,`${todo} answer(s) to mark yourself. Compare with the sample answer and choose a score; it is added to your total.`,`还有${todo}道题需要自行评分。对照参考答案选择得分后会计入总分。`)):null,
+  el('p',{class:'ex-sub'},exam.oral?tx('직접 매기거나 AI가 매긴 점수를 100점으로 계산한 연습용 점수이며 공식 채점 기준과 다릅니다.','A practice score from your own or the AI’s marks, out of 100. It does not follow the official scoring.','根据自评或AI评分折算为100分的练习分数，与正式评分标准不同。'):tx('영역마다 맞힌 비율을 100점으로 계산한 연습용 점수이며 공식 성적과는 다를 수 있습니다.','A practice score: the share of correct answers in each section, out of 100. Official scoring may differ.','各部分按答对比例折算为100分的练习分数，可能与正式成绩不同。')),
+  todo?el('p',{class:'ex-todo'},tx(`채점할 답이 ${todo}개 있습니다. 예시 답안과 비교해 점수를 고르거나 AI 채점을 받으면 총점에 더해집니다.`,`${todo} answer(s) to mark. Compare with the sample answer and choose a score, or have the AI mark it; it is added to your total.`,`还有${todo}道题需要评分。对照参考答案选择得分或使用AI评分后，会计入总分。`)):null,
+  exam.items.some(q=>bySelf(q)&&given(q)!=null)?(n=>el('div',{class:'ex-ai-all'},markAll||n||exam.items.some(q=>kind(q)==='speak'&&given(q)!=null&&!run.graded?.[q.n])?allBtn():null,
+   el('p',{class:'ex-sub'},tx('AI 채점을 누르면 답안(말하기는 받아 적은 글)이 AI 서버로 보내집니다. AI 점수는 참고용이며, 아래 버튼으로 직접 고칠 수 있습니다.','AI marking sends your answer (for speaking, the written-out text) to the AI server. AI marks are a guide, and you can change them with the buttons below.','使用AI评分时，答案（口语为转写的文字）会发送到AI服务器。AI评分仅供参考，可以用下方按钮修改。'))))(toMark().length):null,
   el('div',{class:'ex-review-head'},el('h2',{},reviewAll?tx('전체 문제','All questions','全部题目'):list.length?tx(`다시 볼 문제 ${list.length}개`,`${list.length} to review`,`需复习${list.length}道`):tx('틀린 문제가 없습니다','No mistakes','没有错题')),btn(reviewAll?tx('틀린 문제만 보기','Show mistakes only','只看错题'):tx('전체 보기','Show all','查看全部'),()=>{reviewAll=!reviewAll;hush();const y=root.scrollTop;draw();root.scrollTop=y;})),
   list.map(q=>{const ok=isRight(q),own=bySelf(q),g0=q.group,heardText=spoken(q)&&q.part.section!=='translation';return el('div',{class:'ex-card ex-rev','data-n':q.n},el('div',{class:'ex-card-head'},el('span',{class:'ex-no'+(ok||own&&run.self?.[q.n]==null?'':' no')},q.n),el('span',{class:'ex-sub'},`${secName(q.part.section)} ${partName(q.part)}`),heardText?replayBtn(q):null),
    g0?[el('details',{class:'ex-more'},el('summary',{},heardText?tx('듣기 원문 보기','Show the script','查看听力原文'):tx('지문 보기','Show the passage','查看原文')),heardText?script({...q,q:null,text:null}):passage(g0)),q.text||q.q?el('div',{class:'ex-text'},q.text?.map(t=>el('p',{},han(t))),q.q?el('p',{class:'ex-ask'},'★ ',han(q.q)):null):null]:heardText?script(q):stem(q),
    q.tr&&currentLang!=='zh'?el('p',{class:'ex-tr'},L(q.tr)):null,
-   own?[el('p',{class:'ex-sub'},tx('내 답','Your answer','你的答案')),given(q)==null?el('p',{class:'ex-line mine'},tx('답하지 않음','No answer','未作答')):kind(q)==='speak'?(tapes[exam.id+q.n]?el('audio',{controls:'',src:tapes[exam.id+q.n]}):el('p',{},tx('말하기 완료 (녹음 없음)','Answered (no recording)','已作答（无录音）'))):el('p',{class:'ex-zh ex-para ex-own',lang:'zh-CN'},given(q)),
+   own?[el('p',{class:'ex-sub'},tx('내 답','Your answer','你的答案')),given(q)==null?el('p',{class:'ex-line mine'},tx('답하지 않음','No answer','未作答')):kind(q)==='speak'?[tapes[exam.id+q.n]?el('audio',{controls:'',src:tapes[exam.id+q.n]}):el('p',{},tx('말하기 완료 (녹음 없음)','Answered (no recording)','已作答（无录音）')),heardBox(q)]:el('p',{class:'ex-zh ex-para ex-own',lang:'zh-CN'},given(q)),
      el('p',{class:'ex-sub'},tx('예시 답안','Sample answer','参考答案')),[].concat(q.a).map(t=>el('p',{class:'ex-zh ex-para',lang:'zh-CN'},t)),
-     given(q)==null?null:el('div',{class:'ex-self',role:'group','aria-label':tx('직접 채점','Mark yourself','自行评分')},[[0,tx('다시 공부','Not yet','需要重练')],[.5,tx('반쯤 맞음','Partly','部分正确')],[1,tx('잘함','Good','很好')]].map(([v,label])=>el('button',{type:'button',class:'ex-btn'+(run.self?.[q.n]===v?' go':''),'aria-pressed':String(run.self?.[q.n]===v),onclick:()=>{(run.self||={})[q.n]=v;tally(false);const y=root.scrollTop;draw();root.scrollTop=y;root.querySelector(`.ex-rev[data-n="${q.n}"] .ex-self .go`)?.focus({preventScroll:true});}},label)))]
+     given(q)==null?null:markBox(q),
+     given(q)==null?null:el('div',{class:'ex-self',role:'group','aria-label':tx('직접 채점','Mark yourself','自行评分')},markBtn(q),[[0,tx('다시 공부','Not yet','需要重练')],[.5,tx('반쯤 맞음','Partly','部分正确')],[1,tx('잘함','Good','很好')]].map(([v,label])=>el('button',{type:'button',class:'ex-btn'+(run.self?.[q.n]===v?' go':''),'aria-pressed':String(run.self?.[q.n]===v),onclick:()=>{(run.self||={})[q.n]=v;tally(false);const y=root.scrollTop;draw();root.scrollTop=y;root.querySelector(`.ex-rev[data-n="${q.n}"] .ex-self .go`)?.focus({preventScroll:true});}},label)))]
    :[el('p',{class:'ex-line'},el('span',{},tx('정답','Answer','正确答案')),choice(q,q.a)),ok?null:el('p',{class:'ex-line mine'},el('span',{},tx('내 답','Yours','你的答案')),choice(q,run.ans[q.n]))]);}),
   el('div',{class:'ex-start'},btn(tx('다시 풀기','Try again','再做一次'),()=>{hush();run=null;screen='intro';draw();root.scrollTop=0;},'go'),btn(tx('모의고사 목록','All mock tests','模拟考试列表'),()=>{location.hash='mock';})));
 }
@@ -432,7 +515,7 @@ function panel(kind,level){const oral=kind===true,all=store.get(localStorage,RES
  kind==='writing'?el('div',{class:'mock-panel-head'},el('h2',{},tx('쓰기만 풀기','Writing only','书写·写作专项')),el('p',{},tx('HSK 쓰기 영역만 따로 풀어 봅니다. 실제 시험에서는 듣기·독해와 함께 봅니다.','Practise the HSK writing section by itself. In the real test it comes after listening and reading.','单独练习HSK书写（写作）部分。正式考试中与听力、阅读一起进行。')))
   :oral?el('div',{class:'mock-panel-head'},el('h2',{},tx('스피킹 모의고사','Speaking mock tests','口语模拟考试')),el('p',{},tx('이 사이트에서 녹음하며 풀고 예시 답안과 비교합니다.','Record your answers on this site and compare them with sample answers.','在本站录音作答，并对照参考答案。')))
   :el('div',{class:'mock-panel-head'},el('h2',{},tx('실전 모의고사','Mock tests','模拟考试')),el('p',{},tx('HSK 3.0 시험 순서대로 풀고 바로 채점합니다.','Follow the HSK 3.0 test order and get your score right away.','按HSK 3.0考试顺序作答，即时评分。'))),
- el('div',{class:'mock-grid'},list.map(m=>{const r=all[m.id]?.[0],studied=window.HSKReview.progress(m.id);return el('div',{class:'mock-card'},[el('strong',{class:'mock-card-title'},m.only?tx(`쓰기 ${m.level}급 ${m.no}회`,`Writing ${m.level} · Test ${m.no}`,`写作${m.level}级 第${m.no}套`):m.oral?tx(`스피킹 ${m.level}급 ${m.no}회`,`Speaking ${m.level} · Test ${m.no}`,`口语${m.level}级 第${m.no}套`):tx(`${m.level.replace('-','~')}급 ${m.no}회`,`Level ${m.level} · Test ${m.no}`,`${m.level}级 第${m.no}套`)),el('span',{class:'mock-card-meta'},icon('list'),tx(`${m.items}문항`,`${m.items} questions`,`${m.items}题`)),el('span',{class:'mock-card-meta'},icon('clock'),tx(`${m.minutes}분 안팎`,`About ${m.minutes} min`,`约${m.minutes}分钟`)),el('span',{class:'mock-card-result'},icon('checkCircle'),r?tx(`최근 점수 ${r.total??r.l+r.r} / ${m.total}`,`Last score ${r.total??r.l+r.r} / ${m.total}`,`最近成绩 ${r.total??r.l+r.r} / ${m.total}`):m.oral||m.only&&m.level!=='2'?tx('예시 답안으로 직접 채점','Self-marked with sample answers','对照参考答案自评'):tx('결과 즉시 확인 가능','Instant results','即时查看结果')),
+ el('div',{class:'mock-grid'},list.map(m=>{const r=all[m.id]?.[0],studied=window.HSKReview.progress(m.id);return el('div',{class:'mock-card'},[el('strong',{class:'mock-card-title'},m.only?tx(`쓰기 ${m.level}급 ${m.no}회`,`Writing ${m.level} · Test ${m.no}`,`写作${m.level}级 第${m.no}套`):m.oral?tx(`스피킹 ${m.level}급 ${m.no}회`,`Speaking ${m.level} · Test ${m.no}`,`口语${m.level}级 第${m.no}套`):tx(`${m.level.replace('-','~')}급 ${m.no}회`,`Level ${m.level} · Test ${m.no}`,`${m.level}级 第${m.no}套`)),el('span',{class:'mock-card-meta'},icon('list'),tx(`${m.items}문항`,`${m.items} questions`,`${m.items}题`)),el('span',{class:'mock-card-meta'},icon('clock'),tx(`${m.minutes}분 안팎`,`About ${m.minutes} min`,`约${m.minutes}分钟`)),el('span',{class:'mock-card-result'},icon('checkCircle'),r?tx(`최근 점수 ${r.total??r.l+r.r} / ${m.total}`,`Last score ${r.total??r.l+r.r} / ${m.total}`,`最近成绩 ${r.total??r.l+r.r} / ${m.total}`):m.oral||m.only&&m.level!=='2'?tx('직접 또는 AI로 채점','Marked by you or the AI','自评或AI评分'):tx('결과 즉시 확인 가능','Instant results','即时查看结果')),
   el('div',{class:'mock-card-go'},link('#exam-'+m.id,tx('모의고사','Mock test','模拟考试'),'go'),link('#review-'+m.id,[tx('복습용','Study','复习'),studied?el('small',{},`${studied}/${m.items}`):null]))]);}))];}
 addEventListener('pagehide',save);
 // What review.js needs. exam, meta, root and stage are read through getters because they change with every paper.

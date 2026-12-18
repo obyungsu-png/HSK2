@@ -89,6 +89,22 @@ async function stream(url,body,signal,onToken){
   for(const line of lines){const t=line.trim();if(!t.startsWith('data: ')||t==='data: [DONE]')continue;
    try{const j=JSON.parse(t.slice(6));if(j.error)throw Object.assign(new Error(j.error.message||'API error'),{body:j.error.message});const d=j.choices?.[0]?.delta?.content;if(d)onToken(d);}catch(e){if(e.body!=null)throw e;}}}
 }
+// Tries each proxy in turn until one streams an answer. Also used for marking mock-test writing (window.HSKTutor.complete).
+async function callAI(body,signal,onToken){
+ const list=ENDPOINTS.filter(u=>!(u.startsWith('/')&&location.protocol==='file:'));
+ const start=Math.min(store.get(ENDPOINT_KEY,0,sessionStorage),list.length-1);
+ let got=false,lastErr=null;const tok=t=>{got=true;onToken(t);};
+ for(let i=start;i<list.length;i++){
+  try{await stream(list[i],body,signal,tok);store.set(ENDPOINT_KEY,i,sessionStorage);return;}
+  catch(e){if(e.name==='AbortError')throw e;lastErr=e;
+   // Only move on when this site has no proxy of its own (static hosting answers 404/405, or nothing).
+   if(got||!(e.status===404||e.status===405||e.status==null||e.status===501))break;}
+ }
+ throw lastErr||new Error('No AI endpoint');
+}
+const notConfigured=e=>/not configured|API key/i.test(e?.body||e?.message||'');
+// One answer as a whole, for other parts of the site (mock-test marking in mock.js).
+async function complete(messages,{max_tokens=900,signal}={}){let out='';await callAI({model:MODEL,messages,max_tokens,temperature:0.3,stream:true},signal,t=>{out+=t;});return out;}
 async function ask(text){
  text=String(text||'').trim();if(!text)return;
  open();if(busy)return;
@@ -98,20 +114,10 @@ async function ask(text){
  const history=messages.slice(0,-1).filter((m,i,all)=>!m.error&&!all[i+1]?.error).map(({role,content})=>({role,content}));
  const body={model:MODEL,messages:[{role:'system',content:systemPrompt()},...history.slice(-MAX_SENT)],max_tokens:900,temperature:0.6,stream:true};
  const onToken=t=>{answer.content+=t;paintLast();};
- const list=ENDPOINTS.filter(u=>!(u.startsWith('/')&&location.protocol==='file:'));
- const start=Math.min(store.get(ENDPOINT_KEY,0,sessionStorage),list.length-1);
- let lastErr=null;
- try{
-  for(let i=start;i<list.length;i++){
-   try{await stream(list[i],body,busy.signal,onToken);store.set(ENDPOINT_KEY,i,sessionStorage);lastErr=null;break;}
-   catch(e){if(e.name==='AbortError')throw e;lastErr=e;
-    // Only move on when this site has no proxy of its own (static hosting answers 404/405, or nothing).
-    if(answer.content||!(e.status===404||e.status===405||e.status==null||(e.status===501)))break;}
-  }
-  if(lastErr)throw lastErr;
- }catch(e){
+ try{await callAI(body,busy.signal,onToken);}
+ catch(e){
   if(e.name!=='AbortError'&&!answer.content){console.warn('[HSK tutor]',e);
-   answer.content=/not configured|API key/i.test(e.body||e.message)?T('AI 튜터가 아직 연결되지 않았어요. 사이트 관리자가 서버에 API 키(CLAUDE_API_KEY)를 등록하면 바로 쓸 수 있어요.','The AI tutor is not connected yet. It will work once the site administrator adds the API key (CLAUDE_API_KEY) on the server.','AI辅导尚未连接。网站管理员在服务器上设置API密钥（CLAUDE_API_KEY）后即可使用。')
+   answer.content=notConfigured(e)?T('AI 튜터가 아직 연결되지 않았어요. 사이트 관리자가 서버에 API 키(CLAUDE_API_KEY)를 등록하면 바로 쓸 수 있어요.','The AI tutor is not connected yet. It will work once the site administrator adds the API key (CLAUDE_API_KEY) on the server.','AI辅导尚未连接。网站管理员在服务器上设置API密钥（CLAUDE_API_KEY）后即可使用。')
     :T('지금은 답을 받아 오지 못했어요. 잠시 후 다시 시도해 주세요.','Couldn’t get an answer right now. Please try again in a moment.','暂时无法获取回答，请稍后再试。');answer.error=true;}
  }finally{
   busy=null;if(!answer.content)messages.splice(-2,2);save();render();updateInput();
@@ -188,6 +194,6 @@ function makeDraggable(){
  fab.addEventListener('click',e=>{if(moved){moved=false;e.preventDefault();return;}open();});
 }
 
-window.HSKTutor={ask,open,close,refresh};
+window.HSKTutor={ask,open,close,refresh,complete,notConfigured};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
