@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/tts.js": { "includeFiles": "{mock/*.json,vocab/*.csv,leveltest/questions.csv}", "maxDuration": 60 }
+  }
+}

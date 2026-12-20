@@ -44,7 +44,7 @@ const isMale=v=>/kangkang|yunyang|yunxi|yunjian|yunxia|\bmale\b/i.test(v.name);
 const lines=q=>q.text.split(/\s+\/\s+/).map(s=>{const m=/^(남|여)\s*[:：]\s*/.exec(s);return {who:m?.[1]==='남'?'m':'f',text:(m?s.slice(m[0].length):s).replace(/ /g,'')};});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let token=0,player=null,keep=null;
-function hush(){token++;player?.pause();player=null;if(keep)speechSynthesis.cancel();keep=null;}
+function hush(){token++;player?.pause();player=null;HSKVoice.stop();if(keep)speechSynthesis.cancel();keep=null;}
 function say({who,text},pace){return new Promise(done=>{
  const all=voices(),v=all.find(x=>isMale(x)===(who==='m'))||all[0],u=keep=new SpeechSynthesisUtterance(text);
  u.lang='zh-CN';if(v)u.voice=v;u.pitch=who==='m'&&!(v&&isMale(v))?.7:1;u.rate=pace;
@@ -54,12 +54,12 @@ async function play(q){
  hush();const mine=token;
  if(q.audio){const ok=await new Promise(done=>{player=new Audio(q.audio);player.onended=()=>done(true);player.onpause=()=>{if(mine!==token)done(true);};player.onerror=()=>done(false);player.play().catch(()=>done(false));});
   if(mine!==token)return false;if(ok)return true;}
- if(!voices().length)return false;
+ if(!voices().length&&!HSKVoice.on)return false;
  const pace=LEVELS.indexOf(q.level)<2?.75:LEVELS.indexOf(q.level)<4?.85:.95;
- for(const l of lines(q))for(const s of l.text.match(/[^。！？；]+[。！？；]*[”’]?/g)||[]){await say({...l,text:s},pace);if(mine!==token)return false;await wait(200);if(mine!==token)return false;} // long utterances get cut off
+ for(const l of lines(q))if(await HSKVoice.say('leveltest',l.who,l.text)){if(mine!==token)return false;await wait(300);if(mine!==token)return false;}else for(const s of l.text.match(/[^。！？；]+[。！？；]*[”’]?/g)||[]){await say({...l,text:s},pace);if(mine!==token)return false;await wait(200);if(mine!==token)return false;} // long utterances get cut off
  return true;
 }
-const canHear=q=>!!q.audio||voices().length>0;
+const canHear=q=>!!q.audio||HSKVoice.on||voices().length>0;
 
 /* ---------- run ---------- */
 const save=()=>set(sessionStorage,RUN,st.phase==='intro'?null:st);

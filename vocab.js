@@ -55,7 +55,7 @@ const blanked=w=>w.ex.split(inExample(w)).join('____');
 const glossCache=new Map(); // meaning text → its separate glosses (levels 7–9 have 5,600 words)
 const glosses=w=>{const m=meaning(w);let g=glossCache.get(m);if(!g){g=m.replace(/\(.*?\)/g,'').split(/[,;]/).map(s=>s.trim()).filter(Boolean);glossCache.set(m,g);}return g;};
 const near=(a,b)=>{const g=glosses(b);return glosses(a).some(x=>g.includes(x));}; // 那里/那儿, 星期日/星期天 …
-const supports=(w,t)=>t==='zh2py'?!!w.py:t==='cloze'?!!w.ex&&!!inExample(w):t==='listen'?'speechSynthesis' in window:true;
+const supports=(w,t)=>t==='zh2py'?!!w.py:t==='cloze'?!!w.ex&&!!inExample(w):t==='listen'?'speechSynthesis' in window||HSKVoice.on:true;
 
 /* ---------- State ---------- */
 const st={level:'1',days:new Set(),range:'',counts:{zh2ko:10,ko2zh:10,zh2py:0,cloze:0},screen:'pick',sel:[],name:'',tab:'list',
@@ -78,8 +78,10 @@ function toggleKnown(w){known=readStore(KNOWN_KEY,{});const k=knownKey(w);if(kno
 function startStudy(tab){Object.assign(st,{screen:'study',tab,open:new Set(),unknownOnly:false,order:null,card:0,flipped:false,word:0,char:0,run:null,set:null});draw(true);}
 
 /* ---------- Sound ---------- */
-function speak(text){if(!('speechSynthesis' in window)||!text)return;const s=window.speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.85;const v=s.getVoices().find(x=>/^zh[-_]CN/i.test(x.lang));if(v)u.voice=v;s.speak(u);}
+function speak(text){if(text)HSKVoice.say('vocab','f',text).then(ok=>ok||deviceVoice(text));}
+function deviceVoice(text){if(!('speechSynthesis' in window))return;const s=window.speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.85;const v=s.getVoices().find(x=>/^zh[-_]CN/i.test(x.lang));if(v)u.voice=v;s.speak(u);}
 const say=w=>variants(w.zh).pop();
+const hush=()=>{window.speechSynthesis?.cancel();HSKVoice.stop();};
 // Answer sounds, made in the browser (no files): three rising chimes when right, a low buzz when wrong.
 const QUIET='hsk-vocab-quiet';let chime=null,quiet=false;try{quiet=localStorage.getItem(QUIET)==='1';}catch{}
 function setQuiet(on){quiet=on;try{localStorage.setItem(QUIET,on?'1':'0');}catch{}}
@@ -163,7 +165,7 @@ function readyScreen(){
 /* ---------- Study: list · flashcards · test · writing ---------- */
 function studyScreen(){
  const tabs=[['list',tx('단어 목록','Word list','词汇表')],['cards',tx('플래시카드','Flashcards','闪卡')],['test',tx('시험','Test','测试')],['write',tx('따라 쓰기','Writing','写字')]];
- return [el('div',{class:'voc-head'},el('div',{},st.embed?(st.sel===st.embed.sel?null:btn('‹ '+tx('전체 단어','All words','全部词汇'),()=>{st.sel=st.embed.sel;startStudy('list');},'voc-back')):btn('‹ '+tx('돌아가기','Back','返回'),()=>{window.speechSynthesis?.cancel();st.screen=st.sel.some(x=>x.kind)?'ready':'pick';st.run=null;draw(true);},'voc-back'),el('h2',{},st.embed?tx(`단어 ${st.sel.length}개`,`${st.sel.length} words`,`${st.sel.length}个词`):tx(`${levelName()} 단어 ${st.sel.length}개`,`${levelName()} · ${st.sel.length} words`,`${levelName()} · ${st.sel.length}个词`)),el('p',{},wordMeta())),
+ return [el('div',{class:'voc-head'},el('div',{},st.embed?(st.sel===st.embed.sel?null:btn('‹ '+tx('전체 단어','All words','全部词汇'),()=>{st.sel=st.embed.sel;startStudy('list');},'voc-back')):btn('‹ '+tx('돌아가기','Back','返回'),()=>{hush();st.screen=st.sel.some(x=>x.kind)?'ready':'pick';st.run=null;draw(true);},'voc-back'),el('h2',{},st.embed?tx(`단어 ${st.sel.length}개`,`${st.sel.length} words`,`${st.sel.length}个词`):tx(`${levelName()} 단어 ${st.sel.length}개`,`${levelName()} · ${st.sel.length} words`,`${levelName()} · ${st.sel.length}个词`)),el('p',{},wordMeta())),
    el('div',{class:'track-switch',role:'group','aria-label':tx('공부 방법','Study mode','学习方式')},tabs.map(([id,label])=>btn(label,()=>{st.tab=id;draw();},'',{'aria-pressed':String(st.tab===id),'data-k':'tab-'+id})))),
   ...(st.tab==='list'?listTab():st.tab==='cards'?cardsTab():st.tab==='write'?writeTab():!st.run?setupTab():st.run.done?resultTab():runTab())];
 }
@@ -270,7 +272,7 @@ function setupTab(){
    el('div',{class:'voc-chips'},[10,20,30,50].filter(v=>v<max).map(v=>radio(v,n===v,String(v),()=>{s.count=v;draw();},'n-'+v)),radio(max,n===max,tx('전부','All','全部'),()=>{s.count=max;draw();},'n-all'),radio(1,s.random,tx('랜덤 순서','Random order','随机顺序'),()=>{s.random=!s.random;draw();},'rnd'))),
   btn(s.types.length?tx(`${n}문제 시작하기`,`Start (${n} questions)`,`开始（${n}题）`):tx('문제 유형을 골라 주세요','Pick a question type','请选择题型'),()=>{s.count=n;buildTest();},'button primary voc-start',n?{}:{disabled:''}))];
 }
-function submit(a){const r=st.run;if(r.picked!==null)return;r.picked=a;if(r.qs[r.i].type==='listen'&&'speechSynthesis' in window)speechSynthesis.cancel();ding(isRight(r.qs[r.i],a));draw();host.querySelector('[data-k="nextq"]')?.focus({preventScroll:true});}
+function submit(a){const r=st.run;if(r.picked!==null)return;r.picked=a;if(r.qs[r.i].type==='listen')hush();ding(isRight(r.qs[r.i],a));draw();host.querySelector('[data-k="nextq"]')?.focus({preventScroll:true});}
 function nextQ(){const r=st.run;if(!r||r.picked===null)return;r.answers.push(r.picked);r.picked=null;r.hint=false;if(r.i===r.qs.length-1){r.done=true;draw(true);}else{r.i++;draw(true);enter();}}
 function exampleLine(w,ko=true){return w.ex?el('p',{class:'voc-ex'},el('span',{lang:'zh-CN'},w.ex),ko&&currentLang==='ko'&&w.exko?el('span',{class:'voc-exko'},w.exko):null):null;}
 function runTab(){
@@ -338,7 +340,7 @@ function downloadCsv(){const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;saveFi
 function embed(words,level,title){
  const before={...st},oldHost=host,sel=words.map((w,i)=>({w:{...w,id:'e'+i},kind:null}));
  Object.assign(st,{level,embed:{title,sel},sel,order:null,run:null,set:null,recall:false});host=el('div',{class:'voc'});startStudy('list');
- return {node:host,close(){window.speechSynthesis?.cancel();Object.assign(st,before,{embed:null});host=oldHost;}};
+ return {node:host,close(){hush();Object.assign(st,before,{embed:null});host=oldHost;}};
 }
 
 window.HSKVocab={

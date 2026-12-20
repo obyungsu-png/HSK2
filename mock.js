@@ -97,8 +97,11 @@ let recorded=null;
 const loadVoices=async()=>recorded||=await fetch('mock/audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(a=>new Set(a)).catch(()=>new Set());
 function hash(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36);}
 const voiceFile=(text,who)=>{const h=hash(who+plain(text));return recorded?.has(h)?'mock/audio/'+h+'.mp3':'';};
-const canSpeak=()=>voices().length>0||!!recorded?.size;
-async function say(text,who){const f=voiceFile(text,who);if(f){const mine=token;if(await playFile(f)||mine!==token)return;}await read(text,who);}
+const canSpeak=()=>voices().length>0||!!recorded?.size||HSKVoice.on;
+// A line is read by its recording, else by the AI voice from the server (voice.js), else by the device's own voice.
+const fetched=(text,who)=>HSKVoice.get(exam.id,who,plain(text));
+async function sounded(text,who){const mine=token;let f=voiceFile(text,who);if(!f&&HSKVoice.on){HSKVoice.unlock(deck||=new Audio());f=await fetched(text,who);if(mine!==token)return true;}return !!f&&(await playFile(f)||mine!==token);}
+async function say(text,who){if(!await sounded(text,who))await read(text,who);}
 function read(text,who){return new Promise(resolve=>{
  if(!voices().length){setTimeout(resolve,600);return;}
  const u=keep=new SpeechSynthesisUtterance(text),{voice,pitch}=pick(who);u.lang='zh-CN';if(voice)u.voice=voice;u.pitch=pitch;u.rate=pace;
@@ -106,12 +109,12 @@ function read(text,who){return new Promise(resolve=>{
 // One player for everything: phones only let an element make sound after it was started by a tap. Resolves false when the file cannot play.
 let deck=null,stopped=null;
 const playFile=src=>new Promise(resolve=>{file=deck||=new Audio();const end=ok=>{if(stopped===end)stopped=null;deck.onended=deck.onpause=deck.onerror=null;resolve(ok);};stopped?.(true);stopped=end;
- deck.src=src;deck.playbackRate=deck.defaultPlaybackRate=src.startsWith('mock/audio/')?pace/.8:1;deck.onended=()=>end(true);deck.onerror=()=>end(false);deck.onpause=()=>{if(deck.paused&&!deck.ended)end(true);};deck.play().catch(()=>{if(stopped===end)end(false);});});
+ deck.src=src;deck.playbackRate=deck.defaultPlaybackRate=/^(mock\/audio\/|blob:)/.test(src)?pace/.8:1;deck.onended=()=>end(true);deck.onerror=()=>end(false);deck.onpause=()=>{if(deck.paused&&!deck.ended)end(true);};deck.play().catch(()=>{if(stopped===end)end(false);});});
 function hush(){token++;if('speechSynthesis' in window)speechSynthesis.cancel();file?.pause();stopped?.(true);file=null;playing=null;}
 const spoken=q=>q.said||q.group?.said;
 async function tell(lines,t){
- lines.slice(1).forEach(([who,text])=>{const f=voiceFile(text,who);if(f)fetch(f).catch(()=>{});}); // ready for the next speaker
- for(const [who,text] of lines)if(voiceFile(text,who)){await say(text,who);if(t!==token)return;await wait(350);if(t!==token)return;}else for(const s of plain(text).match(/[^。！？；]+[。！？；]*[”’]?/g)){await say(s,who);if(t!==token)return;await wait(200);if(t!==token)return;}} // sentence by sentence: long utterances get cut off
+ lines.slice(1).forEach(([who,text])=>{const f=voiceFile(text,who);if(f)fetch(f).catch(()=>{});else fetched(text,who);}); // ready for the next speaker
+ for(const [who,text] of lines)if(await sounded(text,who)){if(t!==token)return;await wait(350);if(t!==token)return;}else for(const s of plain(text).match(/[^。！？；]+[。！？；]*[”’]?/g)){await read(s,who);if(t!==token)return;await wait(200);if(t!==token)return;}} // sentence by sentence: long utterances get cut off
 async function once(q,t,what='all'){
  const src=q.audio?q:!q.said&&q.group?.audio?q.group:null; // a recorded file replaces the browser voice
  if(what!=='ask'){if(src)await playFile(src.audio);else if(spoken(q))await tell(spoken(q),t);if(t!==token)return;}
@@ -126,7 +129,7 @@ async function runListening(){
  for(;run.ai<list.length;run.ai++){
   const q=list[run.ai],shared=!q.said&&q.group;follow(q);
   if(shared&&heardGroup!==shared){heardGroup=shared;const span={n:q.n,to:shared.to};
-   playing={...span,pass:1};sound();await say(`第${q.n}到${shared.to}题`,'f');if(t!==token)return;
+   playing={...span,pass:1};sound();if(shared.said)fetched(...shared.said[0].slice().reverse());await say(`第${q.n}到${shared.to}题`,'f');if(t!==token)return;
    if(shared.items.some(x=>x.text))for(let s=15;s>0;s--){playing={...span,look:s};sound();await wait(1000);if(t!==token)return;}
    // Played twice, the recording comes back together with its questions (official Level 3 demo, 2026-12-14).
    for(const pass of plays){
@@ -136,7 +139,7 @@ async function runListening(){
    }
    if(plays.length>1){run.ai+=shared.items.length-1;continue;}
   }
-  if(!shared||q.q){playing={n:q.n,pass:1};sound();await say(`第${q.n}题`,'f');if(t!==token)return;await wait(500);if(t!==token)return;}
+  if(!shared||q.q){playing={n:q.n,pass:1};sound();if(q.said)fetched(...q.said[0].slice().reverse());await say(`第${q.n}题`,'f');if(t!==token)return;await wait(500);if(t!==token)return;}
   if(shared){if(q.q)await once(q,t,'ask');}else for(const pass of plays){if(t!==token)return;playing={n:q.n,pass};sound();await once(q,t);if(t!==token)return;await wait(900);}
   if(t!==token)return;
   for(let s=q.part.gap||exam.gap||GAP;s>0;s--){if(t!==token)return;playing={n:q.n,gap:s};sound();await wait(1000);}
@@ -504,7 +507,7 @@ async function route(page){
  stage=el('div',{class:'ex-stage'},el('p',{class:'ex-page'},tx('문제를 불러오는 중입니다.','Loading the test.','正在加载试题。')));
  const mine=root=el('div',{class:'exam'},stage);[...document.body.children].forEach(n=>{if(n.tagName!=='SCRIPT'&&!(study&&n.matches('.tutor-fab,.tutor-panel')))n.inert=true;});document.body.append(root);document.body.classList.add('exam-open');if(study)document.body.classList.add('review-open'); // the AI tutor stays usable while studying
 
- try{const [d]=await Promise.all([load(m.id),loadVoices()]);if(root!==mine)return;exam=d;draw();document.title=title(m)+' | HSK';}
+ try{const [d]=await Promise.all([load(m.id),loadVoices(),HSKVoice.ready]);if(root!==mine)return;exam=d;draw();document.title=title(m)+' | HSK';}
  catch(error){console.error(error);if(root===mine)stage.replaceChildren(el('div',{class:'ex-page'},el('p',{},tx('문제를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.','Could not load the test. Please try again.','无法加载试题，请稍后重试。')),link('#mock',tx('돌아가기','Back','返回'),'ex-btn')));}
 }
 // The list shows one level at a time; the last level chosen (or opened) is remembered on this device.
