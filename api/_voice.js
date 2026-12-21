@@ -4,8 +4,13 @@
 //   https://docs.byteplus.com/en/docs/byteplusvoice/seed-tts-3-0-voice-cloning-register
 //   https://docs.byteplus.com/en/docs/byteplusvoice/unidirectional_tts_http (TTS 1.0·2.0, Voice Replication 1.0·2.0)
 //   https://docs.byteplus.com/en/docs/byteplusvoice/voicelist (TTS 1.0 voices)
+// Volcengine 豆包语音 (the Chinese edition, same request): https://docs.volcengine.com/docs/6561/1598757, checked 2026-12-21.
+//   POST https://openspeech.bytedance.com/api/v3/tts/unidirectional with X-Api-Key (new console API Key) and
+//   X-Api-Resource-Id seed-icl-2.0 (声音复刻2.0) / seed-tts-2.0 / seed-tts-1.0. Voice ids belong to one account, so the
+//   ids in content.json are those of the service whose key is set.
 const fs = require('fs'), path = require('path');
 const env = (k, d = '') => (process.env[k] || d).trim();
+const VOLC = () => env('VOLC_BASE_URL', 'https://openspeech.bytedance.com').replace(/\/+$/, '');
 const BYTEPLUS = () => env('BYTEPLUS_BASE_URL', 'https://voice.ap-southeast-1.bytepluses.com').replace(/\/+$/, '');
 // Three readers: a = the announcer (第1题, 问：…, instructions), f = woman, m = man in the recordings.
 const WHO = ['a', 'f', 'm'];
@@ -41,4 +46,4 @@ function models(id) {
 }
 const cloned = id => !/_bigtts$/.test(id);
 
-module.exports = { env, BYTEPLUS, WHO, role, PRESET, PRESET1, VOICE_ID, siteVoices, byteplusVoices, models, cloned };
+module.exports = { env, VOLC, BYTEPLUS, WHO, role, PRESET, PRESET1, VOICE_ID, siteVoices, byteplusVoices, models, cloned };

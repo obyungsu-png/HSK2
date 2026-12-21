@@ -880,11 +880,11 @@
       status.innerHTML = '';
       status.append(h('h3', {}, '지금 쓰는 목소리'));
       if (!d) status.append(h('p', { class: 'cms-muted' }, '음성 서버에 연결하지 못했습니다. Vercel에 올린 사이트에서 열어 주세요.'));
-      else if (!d.on) status.append(h('p', { class: 'cms-muted' }, '서버에 음성 키가 없어 기기 목소리로 읽고 있습니다. Vercel 환경변수에 BYTEPLUS_API_KEY를 넣고 다시 배포해 주세요.'));
+      else if (!d.on) status.append(h('p', { class: 'cms-muted' }, '서버에 음성 키가 없어 기기 목소리로 읽고 있습니다. Vercel 환경변수에 VOLC_API_KEY(화산엔진) 또는 BYTEPLUS_API_KEY를 넣고 다시 배포해 주세요.'));
       else {
-        const bp = d.voices && d.voices.byteplus;
+        const bp = d.voices && (d.voices.volc || d.voices.byteplus);
         status.append(h('p', { class: 'cms-muted' }, `음성 서비스 순서: ${d.use.join(' → ')} (앞의 것이 안 되면 다음 것, 모두 안 되면 기기 목소리)`));
-        if (!bp) status.append(h('p', { class: 'cms-muted' }, 'BytePlus 키가 없어 선생님 목소리는 쓸 수 없습니다.'));
+        if (!bp) status.append(h('p', { class: 'cms-muted' }, '화산엔진·BytePlus 키가 없어 선생님 목소리는 쓸 수 없습니다.'));
         else ['a', 'f', 'm'].forEach(w => status.append(h('div', { class: 'cms-row', style: 'margin-bottom:6px' },
           h('b', {}, WHO[w] + ':'), h('code', {}, bp[w]),
           h('span', { class: 'cms-chip ' + (live[w] ? 'ok' : '') }, live[w] ? '선생님 목소리' : '기본 목소리'))));
@@ -927,7 +927,7 @@
       made || '',
       h('div', { class: 'cms-card' },
         h('h3', {}, '목소리 ID로 넣기·되돌리기'),
-        h('p', { class: 'cms-muted' }, 'BytePlus 화면(My Voices)에서 만든 목소리는 ID(예: S_xxxxxxxx)를 넣고 쓸 곳을 누르면 됩니다.'),
+        h('p', { class: 'cms-muted' }, '화산엔진(我的音色)이나 BytePlus(My Voices)에서 만든 목소리는 ID(예: S_xxxxxxxx)를 넣고 쓸 곳을 누르면 됩니다. 목소리 ID는 키가 들어 있는 쪽 계정의 것이어야 합니다.'),
         h('div', { class: 'cms-row' }, idInput,
           ['a', 'f', 'm'].map(w => h('button', { class: 'cms-btn sm', disabled: vs.sending, onclick: () => { const id = idInput.value.trim(); if (!/^[A-Za-z][\w-]{2,120}$/.test(id)) toast('목소리 ID를 확인해 주세요.', 'warn'); else useVoice(w, id); } }, WHO[w] + ' 목소리로 쓰기'))),
         h('div', { class: 'cms-row', style: 'margin-top:10px' },

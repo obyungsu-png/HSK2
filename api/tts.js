@@ -1,15 +1,15 @@
 // Chinese voices for Vercel (GET /api/tts?src=hsk5-1&who=f&text=…, answers with an mp3). voice.js calls it; when it cannot
 // answer, the page reads with the device's own voice. who: a = announcer, f = woman, m = man.
 // Keys are read only from the environment (Vercel → Project Settings → Environment Variables):
-//   BYTEPLUS_API_KEY (Seed Speech) · AZURE_SPEECH_KEY, AZURE_SPEECH_REGION (e.g. koreacentral) · ELEVENLABS_API_KEY
+//   VOLC_API_KEY (Volcengine 豆包语音, new console API Key) · BYTEPLUS_API_KEY (Seed Speech) · AZURE_SPEECH_KEY, AZURE_SPEECH_REGION (e.g. koreacentral) · ELEVENLABS_API_KEY
 //   BLOB_READ_WRITE_TOKEN (Vercel → Storage → Blob, public store): every mp3 made is kept there and read back next time,
 //   so a line is paid for only once, also after a new deployment.
-// The services are tried in the order byteplus → azure → elevenlabs, skipping those without a key. TTS_FIRST moves one to the front.
+// The services are tried in the order volc → byteplus → azure → elevenlabs, skipping those without a key. TTS_FIRST moves one to the front.
 // Voices: content.json "voice" {a,f,m} (set in the admin screen), else BYTEPLUS_VOICE_A/F/M, else presets (api/_voice.js).
-// Optional: BYTEPLUS_BASE_URL, AZURE_VOICE_F, AZURE_VOICE_M, ELEVENLABS_VOICE_F, ELEVENLABS_VOICE_M (voice ids), ELEVENLABS_MODEL
+// Optional: VOLC_BASE_URL, BYTEPLUS_BASE_URL, AZURE_VOICE_F, AZURE_VOICE_M, ELEVENLABS_VOICE_F, ELEVENLABS_VOICE_M (voice ids), ELEVENLABS_MODEL
 // It only reads lines that are on this site, so nobody can use the keys to voice something else.
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const { env, BYTEPLUS, role, byteplusVoices, models, cloned } = require('./_voice');
+const { env, VOLC, BYTEPLUS, role, byteplusVoices, models, cloned } = require('./_voice');
 const squeeze = s => s.replace(/\s/g, '');
 const MAX = 1200;
 
@@ -36,7 +36,7 @@ const fail = async (name, r) => { throw new Error(`${name} ${r.status} ${(await 
 const refused = e => /not granted|forbidden|45000030|enterprise|access denied|45000000/i.test(e.message);
 
 // BytePlus: TTS 3.0 has its own address; TTS 1.0·2.0 and Voice Replication share /api/v3/tts/unidirectional.
-const granted = new Map(), denied = new Map(); // voice → the model that worked; voice → when every model refused it
+const granted = new Map(), denied = new Map(); // service+voice → the model that worked; → when every model refused it
 async function v3(voice, text, rate, signal) {
   const r = await fetch(`${BYTEPLUS()}/api/v3/text-to-speech/${encodeURIComponent(voice)}/streaming`, {
     method: 'POST', signal,
@@ -58,43 +58,55 @@ async function v3(voice, text, rate, signal) {
   }
   return Buffer.concat(parts);
 }
-async function v1(model, voice, text, rate, signal) {
-  const r = await fetch(`${BYTEPLUS()}/api/v3/tts/unidirectional`, {
+// Volcengine takes the same request at its own address, without the fixed App-Key.
+async function v1(model, voice, text, rate, signal, volc) {
+  const r = await fetch(`${volc ? VOLC() : BYTEPLUS()}/api/v3/tts/unidirectional`, {
     method: 'POST', signal,
-    headers: { 'X-Api-Key': env('BYTEPLUS_API_KEY'), 'X-Api-Resource-Id': model, 'X-Api-App-Key': 'aGjiRDfUWi', 'X-Api-Request-Id': crypto.randomUUID(), 'Content-Type': 'application/json' },
+    headers: { 'X-Api-Key': env(volc ? 'VOLC_API_KEY' : 'BYTEPLUS_API_KEY'), 'X-Api-Resource-Id': model, ...(volc ? {} : { 'X-Api-App-Key': 'aGjiRDfUWi' }),
+      'X-Api-Request-Id': crypto.randomUUID(), 'Content-Type': 'application/json' },
     body: JSON.stringify({ user: { uid: 'hsk-site' }, req_params: { text, speaker: voice,
       audio_params: { format: 'mp3', sample_rate: 24000, bit_rate: 64000, speech_rate: Math.round((rate - 1) * 100) } } }),
   });
-  if (!r.ok) await fail('byteplus', r);
+  if (!r.ok) await fail(volc ? 'volc' : 'byteplus', r);
   // One JSON object after another: {code:0,data:base64} pieces, then code 20000000 at the end.
   const parts = [];
   for (const line of (await r.text()).split(/\n|(?<=\})(?=\{)/)) {
     if (!line.trim()) continue;
     const e = JSON.parse(line), code = e.code ?? e.header?.code;
     if (code === 0 && e.data) parts.push(Buffer.from(e.data, 'base64'));
-    else if (code && code !== 20000000) throw new Error('byteplus ' + code + ' ' + (e.message || e.header?.message || '').slice(0, 200));
+    else if (code && code !== 20000000) throw new Error((volc ? 'volc ' : 'byteplus ') + code + ' ' + (e.message || e.header?.message || '').slice(0, 200));
   }
   return Buffer.concat(parts);
 }
 
 // Each maker lists its voices for a reader (best first) and turns text into an mp3 Buffer, or throws.
+// Tries the models for a voice in turn, moving on only when one is not turned on for the key.
+async function seed(name, voice, list, call) {
+  const k = name + ':' + voice;
+  if (Date.now() - (denied.get(k) || 0) < 600000) throw new Error(name + ': ' + voice + ' was refused a moment ago');
+  let last;
+  for (const model of [...new Set([granted.get(k), ...list].filter(Boolean))]) {
+    try {
+      const mp3 = await call(model);
+      granted.set(k, model);
+      return mp3;
+    } catch (e) { last = e; if (!refused(e)) throw e; }
+  }
+  denied.set(k, Date.now());
+  throw last;
+}
 const makers = {
+  volc: {
+    on: () => env('VOLC_API_KEY'),
+    // TTS 3.0 has another address on Volcengine, so only clones and TTS 1.0·2.0 voices are read here.
+    voices: who => byteplusVoices(who).filter(v => !models(v).includes('dola-seed-tts-3.0')),
+    make: (voice, text, rate, signal) => seed('volc', voice, models(voice), model => v1(model, voice, text, rate, signal, true)),
+  },
   byteplus: {
     on: () => env('BYTEPLUS_API_KEY'),
     voices: who => byteplusVoices(who),
-    async make(voice, text, rate, signal) {
-      if (Date.now() - (denied.get(voice) || 0) < 600000) throw new Error('byteplus: ' + voice + ' was refused a moment ago');
-      let last;
-      for (const model of [...new Set([granted.get(voice), ...models(voice)].filter(Boolean))]) {
-        try {
-          const mp3 = model === 'dola-seed-tts-3.0' ? await v3(voice, text, rate, signal) : await v1(model, voice, text, rate, signal);
-          granted.set(voice, model);
-          return mp3;
-        } catch (e) { last = e; if (!refused(e)) throw e; } // the next model only when this one is not turned on for the key
-      }
-      denied.set(voice, Date.now());
-      throw last;
-    },
+    make: (voice, text, rate, signal) => seed('byteplus', voice, models(voice),
+      model => model === 'dola-seed-tts-3.0' ? v3(voice, text, rate, signal) : v1(model, voice, text, rate, signal)),
   },
   azure: {
     on: () => env('AZURE_SPEECH_KEY') && /^[a-z0-9]+$/.test(env('AZURE_SPEECH_REGION')),
