@@ -142,6 +142,7 @@
     });
     if (stable(a.banners || {}) !== stable(b.banners || {})) out.push('배너 설정');
     if (stable(a.media || []) !== stable(b.media || [])) out.push('파일 목록');
+    if (stable(a.voice || {}) !== stable(b.voice || {})) out.push('AI 음성');
     return out;
   }
   function readDraft() {
@@ -756,6 +757,7 @@
     ['lists', '📋 목록 관리'],
     ['banners', '🖼 배너 관리'],
     ['files', '📁 파일 관리'],
+    ['voice', '🎙 AI 음성'],
     ['backup', '💾 백업·복원'],
   ];
   function renderPanel() {
@@ -777,6 +779,159 @@
         h('div', { class: 'cms-main' }, RENDER[panelTab]()))));
     refreshStatus();
     if (scroll) panelEl.querySelector('.cms-main').scrollTop = top;
+  }
+
+  /* ---------- AI 음성 (api/tts.js, api/voice-clone.js) ---------- */
+  // 듣기를 읽는 목소리. 선생님 목소리를 녹음해 BytePlus TTS 3.0에 등록하고, 고른 목소리는 content.json의 voice에 저장합니다.
+  const VOICE_SCRIPT = '大家好，欢迎参加汉语水平考试模拟练习。今天的天气很好，我和朋友一起去公园散步。公园里有很多人，有的在跑步，有的在打太极拳，还有几个孩子在草地上放风筝。我们走累了，就坐在湖边休息，一边喝茶，一边聊最近的学习和工作。朋友说，学习一门语言最重要的是每天坚持，多听、多说、多读、多写。我觉得他说得很有道理。';
+  const WHO = { f: '여자', m: '남자' };
+  const vs = { check: null, who: 'f', script: VOICE_SCRIPT, rec: null, take: null, denoise: false, made: null, sending: false, box: null };
+  function voiceCheck(force) {
+    if (vs.check && !force) return vs.check;
+    vs.check = fetch('api/tts?check=1', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    vs.check.then(() => drawVoice());
+    return vs.check;
+  }
+  // 녹음(브라우저마다 webm·mp4 등) → 24kHz 모노 wav. BytePlus는 wav·mp3·ogg·m4a·aac·pcm만 받습니다.
+  async function toWav(blob) {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = await ctx.decodeAudioData(await blob.arrayBuffer());
+    ctx.close();
+    const rate = 24000, n = Math.ceil(src.duration * rate);
+    const off = new OfflineAudioContext(1, n, rate), node = off.createBufferSource();
+    node.buffer = src; node.connect(off.destination); node.start();
+    const pcm = (await off.startRendering()).getChannelData(0);
+    const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+    str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) { const s = Math.max(-1, Math.min(1, pcm[i] || 0)); v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true); }
+    return { wav: new Blob([buf], { type: 'audio/wav' }), secs: src.duration };
+  }
+  async function blobB64(blob) {
+    const u = new Uint8Array(await blob.arrayBuffer());
+    let s = '';
+    for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+    return btoa(s);
+  }
+  async function startVoiceRec() {
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast('이 브라우저는 녹음을 지원하지 않습니다.', 'error'); return; }
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }); }
+    catch (e) { toast('마이크를 쓸 수 없습니다. 브라우저에서 마이크를 허용해 주세요.', 'error'); return; }
+    const rec = new MediaRecorder(stream), bits = [], started = Date.now();
+    rec.ondataavailable = e => { if (e.data.size) bits.push(e.data); };
+    rec.onstop = async () => {
+      clearInterval(vs.rec.timer); stream.getTracks().forEach(t => t.stop()); vs.rec = null;
+      try {
+        if (vs.take) URL.revokeObjectURL(vs.take.url);
+        const t = await toWav(new Blob(bits, { type: rec.mimeType }));
+        vs.take = Object.assign(t, { url: URL.createObjectURL(t.wav) });
+        if (t.secs < 10) toast('10초 넘게 읽어 주세요.', 'warn');
+      } catch (e) { toast('녹음을 바꾸지 못했습니다: ' + e.message, 'error'); }
+      drawVoice();
+    };
+    rec.start();
+    vs.made = null;
+    vs.rec = { rec, started, timer: setInterval(() => {
+      const s = (Date.now() - started) / 1000, el = vs.box && vs.box.querySelector('.cms-voice-time');
+      if (el) el.textContent = `녹음 중 ${Math.floor(s)}초 (10~60초)`;
+      if (s >= 60) rec.stop();
+    }, 250) };
+    drawVoice();
+  }
+  async function voiceApi(payload) {
+    const r = await fetch('api/voice-clone', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + conn.token }, body: JSON.stringify(payload) });
+    let d = {};
+    try { d = await r.json(); } catch (e) { /* 무시 */ }
+    if (!r.ok) throw new Error(d.error || (r.status === 404 ? '이 주소에는 음성 서버가 없습니다 (Vercel에 올린 사이트에서 해 주세요).' : 'HTTP ' + r.status));
+    return d;
+  }
+  async function makeVoice() {
+    if (!conn) { openPanel('home'); toast('목소리를 만들려면 먼저 GitHub에 연결해 주세요.', 'warn'); return; }
+    if (!vs.take || vs.take.secs < 10 || vs.take.secs > 61) { toast('10~60초 녹음이 필요합니다.', 'warn'); return; }
+    vs.sending = true; drawVoice();
+    try { vs.made = Object.assign(await voiceApi({ action: 'make', who: vs.who, audio: await blobB64(vs.take.wav), denoise: vs.denoise }), { who: vs.who }); toast('목소리를 만들었습니다. 미리 들어 보세요.'); }
+    catch (e) { toast(e.message, 'error'); }
+    vs.sending = false; drawVoice();
+  }
+  async function checkVoiceId(id, who) {
+    if (!conn) { openPanel('home'); toast('먼저 GitHub에 연결해 주세요.', 'warn'); return; }
+    vs.sending = true; drawVoice();
+    try { vs.made = Object.assign(await voiceApi({ action: 'check', id }), { who }); }
+    catch (e) { toast(e.message, 'error'); }
+    vs.sending = false; drawVoice();
+  }
+  function useVoice(who, id) {
+    const v = Object.assign({}, working.voice);
+    if (id) v[who] = id; else delete v[who];
+    if (Object.keys(v).length) working.voice = v; else delete working.voice;
+    applyWorking();
+    renderPanel();
+    toast(id ? `${WHO[who]} 목소리를 바꿨습니다. [게시하기]를 누르면 사이트에 반영됩니다.` : `${WHO[who]} 목소리를 기본으로 되돌렸습니다. [게시하기]를 누르면 반영됩니다.`);
+  }
+  function drawVoice() {
+    const box = vs.box;
+    if (!box || !box.isConnected) return;
+    box.innerHTML = '';
+    const mine = working.voice || {}, live = published.voice || {};
+    const status = h('div', { class: 'cms-card' }, h('h3', {}, '지금 쓰는 목소리'), h('p', { class: 'cms-muted' }, '서버에 묻는 중…'));
+    voiceCheck().then(d => {
+      if (!status.isConnected) return;
+      status.innerHTML = '';
+      status.append(h('h3', {}, '지금 쓰는 목소리'));
+      if (!d) status.append(h('p', { class: 'cms-muted' }, '음성 서버에 연결하지 못했습니다. Vercel에 올린 사이트에서 열어 주세요.'));
+      else if (!d.on) status.append(h('p', { class: 'cms-muted' }, '서버에 음성 키가 없어 기기 목소리로 읽고 있습니다. Vercel 환경변수에 BYTEPLUS_API_KEY를 넣고 다시 배포해 주세요.'));
+      else {
+        const bp = d.voices && d.voices.byteplus;
+        status.append(h('p', { class: 'cms-muted' }, `음성 서비스 순서: ${d.use.join(' → ')} (앞의 것이 안 되면 다음 것, 모두 안 되면 기기 목소리)`));
+        if (!bp) status.append(h('p', { class: 'cms-muted' }, 'BytePlus 키가 없어 선생님 목소리는 쓸 수 없습니다.'));
+        else ['f', 'm'].forEach(w => status.append(h('div', { class: 'cms-row', style: 'margin-bottom:6px' },
+          h('b', {}, WHO[w] + ':'), h('code', {}, bp[w]),
+          h('span', { class: 'cms-chip ' + (live[w] ? 'ok' : '') }, live[w] ? '선생님 목소리' : '기본 목소리'))));
+      }
+      if (stable(mine) !== stable(live)) status.append(h('p', { class: 'cms-muted', style: 'margin:8px 0 0' }, '바꾼 목소리는 [게시하기]를 누르고 1~2분 뒤부터 쓰입니다.'));
+    });
+    const recBtn = vs.rec
+      ? h('button', { class: 'cms-btn danger', onclick: () => vs.rec.rec.stop() }, '■ 녹음 멈추기')
+      : h('button', { class: 'cms-btn', disabled: vs.sending, onclick: startVoiceRec }, vs.take ? '● 다시 녹음' : '● 녹음 시작');
+    const script = h('textarea', { class: 'cms-input', lang: 'zh-CN', rows: 5, style: 'font-size:16px;line-height:1.7', oninput: e => { vs.script = e.target.value; } }, vs.script);
+    const made = vs.made && h('div', { class: 'cms-card', style: 'background:#f8fafc' },
+      h('h3', {}, `만든 목소리 (${WHO[vs.made.who]})`),
+      h('div', { class: 'cms-row', style: 'margin-bottom:8px' }, h('code', {}, vs.made.id),
+        h('span', { class: 'cms-chip ' + (vs.made.ready ? 'ok' : 'warn') }, vs.made.ready ? '사용 가능' : '준비 중 (status ' + vs.made.status + ')')),
+      vs.made.preview ? h('audio', { controls: true, src: vs.made.preview, style: 'width:100%;margin-bottom:8px' }) : h('p', { class: 'cms-muted' }, '미리 듣기 소리가 아직 없습니다. 잠시 뒤 [상태 다시 보기]를 눌러 주세요.'),
+      h('p', { class: 'cms-muted' }, '미리 듣기 링크는 1시간 동안만 열립니다. 사이트에서 이 목소리로 처음 읽을 때 BytePlus에 목소리 값이 한 번 청구되고, 그 뒤로는 고쳐 만들 수 없습니다. 미리 듣기만 하고 7일 동안 쓰지 않으면 지워집니다.'),
+      h('div', { class: 'cms-row' },
+        h('button', { class: 'cms-btn primary', disabled: !vs.made.ready, onclick: () => useVoice(vs.made.who, vs.made.id) }, `사이트의 ${WHO[vs.made.who]} 목소리로 쓰기`),
+        h('button', { class: 'cms-btn', disabled: vs.sending, onclick: () => checkVoiceId(vs.made.id, vs.made.who) }, '상태 다시 보기')));
+    const idInput = h('input', { type: 'text', class: 'cms-input', placeholder: '예: S_xxxxxxxx 또는 HskTeacherF…' });
+    box.append(
+      h('p', { class: 'cms-muted' }, '듣기 문제·급수 찾기·단어를 읽는 목소리입니다. 기본은 BytePlus TTS 3.0의 Lin Zhiya(여자)·Liu Fei(남자)이고, 허락받은 선생님의 목소리를 녹음해 바꿀 수 있습니다.'),
+      status,
+      h('div', { class: 'cms-card' },
+        h('h3', {}, '선생님 목소리 만들기'),
+        h('ol', { class: 'cms-steps' },
+          h('li', {}, h('b', {}, '허락받기'), ' — 목소리 주인에게 이 사이트에서 쓴다는 것을 글로 허락받으세요. 공식 시험 녹음이나 다른 사람의 녹음은 쓰지 마세요.'),
+          h('li', {}, h('b', {}, '녹음'), ' — 조용한 곳에서 마이크 가까이 대고, 아래 글을 표준 중국어로 또박또박 읽습니다 (10~60초, 30~40초 권장). 읽은 대로 목소리가 만들어지므로 HSK 녹음처럼 차분하게 읽어 주세요.'),
+          h('li', {}, h('b', {}, '만들기'), ' — [목소리 만들기]를 누르고 미리 들어 봅니다. 마음에 들면 [사이트의 … 목소리로 쓰기] → 위의 [게시하기].')),
+        h('div', { class: 'cms-row', style: 'margin:10px 0' },
+          ['f', 'm'].map(w => h('label', { class: 'cms-check' }, h('input', { type: 'radio', name: 'cms-voice-who', checked: vs.who === w, onchange: () => { vs.who = w; } }), WHO[w] + ' 목소리'))),
+        script,
+        h('div', { class: 'cms-row', style: 'margin:10px 0' }, recBtn,
+          h('span', { class: 'cms-voice-time cms-muted', style: 'margin:0' }, vs.rec ? '녹음 중 0초 (10~60초)' : vs.take ? `녹음 ${vs.take.secs.toFixed(1)}초` : '')),
+        vs.take && !vs.rec && h('audio', { controls: true, src: vs.take.url, style: 'width:100%;margin-bottom:8px' }),
+        h('label', { class: 'cms-check', style: 'margin-bottom:10px' }, h('input', { type: 'checkbox', checked: vs.denoise, onchange: e => { vs.denoise = e.target.checked; } }), '잡음 줄이기 (녹음에 잡음이 있을 때만 켜세요. 목소리가 조금 뭉개질 수 있습니다)'),
+        h('div', { class: 'cms-row' },
+          h('button', { class: 'cms-btn primary', disabled: !vs.take || !!vs.rec || vs.sending || vs.take.secs < 10, onclick: makeVoice }, vs.sending ? '보내는 중…' : '목소리 만들기')),
+        h('p', { class: 'cms-muted', style: 'margin:10px 0 0' }, '녹음은 이 사이트의 서버를 거쳐 BytePlus로 보내고, 서버는 GitHub 토큰으로 관리자인지만 확인합니다. 녹음 파일은 사이트에 저장하지 않습니다.')),
+      made || '',
+      h('div', { class: 'cms-card' },
+        h('h3', {}, '목소리 ID로 넣기·되돌리기'),
+        h('p', { class: 'cms-muted' }, 'BytePlus 화면에서 만든 목소리도 ID를 넣어 확인한 뒤 쓸 수 있습니다.'),
+        h('div', { class: 'cms-row' }, idInput,
+          ['f', 'm'].map(w => h('button', { class: 'cms-btn sm', disabled: vs.sending, onclick: () => { const id = idInput.value.trim(); if (id) checkVoiceId(id, w); } }, WHO[w] + ' 목소리로 확인'))),
+        h('div', { class: 'cms-row', style: 'margin-top:10px' },
+          ['f', 'm'].map(w => mine[w] && h('button', { class: 'cms-btn sm', onclick: () => useVoice(w, '') }, `${WHO[w]} 목소리를 기본으로 되돌리기`)))));
   }
 
   const RENDER = {
@@ -942,6 +1097,12 @@
               h('a', { class: 'cms-btn sm', href: mediaUrl(safeUrl(m.path)), target: '_blank', rel: 'noopener' }, '열기'),
               h('button', { class: 'cms-btn sm danger', onclick: () => deleteMedia(m) }, '삭제'))))))) : h('p', { class: 'cms-muted' }, '아직 올린 파일이 없습니다.'),
       ];
+    },
+
+    voice() {
+      vs.box = h('div', {});
+      setTimeout(drawVoice);
+      return [h('h2', {}, 'AI 음성'), vs.box];
     },
 
     backup() {

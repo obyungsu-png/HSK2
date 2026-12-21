@@ -1,5 +1,6 @@
 {
   "functions": {
-    "api/tts.js": { "includeFiles": "{mock/*.json,vocab/*.csv,leveltest/questions.csv}", "maxDuration": 60 }
+    "api/tts.js": { "includeFiles": "{mock/*.json,vocab/*.csv,leveltest/questions.csv,content.json}", "maxDuration": 60 },
+    "api/voice-clone.js": { "includeFiles": "content.json", "maxDuration": 60 }
   }
 }
