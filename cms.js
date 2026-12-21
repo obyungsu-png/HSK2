@@ -784,7 +784,7 @@
   /* ---------- AI 음성 (api/tts.js, api/voice-clone.js) ---------- */
   // 듣기를 읽는 목소리. 선생님 목소리를 녹음해 BytePlus TTS 3.0에 등록하고, 고른 목소리는 content.json의 voice에 저장합니다.
   const VOICE_SCRIPT = '大家好，欢迎参加汉语水平考试模拟练习。今天的天气很好，我和朋友一起去公园散步。公园里有很多人，有的在跑步，有的在打太极拳，还有几个孩子在草地上放风筝。我们走累了，就坐在湖边休息，一边喝茶，一边聊最近的学习和工作。朋友说，学习一门语言最重要的是每天坚持，多听、多说、多读、多写。我觉得他说得很有道理。';
-  const WHO = { f: '여자', m: '남자' };
+  const WHO = { a: '안내', f: '여자', m: '남자' };
   const vs = { check: null, who: 'f', script: VOICE_SCRIPT, rec: null, take: null, denoise: false, made: null, sending: false, box: null };
   function voiceCheck(force) {
     if (vs.check && !force) return vs.check;
@@ -885,7 +885,7 @@
         const bp = d.voices && d.voices.byteplus;
         status.append(h('p', { class: 'cms-muted' }, `음성 서비스 순서: ${d.use.join(' → ')} (앞의 것이 안 되면 다음 것, 모두 안 되면 기기 목소리)`));
         if (!bp) status.append(h('p', { class: 'cms-muted' }, 'BytePlus 키가 없어 선생님 목소리는 쓸 수 없습니다.'));
-        else ['f', 'm'].forEach(w => status.append(h('div', { class: 'cms-row', style: 'margin-bottom:6px' },
+        else ['a', 'f', 'm'].forEach(w => status.append(h('div', { class: 'cms-row', style: 'margin-bottom:6px' },
           h('b', {}, WHO[w] + ':'), h('code', {}, bp[w]),
           h('span', { class: 'cms-chip ' + (live[w] ? 'ok' : '') }, live[w] ? '선생님 목소리' : '기본 목소리'))));
       }
@@ -906,7 +906,7 @@
         h('button', { class: 'cms-btn', disabled: vs.sending, onclick: () => checkVoiceId(vs.made.id, vs.made.who) }, '상태 다시 보기')));
     const idInput = h('input', { type: 'text', class: 'cms-input', placeholder: '예: S_xxxxxxxx 또는 HskTeacherF…' });
     box.append(
-      h('p', { class: 'cms-muted' }, '듣기 문제·급수 찾기·단어를 읽는 목소리입니다. 기본은 BytePlus TTS 3.0의 Lin Zhiya(여자)·Liu Fei(남자)이고, 허락받은 선생님의 목소리를 녹음해 바꿀 수 있습니다.'),
+      h('p', { class: 'cms-muted' }, '듣기 문제·급수 찾기·단어를 읽는 목소리입니다. 안내 목소리는 第1题·问… 같은 안내와 문제를, 여자·남자 목소리는 녹음 속 대화와 글을 읽습니다. 만든 소리는 서버에 저장해 두고 다시 쓰므로, 같은 문장은 한 번만 요금이 듭니다.'),
       status,
       h('div', { class: 'cms-card' },
         h('h3', {}, '선생님 목소리 만들기'),
@@ -927,11 +927,11 @@
       made || '',
       h('div', { class: 'cms-card' },
         h('h3', {}, '목소리 ID로 넣기·되돌리기'),
-        h('p', { class: 'cms-muted' }, 'BytePlus 화면에서 만든 목소리도 ID를 넣어 확인한 뒤 쓸 수 있습니다.'),
+        h('p', { class: 'cms-muted' }, 'BytePlus 화면(My Voices)에서 만든 목소리는 ID(예: S_xxxxxxxx)를 넣고 쓸 곳을 누르면 됩니다.'),
         h('div', { class: 'cms-row' }, idInput,
-          ['f', 'm'].map(w => h('button', { class: 'cms-btn sm', disabled: vs.sending, onclick: () => { const id = idInput.value.trim(); if (id) checkVoiceId(id, w); } }, WHO[w] + ' 목소리로 확인'))),
+          ['a', 'f', 'm'].map(w => h('button', { class: 'cms-btn sm', disabled: vs.sending, onclick: () => { const id = idInput.value.trim(); if (!/^[A-Za-z][\w-]{2,120}$/.test(id)) toast('목소리 ID를 확인해 주세요.', 'warn'); else useVoice(w, id); } }, WHO[w] + ' 목소리로 쓰기'))),
         h('div', { class: 'cms-row', style: 'margin-top:10px' },
-          ['f', 'm'].map(w => mine[w] && h('button', { class: 'cms-btn sm', onclick: () => useVoice(w, '') }, `${WHO[w]} 목소리를 기본으로 되돌리기`)))));
+          ['a', 'f', 'm'].map(w => mine[w] && h('button', { class: 'cms-btn sm', onclick: () => useVoice(w, '') }, `${WHO[w]} 목소리를 기본으로 되돌리기`)))));
   }
 
   const RENDER = {

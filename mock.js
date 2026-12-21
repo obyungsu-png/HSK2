@@ -118,7 +118,7 @@ async function tell(lines,t){
 async function once(q,t,what='all'){
  const src=q.audio?q:!q.said&&q.group?.audio?q.group:null; // a recorded file replaces the browser voice
  if(what!=='ask'){if(src)await playFile(src.audio);else if(spoken(q))await tell(spoken(q),t);if(t!==token)return;}
- if(what!=='said'&&!(src&&src===q)&&q.q&&q.part.section==='listening'){await wait(400);if(t!==token)return;await say('问：'+plain(q.q),spoken(q)[0][0]==='m'?'f':'m');}
+ if(what!=='said'&&!(src&&src===q)&&q.q&&q.part.section==='listening'){await wait(400);if(t!==token)return;await say('问：'+plain(q.q),'a');}
 }
 async function replay(q){hush();const t=token;playing={n:q.n,pass:1};sound();await once(q,t);if(t===token){playing=null;sound();}}
 // Exam mode: the recording runs by itself (twice up to level 3, once from level 4), then a pause to answer.
@@ -129,17 +129,17 @@ async function runListening(){
  for(;run.ai<list.length;run.ai++){
   const q=list[run.ai],shared=!q.said&&q.group;follow(q);
   if(shared&&heardGroup!==shared){heardGroup=shared;const span={n:q.n,to:shared.to};
-   playing={...span,pass:1};sound();if(shared.said)fetched(...shared.said[0].slice().reverse());await say(`第${q.n}到${shared.to}题`,'f');if(t!==token)return;
+   playing={...span,pass:1};sound();if(shared.said)fetched(...shared.said[0].slice().reverse());await say(`第${q.n}到${shared.to}题`,'a');if(t!==token)return;
    if(shared.items.some(x=>x.text))for(let s=15;s>0;s--){playing={...span,look:s};sound();await wait(1000);if(t!==token)return;}
    // Played twice, the recording comes back together with its questions (official Level 3 demo, 2026-12-14).
    for(const pass of plays){
     playing={...span,pass};sound();await once(q,t,'said');if(t!==token)return;await wait(900);if(t!==token)return;
-    if(plays.length>1)for(const x of shared.items){follow(x);playing={n:x.n,pass};sound();await say(`第${x.n}题`,'f');if(t!==token)return;await wait(500);if(t!==token)return;await once(x,t,'ask');if(t!==token)return;
+    if(plays.length>1)for(const x of shared.items){follow(x);playing={n:x.n,pass};sound();await say(`第${x.n}题`,'a');if(t!==token)return;await wait(500);if(t!==token)return;await once(x,t,'ask');if(t!==token)return;
      for(let s=x.part.gap||exam.gap||GAP;s>0;s--){if(t!==token)return;playing={n:x.n,gap:s};sound();await wait(1000);}if(t!==token)return;run.follow=run.i===x.n-1;}
    }
    if(plays.length>1){run.ai+=shared.items.length-1;continue;}
   }
-  if(!shared||q.q){playing={n:q.n,pass:1};sound();if(q.said)fetched(...q.said[0].slice().reverse());await say(`第${q.n}题`,'f');if(t!==token)return;await wait(500);if(t!==token)return;}
+  if(!shared||q.q){playing={n:q.n,pass:1};sound();if(q.said)fetched(...q.said[0].slice().reverse());await say(`第${q.n}题`,'a');if(t!==token)return;await wait(500);if(t!==token)return;}
   if(shared){if(q.q)await once(q,t,'ask');}else for(const pass of plays){if(t!==token)return;playing={n:q.n,pass};sound();await once(q,t);if(t!==token)return;await wait(900);}
   if(t!==token)return;
   for(let s=q.part.gap||exam.gap||GAP;s>0;s--){if(t!==token)return;playing={n:q.n,gap:s};sound();await wait(1000);}
@@ -231,7 +231,7 @@ function intro(){
  tell();if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{if(check.isConnected)tell();};
  const name=el('input',{type:'text',maxlength:'30',autocomplete:'off',value:store.get(localStorage,NAME)||'',placeholder:tx('비워 두어도 됩니다','Optional','可不填'),oninput:e=>store.set(localStorage,NAME,e.target.value.trim()||null)});
  return el('div',{class:'ex-page'},el('h1',{},title(meta)),el('p',{class:'ex-sub'},(c=>tx(`HSK 3.0 · ${c.map(([s,n])=>`${s} ${n}문항`).join(', ')} · ${exam.total}점 만점${exam.pass?`, ${exam.pass}점 이상 합격`:''}`,`HSK 3.0 · ${c.map(([s,n])=>`${s} ${n}`).join(', ')} · ${exam.total} points${exam.pass?`, ${exam.pass} to pass`:''}`,`HSK 3.0 · ${c.map(([s,n])=>`${s}${n}题`).join('，')} · 满分${exam.total}分${exam.pass?`，${exam.pass}分合格`:''}`))(exam.sections.map(s=>[secName(s),exam.items.filter(q=>q.part.section===s).length]))),
-  exam.sections[0]==='writing'?null:el('section',{},el('h2',{},tx('소리 확인','Sound check','声音检查')),check,btn(tx('소리 들어 보기','Play a test sound','试听'),async()=>{hush();await say('你好！我们现在开始。','f');heard=true;tell();})),
+  exam.sections[0]==='writing'?null:el('section',{},el('h2',{},tx('소리 확인','Sound check','声音检查')),check,btn(tx('소리 들어 보기','Play a test sound','试听'),async()=>{hush();await say('你好！我们现在开始。','a');heard=true;tell();})),
   el('section',{},el('label',{},el('h2',{},tx('이름 (선택)','Name (optional)','姓名（选填）')),name)),
   el('section',{},el('h2',{},tx('유의 사항','Before you start','注意事项')),notes()),
   STT&&exam.items.some(q=>kind(q)==='speak')?el('section',{},el('h2',{},tx('AI 채점','AI marking','AI评分')),el('label',{class:'ex-check'},el('input',{type:'checkbox',checked:sttOn()?'':null,onchange:e=>store.set(localStorage,STT_KEY,e.target.checked||null)}),tx('녹음하면서 말한 내용을 글자로 받아 적기','Write out what I say while recording','录音时把说的内容转成文字')),el('p',{class:'ex-sub'},tx('브라우저의 음성 인식을 쓰며, 이때 소리가 브라우저 회사의 음성 인식 서버로 보내집니다. 받아 적은 글은 제출한 뒤 AI 채점에 씁니다. 끄면 말한 내용을 직접 적어서 채점받을 수 있습니다.','This uses the browser’s speech recognition, which sends the sound to the browser maker’s speech service. The text is used for AI marking after you submit. If you leave it off, you can type what you said instead.','使用浏览器的语音识别，声音会发送到浏览器厂商的语音识别服务器。转写的文字在交卷后用于AI评分。不开启的话，也可以自己写下说的内容来评分。'))):null,
@@ -296,7 +296,7 @@ async function runOral(){
  for(;run.ai<exam.items.length;run.ai++){
   const q=exam.items[run.ai];
   playing={n:q.n,pass:1};run.i=q.n-1;save();draw();
-  await say(`第${q.n}题`,'f');if(t!==token)return;await wait(500);if(t!==token)return;
+  await say(`第${q.n}题`,'a');if(t!==token)return;await wait(500);if(t!==token)return;
   if(q.said){await tell(q.said,t);if(t!==token)return;await wait(600);if(t!==token)return;}
   if(q.prep){
    run.ready=false;playing={n:q.n,prep:run.prep||=q.prep};sound(); // run.prep: what is left after leaving and resuming
