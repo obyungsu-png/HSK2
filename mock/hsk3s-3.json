@@ -1,0 +1,267 @@
+{
+ "id": "hsk3s-3",
+ "level": "3",
+ "oral": true,
+ "total": 100,
+ "pass": 60,
+ "parts": [
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "repeat",
+   "items": [
+    {
+     "said": [
+      [
+       "f",
+       "我每天早上七点起床。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "我每天早上七点起床。"
+     ],
+     "tr": {
+      "ko": "저는 매일 아침 7시에 일어나요.",
+      "en": "I get up at seven every morning."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "这件衣服太大了，有小一点儿的吗？"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "这件衣服太大了，有小一点儿的吗？"
+     ],
+     "tr": {
+      "ko": "이 옷은 너무 커요. 좀 작은 거 있어요?",
+      "en": "This is too big. Do you have a smaller one?"
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "我妹妹喜欢画画儿，也喜欢唱歌。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "我妹妹喜欢画画儿，也喜欢唱歌。"
+     ],
+     "tr": {
+      "ko": "제 여동생은 그림 그리기도 좋아하고 노래도 좋아해요.",
+      "en": "My younger sister likes drawing and singing."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "你能帮我拿一下那个箱子吗？"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "你能帮我拿一下那个箱子吗？"
+     ],
+     "tr": {
+      "ko": "저 상자 좀 들어 줄 수 있어요?",
+      "en": "Could you help me carry that box?"
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "这个周末我们一起去看电影吧。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "这个周末我们一起去看电影吧。"
+     ],
+     "tr": {
+      "ko": "이번 주말에 같이 영화 보러 가요.",
+      "en": "Let’s go and see a film together this weekend."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "我已经在这个城市住了五年了。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "我已经在这个城市住了五年了。"
+     ],
+     "tr": {
+      "ko": "저는 이 도시에 산 지 벌써 5년이 됐어요.",
+      "en": "I have lived in this city for five years now."
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "下课以后，老师让我们把作业交给班长。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "下课以后，老师让我们把作业交给班长。"
+     ],
+     "tr": {
+      "ko": "수업이 끝나고 선생님이 숙제를 반장에게 내라고 하셨어요.",
+      "en": "After class the teacher told us to hand our homework to the class monitor."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "只要每天坚持锻炼，身体就会越来越好。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "只要每天坚持锻炼，身体就会越来越好。"
+     ],
+     "tr": {
+      "ko": "매일 꾸준히 운동하기만 하면 몸이 점점 좋아질 거예요.",
+      "en": "As long as you keep exercising every day, you will get healthier and healthier."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "picture",
+   "items": [
+    {
+     "shots": [
+      "mock/img/apple.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "这是一个又大又红的苹果，看起来很新鲜，一定很甜。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 무엇인지, 어때 보이는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what it is and how it looks."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/bike.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "路边放着一辆自行车，是浅紫色的。我每天也骑自行车去上班。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 무엇이 어디에 있는지 말하고, 나와 관련된 문장을 하나 더 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what is there and add one sentence about yourself."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/swim.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "两个人在游泳池里抱在一起，她们都戴着游泳帽。她们可能刚比赛完，心情很好。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 어디에서 무엇을 하는지, 어떤 기분일지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say where they are, what they are doing and how they might feel."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/tea.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "这是一杯热茶，放在白色的盘子上。我喜欢在下午喝一杯茶。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 무엇인지, 언제 마시고 싶은지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what it is and when you would like to drink it."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/snow.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "下了一场大雪，街上和汽车上都是白色的。一个人正在路上慢慢地走。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 날씨가 어떤지, 거리에 무엇이 보이는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what the weather is like and what you can see in the street."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "answer",
+   "items": [
+    {
+     "q": "请介绍一下你的家人。（准备时间3分钟，回答时间1.5分钟）",
+     "prep": 180,
+     "secs": 90,
+     "w": 3.5,
+     "a": [
+      "我家有四口人：爸爸、妈妈、哥哥和我。\n我爸爸是医生，在一家医院工作。他工作很忙，常常很晚才回家，但是周末他一定会陪我们。爸爸很喜欢运动，每天早上都去跑步。\n我妈妈是中学老师，教数学。她对学生很认真，对我们也很关心。妈妈做的菜特别好吃，我最喜欢她做的鱼。\n我哥哥比我大三岁，现在在北京上大学。他学习很好，还会说英语和汉语。虽然我们不常见面，但是每个星期都会打电话。\n周末的时候，我们一家人常常一起去公园散步，或者在家看电视、聊天儿。我很爱我的家人，跟他们在一起的时候，我觉得最快乐。"
+     ],
+     "tr": {
+      "ko": "가족을 소개하세요. (준비 3분, 답변 1분 30초) 몇 명인지 → 한 사람씩 하는 일과 성격 → 함께 하는 일 순서로 말해 보세요.",
+      "en": "Introduce your family. (3 min to prepare, 1 min 30 s to answer) Try: how many → each person’s job and character → what you do together."
+     }
+    },
+    {
+     "q": "你喜欢什么季节？为什么？（准备时间3分钟，回答时间1.5分钟）",
+     "prep": 180,
+     "secs": 90,
+     "w": 3.5,
+     "a": [
+      "我最喜欢秋天。\n第一，秋天的天气很好，不冷也不热，天很蓝，风也很舒服。夏天太热了，冬天又太冷，所以我觉得秋天最舒服。\n第二，秋天有很多新鲜的水果。每到秋天，我都会去超市买很多苹果，回家跟家人一起吃。\n第三，秋天很漂亮。公园里的树叶变成了黄色和红色，我常常和朋友去公园照相，或者去爬山。\n另外，我的生日也在秋天。每年过生日的时候，家人和朋友都会给我买蛋糕，所以我特别喜欢这个季节。"
+     ],
+     "tr": {
+      "ko": "어떤 계절을 좋아하나요? 이유는요? (준비 3분, 답변 1분 30초)",
+      "en": "Which season do you like best? Why? (3 min to prepare, 1 min 30 s to answer)"
+     }
+    }
+   ]
+  }
+ ]
+}

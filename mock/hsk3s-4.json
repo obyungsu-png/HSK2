@@ -1,0 +1,267 @@
+{
+ "id": "hsk3s-4",
+ "level": "3",
+ "oral": true,
+ "total": 100,
+ "pass": 60,
+ "parts": [
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "repeat",
+   "items": [
+    {
+     "said": [
+      [
+       "m",
+       "今天的作业不太多。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "今天的作业不太多。"
+     ],
+     "tr": {
+      "ko": "오늘 숙제는 별로 많지 않아요.",
+      "en": "There isn’t much homework today."
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "你喝茶还是喝咖啡？"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "你喝茶还是喝咖啡？"
+     ],
+     "tr": {
+      "ko": "차 마실래요, 커피 마실래요?",
+      "en": "Would you like tea or coffee?"
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "我昨天在超市遇到了我的老同学。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "我昨天在超市遇到了我的老同学。"
+     ],
+     "tr": {
+      "ko": "어제 슈퍼에서 옛 동창을 만났어요.",
+      "en": "I ran into an old classmate at the supermarket yesterday."
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "别着急，电影还有十分钟才开始。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "别着急，电影还有十分钟才开始。"
+     ],
+     "tr": {
+      "ko": "서두르지 마세요. 영화는 10분 뒤에야 시작해요.",
+      "en": "Don’t rush; the film doesn’t start for another ten minutes."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "这个城市的冬天比我们那儿冷多了。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "这个城市的冬天比我们那儿冷多了。"
+     ],
+     "tr": {
+      "ko": "이 도시의 겨울은 우리 동네보다 훨씬 추워요.",
+      "en": "Winter here is much colder than where we come from."
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "我打算明年去中国学习汉语。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "我打算明年去中国学习汉语。"
+     ],
+     "tr": {
+      "ko": "저는 내년에 중국에 가서 중국어를 공부할 계획이에요.",
+      "en": "I plan to go to China next year to study Chinese."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "服务员，请给我们拿两个碗和两双筷子。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "服务员，请给我们拿两个碗和两双筷子。"
+     ],
+     "tr": {
+      "ko": "저기요, 그릇 두 개와 젓가락 두 벌 주세요.",
+      "en": "Excuse me, could we have two bowls and two pairs of chopsticks?"
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "我喜欢一边听音乐一边做饭，这样一点儿也不累。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "我喜欢一边听音乐一边做饭，这样一点儿也不累。"
+     ],
+     "tr": {
+      "ko": "저는 음악을 들으면서 요리하는 걸 좋아해요. 그러면 하나도 힘들지 않아요.",
+      "en": "I like listening to music while I cook; that way it isn’t tiring at all."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "picture",
+   "items": [
+    {
+     "shots": [
+      "mock/img/dog.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "这是一只黑色的小狗，它的眼睛很大，非常可爱。它好像在等主人回家。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 어떤 동물인지, 어때 보이는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what animal it is and how it looks."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/laptop.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "桌子上放着一台电脑，电脑已经打开了。我觉得有人正准备用它工作。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 무엇이 어디에 있는지, 누가 쓸 것 같은지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what is there and who might be about to use it."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/noodles.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "有人正在用筷子吃面条。这碗面看起来很好吃，我也有点儿饿了。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 무엇을 먹는지, 어때 보이는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what someone is eating and how it looks."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/soccer.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "一个运动员正在踢足球。他穿着蓝色的衣服，跑得很快。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 무엇을 하는지, 옷이 어떤지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what he is doing and what he is wearing."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/rain.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "外面正在下雨，有人打着伞在路上走。地上有一只鸟在找东西吃。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 날씨가 어떤지, 무엇이 보이는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what the weather is like and what you can see."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "answer",
+   "items": [
+    {
+     "q": "请介绍一个你喜欢的节日。（准备时间3分钟，回答时间1.5分钟）",
+     "prep": 180,
+     "secs": 90,
+     "w": 3.5,
+     "a": [
+      "我最喜欢的节日是春节。春节是中国最重要的节日，一般在一月或者二月。\n春节以前，大家都会打扫房间，去商店买新衣服和很多好吃的东西。在外地工作的人也会回家，跟家人一起过节。\n春节前一天的晚上，一家人坐在一起吃饭。桌子上有鱼、有肉，还有饺子。吃完饭以后，我们一边看电视，一边聊天儿，还会给朋友打电话。\n春节的时候，孩子们最高兴，因为可以拿到红包。我小时候也很喜欢春节，每年都等着这一天。\n我喜欢春节，是因为这几天全家人都在一起，大家都很快乐。"
+     ],
+     "tr": {
+      "ko": "좋아하는 명절이나 기념일 하나를 소개하세요. (준비 3분, 답변 1분 30초) 어떤 날인지 → 그날 무엇을 하는지 → 왜 좋은지 순서로 말해 보세요.",
+      "en": "Introduce a festival or holiday you like. (3 min to prepare, 1 min 30 s to answer) Try: what day it is → what you do → why you like it."
+     }
+    },
+    {
+     "q": "你平时怎么去学校或者公司？为什么？（准备时间3分钟，回答时间1.5分钟）",
+     "prep": 180,
+     "secs": 90,
+     "w": 3.5,
+     "a": [
+      "我平时坐地铁去公司。\n我家离公司比较远，坐公共汽车要一个多小时，路上还常常堵车。坐地铁的话，只要四十分钟，而且很少迟到。\n地铁站离我家很近，走路五分钟就到了。早上地铁里人很多，有时候没有座位，但是我觉得没关系。我会站着听音乐，或者用手机看新闻，时间过得很快。\n天气好的时候，我也会骑自行车去地铁站，这样还能锻炼身体。\n我觉得坐地铁又快又方便，也比开车便宜，所以我每天都坐地铁上班。"
+     ],
+     "tr": {
+      "ko": "평소 학교나 회사에 어떻게 가나요? 이유는요? (준비 3분, 답변 1분 30초)",
+      "en": "How do you usually get to school or work? Why? (3 min to prepare, 1 min 30 s to answer)"
+     }
+    }
+   ]
+  }
+ ]
+}

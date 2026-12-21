@@ -1,0 +1,104 @@
+{
+ "id": "hsk6s-5",
+ "level": "6",
+ "oral": true,
+ "total": 100,
+ "pass": 60,
+ "parts": [
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "retell",
+   "items": [
+    {
+     "said": [
+      [
+       "f",
+       "古时候，有一户人家，厨房的烟囱是直的，旁边还堆着很多柴火。一位客人看见了，就劝主人：“最好把烟囱改成弯的，再把柴火搬远一点儿，不然容易着火。”主人听了，没放在心上。不久，他家果然着了火，邻居们赶来帮忙，终于把火扑灭了。事后，主人摆酒感谢那些救火时受伤的邻居，却忘了那位提建议的客人。有人提醒他：“如果当初听了客人的话，根本就不会着火。”主人这才明白过来，赶紧把那位客人请了过来。"
+      ]
+     ],
+     "secs": 90,
+     "a": [
+      "古时候有户人家，厨房的烟囱是直的，旁边还堆着柴火。一位客人劝主人把烟囱改成弯的，把柴火搬远，否则容易着火，可主人没听。后来他家真的着了火，邻居们帮忙把火扑灭了。主人请邻居喝酒表示感谢，却忘了那位客人。有人提醒他，要是早听客人的建议，就不会着火了。主人这才明白，赶紧把客人请来。"
+     ],
+     "tr": {
+      "ko": "들은 이야기를 자기 말로 다시 하세요. 꼭 들어갈 내용: ① 굴뚝이 곧고 옆에 장작이 쌓인 부엌 ② 손님이 굴뚝을 굽히고 장작을 옮기라고 충고했지만 무시함 ③ 정말 불이 나서 이웃들이 꺼 줌 ④ 다친 이웃들에게는 술자리로 감사했지만 충고한 손님은 잊음 ⑤ \"그 말을 들었으면 불이 안 났다\"는 말을 듣고서야 손님을 모심",
+      "en": "Retell the story in your own words. Include: 1) a kitchen with a straight chimney and firewood piled beside it; 2) a guest advised bending the chimney and moving the wood, but the owner ignored him; 3) a fire broke out and the neighbours put it out; 4) he thanked the injured neighbours with a feast but forgot the guest; 5) told the advice would have prevented it, he finally invited the guest."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "很多学生考试前喜欢熬夜复习，认为多花时间就能多记住一些内容。但是，越来越多的研究表明，睡眠对记忆起着非常重要的作用。人在睡觉时，大脑并没有完全休息，而是在整理白天接收到的信息，把重要的内容从短期记忆转到长期记忆中。实验发现，学完新知识后睡一觉的人，第二天记得明显比整夜不睡的人多。因此，专家建议，与其牺牲睡眠来复习，不如合理安排时间，保证每天七到八个小时的睡眠。"
+      ]
+     ],
+     "secs": 90,
+     "a": [
+      "很多学生考前熬夜复习，以为花的时间越多，记得越多。但研究表明，睡眠对记忆非常重要。睡觉时大脑会整理白天的信息，把重要内容从短期记忆转为长期记忆。实验发现，学习后睡觉的人第二天比整夜不睡的人记得更多。所以专家建议不要牺牲睡眠来复习，而要合理安排时间，每天睡七到八个小时。"
+     ],
+     "tr": {
+      "ko": "들은 내용를 자기 말로 다시 하세요. 꼭 들어갈 내용: ① 시험 전 밤새워 공부하는 학생이 많음 ② 연구: 잠은 기억에 매우 중요함 ③ 자는 동안 뇌가 낮의 정보를 정리해 단기 기억을 장기 기억으로 옮김 ④ 배운 뒤 잔 사람이 밤새운 사람보다 다음 날 더 많이 기억함 ⑤ 잠을 줄이지 말고 하루 7~8시간 자도록 시간을 짜라",
+      "en": "Retell the passage in your own words. Include: 1) many students stay up all night revising; 2) research shows sleep matters greatly for memory; 3) during sleep the brain sorts the day’s information into long-term memory; 4) people who slept after learning remembered more the next day than those who stayed up; 5) don’t sacrifice sleep—plan your time and sleep 7–8 hours."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "picture",
+   "items": [
+    {
+     "shots": [
+      "mock/img/camera.jpg",
+      "mock/img/bird.jpg",
+      "mock/img/laptop.jpg",
+      "mock/img/meet-clap.jpg"
+     ],
+     "q": "（准备时间3分钟，答题时间2分钟）",
+     "prep": 180,
+     "secs": 120,
+     "a": [
+      "这四张图讲的是一个普通上班族因为拍鸟而改变生活的故事。\n刘洋在一家公司做会计，工作稳定却十分单调。三年前，他偶然在公园里看到一只羽毛鲜艳的小鸟，从此迷上了拍鸟。\n第一张图里，他举着相机，站在海边一动不动。为了拍到理想的照片，他常常天不亮就出门，在寒风里一等就是好几个小时。\n第二张图是他最得意的作品：一只胸前羽毛是橙红色的小鸟，安静地站在一根木桩上。为了拍下这一刻，他在同一个地方守了整整三个星期。\n第三张图里，他回到家，打开电脑，仔细地整理和挑选照片。他不仅给每张照片标上拍摄的时间和地点，还查阅资料，记录每种鸟的习性。几年下来，他已经拍了两百多种鸟。\n第四张图里，当地的一家环保组织邀请他去做分享。他展示了自己的照片，也讲到一些湿地被破坏以后，鸟越来越少的情况。听完以后，大家热烈地鼓起掌来，不少人表示也想参加保护鸟类的活动。\n刘洋说，拍鸟让他学会了耐心，也让他的生活多了一份意义。一个小小的爱好，只要坚持下去，也能为社会做出贡献。"
+     ],
+     "tr": {
+      "ko": "사진 네 장을 순서대로 이어 하나의 이야기로 말하세요. (준비 3분, 답변 2분) 취미를 시작한 계기 → ① 바닷가에서 촬영 → ② 가장 아끼는 새 사진 → ③ 컴퓨터로 정리·기록 → ④ 발표와 박수 → 느낀 점 순서로 말해 보세요.",
+      "en": "Tell one story that links the four pictures in order. (3 min to prepare, 2 min to answer) Try: how the hobby began → 1) shooting by the sea → 2) his best bird photo → 3) sorting and recording on the computer → 4) the talk and the applause → what it means to him."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "answer",
+   "items": [
+    {
+     "q": "有人认为城市应该限制私家车，你同意吗？（准备时间3.5分钟，回答时间2.5分钟）",
+     "prep": 210,
+     "secs": 150,
+     "a": [
+      "我基本同意城市应该适当限制私家车，但限制的方式需要讲究，不能一刀切。\n首先，私家车太多是造成交通拥堵的主要原因之一。在很多大城市，上下班高峰时，开车的速度甚至比骑自行车还慢。我有一个同事住在城东，在城西上班，开车单程就要一个半小时，每天光是堵在路上就要三个小时，既浪费时间，又影响心情。\n其次，汽车尾气是城市空气污染的重要来源。减少私家车，可以有效减少污染，让城市的空气更干净。\n另外，汽车占用了大量的城市空间。停车难已经成为很多人的烦恼，不少人行道和绿地也被改成了停车场。如果私家车少了，这些空间就能还给行人，变成公园或者广场。\n当然，我也理解有些人的担心。对于住在郊区、或者家里有老人孩子的人来说，私家车确实很方便。所以，限制私家车的前提，是先把公共交通建设好。只有地铁和公交足够方便、准时、舒适，人们才会愿意主动放弃开车。此外，政府也可以通过提高市中心停车费等经济手段来引导，而不是简单地禁止。\n总之，限制私家车是为了让城市更适合居住，但要配合完善的公共交通和灵活的政策，才能真正得到市民的支持。"
+     ],
+     "tr": {
+      "ko": "도시가 자가용을 제한해야 한다는 의견에 동의하나요? (준비 3분 30초, 답변 2분 30초) 내 입장 → 이유 두세 가지 → 걱정되는 점과 해결책 → 결론 순서로 말해 보세요.",
+      "en": "Some people think cities should restrict private cars. Do you agree? (3 min 30 s to prepare, 2 min 30 s to answer) Try: your position → two or three reasons → concerns and fixes → conclusion."
+     }
+    },
+    {
+     "q": "你认为一个人的成功，主要靠努力还是靠机遇？（准备时间3.5分钟，回答时间2.5分钟）",
+     "prep": 210,
+     "secs": 150,
+     "a": [
+      "我认为，努力和机遇对成功来说都很重要，但相比之下，努力是基础，机遇是条件。\n不可否认，机遇有时候能起到决定性的作用。同样有才华的两个人，一个恰好赶上了行业快速发展的时期，另一个却遇到了经济不景气，他们的发展可能完全不同。\n但是，机遇往往只留给有准备的人。如果没有平时的积累，就算机会来到面前，我们也可能认不出来，或者没有能力抓住它。我的一位大学老师，年轻时在一家小工厂当技术员，每天下班后都坚持自学外语和专业知识。后来，工厂和一家外国公司合作，需要一个既懂技术又会外语的人，厂里只有他符合条件。这次机会让他走上了完全不同的道路。在别人看来，他是运气好；可只有他自己知道，为了这一天，他准备了整整五年。\n另外，努力还能帮助我们创造机遇。一个认真负责、不断学习的人，会给身边的人留下好印象，自然会有更多的人愿意给他机会。\n所以，我们没有办法控制机遇什么时候到来，但可以控制自己是否做好了准备。与其抱怨运气不好，不如脚踏实地地努力。这样，当机会来临时，我们才能稳稳地抓住它。"
+     ],
+     "tr": {
+      "ko": "한 사람의 성공은 주로 노력에 달려 있나요, 기회에 달려 있나요? (준비 3분 30초, 답변 2분 30초) 두 요소의 관계 → 내 입장 → 예 → 결론 순서로 말해 보세요.",
+      "en": "Does a person’s success depend mainly on effort or on opportunity? (3 min 30 s to prepare, 2 min 30 s to answer) Try: how the two relate → your position → an example → conclusion."
+     }
+    }
+   ]
+  }
+ ]
+}

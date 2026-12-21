@@ -1,0 +1,267 @@
+{
+ "id": "hsk3s-5",
+ "level": "3",
+ "oral": true,
+ "total": 100,
+ "pass": 60,
+ "parts": [
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "repeat",
+   "items": [
+    {
+     "said": [
+      [
+       "f",
+       "我想喝一杯热牛奶。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "我想喝一杯热牛奶。"
+     ],
+     "tr": {
+      "ko": "따뜻한 우유 한 잔 마시고 싶어요.",
+      "en": "I’d like a cup of hot milk."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "你的生日是几月几号？"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "你的生日是几月几号？"
+     ],
+     "tr": {
+      "ko": "생일이 몇 월 며칠이에요?",
+      "en": "When is your birthday?"
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "这家商店的东西又好又便宜。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "这家商店的东西又好又便宜。"
+     ],
+     "tr": {
+      "ko": "이 가게 물건은 좋고 싸요.",
+      "en": "The things in this shop are good and cheap."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "我找了半天，也没找到我的钥匙。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "我找了半天，也没找到我的钥匙。"
+     ],
+     "tr": {
+      "ko": "한참 찾았는데도 열쇠를 못 찾았어요.",
+      "en": "I looked for ages but couldn’t find my keys."
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "请你说慢一点儿，我听不清楚。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "请你说慢一点儿，我听不清楚。"
+     ],
+     "tr": {
+      "ko": "좀 천천히 말해 주세요. 잘 안 들려요.",
+      "en": "Please speak a bit more slowly; I can’t hear you clearly."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "我们先去吃饭，然后再去买东西吧。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "我们先去吃饭，然后再去买东西吧。"
+     ],
+     "tr": {
+      "ko": "먼저 밥 먹고 나서 쇼핑하러 가요.",
+      "en": "Let’s eat first and then go shopping."
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "他每天晚上都要花一个小时复习汉语。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "他每天晚上都要花一个小时复习汉语。"
+     ],
+     "tr": {
+      "ko": "그는 매일 밤 한 시간씩 중국어를 복습해요.",
+      "en": "He spends an hour every evening revising Chinese."
+     }
+    },
+    {
+     "said": [
+      [
+       "m",
+       "我们公司离火车站很近，坐出租车十分钟就到了。"
+      ]
+     ],
+     "secs": 10,
+     "w": 1,
+     "a": [
+      "我们公司离火车站很近，坐出租车十分钟就到了。"
+     ],
+     "tr": {
+      "ko": "우리 회사는 기차역에서 가까워서 택시로 10분이면 가요.",
+      "en": "Our office is close to the railway station; it’s ten minutes by taxi."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "picture",
+   "items": [
+    {
+     "shots": [
+      "mock/img/cake.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "桌子上有一个漂亮的生日蛋糕，上面有很多不同颜色的蜡烛。今天一定是谁的生日。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 무엇인지, 무슨 날 같은지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what it is and what day it might be."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/bus.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "路边停着一辆公共汽车，是绿色和蓝色的。天气很好，路边有很多树。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 무엇이 있는지, 주변이 어떤지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what is there and what the surroundings are like."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/sing.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "这个女孩儿一边弹吉他一边唱歌，她唱得很认真。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 누가 무엇을 하는지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say who it is and what she is doing."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/flower.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "一个男人手里拿着一束漂亮的花，一个女孩儿抱着他。我想这些花是送给她的。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 무엇을 들고 있는지, 누구에게 줄 꽃 같은지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what he is holding and who the flowers might be for."
+     }
+    },
+    {
+     "shots": [
+      "mock/img/cat.jpg"
+     ],
+     "q": "（答题时间15秒）",
+     "secs": 15,
+     "w": 1,
+     "a": [
+      "这是一只白色的猫，它的眼睛是黄色的。它正在看着我们。"
+     ],
+     "tr": {
+      "ko": "사진을 보고 한두 문장으로 말하세요. (15초) 어떤 동물인지, 생김새가 어떤지 말해 보세요.",
+      "en": "Describe the picture in one or two sentences. (15 s) Say what animal it is and what it looks like."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "answer",
+   "items": [
+    {
+     "q": "请说说你最喜欢的一种运动。（准备时间3分钟，回答时间1.5分钟）",
+     "prep": 180,
+     "secs": 90,
+     "w": 3.5,
+     "a": [
+      "我最喜欢的运动是游泳。\n我是上小学的时候开始学游泳的。那时候我很怕水，爸爸每个周末都带我去游泳馆，一次一次地教我。后来我慢慢地不怕了，还越游越快。\n现在我每个星期游两次，一般是星期三晚上和星期六上午。有时候我一个人去，有时候跟同事一起去。游完以后，我们常常去附近的饭馆吃饭。\n我觉得游泳有很多好处。第一，游泳对身体很好，我现在很少感冒。第二，夏天天气很热，在水里特别舒服。第三，工作累了的时候，游一会儿泳，心情就会变好。\n所以，我会一直坚持下去。"
+     ],
+     "tr": {
+      "ko": "가장 좋아하는 운동 하나를 말해 보세요. (준비 3분, 답변 1분 30초) 어떤 운동인지 → 언제, 누구와 하는지 → 좋은 점 순서로 말해 보세요.",
+      "en": "Talk about your favourite sport or exercise. (3 min to prepare, 1 min 30 s to answer) Try: what it is → when and with whom → why it is good."
+     }
+    },
+    {
+     "q": "你喜欢养小动物吗？为什么？（准备时间3分钟，回答时间1.5分钟）",
+     "prep": 180,
+     "secs": 90,
+     "w": 3.5,
+     "a": [
+      "我很喜欢养小动物。我家现在有一只小狗，它叫豆豆，已经三岁了。\n我喜欢养小动物，主要有两个原因。第一，小动物很可爱，能让人开心。每天我下班回家，豆豆都会跑到门口等我，我一看到它，就不觉得累了。第二，养小狗可以让我多运动。早上和晚上我都要带它出去走一走，所以身体比以前好多了。\n当然，养小动物也不容易。要给它准备吃的，要帮它洗澡，生病的时候还要带它去医院。有时候我出去旅游，还得请朋友帮忙照顾它。\n但是我觉得，这些都是值得的。豆豆不只是一只狗，它是我们家的一员。"
+     ],
+     "tr": {
+      "ko": "반려동물 기르는 것을 좋아하나요? 이유는요? (준비 3분, 답변 1분 30초)",
+      "en": "Do you like keeping pets? Why? (3 min to prepare, 1 min 30 s to answer)"
+     }
+    }
+   ]
+  }
+ ]
+}

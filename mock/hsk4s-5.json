@@ -1,0 +1,103 @@
+{
+ "id": "hsk4s-5",
+ "level": "4",
+ "oral": true,
+ "total": 100,
+ "pass": 60,
+ "parts": [
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "retell",
+   "items": [
+    {
+     "said": [
+      [
+       "m",
+       "奶奶的生日快到了，八岁的小明想送她一件礼物。可是他没有钱，怎么办呢？他想了一个办法：每天少买一瓶饮料，把零花钱存起来。两个月以后，他终于存了一百块钱，给奶奶买了一条红色的围巾。奶奶收到礼物以后，高兴得流下了眼泪。她说，这是她收到过的最好的礼物。"
+      ]
+     ],
+     "secs": 40,
+     "a": [
+      "奶奶快过生日了，八岁的小明想送她礼物，但是没有钱。他就每天少买一瓶饮料，把零花钱存起来。两个月以后，他存了一百块钱，给奶奶买了一条红围巾。奶奶感动得哭了，说这是最好的礼物。"
+     ],
+     "tr": {
+      "ko": "들은 이야기를 자기 말로 다시 하세요. 꼭 들어갈 내용: ① 할머니 생신이 다가오고, 여덟 살 샤오밍이 선물을 하고 싶어 함 ② 돈이 없어 매일 음료 한 병을 덜 사고 용돈을 모음 ③ 두 달 뒤 100위안을 모아 빨간 목도리를 삼 ④ 할머니가 기뻐서 눈물을 흘리며 가장 좋은 선물이라고 함",
+      "en": "Retell the story in your own words. Include: 1) Grandma’s birthday was near and eight-year-old Xiaoming wanted to give her a present; 2) he had no money, so he bought one drink fewer a day and saved his pocket money; 3) after two months he had 100 yuan and bought a red scarf; 4) Grandma cried with joy and called it the best present she had ever had."
+     }
+    },
+    {
+     "said": [
+      [
+       "f",
+       "很多人都知道，多喝水对身体好。但是，水是不是喝得越多越好呢？医生说，并不是这样。一般来说，一个人一天喝一千五百到两千毫升水就够了。如果在很短的时间里喝太多水，身体反而会不舒服。另外，喝水最好一次少喝一点儿，多喝几次，不要等到渴了才喝。"
+      ]
+     ],
+     "secs": 40,
+     "a": [
+      "很多人认为多喝水对身体好，但是医生说，水不是越多越好。一般一天喝一千五百到两千毫升就够了，短时间喝太多反而会不舒服。最好每次少喝一点儿，多喝几次，不要等渴了再喝。"
+     ],
+     "tr": {
+      "ko": "들은 내용를 자기 말로 다시 하세요. 꼭 들어갈 내용: ① 물을 많이 마시면 좋다고들 생각함 ② 의사: 많을수록 좋은 것은 아님 ③ 하루 1,500~2,000mL면 충분 ④ 짧은 시간에 너무 많이 마시면 오히려 몸이 불편함 ⑤ 조금씩 여러 번, 목마르기 전에",
+      "en": "Retell the passage in your own words. Include: 1) many believe drinking more water is good for you; 2) doctors say more is not always better; 3) 1,500–2,000 ml a day is enough; 4) too much in a short time can make you feel unwell; 5) drink a little at a time, often, before you get thirsty."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "picture",
+   "items": [
+    {
+     "shots": [
+      "mock/img/homework.jpg",
+      "mock/img/openbook.jpg",
+      "mock/img/class.jpg"
+     ],
+     "q": "（准备时间3分钟，答题时间2分钟）",
+     "prep": 180,
+     "secs": 120,
+     "a": [
+      "这三张图讲的是一个小女孩儿的故事。\n小雨今年十岁，上小学四年级。她什么都好，就是不喜欢写作文。每次老师留作文作业，她都坐在桌子前面想半天，也写不出几句话。\n有一天，妈妈送给她一本故事书。小雨一打开就停不下来了，书里的故事太有意思了。从那以后，她每天晚上都要读半个小时的书，还把喜欢的句子抄在本子上。\n慢慢地，小雨发现，写作文好像没有以前那么难了。她开始把自己每天遇到的事情写下来，有时候还会自己编故事。\n一个学期以后，学校举行了作文比赛，小雨写了一篇关于她家小猫的文章，得了第一名。上课的时候，老师把她的作文读给全班同学听，大家都为她鼓掌。\n小雨明白了，多读书才能写好作文。现在，她最喜欢去的地方就是图书馆。"
+     ],
+     "tr": {
+      "ko": "사진 세 장을 순서대로 이어 하나의 이야기로 말하세요. (준비 3분, 답변 2분) ① 작문을 싫어하는 아이 → ② 책 읽기를 시작함 → ③ 수업 시간에 선생님이 작문을 읽어 줌 → 깨달은 점 순서로 말해 보세요.",
+      "en": "Tell one story that links the three pictures in order. (3 min to prepare, 2 min to answer) Try: 1) a girl who hates writing essays → 2) she starts reading → 3) the teacher reads her essay to the class → what she learned."
+     }
+    }
+   ]
+  },
+  {
+   "section": "speaking",
+   "type": "speak",
+   "task": "answer",
+   "items": [
+    {
+     "q": "请谈谈你小时候的理想。（准备时间3.5分钟，回答时间2分钟）",
+     "prep": 210,
+     "secs": 120,
+     "a": [
+      "我小时候的理想是当一名医生。\n这个理想和我的奶奶有关系。我七岁那年，奶奶生了一场大病，在医院住了一个多月。那段时间，我常常跟妈妈去医院看她。我发现医生们每天都很忙，但是对病人特别耐心。后来，奶奶的病好了，她拉着医生的手说了很多次“谢谢”。从那时候起，我就想，长大以后我也要当医生，帮助更多的人。\n为了这个理想，我上中学的时候特别努力，尤其是数学和生物，成绩一直很好。\n不过，后来我的理想发生了一些变化。上高中的时候，我发现自己更喜欢跟孩子在一起，所以大学选择了教育专业。现在我是一名小学老师。\n虽然我没有当上医生，但是我觉得这两个工作有一个共同点，那就是都在帮助别人。小时候的理想让我知道了，一个人的工作应该对别人有用。我很喜欢现在的工作，也很感谢小时候的那个理想。"
+     ],
+     "tr": {
+      "ko": "어릴 때의 꿈을 이야기하세요. (준비 3분 30초, 답변 2분) 어떤 꿈이었는지 → 왜 그 꿈을 가졌는지 → 지금은 어떤지 순서로 말해 보세요.",
+      "en": "Talk about your childhood dream. (3 min 30 s to prepare, 2 min to answer) Try: what it was → why you had it → how things stand now."
+     }
+    },
+    {
+     "q": "上大学的时候，你觉得住宿舍好还是自己租房子好？为什么？（准备时间3.5分钟，回答时间2分钟）",
+     "prep": 210,
+     "secs": 120,
+     "a": [
+      "我觉得上大学的时候住宿舍比较好。\n第一，住宿舍比较便宜。在大城市租房子，一个月要花很多钱，对学生和父母来说压力都很大。住宿舍的话，一年的费用可能还不到外面一个月的房租。\n第二，住宿舍很方便。宿舍一般离教室、图书馆和食堂都很近，早上可以多睡一会儿，也不用担心路上堵车。\n第三，住宿舍可以交到好朋友。我上大学的时候，宿舍里有四个人，大家来自不同的地方。我们一起上课、一起吃饭，有什么困难也互相帮助。到现在，我们还是最好的朋友。\n当然，自己租房子也有好处，比如比较安静，生活也更自由。如果一个人特别需要安静的环境，或者已经开始工作了，租房子也是一个不错的选择。\n但是对大部分学生来说，我还是觉得住宿舍更合适，因为大学生活不只是学习，和同学一起生活也是很重要的经历。"
+     ],
+     "tr": {
+      "ko": "대학 때 기숙사에 사는 것과 따로 방을 얻는 것 중 어느 쪽이 좋다고 생각하나요? 이유는요? (준비 3분 30초, 답변 2분) 내 선택 → 이유 두세 가지 → 다른 쪽의 장점도 짧게 순서로 말해 보세요.",
+      "en": "At university, is it better to live in a dormitory or rent your own place? Why? (3 min 30 s to prepare, 2 min to answer) Try: your choice → two or three reasons → a word on the other side."
+     }
+    }
+   ]
+  }
+ ]
+}
