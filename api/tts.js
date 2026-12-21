@@ -2,8 +2,9 @@
 // answer, the page reads with the device's own voice. who: a = announcer, f = woman, m = man.
 // Keys are read only from the environment (Vercel → Project Settings → Environment Variables):
 //   VOLC_API_KEY (Volcengine 豆包语音, new console API Key) · BYTEPLUS_API_KEY (Seed Speech) · AZURE_SPEECH_KEY, AZURE_SPEECH_REGION (e.g. koreacentral) · ELEVENLABS_API_KEY
-//   BLOB_READ_WRITE_TOKEN (Vercel → Storage → Blob, public store): every mp3 made is kept there and read back next time,
-//   so a line is paid for only once, also after a new deployment.
+//   Vercel → Storage → Blob (public store) connected to the project: every mp3 made is kept there and read back next time,
+//   so a line is paid for only once, also after a new deployment. New stores give BLOB_STORE_ID (with Vercel's OIDC token),
+//   older ones BLOB_READ_WRITE_TOKEN; either works.
 // The services are tried in the order volc → byteplus → azure → elevenlabs, skipping those without a key. TTS_FIRST moves one to the front.
 // Voices: content.json "voice" {a,f,m} (set in the admin screen), else BYTEPLUS_VOICE_A/F/M, else presets (api/_voice.js).
 // Optional: VOLC_BASE_URL, BYTEPLUS_BASE_URL, AZURE_VOICE_F, AZURE_VOICE_M, ELEVENLABS_VOICE_F, ELEVENLABS_VOICE_M (voice ids), ELEVENLABS_MODEL
@@ -138,22 +139,29 @@ const makers = {
 };
 const order = () => { const all = Object.keys(makers), f = env('TTS_FIRST'); return all.includes(f) ? [f, ...all.filter(m => m !== f)] : all; };
 
-// Kept mp3s (Vercel Blob, REST API as used by @vercel/blob 3.0.0, checked 2026-12-21). The name comes from the
+// Kept mp3s (Vercel Blob, REST API as used by @vercel/blob 3.0.1, checked 2026-12-21). The name comes from the
 // service, voice, speed and text, so a changed voice or line makes a new file and an old one is never played by mistake.
-const blobToken = () => env('BLOB_READ_WRITE_TOKEN');
+// Sign-in: a read-write token (its 4th part is the store), or the OIDC token Vercel sends with each request
+// (header x-vercel-oidc-token, else VERCEL_OIDC_TOKEN) together with BLOB_STORE_ID.
+function blobAuth(req) {
+  const rw = env('BLOB_READ_WRITE_TOKEN');
+  if (rw) return { bearer: rw, store: rw.split('_')[3] || '' };
+  const store = env('BLOB_STORE_ID').replace(/^store_/, ''), oidc = String((req.headers || {})['x-vercel-oidc-token'] || env('VERCEL_OIDC_TOKEN')).trim();
+  return store && oidc ? { bearer: oidc, store, oidc: true } : null;
+}
 const blobName = (maker, voice, rate, text) => 'tts/' + crypto.createHash('sha1').update(JSON.stringify([maker, voice, rate, text])).digest('hex') + '.mp3';
-const blobUrl = name => `https://${blobToken().split('_')[3]}.public.blob.vercel-storage.com/${name}`;
-async function kept(name) {
+const blobUrl = (auth, name) => `https://${auth.store}.public.blob.vercel-storage.com/${name}`;
+async function kept(auth, name) {
   try {
-    const r = await fetch(blobUrl(name), { signal: AbortSignal.timeout(5000) });
+    const r = await fetch(blobUrl(auth, name), { signal: AbortSignal.timeout(5000) });
     return r.ok ? Buffer.from(await r.arrayBuffer()) : null;
   } catch { return null; }
 }
-async function keep(name, mp3) {
+async function keep(auth, name, mp3) {
   try {
     const r = await fetch(`https://vercel.com/api/blob/?pathname=${encodeURIComponent(name)}`, {
       method: 'PUT', body: mp3, signal: AbortSignal.timeout(10000),
-      headers: { authorization: 'Bearer ' + blobToken(), 'x-api-version': '13', 'x-vercel-blob-access': 'public', 'x-content-type': 'audio/mpeg',
+      headers: { authorization: 'Bearer ' + auth.bearer, ...(auth.oidc ? { 'x-vercel-blob-store-id': auth.store } : {}), 'x-api-version': '13', 'x-vercel-blob-access': 'public', 'x-content-type': 'audio/mpeg',
         'x-add-random-suffix': '0', 'x-allow-overwrite': '1', 'x-cache-control-max-age': '31536000' },
     });
     if (!r.ok) console.error('blob', r.status, (await r.text()).slice(0, 200));
@@ -165,9 +173,10 @@ module.exports = async function handler(req, res) {
   if (req.method !== 'GET') return send(405, { error: 'GET only' });
   const q = new URL(req.url, 'http://x').searchParams;
   let use = order().filter(m => makers[m].on());
+  const blob = blobAuth(req);
   // v changes whenever the voices change, so browsers do not keep playing the old voice from their cache.
   const voices = Object.fromEntries(use.map(m => [m, { a: makers[m].voices('a')[0], f: makers[m].voices('f')[0], m: makers[m].voices('m')[0] }]));
-  if (q.has('check')) return send(200, { on: use.length > 0, use, voices, kept: !!blobToken(), v: crypto.createHash('sha1').update(JSON.stringify(voices)).digest('hex').slice(0, 8) });
+  if (q.has('check')) return send(200, { on: use.length > 0, use, voices, kept: !!blob, v: crypto.createHash('sha1').update(JSON.stringify(voices)).digest('hex').slice(0, 8) });
   if (!use.length) return send(503, { error: 'No voice key is set.' });
   const src = q.get('src') || '', who = ['a', 'm'].includes(q.get('who')) ? q.get('who') : 'f', text = squeeze(q.get('text') || ''), by = q.get('by');
   if (by) use = use.filter(m => m === by); // to compare the services by ear
@@ -185,8 +194,8 @@ module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 'public, max-age=2592000, s-maxage=31536000');
     res.end(mp3);
   };
-  if (blobToken()) {
-    const found = await Promise.all(tries.map(t => kept(t.name)));
+  if (blob) {
+    const found = await Promise.all(tries.map(t => kept(blob, t.name)));
     const i = found.findIndex(Boolean);
     if (i >= 0) return answer(found[i], tries[i].m, 'yes');
   }
@@ -194,8 +203,8 @@ module.exports = async function handler(req, res) {
     try {
       const mp3 = await makers[t.m].make(t.voice, text, rate, AbortSignal.timeout(25000));
       if (!mp3.length) continue;
-      if (blobToken()) await keep(t.name, mp3);
-      return answer(mp3, t.m, blobToken() ? 'new' : 'no');
+      if (blob) await keep(blob, t.name, mp3);
+      return answer(mp3, t.m, blob ? 'new' : 'no');
     } catch (error) { console.error('tts', t.m, t.voice, error.message); }
   }
   send(502, { error: 'The voice service did not answer.' });
