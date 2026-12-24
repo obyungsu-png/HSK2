@@ -1,4 +1,5 @@
-"""Word-level check for textbook texts: forward maximum matching against vocab/*.csv (HSK 3.0 level = column 공식)."""
+"""Word-level check for textbook texts: forward maximum matching against vocab/*.csv (HSK 3.0 level = column 공식).
+Usage: python3 check.py l01.py  (or hsk6/l01.py; the module's LEVEL, default 5, sets the limit)."""
 import csv,re,sys,collections,importlib.util
 import os
 V=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','vocab')+'/'
@@ -20,15 +21,15 @@ def seg(t,extra=()):
                 w=run[i:i+L]
                 if w in lv or w in extra or L==1: out.append(w);i+=L;break
     return out
-def report(texts,extra=()):
+def report(texts,extra=(),level=5):
     words=[w for t in texts for w in seg(t,extra)]
     c=collections.Counter(lv.get(w,9) if w not in extra else 0 for w in words)
-    tot=sum(c.values());within=sum(v for k,v in c.items() if k<=5)
-    hi=sorted({w for w in words if w not in extra and lv.get(w,9)>5},key=lambda w:lv.get(w,9))
+    tot=sum(c.values());within=sum(v for k,v in c.items() if k<=level)
+    hi=sorted({w for w in words if w not in extra and lv.get(w,9)>level},key=lambda w:lv.get(w,9))
     return within/tot, c, [(w,lv.get(w,9)) for w in hi]
 if __name__=='__main__':
     spec=importlib.util.spec_from_file_location('m',sys.argv[1]);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-    names=set(getattr(m,'NAMES',[]))
+    names=set(getattr(m,'NAMES',[]));L=getattr(m,'LEVEL',5)
     for k,t in m.check_texts():
-        r,c,hi=report([t],names)
-        print(f'{k}: {len(re.findall(r"[一-鿿]",t))}자, 5급 이하 {r:.1%}, 6급+ {hi}')
+        r,c,hi=report([t],names,L)
+        print(f'{k}: {len(re.findall(r"[一-鿿]",t))}자, {L}급 이하 {r:.1%}, {L}급 초과 {hi}')
