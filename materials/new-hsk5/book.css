@@ -259,3 +259,13 @@ html.bk-dark .opts>li.ok{background:#1d3b2e;color:#9fe3c2}html.bk-dark .opts>li.
 .bk-hide .bk-line{filter:none}
 .toc .bk-hidesw{margin-left:auto}.toc .bk-hidesw+.toggle{margin-left:0}
 @media print{.bk-textbar,.bk-line{display:none!important}.bk-hide p,.bk-hide h4{filter:none!important}}
+
+/* language switch (the same three as the site) */
+.bk-lang{display:inline-flex;gap:2px;margin-left:6px}
+.bk-lang button{border:0!important;background:none!important;box-shadow:none!important;padding:4px 7px!important;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;border-bottom:2px solid transparent!important;border-radius:0!important}
+.bk-lang button.on{color:var(--red);font-weight:700;border-bottom-color:var(--red)!important}
+.bk-langbar{display:flex;justify-content:flex-end}
+html.bk-wait body{visibility:hidden}
+html:not([data-bk-lang=ko]) .bk-encol{display:none}
+@media print{.bk-lang{display:none}}
+html[data-bk-lang=zh] .bk-dup{display:none}

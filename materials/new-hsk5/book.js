@@ -9,6 +9,113 @@ const ROOT=new URL('../../',document.currentScript.src).href,PAGE=location.pathn
 const PDF=new URLSearchParams(location.search).get('pdf');
 const DATA=(()=>{try{return JSON.parse(document.getElementById('bk-data')?.textContent||'null');}catch{return null;}})();
 const main=document.querySelector('main');if(!main)return;
+/* ---------- language: follows the site's 한국어 / 中文 / English (localStorage hsk-lang) ----------
+   The page is written in Korean (with the Chinese study text). For en / zh every Korean text node and title / aria-label /
+   placeholder is swapped for its translation from i18n/common.json, i18n/<page>.json (made with tools/textbook/i18n.js)
+   and UI below (book.js's own words; {n} stands for a number). Missing translations stay Korean. */
+const LANGS=['ko','en','zh'],HAN=/[\uac00-\ud7a3]/;
+let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q;try{const s=localStorage.getItem('hsk-lang');return LANGS.includes(s)?s:'ko';}catch{return 'ko';}})();
+const UI={
+'듣기':['Listen','听'],'이 부분에는 따로 정답이 없습니다.':['This part has no separate answers.','这一部分没有单独的答案。'],
+'이 부분을 더 자세히 설명해 줘':['Explain this part in more detail','请更详细地讲解这一部分'],'예시 답안':['Sample answer','参考答案'],'정답':['Answer','答案'],
+'정답 이유':['Why this is the answer','答案解析'],'교재에서 다시 보기':['See it again in the textbook','回到教材复习'],'듣기 원문':['Listening script','听力原文'],
+'이 문제를 더 자세히 설명해 줘':['Explain this question in more detail','请更详细地讲解这道题'],'보기 뜯어보기':['The choices, one by one','逐项分析选项'],
+'문장별로 보기':['Sentence by sentence','逐句分析'],'이 부분에는 분석할 중국어 문장이 없습니다.':['There are no Chinese sentences to analyse here.','这一部分没有可分析的中文句子。'],
+'보기마다 왜 맞고 틀린지 분석해 줘':['Explain why each choice is right or wrong','请分析每个选项为什么对或错'],'이 부분의 문장 구조와 어법을 분석해 줘':['Analyse the sentence structure and grammar of this part','请分析这一部分的句子结构和语法'],
+'보기 단어':['Words in the choices','选项词语'],'듣기 단어':['Words in the recording','听力词语'],'본문 단어':['Words in the text','课文词语'],
+'이 급수에서 새로 볼 단어가 없습니다.':['No new words for this level here.','这里没有本级需要学习的新词。'],'쉬운 단어 숨기기':['Hide easy words','隐藏简单词语'],'쉬운 단어 {n}개도 보기':['Also show {1} easy words','也显示{1}个简单词语'],
+'단어를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.':['Could not load the words. Please open this again in a moment.','未能加载词语，请稍后再打开。'],'단어를 불러오는 중입니다…':['Loading words…','正在加载词语…'],
+'해설':['Notes','解析'],'분석':['Analyse','分析'],'단어':['Words','词语'],'채점':['Mark','评分'],'닫기':['Close','关闭'],
+'이전 문제':['Previous question','上一题'],'다음 문제':['Next question','下一题'],'이전 부분':['Previous part','上一部分'],'다음 부분':['Next part','下一部分'],
+'단어장':['Word list','生词本'],'단어를 불러오지 못했습니다.':['Could not load the words.','未能加载词语。'],'목록':['List','列表'],'카드':['Cards','卡片'],'인쇄':['Print','打印'],
+'{n}급 이상 {n}개':['{2} words of level {1} and up','{1}级及以上 {2}个'],'단어가 없습니다.':['No words.','没有词语。'],'눌러서 뜻 보기':['Tap to see the meaning','点击查看词义'],
+'이전':['Previous','上一个'],'다음':['Next','下一个'],'펜 도구':['Pen tools','笔工具'],'선택':['Select','选择'],'펜':['Pen','笔'],'형광펜':['Highlighter','荧光笔'],'지우개':['Eraser','橡皮'],
+'빨강':['Red','红'],'파랑':['Blue','蓝'],'검정':['Black','黑'],'노랑':['Yellow','黄'],'가늘게':['Thin','细'],'보통 굵기':['Medium','中'],'굵게':['Thick','粗'],
+'되돌리기':['Undo','撤销'],'다시 하기':['Redo','重做'],'이 페이지 필기 모두 지우기':['Clear all notes on this page','清除本页全部笔记'],'이 페이지에 쓴 필기를 모두 지울까요?':['Clear all your notes on this page?','要清除本页的全部笔记吗？'],
+'펜 닫기':['Close pen','关闭笔'],'밝은 화면':['Light mode','浅色模式'],'어두운 화면':['Dark mode','深色模式'],
+'문제':['Questions','题目'],'교재':['Textbook','教材'],'정답·듣기 원문 없이 풀기용':['To solve: no answers or scripts','练习用：不含答案和听力原文'],'정답을 접은 수업용':['For class: answers folded','上课用：答案折叠'],
+'문제 + 정답':['Questions + answers','题目 + 答案'],'교재 + 정답':['Textbook + answers','教材 + 答案'],'정답·해설·듣기 원문 포함':['With answers, notes and scripts','含答案、解析和听力原文'],'정답과 예시 답안 포함':['With answers and sample answers','含答案和参考答案'],
+'인쇄 창에서 대상을 "PDF로 저장"으로 고르세요.':['In the print window, choose "Save as PDF" as the destination.','在打印窗口中把目标选为"另存为PDF"。'],
+'고른 답 지우고 다시 풀기':['Clear your choices and start again','清除所选答案重新做'],'다시 풀기':['Start again','重新做'],
+'맞힌 문제 {n} / {n}':['Correct {1} / {2}','答对 {1} / {2}'],'푼 문제 {n}':['Answered {1}','已做 {1}'],'{n}문제':['{1} questions','{1}题'],
+'이 페이지에서 고른 답을 모두 지우고 다시 풀까요? 펜으로 쓴 필기와 채점 기록은 남습니다.':['Clear all your choices on this page and start again? Pen notes and marking results are kept.','要清除本页所选的全部答案重新做吗？笔记和评分记录会保留。'],
+'이 녹음 듣기':['Play this recording','播放这段录音'],'전체 듣기':['Play all','全部播放'],'멈춤':['Stop','停止'],
+'쓰기·말하기 문제를 골라 채점하세요.':['Choose a writing or speaking question to mark.','请选择一道书写或口语题来评分。'],'{n}번 쓰기':['Q{1} writing','第{1}题 书写'],'{n}번 말하기':['Q{1} speaking','第{1}题 口语'],'{n}점':['{1} points','{1}分'],
+'말한 내용을 중국어로 적으세요. (녹음하면서 [받아 적기]를 켜면 자동으로 적힙니다)':['Write what you said in Chinese. (Turn on [Transcribe] while recording to fill it in automatically.)','用中文写下你说的内容。（录音时打开［语音转写］会自动写入。）'],
+'여기에 답을 쓰세요.':['Write your answer here.','在这里写答案。'],'{n}자':['{1} characters','{1}字'],'{n}자 / {n}자 안팎':['{1} / about {2} characters','{1}字 / 约{2}字'],
+'(고치기 전 답의 점수)':['(score of the answer before you changed it)','（修改前答案的分数）'],'고친 답':['Corrected answer','修改后的答案'],'고칠 점':['To improve','需要改进'],'AI 채점':['AI marking','AI评分'],
+'말한 내용을 먼저 적어 주세요.':['Please write down what you said first.','请先写下你说的内容。'],'답을 먼저 써 주세요.':['Please write your answer first.','请先写答案。'],'채점 중…':['Marking…','正在评分…'],
+'AI 채점이 아직 연결되지 않았습니다. 채점 API를 연결하면 바로 쓸 수 있습니다.':['AI marking is not connected yet. It works as soon as a marking API is connected.','AI评分尚未连接。连接评分接口后即可使用。'],
+'지금은 채점을 받지 못했습니다. 잠시 후 다시 해 주세요.':['Could not mark it right now. Please try again in a moment.','暂时无法评分，请稍后再试。'],
+'녹음':['Record','录音'],'다시 녹음':['Record again','重新录音'],'녹음 멈추기':['Stop recording','停止录音'],'{n}초':['{1} s','{1}秒'],'{n}초 / {n}초':['{1} s / {2} s','{1}秒 / {2}秒'],
+'마이크를 쓸 수 없습니다. 브라우저에서 마이크를 허용해 주세요.':['The microphone is not available. Please allow it in the browser.','无法使用麦克风，请在浏览器中允许使用。'],
+'받아 적기':['Transcribe','语音转写'],'(켜면 소리가 브라우저 회사 서버로 갑니다)':["(when on, your voice is sent to the browser maker's servers)",'（打开后声音会发送到浏览器公司的服务器）'],
+'녹음 듣기':['Play the recording','播放录音'],'내 말하기':['My answer (spoken)','我的口语回答'],'내 답':['My answer','我的答案'],'채점 결과 {n} / 10':['Score {1} / 10','评分 {1} / 10'],'채점하기':['Mark it','评分'],
+'대화 듣기':['Play dialogue','播放对话'],'본문 듣기':['Play text','播放课文'],'대본 보이기':['Show script','显示原文'],'대본 가리기':['Hide script','遮住原文'],
+'가려진 줄은 눌러서 하나씩 볼 수 있습니다.':['Click a hidden line to see it.','点击被遮住的句子可逐句查看。'],'이 줄 듣기':['Play this line','播放这一句'],'듣기 대본 가리기':['Hide listening scripts','遮住听力原文'],
+'학습 도구':['Study tools','学习工具'],'{n}번':['Q{1}','第{1}题'],'{n}급':['Level {1}','{1}级'],'{n}개':['{1}','{1}个']
+};
+const DICT=new Map(),PATS=[];
+const addDict=o=>{for(const [k,v] of Object.entries(o||{})){if(!Array.isArray(v))continue;const key=k.replace(/\s+/g,' ').trim();
+ if(key.includes('{n}')){let i=0;PATS.push([new RegExp('^'+key.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{n\}/g,()=>(i++,'([\\d~.,]+)'))+'$'),v]);}else DICT.set(key,v);}};
+addDict(UI);
+const pick=v=>v&&v[lang==='en'?0:1];
+function T(s){
+ if(lang==='ko'||!HAN.test(s))return s;
+ const lead=s.match(/^\s*/)[0],tail=s.match(/\s*$/)[0],k=s.replace(/\s+/g,' ').trim();
+ const one=k=>{const v=pick(DICT.get(k));if(v)return v;for(const [re,val] of PATS){const m=k.match(re),t=m&&pick(val);if(t)return t.replace(/\{(\d)\}/g,(_,d)=>m[d]);}return null;};
+ let out=one(k);
+ if(out==null&&k.includes(' · ')){const parts=k.split(' · ').map(p=>HAN.test(p)?one(p):p);if(parts.every(p=>p!=null))out=parts.join(' · ');}
+ return out==null?s:lead+out+tail;
+}
+const ATTRS=['title','aria-label','placeholder','alt'],done=new WeakMap();
+const skip=n=>n.parentElement?.closest('script,style,textarea,[data-no-tr]');
+function trNode(n){
+ const rec=done.get(n),now=n.nodeValue;
+ const o=rec&&now===rec.t?rec.o:now; // a node changed by the page since: take its new text
+ if(!HAN.test(o)){if(rec&&now!==rec.t)done.delete(n);return;}
+ const t=T(o);done.set(n,{o,t});if(now!==t)n.nodeValue=t;
+}
+function trTree(root){
+ if(root.nodeType===3){if(!skip(root))trNode(root);return;}
+ if(root.nodeType!==1||root.closest?.('script,style,[data-no-tr]'))return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(!skip(n))trNode(n);
+ for(const e of [root,...root.querySelectorAll('['+ATTRS.join('],[')+']')])for(const a of ATTRS){if(!e.hasAttribute?.(a))continue;
+  const key='data-ko-'+a,mk='data-tr-'+a,cur=e.getAttribute(a),o=e.hasAttribute(key)&&cur===e.getAttribute(mk)?e.getAttribute(key):cur;
+  if(!HAN.test(o))continue;const t=T(o);e.setAttribute(key,o);e.setAttribute(mk,t);if(cur!==t)e.setAttribute(a,t);}
+}
+let koTitle=document.title;
+// In Chinese, a Korean gloss of the Chinese next to it (subtitle, heading note, instruction) would only repeat it: hide those.
+const CJK=/[\u4e00-\u9fff]/g;
+function markDup(){
+ document.querySelectorAll('.bk-dup').forEach(e=>e.classList.remove('bk-dup'));if(lang!=='zh')return;
+ for(const e of document.querySelectorAll('.cover .sub,h1 small,h2 small,h3 small,p.task small,.scene small,td small,.write small')){
+  const own=(e.textContent.match(CJK)||[]);if(own.length<2)continue;
+  const host=e.classList.contains('sub')?e.previousElementSibling?.textContent||'':[...e.parentNode.childNodes].filter(n=>n!==e).map(n=>n.textContent).join('');
+  const set=new Set(host.match(CJK)||[]),hit=own.filter(c=>set.has(c)).length;
+  if(hit/own.length>=.6)e.classList.add('bk-dup');}
+}
+function paintLang(){
+ document.documentElement.lang={ko:'ko',en:'en',zh:'zh-CN'}[lang];document.documentElement.dataset.bkLang=lang;
+ trTree(document.body);document.title=T(koTitle);window.currentLang=lang;
+ markDup();
+ document.querySelectorAll('.bk-lang button').forEach(b=>{b.classList.toggle('on',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang));});
+}
+const dictReady=Promise.all(['common',PAGE].map(n=>fetch(new URL('i18n/'+n+'.json',document.currentScript.src)).then(r=>r.ok?r.json():{}).catch(()=>({})))).then(ds=>ds.forEach(addDict));
+let onLang=()=>{};
+function setLang(l){if(!LANGS.includes(l)||l===lang)return;lang=l;try{localStorage.setItem('hsk-lang',l);}catch{}paintLang();onLang();}
+addEventListener('storage',e=>{if(e.key==='hsk-lang'&&LANGS.includes(e.newValue)&&e.newValue!==lang){lang=e.newValue;paintLang();onLang();}});
+// the same three buttons as the site, in the top bar (the contents page gets a bar of its own)
+{const bar=document.querySelector('.toc')||main.insertAdjacentElement('beforebegin',Object.assign(document.createElement('nav'),{className:'toc bk-langbar'}));
+ const box=document.createElement('div');box.className='bk-lang';box.dataset.noTr='';box.setAttribute('role','group');box.setAttribute('aria-label','Language');
+ for(const [l,name] of [['ko','한국어'],['zh','中文'],['en','English']]){const b=document.createElement('button');b.type='button';b.dataset.lang=l;b.textContent=name;b.addEventListener('click',()=>setLang(l));box.append(b);}
+ bar.append(box);}
+// the English column of word tables repeats the meaning in en / zh
+document.querySelectorAll('table.words').forEach(t=>{const i=[...t.querySelectorAll('thead th')].findIndex(th=>th.textContent.trim()==='English');if(i<0)return;t.querySelectorAll('tr').forEach(r=>r.children[i]?.classList.add('bk-encol'));});
+if(lang!=='ko'){document.documentElement.classList.add('bk-wait');setTimeout(()=>document.documentElement.classList.remove('bk-wait'),2500);}
+dictReady.then(()=>{paintLang();document.documentElement.classList.remove('bk-wait');
+ new MutationObserver(ms=>{if(lang==='ko')return;for(const m of ms){if(m.type==='characterData')trTree(m.target);else m.addedNodes.forEach(trTree);if(m.type==='attributes')trTree(m.target);}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});});
+
 // Web fonts for the screen only: in a PDF they would be embedded as dozens of pieces, so PDFs use the computer's fonts.
 if(!PDF)document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap'}));
 if(PDF){document.documentElement.classList.add('pdf-'+PDF);if(PDF==='ans')document.querySelectorAll('details').forEach(d=>d.open=true);return;}
@@ -16,7 +123,7 @@ if(PAGE==='index')return;
 
 /* ---------- small helpers (the same names app.js gives tutor.js) ---------- */
 const tri=(ko,en,zh)=>({ko,en,zh});
-window.currentLang=window.currentLang||'ko';
+window.currentLang=lang;
 window.tri=window.tri||tri;
 window.L=window.L||(v=>v&&typeof v==='object'?v[currentLang]||v.ko||'':String(v??''));
 window.tx=window.tx||((ko,en,zh)=>L(tri(ko,en,zh)));
@@ -41,13 +148,13 @@ function csvRows(t){const rows=[];let row=[],cell='',q=false;t=t.replace(/^\uFEF
   else if(c==='"')q=true;else if(c===','){row.push(cell);cell='';}else if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell='';}else cell+=c;}
  if(cell||row.length){row.push(cell);rows.push(row);}const head=rows.shift().map(h=>h.trim());return rows.map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]||''])));}
 const rank=l=>l==='7-9'?7:+l||9;
-function needWords(){return words||=Promise.all(['1','2','3','4','5','6','7-9'].map(l=>fetch(ROOT+'vocab/hsk'+l+'.csv').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(t=>csvRows(t).map(r=>({zh:r['단어'],py:r['병음'],ko:r['한국어 뜻']||r['영어 뜻'],off:(r['공식']||'').trim(),file:l}))))).then(all=>{
+function needWords(){return words||=Promise.all(['1','2','3','4','5','6','7-9'].map(l=>fetch(ROOT+'vocab/hsk'+l+'.csv').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(t=>csvRows(t).map(r=>({zh:r['단어'],py:r['병음'],ko:r['한국어 뜻']||r['영어 뜻'],en:r['영어 뜻']||r['한국어 뜻'],off:(r['공식']||'').trim(),file:l}))))).then(all=>{
   const map=new Map();for(const w of all.flat()){const lv=w.off||w.file;for(const part of w.zh.split('/'))for(const f of new Set([part.replace(/\(.*?\)/g,''),part.replace(/[()]/g,'')])){const k=f.replace(/[^\u4e00-\u9fff]/g,'');if(!k)continue;const l=map.get(k)||[];l.push({...w,lv});map.set(k,l);}}
   return map;});}
 let dict=null;
 function split(text){const out=[];for(const run of String(text).match(/[\u4e00-\u9fff]+/g)||[]){for(let i=0;i<run.length;){let n=0;for(let len=Math.min(8,run.length-i);len>1&&!n;len--)if(dict.has(run.substr(i,len)))n=len;if(!n&&dict.has(run[i]))n=1;if(n)out.push(run.substr(i,n));i+=n||1;}}return [...new Set(out)];}
 const entry=w=>dict.get(w)[0],lvOf=w=>Math.min(...dict.get(w).map(x=>rank(x.lv))),levelTag=l=>l===7?'7~9급':l+'급';
-const pyOf=w=>[...new Set(dict.get(w).map(x=>x.py))].join(' / '),meanOf=w=>[...new Set(dict.get(w).map(x=>x.ko))].join('; ');
+const pyOf=w=>[...new Set(dict.get(w).map(x=>x.py))].join(' / '),meanOf=w=>[...new Set(dict.get(w).map(x=>lang==='ko'?x.ko:x.en))].join('; ');
 const LEVEL=DATA?.level||5,EASY=LEVEL-1; // words from one level below the book's level count as words to study
 const chips=list=>list.length?el('ul',{class:'bk-chips'},list.map(w=>el('li',{},el('b',{lang:'zh-CN'},w),el('span',{class:'py'},pyOf(w)),meanOf(w)))):null;
 const wordTable=list=>el('table',{class:'bk-words'},el('tbody',{},list.map(w=>el('tr',{},el('td',{lang:'zh-CN',class:'zh'},sayBtn(w),w),el('td',{class:'py'},pyOf(w)),el('td',{},meanOf(w)),el('td',{class:'lv'},levelTag(lvOf(w)))))));
@@ -68,7 +175,7 @@ const LET='ABCDEFGH';
 
 /* ---------- panels ---------- */
 const block=(head,...body)=>el('section',{class:'bk-block'},el('h3',{},head),...body);
-const askTutor=text=>el('div',{class:'bk-ask'},btn(text,'chat',()=>{closeModal();openTutor(text);}));
+const askTutor=text=>el('div',{class:'bk-ask'},btn(text,'chat',()=>{closeModal();openTutor(T(text));}));
 function explain(it){
  if(!DATA){const ans=[...it.sec.querySelectorAll('details.ans')];
   return [ans.length?ans.map(d=>block(d.querySelector('summary').textContent,[...d.children].filter(c=>c.tagName!=='SUMMARY').map(c=>c.cloneNode(true)))):el('p',{class:'bk-empty'},'이 부분에는 따로 정답이 없습니다.'),askTutor('이 부분을 더 자세히 설명해 줘')];}
@@ -164,7 +271,7 @@ function penBar(){
   el('div',{},tool('none','선택','hand'),tool('pen','펜','pen'),tool('mark','형광펜','mark'),tool('erase','지우개','erase')),
   el('div',{},COLORS.map((c,i)=>el('button',{type:'button',class:'bk-c',style:'--c:'+c,'aria-pressed':String(pen.color===c),'aria-label':['빨강','파랑','검정','노랑'][i],onclick:()=>{pen.color=c;if(pen.tool==='none'||pen.tool==='erase')pen.tool='pen';paintPen();}})),
    WIDTHS.map((w,i)=>el('button',{type:'button',class:'bk-w',style:`--w:${w+2}px`,'aria-pressed':String(pen.width===w),'aria-label':['가늘게','보통 굵기','굵게'][i],onclick:()=>{pen.width=w;paintPen();}}))),
-  el('div',{},act('되돌리기','undo',()=>step(undo,redo),!undo.length),act('다시 하기','redo',()=>step(redo,undo),!redo.length),act('이 페이지 필기 모두 지우기','trash',()=>{if(ink.s.length&&confirm('이 페이지에 쓴 필기를 모두 지울까요?'))change([]);},!ink.s.length),
+  el('div',{},act('되돌리기','undo',()=>step(undo,redo),!undo.length),act('다시 하기','redo',()=>step(redo,undo),!redo.length),act('이 페이지 필기 모두 지우기','trash',()=>{if(ink.s.length&&confirm(T('이 페이지에 쓴 필기를 모두 지울까요?')))change([]);},!ink.s.length),
    act('펜 닫기','close',()=>{pen.show=false;pen.tool='none';paintPen();})));
 }
 function paintPen(){document.querySelector('.bk-bar')?.remove();if(pen.show)document.body.append(penBar());svg.setAttribute('data-pen',pen.tool);document.querySelector('.bk-tools [data-tool=pen]')?.setAttribute('aria-pressed',String(pen.show));}
@@ -216,7 +323,7 @@ if(DATA){
   const l=LET[[...o.parentNode.children].indexOf(o)];if(picks[it.n]===l)delete picks[it.n];else picks[it.n]=l;write(PICK,picks);paintPicks();});
  paintPicks();
 }
-function clearPicks(){if(!Object.keys(picks).length)return;if(!confirm('이 페이지에서 고른 답을 모두 지우고 다시 풀까요? 펜으로 쓴 필기와 채점 기록은 남습니다.'))return;picks={};write(PICK,picks);paintPicks();}
+function clearPicks(){if(!Object.keys(picks).length)return;if(!confirm(T('이 페이지에서 고른 답을 모두 지우고 다시 풀까요? 펜으로 쓴 필기와 채점 기록은 남습니다.')))return;picks={};write(PICK,picks);paintPicks();}
 
 /* ---------- listening: one recording, or a whole part as in the exam ----------
    Voices: the browser's Chinese voices for now. To use a voice server, set TTS_URL: it is called as
@@ -265,7 +372,7 @@ const GRADES='hsk-book-grade:'+PAGE;let graded=read(GRADES,{});
 const MARKER=`You are an experienced HSK examiner. Mark one answer from a practice workbook and give short, useful feedback to the learner.
 Score this item from 0 to 10: 10 = does the task fully, natural and correct for the level; 8–9 = does the task with small slips; 5–7 = does most of the task, or has several errors; 2–4 = only partly on task, or hard to follow; 0–1 = blank, off topic or not Chinese.
 Do not take points off for content that differs from the sample answer but does the task. For essays check length, that every required point is covered, organisation, grammar, vocabulary and characters. Spoken answers come from speech recognition or the learner's own typing: ignore punctuation and likely homophone slips of the recogniser, judge content, length for the time given, grammar and vocabulary, and do not judge pronunciation.
-Reply with JSON only, no other text: {"score": integer 0-10, "summary": "one or two sentences", "corrected": "the learner's answer in Chinese with the mistakes fixed, keeping their content; empty if nothing needs fixing", "tips": ["up to 3 short, specific points"]}. Write summary and tips in Korean.`;
+Reply with JSON only, no other text: {"score": integer 0-10, "summary": "one or two sentences", "corrected": "the learner's answer in Chinese with the mistakes fixed, keeping their content; empty if nothing needs fixing", "tips": ["up to 3 short, specific points"]}. Write summary and tips in {LANG}.`;
 const size=s=>(String(s).match(/[\u4e00-\u9fff]/g)||[]).length;
 function brief(it){const o=[`HSK level 5 practice workbook (${document.title}), ${it.kind} task${it.task?': '+it.task:''}.`,'Task: '+it.q];
  if(it.said)o.push('Recording the learner heard: '+it.said.map(x=>x[1]).join(' / '));
@@ -291,7 +398,7 @@ function gradePanel(it){
  const go=btn('AI 채점','check',async()=>{
   if(!size(box.value)){out.replaceChildren(el('p',{class:'bk-err'},speak?'말한 내용을 먼저 적어 주세요.':'답을 먼저 써 주세요.'));return;}
   go.disabled=true;go.lastChild.textContent='채점 중…';
-  try{const m=readMark(await askMarker([{role:'system',content:MARKER},{role:'user',content:brief(it)+'\n\nLearner\'s answer:\n'+box.value}]));if(!m)throw new Error('unreadable');g.mark={...m,for:box.value};save();paintMark();paintGradeBtns();}
+  try{const m=readMark(await askMarker([{role:'system',content:MARKER.replace('{LANG}',{ko:'Korean',en:'English',zh:'Simplified Chinese'}[lang])},{role:'user',content:brief(it)+'\n\nLearner\'s answer:\n'+box.value}]));if(!m)throw new Error('unreadable');g.mark={...m,for:box.value};save();paintMark();paintGradeBtns();}
   catch(e){console.warn('[book marking]',e);const off=/key|configured|no tutor|HTTP 5|HTTP 4/i.test(String(e.message))||window.HSKTutor?.notConfigured?.(e);
    out.replaceChildren(el('p',{class:'bk-err'},off?'AI 채점이 아직 연결되지 않았습니다. 채점 API를 연결하면 바로 쓸 수 있습니다.':'지금은 채점을 받지 못했습니다. 잠시 후 다시 해 주세요.'));}
   finally{go.disabled=false;go.lastChild.textContent='AI 채점';}},'bk-btn primary');
@@ -376,9 +483,10 @@ document.addEventListener('keydown',e=>{
  if(tab&&!e.ctrlKey&&!e.metaKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const j=cur+(e.key==='ArrowRight'?1:-1);if(items[j])show(tab,j);}
 });
 paintInk();paintPen();
+onLang=()=>{if(tab&&modalNode)show(tab);else if(modalNode)trTree(modalNode);window.HSKTutor?.refresh?.();};
 
 // What the tutor is told: this page, and the question or part in view (with its answer: these are teaching pages).
-window.hskTutorContext=()=>{const it=items[clicked?cur:inView()],c={page:document.title,lang:'ko'};if(!it)return c;
+window.hskTutorContext=()=>{const it=items[clicked?cur:inView()],c={page:document.title,lang};if(!it)return c;
  const body=DATA?[it.part,...linesOf(it).filter(t=>t!==it.q&&t!==it.sample),it.q&&'问题：'+it.q,...(it.order?[]:it.opts.map((o,a)=>LET[a]+'. '+o))].filter(Boolean).join('\n'):linesOf(it).join('\n');
  c.question={where:`${document.title} · ${nameOf(it)}`,text:body.slice(0,4000),answer:DATA?(it.open?it.sample:it.a+(it.why?' — '+it.why:'')):null,pick:null};return c;};
 function openTutor(text){if(window.HSKTutor)window.HSKTutor.ask(text);}

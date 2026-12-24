@@ -227,7 +227,7 @@ def index(out):
 <p class="back"><a href="../../#downloads">← HSK 학습·시험 안내 사이트</a></p><header class="cover"><p class="series">新HSK 五级 · 教师用书</p><h1>새 HSK 5급 교사용 교재</h1>
 </header>
 <section><table class="steps idx"><thead><tr><th>과</th><th>제목</th><th>주제</th><th>언어점</th><th>원본 과</th><th>연습책</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section>
-</main><script>document.querySelectorAll('.idx tbody tr').forEach(r=>{{const a=r.querySelector('td a');if(a)r.addEventListener('click',e=>{{if(!e.target.closest('a'))location.href=a.href;}});}})</script></body></html>''')
+</main><script>document.querySelectorAll('.idx tbody tr').forEach(r=>{{const a=r.querySelector('td a');if(a)r.addEventListener('click',e=>{{if(!e.target.closest('a'))location.href=a.href;}});}})</script><script src="book.js" defer></script></body></html>''')
 
 if __name__=='__main__':
     m=load(sys.argv[1]);out=sys.argv[2] if len(sys.argv)>2 else '.'
