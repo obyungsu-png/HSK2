@@ -3,6 +3,9 @@
    Level 6: LEVEL=6 in the module (tools/textbook/hsk6/wNN.js → materials/new-hsk6). Then L1 items have no q (选出与所听内容一致的一项),
    L2 is talks by one speaker, L3 interviews, R2 is 选句填空 {text:[…{0}…{4}…], pool:[6 sentences A–F], items:[{a,why,ref}×5]},
    and the writing is a practical text (150) and an essay (300). Pages use book.css / book.js from ../new-hsk5/.
+   Level 5 R2 is 排列顺序 as in the official sample: {title?, pool:[5 segments A–E, shuffled], items:[{a,why,ref}×5]} (items in reading order,
+   one question per position, no given opening). The older form {first, pool, order, why, ref} still builds.
+   Speaking picture: shots has 3 photos at level 5 and 4 at level 6 (official samples), telling one connected scene.
    Checks printed after building:
    - word levels: words above HSK 3.0 level 5 (vocab/*.csv, column 공식), like check.py
    - which new words of the lesson (lessonNN.html, "词汇") appear, and where
@@ -91,7 +94,11 @@ P.push(`<header class="cover"><p class="series">新HSK ${CN}级 · 练习册</p>
  for(const it of r.items){n++;dat(n,'阅读 第一部分',it,{text:r.text.map(zhq)});S.push(`<li data-n="${n}">${opts(it.opts)}</li>`);k.push(key(n,it));}
  S.push('</ol>');
  const o=m.R2,a2=n+1;
- if(o.items){ // 选句填空: sentences A–F into the gaps, one sentence is not used
+ if(o.items&&!o.text){ // 5급 排列顺序 (HSK 3.0 공식 샘플과 같게): 섞인 단락 A~E, 자리 하나가 한 문제, 첫 단락도 주지 않음
+  S.push(`<h3>第二部分 <small>第${a2}–${a2+o.items.length-1}题：排列顺序。下列语段的顺序已被打乱，请重新排序。 단락의 순서가 섞여 있습니다. 바른 순서로 맞추세요.</small></h3>${o.title?`<div class="prose"><h4>${E(o.title)}</h4></div>`:''}<ol class="pool">${o.pool.map((x,j)=>`<li><b>${L[j]}</b> ${E(x)}</li>`).join('')}</ol><ol class="mcq inline letters" start="${a2}">`);
+  o.items.forEach((it,j)=>{n++;dat(n,'阅读 第二部分',{...it,q:`第${j+1}段`,opts:o.pool},{});S.push(`<li data-n="${n}"><small class="pos">第${j+1}段</small><ul class="opts">${o.pool.map((_,i)=>`<li><b>${L[i]}</b></li>`).join('')}</ul></li>`);k.push(key(n,it));});
+  S.push('</ol>');
+ }else if(o.items){ // 选句填空: sentences A–F into the gaps, one sentence is not used
   const t2=o.text.map(p=>E(p).replace(/\{(\d)\}/g,(_,i)=>`<span class="gap">（${a2+ +i}）</span>`));
   S.push(`<h3>第二部分 <small>第${a2}–${a2+o.items.length-1}题：选句填空。 빈칸에 알맞은 문장을 고르세요. 하나는 쓰지 않습니다.</small></h3><div class="prose">${o.title?`<h4>${E(o.title)}</h4>`:''}${t2.map(p=>`<p>${p}</p>`).join('')}</div><ol class="pool">${o.pool.map((x,j)=>`<li><b>${L[j]}</b> ${E(x)}</li>`).join('')}</ol><ol class="mcq inline letters" start="${a2}">`);
   for(const it of o.items){n++;dat(n,'阅读 第二部分',{...it,opts:o.pool},{text:o.text.map(zhq)});S.push(`<li data-n="${n}"><ul class="opts">${o.pool.map((_,j)=>`<li><b>${L[j]}</b></li>`).join('')}</ul></li>`);k.push(key(n,it));}
@@ -118,7 +125,7 @@ P.push(`<header class="cover"><p class="series">新HSK ${CN}级 · 练习册</p>
 // 四、口语
 {const S=[`<section id="speak"><h2>四、口语 <small>말하기 (약 15분, 휴대폰으로 녹음해 들어 보세요)</small></h2>`];
  const T={retell:['第一部分','듣고 다시 말하기'],picture:['第二部分','사진 보고 말하기'],answer:['第三部分','질문에 답하기']};
- for(const s of m.S){n++;dat(n,'口语 '+T[s.task][0],{q:s.q,opts:[],a:'',ref:s.ref},{sample:zhq(s.a),open:true,kind:'speaking',task:s.task,secs:s.secs,prep:s.prep,shots:s.shots,said:s.said?s.said.map(([w,x])=>[w,zhq(x)]):undefined});S.push(`<h3>${T[s.task][0]} <small>第${n}题 · ${T[s.task][1]}</small></h3><div class="write" data-n="${n}"><p>${n}. ${E(s.q)}</p>${s.shots?`<div class="shots one">${s.shots.map(img).join('')}</div>`:''}
+ for(const s of m.S){n++;dat(n,'口语 '+T[s.task][0],{q:s.q,opts:[],a:'',ref:s.ref},{sample:zhq(s.a),open:true,kind:'speaking',task:s.task,secs:s.secs,prep:s.prep,shots:s.shots,said:s.said?s.said.map(([w,x])=>[w,zhq(x)]):undefined});S.push(`<h3>${T[s.task][0]} <small>第${n}题 · ${T[s.task][1]}</small></h3><div class="write" data-n="${n}"><p>${n}. ${E(s.q)}</p>${s.shots?`<div class="shots${s.shots.length===1?' one':s.shots.length===3?' three':''}">${s.shots.map(img).join('')}</div>`:''}
 ${s.said?`<button type="button" class="bk-play" data-play="${n}">▶ 듣기</button><details class="script"><summary>听力原文</summary><div class="dialog">${said(s.said)}</div></details>`:''}
 <button type="button" class="bk-grade" data-grade="${n}">채점하기</button>
 <details class="ans"><summary>参考答案 · 예시 답</summary><p>${nl(s.a)}</p><p class="ref">→ ${refs(s.ref)}</p></details></div>`);}
@@ -139,7 +146,7 @@ const where=w0=>{const at=[];let q=0;const w=w0.replace(/\(.*?\)/g,''); // 要�
   for(const it of m.L1){q++;mark(JSON.stringify(it),q);}
   for(const g of [...m.L2,...m.L3]){const t=JSON.stringify(g.said);for(const it of g.items){q++;mark(t+JSON.stringify(it),q);}}
   {const t=m.R1.text.join('');for(const it of m.R1.items){q++;mark(t+it.opts.join(''),q);}}
-  if(m.R2.items){const t=m.R2.text.join('')+m.R2.pool.join('');for(const it of m.R2.items){q++;mark(t,q);}}
+  if(m.R2.items){const t=(m.R2.text||[]).join('')+m.R2.pool.join('');for(const it of m.R2.items){q++;mark(t,q);}}
   else{const a=q+1;q+=m.R2.pool.length;if((m.R2.first+m.R2.pool.join('')).includes(w))at.push(`${a}–${q}`);}
   for(const g of m.R3){const t=g.text.join('');for(const it of g.items){q++;mark(t+JSON.stringify(it),q);}}
   for(const x of [...m.W,...m.S]){q++;mark(JSON.stringify(x),q);}
@@ -173,7 +180,7 @@ details.script .dialog{margin:6px 0}.dialog p.solo{display:block;text-indent:2em
 .key{padding-left:0;list-style:none}.key li{margin:6px 0}.key li>b{color:var(--red);margin-right:6px}
 .ref{display:block;font-size:13px;color:var(--muted)}.ref a{color:var(--muted)}.ref a:hover{color:var(--red)}
 .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
-.shots.one{grid-template-columns:minmax(0,360px)}
+.shots.one{grid-template-columns:minmax(0,360px)}.shots.three{grid-template-columns:repeat(3,1fr)}.pos{color:var(--muted,#667);margin-right:6px}
 @media(max-width:640px){.shots{grid-template-columns:1fr 1fr}}
 @media print{details.script,details.ans{display:none}}
 `;
