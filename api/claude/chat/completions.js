@@ -3,7 +3,7 @@
 // The key is read only from the environment: Vercel → Project Settings → Environment Variables → CLAUDE_API_KEY.
 // No CORS headers: only pages on this site can use it, so the key isn't open to other websites.
 const CLAUDE_API_URL = 'https://apiclaude.cc/v1/chat/completions';
-const MODEL = 'claude-sonnet-5';
+const MODEL = 'claude-opus-5-6';
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {

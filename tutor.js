@@ -6,7 +6,7 @@
 // Tried in order: this site's own proxy (api/claude/chat/completions.js, when the site runs on Vercel),
 // then the AllMyExam deployment's proxy, which allows calls from other sites.
 const ENDPOINTS=['/api/claude/chat/completions','https://createlandingpage-ten.vercel.app/api/claude/chat/completions'];
-const MODEL='claude-sonnet-5';
+const MODEL='claude-opus-5-6';
 const CHAT_KEY='hsk-tutor-chat',POS_KEY='hsk-tutor-pos',DOCK_KEY='hsk-tutor-dock',ENDPOINT_KEY='hsk-tutor-endpoint';
 const MAX_SENT=20; // messages of history sent with each question
 const T=(ko,en,zh)=>L(tri(ko,en,zh));
