@@ -65,6 +65,8 @@ details.ans[open] summary{color:var(--red)}
 details.ans>p,details.ans>ol{background:var(--soft);padding:8px 12px;border-radius:8px;margin-top:4px}
 details.ans>ol{padding-left:32px}
 .write{margin:12px 0 18px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+@media(max-width:640px){.shots{grid-template-columns:1fr 1fr}}
 .grid{height:120px;margin:8px 0;border:1px solid var(--line);background:repeating-linear-gradient(#fff 0 31px,var(--line) 31px 32px)}
 .self td:not(:first-child){width:80px}
 td.zh{font-family:var(--font)}td.big{font-size:22px;text-align:center;width:56px}

@@ -180,8 +180,9 @@ def build(m):
         elif e['kind']=='order':
             S.append('<ol class="order">'+''.join(f'<li><b>{letters[j]}</b> {E(x)}</li>' for j,x in enumerate(e['items']))+'</ol><p class="line">______　______　______　______　______</p>'+answers([e['answer']]))
         elif e['kind']=='write':
-            for j,(z,ko,a) in enumerate(e['tasks']):
-                S.append(f'<div class="write"><p>({j+1}) {E(z)}<br><small>{E(ko)}</small></p><div class="grid"></div><details class="ans"><summary>范文 · 예시 글</summary><p>{nl(a)}</p></details></div>')
+            for j,(z,ko,a,*shots) in enumerate(e['tasks']):   # optional 4th item: photo names in mock/img (picture writing)
+                pics=''.join(f'<img src="../../mock/img/{p}.jpg" alt="" loading="lazy">' for p in (shots[0] if shots else []))
+                S.append(f'<div class="write"><p>({j+1}) {E(z)}<br><small>{E(ko)}</small></p>{f"<div class=shots>{pics}</div>" if pics else ""}<div class="grid"></div><details class="ans"><summary>范文 · 예시 글</summary><p>{nl(a)}</p></details></div>')
     S.append('</section>');P.append(''.join(S))
     # 과제 활동
     P.append('<section id="task"><h2>任务活动 <small>과제 활동</small></h2>'+''.join(f'<h3>{E(z)} <small>{E(k_)}</small></h3><ol>'+''.join(f'<li>{E(x)}</li>' for x in xs)+'</ol>' for z,k_,xs in m.TASKS)+'</section>')
