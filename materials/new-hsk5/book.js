@@ -6,6 +6,8 @@
 (()=>{
 'use strict';
 const ROOT=new URL('../../',document.currentScript.src).href,PAGE=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
+// other books (materials/new-hsk6 …) load this file from ../new-hsk5/: their notes and answers are kept apart from the level 5 pages of the same name
+const BOOK=location.pathname.split('/').slice(-2,-1)[0]||'',STORE=(BOOK&&BOOK!=='new-hsk5'?BOOK+'/':'')+PAGE;
 const PDF=new URLSearchParams(location.search).get('pdf');
 const DATA=(()=>{try{return JSON.parse(document.getElementById('bk-data')?.textContent||'null');}catch{return null;}})();
 const main=document.querySelector('main');if(!main)return;
@@ -101,7 +103,7 @@ function paintLang(){
  markDup();
  document.querySelectorAll('.bk-lang button').forEach(b=>{b.classList.toggle('on',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang));});
 }
-const dictReady=Promise.all(['common',PAGE].map(n=>fetch(new URL('i18n/'+n+'.json',document.currentScript.src)).then(r=>r.ok?r.json():{}).catch(()=>({})))).then(ds=>ds.forEach(addDict));
+const dictReady=Promise.all(['common',PAGE].map(n=>fetch(new URL('i18n/'+n+'.json',location.href)).then(r=>r.ok?r.json():{}).catch(()=>({})))).then(ds=>ds.forEach(addDict));
 let onLang=()=>{};
 function setLang(l){if(!LANGS.includes(l)||l===lang)return;lang=l;try{localStorage.setItem('hsk-lang',l);}catch{}paintLang();onLang();}
 addEventListener('storage',e=>{if(e.key==='hsk-lang'&&LANGS.includes(e.newValue)&&e.newValue!==lang){lang=e.newValue;paintLang();onLang();}});
@@ -155,7 +157,7 @@ let dict=null;
 function split(text){const out=[];for(const run of String(text).match(/[\u4e00-\u9fff]+/g)||[]){for(let i=0;i<run.length;){let n=0;for(let len=Math.min(8,run.length-i);len>1&&!n;len--)if(dict.has(run.substr(i,len)))n=len;if(!n&&dict.has(run[i]))n=1;if(n)out.push(run.substr(i,n));i+=n||1;}}return [...new Set(out)];}
 const entry=w=>dict.get(w)[0],lvOf=w=>Math.min(...dict.get(w).map(x=>rank(x.lv))),levelTag=l=>l===7?'7~9급':l+'급';
 const pyOf=w=>[...new Set(dict.get(w).map(x=>x.py))].join(' / '),meanOf=w=>[...new Set(dict.get(w).map(x=>lang==='ko'?x.ko:x.en))].join('; ');
-const LEVEL=DATA?.level||5,EASY=LEVEL-1; // words from one level below the book's level count as words to study
+const LEVEL=DATA?.level||+document.documentElement.dataset.level||5,EASY=LEVEL-1; // words from one level below the book's level count as words to study
 const chips=list=>list.length?el('ul',{class:'bk-chips'},list.map(w=>el('li',{},el('b',{lang:'zh-CN'},w),el('span',{class:'py'},pyOf(w)),meanOf(w)))):null;
 const wordTable=list=>el('table',{class:'bk-words'},el('tbody',{},list.map(w=>el('tr',{},el('td',{lang:'zh-CN',class:'zh'},sayBtn(w),w),el('td',{class:'py'},pyOf(w)),el('td',{},meanOf(w)),el('td',{class:'lv'},levelTag(lvOf(w)))))));
 
@@ -243,7 +245,7 @@ function printWords(list){const w=open('','_blank');if(!w)return;const esc=s=>St
  w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${esc(document.title)} 단어장</title><style>body{font:13px/1.6 'Noto Sans KR','Noto Sans SC',sans-serif;margin:14mm;color:#223e36}h1{font-size:18px}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #e0ece5;padding:5px 8px;vertical-align:top}.zh{font-size:16px;white-space:nowrap}.py,.lv{color:#5b7069;white-space:nowrap}</style></head><body><h1>${esc(document.title)} · 단어장</h1><table>${list.map((x,j)=>`<tr><td class="lv">${j+1}</td><td class="zh">${esc(x)}</td><td class="py">${esc(pyOf(x))}</td><td>${esc(meanOf(x))}</td><td class="lv">${levelTag(lvOf(x))}</td></tr>`).join('')}</table><script>print()<\/script></body></html>`);w.document.close();}
 
 /* ---------- pen: one layer over the page, strokes kept in this browser ---------- */
-const COLORS=['#d32f2f','#1d6fd1','#1f2d27','#f2b705'],WIDTHS=[2,4,8],INK='hsk-book-ink:'+PAGE;
+const COLORS=['#d32f2f','#1d6fd1','#1f2d27','#f2b705'],WIDTHS=[2,4,8],INK='hsk-book-ink:'+STORE;
 const pen={show:false,tool:'none',color:COLORS[0],width:4};
 let ink=read(INK,{w:0,s:[]}),undo=[],redo=[];
 const line=p=>{let d='M'+p[0]+' '+p[1];if(p.length===2)return d+'l.1 0';for(let i=2;i<p.length-2;i+=2)d+='Q'+p[i]+' '+p[i+1]+' '+(p[i]+p[i+2])/2+' '+(p[i+1]+p[i+3])/2;return d+'L'+p.at(-2)+' '+p.at(-1);};
@@ -308,7 +310,7 @@ if(toc){
 setDark(!!read(DARK,false));
 
 /* ---------- answering: click a choice, marked at once (kept in this browser) ---------- */
-const PICK='hsk-book-pick:'+PAGE;let picks=read(PICK,{});
+const PICK='hsk-book-pick:'+STORE;let picks=read(PICK,{});
 function paintPicks(){
  if(!DATA)return;
  for(const it of items){if(!it.opts?.length||it.order||it.open)continue;const li=nodeOf(it);if(!li)continue;const p=picks[it.n];
@@ -368,13 +370,13 @@ if(DATA){
    GRADE_URL empty = through the AI tutor's servers (tutor.js). Set it to an OpenAI-style chat completions URL
    (POST {model,messages,max_tokens}) to mark through another server. */
 const GRADE_URL='',GRADE_MODEL='claude-opus-5-6';
-const GRADES='hsk-book-grade:'+PAGE;let graded=read(GRADES,{});
+const GRADES='hsk-book-grade:'+STORE;let graded=read(GRADES,{});
 const MARKER=`You are an experienced HSK examiner. Mark one answer from a practice workbook and give short, useful feedback to the learner.
 Score this item from 0 to 10: 10 = does the task fully, natural and correct for the level; 8–9 = does the task with small slips; 5–7 = does most of the task, or has several errors; 2–4 = only partly on task, or hard to follow; 0–1 = blank, off topic or not Chinese.
 Do not take points off for content that differs from the sample answer but does the task. For essays check length, that every required point is covered, organisation, grammar, vocabulary and characters. Spoken answers come from speech recognition or the learner's own typing: ignore punctuation and likely homophone slips of the recogniser, judge content, length for the time given, grammar and vocabulary, and do not judge pronunciation.
 Reply with JSON only, no other text: {"score": integer 0-10, "summary": "one or two sentences", "corrected": "the learner's answer in Chinese with the mistakes fixed, keeping their content; empty if nothing needs fixing", "tips": ["up to 3 short, specific points"]}. Write summary and tips in {LANG}.`;
 const size=s=>(String(s).match(/[\u4e00-\u9fff]/g)||[]).length;
-function brief(it){const o=[`HSK level 5 practice workbook (${document.title}), ${it.kind} task${it.task?': '+it.task:''}.`,'Task: '+it.q];
+function brief(it){const o=[`HSK level ${LEVEL} practice workbook (${document.title}), ${it.kind} task${it.task?': '+it.task:''}.`,'Task: '+it.q];
  if(it.said)o.push('Recording the learner heard: '+it.said.map(x=>x[1]).join(' / '));
  if(it.shots)o.push(`${it.shots.length} picture(s) were shown. You cannot see them; the sample answer shows what they contain.`);
  if(it.min)o.push(`Required length: about ${it.min} characters.`);if(it.secs)o.push(`Time to speak: ${it.secs} seconds.`);
@@ -505,7 +507,7 @@ if(!DATA&&document.body.classList.contains('v2')){
    Writing boxes and blanks with no word list: type. Blanks under a word list (p.chips), the order tasks (A–E) and the
    workbook's reading gaps: drag a word / letter onto the blank, or click it and then the blank. Click a filled blank to empty it.
    When the page's answer is known (the 参考答案 below, or the workbook data) a filled blank turns green or red. */
-const FILL='hsk-book-fill:'+PAGE,WRITE='hsk-book-write:'+PAGE;let fills=read(FILL,{}),writes=read(WRITE,{});
+const FILL='hsk-book-fill:'+STORE,WRITE='hsk-book-write:'+STORE;let fills=read(FILL,{}),writes=read(WRITE,{});
 const saveFills=()=>write(FILL,fills);
 const off=n=>n.closest('details,.teacher,.bk-modal');
 const byPos=(a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;

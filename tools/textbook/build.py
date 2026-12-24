@@ -1,7 +1,10 @@
 """Build one lesson HTML of the new HSK 5 course from a data module (lNN.py).
 Usage: python3 tools/textbook/build.py tools/textbook/l01.py materials/new-hsk5
 Set TEXTBOOK_SOLO=1 to build one lesson without reading the other lessons (no contents page).
-Word levels come from vocab/*.csv (column 공식); words above level 5 get a level tag in the word table."""
+Word levels come from vocab/*.csv (column 공식); words above the book's level get a level tag in the word table.
+Other levels: put the lessons in their own folder with LEVEL=6 in each module and an orig.txt there, e.g.
+  python3 tools/textbook/build.py tools/textbook/hsk6/l01.py materials/new-hsk6
+Those pages use book.css / book.js from ../new-hsk5/."""
 import sys,os,re,html,importlib.util,csv
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import check
@@ -21,8 +24,24 @@ def body_of(t):
     return '\n'.join(x[1] for x in t['lines']) if t['kind']=='dialogue' else '\n'.join(t['paras'])
 
 HERE=os.path.dirname(os.path.abspath(__file__))
+DATA=HERE    # folder of the lesson modules (set from the module path in __main__)
+LEVEL=5      # the book's level (module LEVEL, default 5)
+# Exam facts shown in each lesson's notes. 5급: the site's level 5 mock (official sample paper, checked 2026-12-16) and the
+# 2025-11 standard news (2026-12-24). 6급: the site's level 6 mock (official sample HSK6_yj_1110, checked 2026-12-16);
+# word count from the site vocab by new-standard level (2026-12-24).
+CFG={5:dict(cn='五',assets='',form='독해 빈칸·순서, 쓰기, 말하기',
+            src='<!-- 시험 구성: 이 사이트 5급 모의고사(공식 샘플 시험지 기준, 2026-12-16 확인), 어휘 수: 2025년 11월 발표 등급 기준 보도(2026-12-24 확인) -->',
+            exam=['필기 시험: 듣기·독해·쓰기 72문항, 약 110분. 쓰기는 2문항 40분 (그림 보고 100자 이상, 주제 글 200자 이상).',
+                  '말하기 시험: 5문항, 약 23분 (들은 이야기 다시 말하기 2, 사진 보고 말하기 1, 질문에 답하기 2).',
+                  '어휘: 1~5급 누적 약 3,600개. 이 과 본문은 5급 이하 단어 비율이 96% 이상입니다.']),
+     6:dict(cn='六',assets='../new-hsk5/',form='독해 빈칸·문장 넣기, 쓰기 실용문·주제 글, 말하기',
+            src='<!-- 시험 구성: 이 사이트 6급 모의고사(공식 샘플 시험지 HSK6_yj_1110 기준, 2026-12-16 확인), 어휘 수: 이 사이트 단어장의 새 기준 급수(2026-12-24) -->',
+            exam=['필기 시험: 듣기·독해·쓰기 82문항, 약 120분. 쓰기는 2문항 45분 (실용문 150자 이상, 주제 글 300자 이상).',
+                  '말하기 시험: 5문항, 약 23분 (들은 이야기 다시 말하기 2, 사진 보고 말하기 1, 질문에 답하기 2).',
+                  '어휘: 1~6급 누적 약 5,300개. 이 과 본문은 6급 이하 단어 비율이 95% 이상입니다.'])}
+def C(k): return CFG[LEVEL][k]
 def lesson_files():
-    return sorted(f for f in os.listdir(HERE) if re.fullmatch(r'l\d\d\.py',f))
+    return sorted(f for f in os.listdir(DATA) if re.fullmatch(r'l\d\d\.py',f))
 _cache={}
 def earlier_words(no):
     """Words already taught as new words in lessons before `no`."""
@@ -31,11 +50,11 @@ def earlier_words(no):
     for f in lesson_files():
         n=int(f[1:3])
         if n>=no: break
-        if n not in _cache: _cache[n]=new_words(load(os.path.join(HERE,f)),seen.copy())
+        if n not in _cache: _cache[n]=new_words(load(os.path.join(DATA,f)),seen.copy())
         for ws in _cache[n]: seen.update(ws)
     return seen
 def new_words(m,before=None):
-    """New words per text: first appearance in the course, HSK 3.0 level 5 (or 6, marked)."""
+    """New words per text: first appearance in the course, HSK 3.0 level = the book's level (or one above, marked)."""
     seen=set(earlier_words(m.NO) if before is None else before);out=[]
     skip=set(getattr(m,'SKIP_WORDS',[]));extra=getattr(m,'EXTRA_WORDS',{})
     for i,t in enumerate(m.TEXTS):
@@ -43,7 +62,7 @@ def new_words(m,before=None):
         for w in check.seg(body_of(t),set(m.NAMES)):
             if w in seen or w in skip or w in m.NAMES: continue
             l=check.lv.get(w,9)
-            if (l==5 or l==6 or w in extra.get(i,())) and w in check.row:
+            if (l==LEVEL or l==LEVEL+1 or w in extra.get(i,())) and w in check.row:
                 seen.add(w);ws.append(w)
         for w in extra.get(i,()):
             if w not in seen and w in check.row: seen.add(w);ws.append(w)
@@ -54,7 +73,7 @@ def vocab_table(ws,start):
     rows=[]
     for k,w in enumerate(ws):
         r=check.row[w];l=check.lv.get(w,9)
-        tag='' if l<=5 else f'<span class="tag">{LV_NAME.get(l,"")}급</span>'
+        tag='' if l<=LEVEL else f'<span class="tag">{LV_NAME.get(l,"")}급</span>'
         rows.append(f'<tr><td class="n">{start+k}</td><td class="zh">{E(r["단어"])}</td><td class="py">{E(r["병음"])}</td><td>{E(r["한국어 뜻"])}{tag}</td><td class="en">{E(r["영어 뜻"])}</td></tr>')
     return '<table class="words"><thead><tr><th>#</th><th>生词</th><th>拼音</th><th>뜻</th><th>English</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table>'
 
@@ -71,7 +90,7 @@ def answers(pairs):
 
 def nl(s): return E(s).replace('\n','<br>')
 
-ORIG={int(r[0]):r for r in (l.rstrip('\n').split('|') for l in open(os.path.join(HERE,'orig.txt'),encoding='utf-8') if l[:1].isdigit())}
+def orig(): return {int(r[0]):r for r in (l.rstrip('\n').split('|') for l in open(os.path.join(DATA,'orig.txt'),encoding='utf-8') if l[:1].isdigit())}
 def changes(m):
     # 이 과에 무엇이 있는지 짧게 (원본과 비교하는 말은 쓰지 않음, 2026-12-24)
     nn=f'{m.NO:02d}'
@@ -80,7 +99,7 @@ def changes(m):
          f'辨析: {E(m.DISCRIM["pair"][0])} — {E(m.DISCRIM["pair"][1])}. 뜻이 비슷한 두 말을 예문으로 나눠 봅니다.']
     if getattr(m,'CHAR_FAMILIES',None):
         out.append('글자로 단어 넓히기: '+'·'.join(E(c[0]) for c in m.CHAR_FAMILIES)+'. 이 과 단어의 글자로 아는 단어를 넓힙니다.')
-    out.append(f'综合练习·任务: 새 HSK 5급 시험 형식(독해 빈칸·순서, 쓰기, 말하기)으로 연습합니다. 문제를 더 풀려면 <a href="workbook{nn}.html">연습책(练习册)</a>을 쓰세요.')
+    out.append(f'综合练习·任务: 새 HSK {LEVEL}급 시험 형식({C("form")})으로 연습합니다. 문제를 더 풀려면 <a href="workbook{nn}.html">연습책(练习册)</a>을 쓰세요.')
     return out
 OUT='.'
 def built(no): return os.path.exists(os.path.join(OUT,f'lesson{no:02d}.html'))
@@ -95,7 +114,7 @@ def build(m):
     P=[]
     # 표지
     P.append(f'''<header class="cover">
-<p class="series">新HSK 五级 · 教师用书</p>
+<p class="series">新HSK {C('cn')}级 · 教师用书</p>
 <h1><span class="no">第{m.NO}课</span> {E(m.TITLE)}</h1>
 <p class="sub">{E(m.TITLE_KO)}</p>
 </header>''')
@@ -177,6 +196,10 @@ def build(m):
             txt=E(e['text'])
             for j in range(1,6): txt=txt.replace(f'（{j}）',f'<span class="gap">（{j}）</span>')
             S.append(f'<div class="prose"><p>{txt}</p></div><ol class="mcq inline">'+''.join('<li><ul class="opts">'+''.join(f'<li><b>{letters[x]}</b> {E(o)}</li>' for x,o in enumerate(opts))+'</ul></li>' for opts,a in e['q'])+'</ol>'+answers([a for o,a in e['q']]))
+        elif e['kind']=='insert':   # 选句填空 (new HSK 6 reading part 2): sentences A–E into the gaps （1）–（5）
+            txt=E(e['text'])
+            for j in range(1,6): txt=txt.replace(f'（{j}）',f'<span class="gap">（{j}）</span>')
+            S.append(f'<div class="prose"><p>{txt}</p></div><ol class="order">'+''.join(f'<li><b>{letters[j]}</b> {E(x)}</li>' for j,x in enumerate(e['pool']))+'</ol><p class="line">'+'　'.join(f'（{j+1}）______' for j in range(len(e['pool'])))+'</p>'+answers([e['answer']]))
         elif e['kind']=='order':
             S.append('<ol class="order">'+''.join(f'<li><b>{letters[j]}</b> {E(x)}</li>' for j,x in enumerate(e['items']))+'</ol><p class="line">______　______　______　______　______</p>'+answers([e['answer']]))
         elif e['kind']=='write':
@@ -190,48 +213,48 @@ def build(m):
     P.append('<section id="sum"><h2>学习小结 <small>스스로 점검</small></h2><table class="self"><thead><tr><th></th><th>没问题</th><th>还可以</th><th>需要努力</th></tr></thead><tbody>'+''.join(f'<tr><td>{E(z)}<br><small>{E(k_)}</small></td><td></td><td></td><td></td></tr>' for z,k_ in m.SUMMARY)+'</tbody></table></section>')
     # 교사용 부록
     P.append(f'''<section class="teacher" id="notes"><h2>二、教学提示 <small>교사용 참고</small></h2>
-<h3>글자로 단어 넓히기</h3><table class="steps"><thead><tr><th>글자</th><th>이 과 단어</th><th>뜻</th><th>함께 익힐 단어 (5급 이하)</th></tr></thead><tbody>
+<h3>글자로 단어 넓히기</h3><table class="steps"><thead><tr><th>글자</th><th>이 과 단어</th><th>뜻</th><th>함께 익힐 단어 ({LEVEL}급 이하)</th></tr></thead><tbody>
 {"".join(f"<tr><td class='zh big'>{E(c)}</td><td class='zh'>{E(w)}</td><td>{E(k_)}</td><td class='zh'>{'、'.join(E(x) for x in xs)}</td></tr>" for c,w,k_,xs in m.CHAR_FAMILIES)}
 </tbody></table>
 <h3>자주 틀리는 문장</h3><table class="steps"><thead><tr><th>틀린 문장</th><th>고친 문장</th><th>설명</th></tr></thead><tbody>
 {"".join(f"<tr><td class='zh bad'>{E(a)}</td><td class='zh'>{E(b)}</td><td>{E(c)}</td></tr>" for a,b,c in m.ERRORS)}
 </tbody></table>
-<h3>새 HSK 5급 시험과 연결</h3>
-<!-- 시험 구성: 이 사이트 5급 모의고사(공식 샘플 시험지 기준, 2026-12-16 확인), 어휘 수: 2025년 11월 발표 등급 기준 보도(2026-12-24 확인) -->
+<h3>새 HSK {LEVEL}급 시험과 연결</h3>
+{C('src')}
 <ul>
-<li>필기 시험: 듣기·독해·쓰기 72문항, 약 110분. 쓰기는 2문항 40분 (그림 보고 100자 이상, 주제 글 200자 이상).</li>
-<li>말하기 시험: 5문항, 약 23분 (들은 이야기 다시 말하기 2, 사진 보고 말하기 1, 질문에 답하기 2).</li>
-<li>어휘: 1~5급 누적 약 3,600개. 이 과 본문은 5급 이하 단어 비율이 96% 이상입니다.</li>
+{chr(10).join(f"<li>{x}</li>" for x in C('exam'))}
 </ul></section>''')
     css=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lesson.css'),encoding='utf-8').read()
     return f'''<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>新HSK五级 第{m.NO}课 {E(m.TITLE)}</title>
-<style>{css}</style><link rel="stylesheet" href="book.css"></head><body>
+<html lang="zh-CN"{f' data-level="{LEVEL}"' if LEVEL!=5 else ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新HSK{C('cn')}级 第{m.NO}课 {E(m.TITLE)}</title>
+<style>{css}</style><link rel="stylesheet" href="{C('assets')}book.css"></head><body>
 <nav class="toc"><a href="index.html">목차</a><a href="#plan">수업 계획</a><a href="#goals">目标</a><a href="#warm">热身</a>{"".join(f'<a href="#t{i+1}">课文{i+1}</a>' for i in range(len(m.TEXTS)))}<a href="#dis">辨析</a><a href="#ex">综合练习</a><a href="#task">任务</a><a href="#notes">教学提示</a>
 <label class="toggle"><input type="checkbox" id="showAns"> 정답 모두 펼치기</label><button onclick="print()">인쇄</button></nav>
 <main>{"".join(P)}{nav(m.NO)}</main>
 <script>document.getElementById('showAns').onchange=e=>document.querySelectorAll('details.ans').forEach(d=>d.open=e.target.checked)</script>
-<script src="book.js" defer></script>
+<script src="{C('assets')}book.js" defer></script>
 </body></html>'''
 
 def index(out):
     rows=[]
     for f in lesson_files():
         if not built(int(f[1:3])): continue   # only lessons already built into this folder
-        m=load(os.path.join(HERE,f));o=ORIG[m.NO]
+        m=load(os.path.join(DATA,f));o=orig()[m.NO]
         rows.append(f'''<tr><td class="n">{m.NO}</td><td><a href="lesson{m.NO:02d}.html"><b class="zh">{E(m.TITLE)}</b></a><br><small>{E(m.TITLE_KO)}</small></td><td>{E(m.THEME_KO)}</td><td class="zh">{"、".join(E(g["name"].split('"')[1] if '"' in g["name"] else g["name"]) for g in m.GRAMMAR)}</td><td class="zh old">{E(o[1])}</td><td>{f'<a href="workbook{m.NO:02d}.html">练习册</a>' if os.path.exists(os.path.join(out,f"workbook{m.NO:02d}.html")) else ""}</td></tr>''')
     css=open(os.path.join(HERE,'lesson.css'),encoding='utf-8').read()
     open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(f'''<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>新HSK五级 教师用书 목차</title><style>{css}</style><link rel="stylesheet" href="book.css"></head><body><main>
-<p class="back"><a href="../../#downloads">← HSK 학습·시험 안내 사이트</a></p><header class="cover"><p class="series">新HSK 五级 · 教师用书</p><h1>새 HSK 5급 교사용 교재</h1>
+<html lang="ko"{f' data-level="{LEVEL}"' if LEVEL!=5 else ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新HSK{C('cn')}级 教师用书 목차</title><style>{css}</style><link rel="stylesheet" href="{C('assets')}book.css"></head><body><main>
+<p class="back"><a href="../../#downloads">← HSK 학습·시험 안내 사이트</a></p><header class="cover"><p class="series">新HSK {C('cn')}级 · 教师用书</p><h1>새 HSK {LEVEL}급 교사용 교재</h1>
 </header>
 <section><table class="steps idx"><thead><tr><th>과</th><th>제목</th><th>주제</th><th>언어점</th><th>원본 과</th><th>연습책</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section>
-</main><script>document.querySelectorAll('.idx tbody tr').forEach(r=>{{const a=r.querySelector('td a');if(a)r.addEventListener('click',e=>{{if(!e.target.closest('a'))location.href=a.href;}});}})</script><script src="book.js" defer></script></body></html>''')
+</main><script>document.querySelectorAll('.idx tbody tr').forEach(r=>{{const a=r.querySelector('td a');if(a)r.addEventListener('click',e=>{{if(!e.target.closest('a'))location.href=a.href;}});}})</script><script src="{C('assets')}book.js" defer></script></body></html>''')
 
 if __name__=='__main__':
+    DATA=os.path.dirname(os.path.abspath(sys.argv[1]))
     m=load(sys.argv[1]);out=sys.argv[2] if len(sys.argv)>2 else '.'
+    LEVEL=getattr(m,'LEVEL',5)
     OUT=out
     os.makedirs(out,exist_ok=True)
     f=os.path.join(out,f'lesson{m.NO:02d}.html')
