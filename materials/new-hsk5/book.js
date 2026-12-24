@@ -237,6 +237,7 @@ const sayOne=(who,text,run)=>new Promise(done=>{
 const pause=(ms,run)=>new Promise(r=>setTimeout(r,run.stop?0:ms));
 async function playLines(lines,btn){
  const again=playing?.btn===btn;stopAll();if(again)return; // second click stops
+ if(window.speechSynthesis&&!speechSynthesis.getVoices().length)await new Promise(r=>{speechSynthesis.addEventListener('voiceschanged',r,{once:true});setTimeout(r,1000);}); // Chrome lists its voices late
  const run={btn,label:btn.innerHTML};playing=run;btn.classList.add('on');btn.replaceChildren(draw('stop'),'멈춤');
  for(const [who,text,gap] of lines){if(run.stop)break;await sayOne(who,text,run);await pause(gap??500,run);}
  if(playing===run)stopAll();
@@ -319,6 +320,49 @@ function startStt(box,changed){const Rec=window.SpeechRecognition||window.webkit
  r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)said+=e.results[i][0].transcript;box.value=(start?start+'\n':'')+said;changed();};r.onerror=()=>{};r.start();listening=r;}
 function paintGradeBtns(){main.querySelectorAll('.bk-grade').forEach(b=>{const m=graded[b.dataset.grade]?.mark;b.replaceChildren(draw('check'),m?`채점 결과 ${m.score} / 10`:'채점하기');});}
 if(DATA){main.querySelectorAll('.bk-grade').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();show('grd',items.findIndex(x=>x.n===b.dataset.grade));}));paintGradeBtns();}
+
+/* ---------- lesson pages: listen to each 课文 (and any 听… task's text), and hide the script ----------
+   Speakers are read in a woman's or a man's voice. Names not listed here get the other voice from the speaker before them.
+   Scripts of listening texts start hidden (blurred): click a line to see it, or use the button / the top-bar switch. */
+const VOICE_OF={f:'妈妈 奶奶 姥姥 林女士 王女士 林夏 方晴 小雨 小雅 宋佳 唐悦 马琳 甜甜 小梅 何雪 周婷 赵琳 苏晴 佳佳 乐乐 陈晨 方圆',m:'爸爸 爷爷 姥爷 陈爷爷 陈阳 赵磊 方明 张凯 大伟 赵林 高飞 韩冬 周明 罗川 高远 赵明 孙杰 大军 周阳 小刘 王老师 陈经理 何老师 医生 江帆 许文 王乐'};
+const genderOf=(()=>{const map={};for(const [g,s] of Object.entries(VOICE_OF))for(const n of s.split(' '))map[n]=g;return n=>map[n];})();
+const HIDE='hsk-book-hide';
+function textLines(box){
+ if(box.classList.contains('dialog')){const seen={};let last='m';
+  return [...box.querySelectorAll('p')].map(p=>{const who=p.querySelector('.who')?.textContent.trim()||'',text=plain([...p.childNodes].filter(n=>!n.classList?.contains('who')&&!n.classList?.contains('bk-line')).map(n=>n.textContent).join(''));
+   if(!(who in seen)){seen[who]=genderOf(who)||(last==='f'?'m':'f');}last=seen[who];return [seen[who],text,350,p];});}
+ return [...box.querySelectorAll('p,h4')].map(p=>['a',plain(p.textContent),500,p]);
+}
+if(!DATA){
+ const boxes=[];
+ for(const s of sections){
+  const listenTask=[...s.querySelectorAll('p.task')].find(p=>/^\s*\d*\s*听/.test(p.textContent.replace(/^\s*\d+/,'')));
+  const isText=s.classList.contains('text');
+  // the recording: the 课文 itself, or in other parts the dialogue/passage that follows a 听… task
+  const list=isText?[...s.querySelectorAll(':scope>.dialog,:scope>.prose')]:listenTask?[...s.querySelectorAll('.dialog,.prose')].filter(b=>listenTask.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING).slice(0,1):[];
+  for(const box of list){
+   const hideable=!!listenTask;boxes.push({box,hideable});
+   const lines=textLines(box);
+   const play=el('button',{type:'button',class:'bk-play'},draw('play'),box.classList.contains('dialog')?'대화 듣기':'본문 듣기');
+   play.addEventListener('click',e=>{e.stopPropagation();playLines(lines.map(([w,t,g])=>[w,t,g]),play);});
+   const hide=hideable?el('button',{type:'button',class:'bk-play bk-hidebtn'}):null;
+   const paintHide=()=>{if(!hide)return;const on=box.classList.contains('bk-hide');hide.replaceChildren(on?'대본 보이기':'대본 가리기');};
+   hide?.addEventListener('click',e=>{e.stopPropagation();box.classList.toggle('bk-hide');box.querySelectorAll('.shown').forEach(p=>p.classList.remove('shown'));paintHide();});
+   box.before(el('div',{class:'bk-textbar'},play,hide,hideable?el('small',{},'가려진 줄은 눌러서 하나씩 볼 수 있습니다.'):null));
+   if(hideable&&read(HIDE,true))box.classList.add('bk-hide');paintHide();box._paintHide=paintHide;
+   // one line at a time
+   for(const [w,t,,p] of lines){const b=el('button',{type:'button',class:'bk-line',title:'이 줄 듣기','aria-label':'이 줄 듣기'},draw('sound'));b.addEventListener('click',e=>{e.stopPropagation();playLines([[w,t,0]],b);});p.append(b);
+    p.addEventListener('click',()=>{if(box.classList.contains('bk-hide')&&pen.tool==='none')p.classList.toggle('shown');});}
+   // the 听… task gets the same button, so the class can listen before looking down
+   if(listenTask&&!listenTask.querySelector('.bk-play')){const b2=el('button',{type:'button',class:'bk-play'},draw('play'),'듣기');b2.addEventListener('click',e=>{e.stopPropagation();playLines(lines.map(([w,t,g])=>[w,t,g]),b2);});listenTask.append(' ',b2);}
+  }
+ }
+ // top-bar switch: hide every listening script on this page (remembered)
+ const toc2=document.querySelector('.toc');
+ if(toc2&&boxes.some(b=>b.hideable)){const sw=el('input',{type:'checkbox'});sw.checked=!!read(HIDE,true);
+  sw.addEventListener('change',()=>{write(HIDE,sw.checked);for(const {box,hideable} of boxes)if(hideable){box.classList.toggle('bk-hide',sw.checked);box.querySelectorAll('.shown').forEach(p=>p.classList.remove('shown'));box._paintHide?.();}});
+  const lab=el('label',{class:'toggle bk-hidesw'},sw,' 듣기 대본 가리기');toc2.insertBefore(lab,toc2.querySelector('.toggle'));}
+}
 
 /* ---------- study tools (right side) and the AI tutor ---------- */
 document.body.append(el('nav',{class:'bk-tools','aria-label':'학습 도구'},

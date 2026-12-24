@@ -73,12 +73,14 @@ def nl(s): return E(s).replace('\n','<br>')
 
 ORIG={int(r[0]):r for r in (l.rstrip('\n').split('|') for l in open(os.path.join(HERE,'orig.txt'),encoding='utf-8') if l[:1].isdigit())}
 def changes(m):
-    o=ORIG[m.NO]
-    out=[f'원본의 주제({o[2]})만 이어받았고, 대화·본문·연습 문제는 모두 새로 썼습니다.',
-         f'원본 언어점 "{o[3]}"'+(f'과 어휘 비교 "{o[4]}"' if o[4]!='—' else '')+f'{m.ORIG_NOTE}']
-    out+=list(getattr(m,'CHANGES',[]))
-    out+=['과의 짜임은 새 HSK 교재(《新HSK教程》)의 순서(目标 → 热身 → 课文1~4 → 小语讲堂 → 综合练习 → 任务活动 → 学习小结)를 따랐습니다.',
-          '연습 문제는 이 사이트 5급 모의고사와 같은 새 HSK 5급 형식(독해 빈칸·순서, 쓰기 200자, 말하기 준비 3.5분·답변 2.5분)으로 만들었습니다.']
+    # 이 과에 무엇이 있는지 짧게 (원본과 비교하는 말은 쓰지 않음, 2026-12-24)
+    nn=f'{m.NO:02d}'
+    out=['课文: 课文1·2 대화, 课文3 이야기, 课文4 설명문. 먼저 듣고, 읽은 뒤 질문으로 내용을 확인합니다.',
+         '小语讲堂 1~4: '+'、'.join(E(g["name"]) for g in m.GRAMMAR)+'. 课文마다 바로 뒤에 하나씩 나옵니다.',
+         f'辨析: {E(m.DISCRIM["pair"][0])} — {E(m.DISCRIM["pair"][1])}. 뜻이 비슷한 두 말을 예문으로 나눠 봅니다.']
+    if getattr(m,'CHAR_FAMILIES',None):
+        out.append('글자로 단어 넓히기: '+'·'.join(E(c[0]) for c in m.CHAR_FAMILIES)+'. 이 과 단어의 글자로 아는 단어를 넓힙니다.')
+    out.append(f'综合练习·任务: 새 HSK 5급 시험 형식(독해 빈칸·순서, 쓰기, 말하기)으로 연습합니다. 문제를 더 풀려면 <a href="workbook{nn}.html">연습책(练习册)</a>을 쓰세요.')
     return out
 OUT='.'
 def built(no): return os.path.exists(os.path.join(OUT,f'lesson{no:02d}.html'))
@@ -106,8 +108,8 @@ def build(m):
 <tr><th>辨析</th><td>{E(m.DISCRIM["pair"][0])} — {E(m.DISCRIM["pair"][1])}</td></tr>
 <tr><th>词汇</th><td>{len(allw)}개: {"、".join(E(check.row[w]["단어"]) for w in allw)}</td></tr>
 <tr><th>篇章</th><td>课文1·2 대화, 课文3 이야기, 课文4 설명문 ({sum(len(re.findall(r"[一-鿿]",body_of(t))) for t in m.TEXTS)}자)</td></tr>
-<tr><th>원본</th><td>{E(m.SOURCE)}의 주제를 새 HSK 5급에 맞춰 새로 씀</td></tr></table>
-<h3>바뀐 점</h3><ul>{"".join(f"<li>{E(c)}</li>" for c in changes(m))}</ul>
+</table>
+<h3>이 과의 구성</h3><ul>{"".join(f"<li>{c}</li>" for c in changes(m))}</ul>
 <h3>수업 계획 (5교시 × 45분)</h3>
 <table class="steps"><thead><tr><th>교시</th><th>활동</th><th>분</th><th>지도 포인트</th></tr></thead><tbody>
 {"".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{c}</td><td>{E(d)}</td></tr>" for a,b,c,d in m.TEACH_PLAN)}
@@ -223,9 +225,9 @@ def index(out):
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>新HSK五级 教师用书 목차</title><style>{css}</style><link rel="stylesheet" href="book.css"></head><body><main>
 <p class="back"><a href="../../#downloads">← HSK 학습·시험 안내 사이트</a></p><header class="cover"><p class="series">新HSK 五级 · 教师用书</p><h1>새 HSK 5급 교사용 교재</h1>
-<p class="sub">《HSK标准教程6上》의 20과 주제를 새 HSK 5급(HSK 3.0)에 맞춰 새로 쓴 교재입니다. 본문과 연습 문제는 모두 새로 썼습니다.</p></header>
+</header>
 <section><table class="steps idx"><thead><tr><th>과</th><th>제목</th><th>주제</th><th>언어점</th><th>원본 과</th><th>연습책</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section>
-</main></body></html>''')
+</main><script>document.querySelectorAll('.idx tbody tr').forEach(r=>{{const a=r.querySelector('td a');if(a)r.addEventListener('click',e=>{{if(!e.target.closest('a'))location.href=a.href;}});}})</script></body></html>''')
 
 if __name__=='__main__':
     m=load(sys.argv[1]);out=sys.argv[2] if len(sys.argv)>2 else '.'
