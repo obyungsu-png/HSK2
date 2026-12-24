@@ -387,6 +387,10 @@ async function askMarker(messages){
  const r=await fetch(GRADE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:GRADE_MODEL,messages,max_tokens:1400})});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error?.message||j.error||'HTTP '+r.status);return j.choices?.[0]?.message?.content??j.content?.[0]?.text??'';}
 const gradable=()=>items.filter(it=>it.open);
+// rubric (../../rubric.js): new HSK level criteria, scored per dimension
+const rk=it=>it.kind==='speaking'?'speak':'write';
+const rubricFor=it=>window.HSKRubric?'\n\n'+window.HSKRubric.prompt(LEVEL,rk(it))+'\nAlso add to the JSON: "scores": {'+window.HSKRubric.dims(rk(it)).map(x=>`"${x.key}": 0-${x.max}`).join(', ')+'}.':'';
+function addDims(m,text,it){if(!m||!window.HSKRubric)return m;try{const s=String(text),j=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1)),d=window.HSKRubric.read(j,rk(it));if(d){m.dims=d;m.score=window.HSKRubric.sum(d);}}catch{}return m;}
 let recorder=null,recorded={},listening=null;
 function gradePanel(it){
  if(!it.open){const list=gradable();return [el('p',{class:'bk-empty'},'쓰기·말하기 문제를 골라 채점하세요.'),el('div',{class:'bk-seg'},list.map(x=>btn(`${x.n}번 ${x.kind==='writing'?'쓰기':'말하기'}${graded[x.n]?.mark?` · ${graded[x.n].mark.score}점`:''}`,null,()=>show('grd',items.indexOf(x)))))];}
@@ -394,11 +398,11 @@ function gradePanel(it){
  const box=el('textarea',{class:'bk-answer',lang:'zh-CN',rows:speak?5:8,placeholder:speak?'말한 내용을 중국어로 적으세요. (녹음하면서 [받아 적기]를 켜면 자동으로 적힙니다)':'여기에 답을 쓰세요.'});box.value=g.text||'';
  const count=el('small',{class:'bk-count'});const recount=()=>{count.textContent=`${size(box.value)}자${it.min?` / ${it.min}자 안팎`:''}`;};recount();
  box.addEventListener('input',()=>{g.text=box.value;save();recount();const pg=main.querySelector(`.bk-write[data-n="${it.n}"]`);if(pg){pg.value=box.value;pg.dispatchEvent(new Event('input'));}});
- const out=el('div',{class:'bk-mark'}),paintMark=()=>{const m=g.mark;out.replaceChildren(...(m?[el('p',{class:'bk-score'},el('b',{},m.score),' / 10',m.for!==g.text?el('small',{},' (고치기 전 답의 점수)'):null),m.summary?el('p',{},m.summary):null,m.corrected?block('고친 답',el('p',{class:'zh pre',lang:'zh-CN'},m.corrected)):null,m.tips.length?block('고칠 점',el('ul',{},m.tips.map(x=>el('li',{},x)))):null]:[]));};
+ const out=el('div',{class:'bk-mark'}),paintMark=()=>{const m=g.mark;out.replaceChildren(...(m?[el('p',{class:'bk-score'},el('b',{},m.score),' / 10',m.for!==g.text?el('small',{},' (고치기 전 답의 점수)'):null),window.HSKRubric?.scores(m,rk(it)),m.summary?el('p',{},m.summary):null,m.corrected?block('고친 답',el('p',{class:'zh pre',lang:'zh-CN'},m.corrected)):null,m.tips.length?block('고칠 점',el('ul',{},m.tips.map(x=>el('li',{},x)))):null]:[]));};
  const go=btn('AI 채점','check',async()=>{
   if(!size(box.value)){out.replaceChildren(el('p',{class:'bk-err'},speak?'말한 내용을 먼저 적어 주세요.':'답을 먼저 써 주세요.'));return;}
   go.disabled=true;go.lastChild.textContent='채점 중…';
-  try{const m=readMark(await askMarker([{role:'system',content:MARKER.replace('{LANG}',{ko:'Korean',en:'English',zh:'Simplified Chinese'}[lang])},{role:'user',content:brief(it)+'\n\nLearner\'s answer:\n'+box.value}]));if(!m)throw new Error('unreadable');g.mark={...m,for:box.value};save();paintMark();paintGradeBtns();}
+  try{const raw=await askMarker([{role:'system',content:MARKER.replace('{LANG}',{ko:'Korean',en:'English',zh:'Simplified Chinese'}[lang])+rubricFor(it)},{role:'user',content:brief(it)+'\n\nLearner\'s answer:\n'+box.value}]),m=addDims(readMark(raw),raw,it);if(!m)throw new Error('unreadable');g.mark={...m,for:box.value};save();paintMark();paintGradeBtns();}
   catch(e){console.warn('[book marking]',e);const off=/key|configured|no tutor|HTTP 5|HTTP 4/i.test(String(e.message))||window.HSKTutor?.notConfigured?.(e);
    out.replaceChildren(el('p',{class:'bk-err'},off?'AI 채점이 아직 연결되지 않았습니다. 채점 API를 연결하면 바로 쓸 수 있습니다.':'지금은 채점을 받지 못했습니다. 잠시 후 다시 해 주세요.'));}
   finally{go.disabled=false;go.lastChild.textContent='AI 채점';}},'bk-btn primary');
@@ -420,7 +424,7 @@ function gradePanel(it){
   rec=[el('div',{class:'bk-seg'},mic,timer,Rec?el('label',{class:'bk-stt'},stt,' 받아 적기',el('small',{},' (켜면 소리가 브라우저 회사 서버로 갑니다)')):null),audio];}
  paintMark();
  return [block('문제',el('p',{class:'zh',lang:'zh-CN'},it.q),it.said?el('div',{class:'bk-seg'},btn('녹음 듣기','play',e=>playLines(recording(it,false),e.currentTarget))):null,it.shots?el('div',{class:'shots'},it.shots.map(s=>el('img',{src:ROOT+'mock/img/'+s+'.jpg',alt:''}))):null),
-  block(speak?'내 말하기':'내 답',rec,box,el('div',{class:'bk-seg'},count,go)),out,
+  block(speak?'내 말하기':'내 답',rec,box,el('div',{class:'bk-seg'},count,go)),out,window.HSKRubric?.view(LEVEL,rk(it)),
   el('details',{class:'ans'},el('summary',{},'예시 답안'),el('p',{class:'zh pre',lang:'zh-CN'},it.sample))];
 }
 function startStt(box,changed){const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Rec)return;const r=new Rec();r.lang='zh-CN';r.continuous=true;r.interimResults=false;const start=box.value;let said='';
@@ -586,4 +590,5 @@ window.hskTutorContext=()=>{const it=items[clicked?cur:inView()],c={page:documen
 function openTutor(text){if(window.HSKTutor)window.HSKTutor.ask(text);}
 document.head.append(el('link',{rel:'stylesheet',href:ROOT+'tutor.css'}));
 document.body.append(el('script',{src:ROOT+'tutor.js'}));
+if(DATA)document.body.append(el('script',{src:ROOT+'rubric.js'}));
 })();

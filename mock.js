@@ -427,6 +427,10 @@ function readMark(text){
  try{const j=JSON.parse(s.slice(a,b+1)),n=Math.round(Number(j.score));if(!Number.isFinite(n))return null;
   return {score:Math.max(0,Math.min(10,n)),summary:String(j.summary||'').trim(),corrected:String(j.corrected||'').trim(),tips:(Array.isArray(j.tips)?j.tips:[]).map(x=>String(x).trim()).filter(Boolean).slice(0,3)};}catch{return null;}
 }
+// rubric (rubric.js): which criteria, the marker's instructions for them, and the per-dimension points of a reply
+const rkind=q=>kind(q)==='speak'?'speak':q.part.section==='translation'?'translate':'write';
+const rubricFor=q=>window.HSKRubric?'\n\n'+window.HSKRubric.prompt(meta.level,rkind(q))+'\nAlso add to the JSON: "scores": {'+window.HSKRubric.dims(rkind(q)).map(x=>`"${x.key}": 0-${x.max}`).join(', ')+'}.':'';
+function addDims(m,text,q){if(!m||!window.HSKRubric)return m;try{const s=String(text),j=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1)),d=window.HSKRubric.read(j,rkind(q));if(d){m.dims=d;m.score=window.HSKRubric.sum(d);}}catch{}return m;}
 function redraw(){ // keep the scroll position and the transcript box being typed in
  if(!root||screen!=='result')return;const y=root.scrollTop,a=document.activeElement,h=a?.dataset?.heard,sel=h?[a.selectionStart,a.selectionEnd]:null;
  draw();root.scrollTop=y;if(h){const b=root.querySelector(`[data-heard="${h}"]`);if(b){b.focus({preventScroll:true});b.setSelectionRange(...sel);}}
@@ -437,8 +441,8 @@ async function grade(q){
  if(!window.HSKTutor){markErr[q.n]=tx('AI 채점을 불러오지 못했습니다.','AI marking is not available.','无法使用AI评分。');redraw();return false;}
  const mine=run;marking.add(q.n);delete markErr[q.n];redraw();
  try{
-  const out=await window.HSKTutor.complete([{role:'system',content:MARKER(currentLang)},{role:'user',content:brief(q)+'\n\nLearner\'s answer:\n'+answerText(q)}],{max_tokens:1400});
-  if(run!==mine)return false;const m=readMark(out);if(!m)throw new Error('unreadable mark: '+String(out).slice(0,120));
+  const out=await window.HSKTutor.complete([{role:'system',content:MARKER(currentLang)+rubricFor(q)},{role:'user',content:brief(q)+'\n\nLearner\'s answer:\n'+answerText(q)}],{max_tokens:1400});
+  if(run!==mine)return false;const m=addDims(readMark(out),out,q);if(!m)throw new Error('unreadable mark: '+String(out).slice(0,120));
   (run.graded||={})[q.n]={...m,for:answerText(q)};(run.self||={})[q.n]=m.score/10;tally(false);return true;
  }catch(e){
   console.warn('[mock AI marking]',e);if(run!==mine)return false;const off=window.HSKTutor.notConfigured(e);
@@ -457,7 +461,7 @@ function allBtn(){const n=toMark().length,b=btn(markAll?tx('AI 채점 중…','M
 const markBtn=q=>{const r=run.graded?.[q.n],busy=marking.has(q.n),same=r&&r.for===answerText(q);
  return el('button',{type:'button',class:'ex-btn ex-ai-btn',disabled:busy||markAll?'':null,onclick:()=>grade(q)},busy?tx('AI 채점 중…','Marking…','AI评分中…'):r&&same?tx('AI 다시 채점','Mark again with AI','AI重新评分'):tx('AI 채점','Mark with AI','AI评分'));};
 const markBox=q=>{const r=run.graded?.[q.n],err=markErr[q.n];if(!r&&!err)return null;
- return el('div',{class:'ex-ai','aria-live':'polite'},r?[el('p',{class:'ex-ai-head'},el('b',{},tx('AI 채점','AI mark','AI评分')),el('strong',{},`${r.score} / 10`)),r.summary?el('p',{},r.summary):null,
+ return el('div',{class:'ex-ai','aria-live':'polite'},r?[el('p',{class:'ex-ai-head'},el('b',{},tx('AI 채점','AI mark','AI评分')),el('strong',{},`${r.score} / 10`)),window.HSKRubric?.scores(r,rkind(q)),r.summary?el('p',{},r.summary):null,
   r.corrected&&r.corrected!==r.for?[el('p',{class:'ex-sub'},tx('고친 답','Corrected','修改后')),el('p',{class:'ex-zh ex-para',lang:'zh-CN'},r.corrected)]:null,r.tips.length?el('ul',{},r.tips.map(x=>el('li',{},x))):null]:null,
   err?el('p',{class:'ex-ai-err'},err):null);};
 const heardBox=q=>el('label',{class:'ex-heard'},el('span',{class:'ex-sub'},tx('말한 내용 (AI 채점용)','What you said (for AI marking)','说的内容（用于AI评分）')),
@@ -479,6 +483,7 @@ function result(){
    own?[el('p',{class:'ex-sub'},tx('내 답','Your answer','你的答案')),given(q)==null?el('p',{class:'ex-line mine'},tx('답하지 않음','No answer','未作答')):kind(q)==='speak'?[tapes[exam.id+q.n]?el('audio',{controls:'',src:tapes[exam.id+q.n]}):el('p',{},tx('말하기 완료 (녹음 없음)','Answered (no recording)','已作答（无录音）')),heardBox(q)]:el('p',{class:'ex-zh ex-para ex-own',lang:'zh-CN'},given(q)),
      el('p',{class:'ex-sub'},tx('예시 답안','Sample answer','参考答案')),[].concat(q.a).map(t=>el('p',{class:'ex-zh ex-para',lang:'zh-CN'},t)),
      given(q)==null?null:markBox(q),
+     given(q)==null||!window.HSKRubric?null:window.HSKRubric.view(meta.level,rkind(q)),
      given(q)==null?null:el('div',{class:'ex-self',role:'group','aria-label':tx('직접 채점','Mark yourself','自行评分')},markBtn(q),[[0,tx('다시 공부','Not yet','需要重练')],[.5,tx('반쯤 맞음','Partly','部分正确')],[1,tx('잘함','Good','很好')]].map(([v,label])=>el('button',{type:'button',class:'ex-btn'+(run.self?.[q.n]===v?' go':''),'aria-pressed':String(run.self?.[q.n]===v),onclick:()=>{(run.self||={})[q.n]=v;tally(false);const y=root.scrollTop;draw();root.scrollTop=y;root.querySelector(`.ex-rev[data-n="${q.n}"] .ex-self .go`)?.focus({preventScroll:true});}},label)))]
    :[el('p',{class:'ex-line'},el('span',{},tx('정답','Answer','正确答案')),choice(q,q.a)),ok?null:el('p',{class:'ex-line mine'},el('span',{},tx('내 답','Yours','你的答案')),choice(q,run.ans[q.n]))]);}),
   el('div',{class:'ex-start'},btn(tx('다시 풀기','Try again','再做一次'),()=>{hush();run=null;screen='intro';draw();root.scrollTop=0;},'go'),btn(tx('모의고사 목록','All mock tests','模拟考试列表'),()=>{location.hash='mock';})));
