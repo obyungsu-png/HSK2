@@ -13,11 +13,11 @@ for n,f in [(1,'hsk1'),(2,'hsk2'),(3,'hsk3'),(4,'hsk4'),(5,'hsk5'),(6,'hsk6'),(7
                 if x and level<lv.get(x,9): lv[x]=level;row[x]=r
 MAXL=max(map(len,lv))
 def seg(t,extra=()):
-    out=[]
+    out=[];ML=max([MAXL]+[len(x) for x in extra])  # 단어장보다 긴 이름(예: 故宫博物院)도 한 덩어리로
     for run in re.findall(r'[一-鿿]+',t):
         i=0
         while i<len(run):
-            for L in range(min(MAXL,len(run)-i),0,-1):
+            for L in range(min(ML,len(run)-i),0,-1):
                 w=run[i:i+L]
                 if w in lv or w in extra or L==1: out.append(w);i+=L;break
     return out
