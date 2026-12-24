@@ -1,6 +1,8 @@
 /* HSK vocabulary tab (#vocab, #vocab-1 … #vocab-7-9): pick DAYs → make a test → study online or print it.
    Modelled on the SAT Vocabulary page of Satapsite. Words come from CSV files listed in LISTS.vocab
-   (default vocab/hsk1.csv; more levels are added from the site editor). Uses app.js globals at call time. */
+   (default vocab/hsk1.csv; more levels are added from the site editor). Uses app.js globals at call time.
+   Each level is the HSK 3.0 list with the old HSK 2.0 words of that level merged in, one row per word: the 공식 column
+   holds the HSK 3.0 level, 기존 the old HSK level; rows placed below their 공식 level, or not in HSK 3.0 at all, get a small "기존 HSK" tag. */
 (()=>{
 'use strict';
 const PER_DAY=30,KNOWN_KEY='hsk-vocab-known',LEVELS=['1','2','3','4','5','6','7-9'];
@@ -14,7 +16,7 @@ const kindText=k=>({
  listen:[tx('듣고 단어 고르기','Listen and choose','听音选词'),'',tx('들리는 단어는?','Which word do you hear?','你听到的是哪个词？')]}[k]);
 
 /* ---------- Data ---------- */
-const COLS={zh:['단어','중국어','한자','词语','word','chinese','vocabulary'],py:['병음','拼音','pinyin'],ko:['한국어뜻','한국어','뜻','korean'],en:['영어뜻','영어','english','explain(en)'],ex:['예문','例句','example','examplesentence'],exko:['예문뜻','예문해석','translation'],day:['day','일차']};
+const COLS={zh:['단어','중국어','한자','词语','word','chinese','vocabulary'],py:['병음','拼音','pinyin'],ko:['한국어뜻','한국어','뜻','korean'],en:['영어뜻','영어','english','explain(en)'],ex:['예문','例句','example','examplesentence'],exko:['예문뜻','예문해석','translation'],day:['day','일차'],off:['공식','official'],old:['기존','oldhsk']};
 function parseCsv(text){
  text=text.replace(/^﻿/,'');const sep=text.split('\n',1)[0].includes('\t')?'\t':',';
  const rows=[];let row=[],cell='',quoted=false;
@@ -37,7 +39,7 @@ function load(level){
  if(c&&c.sig===sig)return c;
  c={sig,loading:true};cache.set(level,c);
  c.ready=Promise.all(files.map(async f=>{const r=await fetch(mediaUrl(f));if(!r.ok)throw new Error('HTTP '+r.status);return parseCsv(await r.text());}))
-  .then(parts=>{c.words=parts.flat().map((w,i)=>({...w,id:i,day:Number(w.day)||Math.floor(i/PER_DAY)+1}));
+  .then(parts=>{c.words=parts.flat().map((w,i)=>({...w,id:i,level,day:Number(w.day)||Math.floor(i/PER_DAY)+1}));
    const n={};c.words.forEach(w=>{n[w.zh]=(n[w.zh]||0)+1;});c.words.forEach(w=>{w.twin=n[w.zh]>1;});}) // same word, two meanings
   .catch(e=>{console.error('[vocab]',e);c.error=true;c.sig=null;})
   .finally(()=>{c.loading=false;if(st.level===level)draw();});
@@ -52,9 +54,15 @@ const meaning=w=>currentLang==='ko'?w.ko||w.en:w.en||w.ko;
 const variants=s=>[...new Set(s.split('/').flatMap(v=>[v.replace(/\(.*?\)/g,''),v.replace(/[()]/g,'')]).map(v=>v.trim()))]; // 没(有) → 没, 没有
 const inExample=w=>variants(w.zh).sort((a,b)=>b.length-a.length).find(v=>w.ex.includes(v));
 const blanked=w=>w.ex.split(inExample(w)).join('____');
-const glossCache=new Map(); // meaning text → its separate glosses (levels 7–9 have 5,600 words)
+const glossCache=new Map(); // meaning text → its separate glosses (levels 6 and 7–9 have over 3,000 words each)
 const glosses=w=>{const m=meaning(w);let g=glossCache.get(m);if(!g){g=m.replace(/\(.*?\)/g,'').split(/[,;]/).map(s=>s.trim()).filter(Boolean);glossCache.set(m,g);}return g;};
 const near=(a,b)=>{const g=glosses(b);return glosses(a).some(x=>g.includes(x));}; // 那里/那儿, 星期日/星期天 …
+// Words of the old HSK 2.0 lists placed below their HSK 3.0 level (or missing from it) say so, with the new level.
+const lvText=l=>l==='7-9'?tx('7~9급','7–9','七至九级'):tx(l+'급',l,l+'级');
+const fromOld=w=>!!w.old&&w.off!==(w.level||st.level);
+function oldTag(w){if(!fromOld(w))return null;
+ return el('span',{class:'voc-tag',title:tx('예전 HSK(2.0) 단어책의 단어라 이 급수에 함께 넣었습니다.','A word from the old HSK (2.0) word books, placed at this level.','旧版HSK（2.0）词汇，并入本级。')},
+  tx(`기존 HSK ${w.old}급`,`Old HSK ${w.old}`,`旧HSK ${w.old}级`)+' · '+(w.off?tx(`새 기준 ${lvText(w.off)}`,`New HSK ${lvText(w.off)}`,`新标准${lvText(w.off)}`):tx('새 기준에 없음','Not in new HSK','新标准未收录')));}
 const supports=(w,t)=>t==='zh2py'?!!w.py:t==='cloze'?!!w.ex&&!!inExample(w):t==='listen'?'speechSynthesis' in window||HSKVoice.on:true;
 
 /* ---------- State ---------- */
@@ -125,7 +133,7 @@ function pickScreen(){
  const counts=new Map();data.words.forEach(w=>counts.set(w.day,(counts.get(w.day)||0)+1));
  const days=[...counts.keys()].sort((a,b)=>a-b),all=st.days.size===days.length,n=pool().length;
  const applyRange=()=>{const picked=parseRange(st.range,days[days.length-1]);st.days=new Set(days.filter(d=>picked.has(d)));draw();};
- const noKo=currentLang==='ko'&&!data.words.some(w=>w.ko);
+ const noKo=currentLang==='ko'&&!data.words.some(w=>w.ko),old=data.words.filter(fromOld).length;
  const input=el('input',{type:'text',value:st.range,'data-k':'range',placeholder:tx('예) 1-3, 5','e.g. 1-3, 5','例）1-3, 5'),'aria-label':tx('DAY 직접 입력','Enter DAYs','输入DAY'),oninput:e=>{st.range=e.target.value;},onkeydown:e=>{if(e.key==='Enter'&&!e.isComposing)applyRange();}});
  const stepper=k=>{const v=st.counts[k],max=maxFor(k),set=x=>{st.counts[k]=Math.max(0,Math.min(max,x));draw();},label=kindText(k)[0];
   return el('div',{class:'voc-kind'+(v?' on':'')},el('span',{class:'voc-kind-name'},label),el('div',{class:'voc-step'},
@@ -133,7 +141,7 @@ function pickScreen(){
    el('input',{type:'text',inputmode:'numeric',value:v,'aria-label':label,'data-k':k,onfocus:e=>e.target.select(),onchange:e=>set(parseInt(e.target.value.replace(/\D/g,''),10)||0)}),
    btn('+',()=>set(v+1),'',{'aria-label':label+' +','data-k':k+'+',...(v<max?{}:{disabled:''})})));};
  const none={disabled:''};
- return [el('div',{class:'voc-head'},el('div',{},el('h2',{},tx(`${levelName()} 단어`,`${levelName()} words`,`${levelName()}词汇`)),el('p',{},tx(`단어 ${data.words.length}개 · DAY를 고르면 바로 공부하거나 시험지를 만들 수 있어요.`,`${data.words.length} words · Pick DAYs to study or make a test.`,`共${data.words.length}个词 · 选择DAY即可学习或出题。`)),noKo?el('p',{},'이 급수의 한국어 뜻은 준비 중이라 지금은 영어 뜻으로 나옵니다.'):null),btn([icon('download'),'CSV'],downloadCsv,'button outline voc-small')),
+ return [el('div',{class:'voc-head'},el('div',{},el('h2',{},tx(`${levelName()} 단어`,`${levelName()} words`,`${levelName()}词汇`)),el('p',{},tx(`단어 ${data.words.length}개${old?` (기존 HSK 단어 ${old}개 포함)`:''} · DAY를 고르면 바로 공부하거나 시험지를 만들 수 있어요.`,`${data.words.length} words${old?` (incl. ${old} from the old HSK)`:''} · Pick DAYs to study or make a test.`,`共${data.words.length}个词${old?`（含旧HSK词汇${old}个）`:''} · 选择DAY即可学习或出题。`)),noKo?el('p',{},'이 급수의 한국어 뜻은 준비 중이라 지금은 영어 뜻으로 나옵니다.'):null),btn([icon('download'),'CSV'],downloadCsv,'button outline voc-small')),
   el('div',{class:'voc-cols'},
    el('section',{},el('h3',{},tx('출제 범위','Range','出题范围')),
     el('div',{class:'voc-range'},input,btn(tx('선택','Select','选择'),applyRange,'button primary'),btn(all?tx('전체 해제','Clear all','全部取消'):tx('전체 선택','Select all','全选'),()=>{st.days=all?new Set():new Set(days);draw();},'button outline',{'data-k':'all'})),
@@ -179,7 +187,7 @@ function listTab(){
    el('span',{class:'voc-tools-right'},btn(st.unknownOnly?tx('전체 보기','Show all','显示全部'):tx(`외울 단어만 (${words.length-nKnown})`,`Not learned (${words.length-nKnown})`,`未掌握（${words.length-nKnown}）`),()=>{st.unknownOnly=!st.unknownOnly;draw();},'voc-text',{'data-k':'unk'}),btn([icon('shuffle'),tx('섞기','Shuffle','打乱')],()=>{st.order=shuffle(order);draw();},'voc-text',{'data-k':'shuf'}),btn([icon('document'),tx('학습지 PDF','Worksheet PDF','练习单PDF')],()=>printDoc(sheetDoc(list)),'voc-text'))),
   el('div',{class:'voc-progress'},el('div',{class:'voc-bar'},el('span',{style:`width:${nKnown/Math.max(1,words.length)*100}%`})),tx(`외운 단어 ${nKnown} / ${words.length}`,`Learned ${nKnown} / ${words.length}`,`已掌握 ${nKnown} / ${words.length}`)),
   list.length?el('ol',{class:'voc-list'},list.map((w,n)=>{const k=isKnown(w);return el('li',{class:k?'known':''},el('span',{class:'voc-no'},n+1),
-    el('div',{class:'voc-word'},el('div',{class:'voc-line'},cover(w,'zh',el('strong',{lang:'zh-CN'},w.zh)),speakBtn(say(w)),w.py?cover(w,'py',el('span',{class:'voc-py'},w.py)):null,cover(w,'mean',el('span',{class:'voc-mean'},meaning(w)))),
+    el('div',{class:'voc-word'},el('div',{class:'voc-line'},cover(w,'zh',el('strong',{lang:'zh-CN'},w.zh)),speakBtn(say(w)),w.py?cover(w,'py',el('span',{class:'voc-py'},w.py)):null,cover(w,'mean',el('span',{class:'voc-mean'},meaning(w))),oldTag(w)),
      w.ex?cover(w,'ex',[el('span',{lang:'zh-CN'},w.ex),currentLang==='ko'&&w.exko?el('span',{class:'voc-exko'},w.exko):null],'voc-ex'):null),
     btn(icon('checkMark'),()=>{toggleKnown(w);draw();},'voc-known',{'aria-pressed':String(k),'aria-label':tx(`${w.zh} 외웠어요`,`${w.zh} learned`,`${w.zh} 已掌握`),title:tx('외웠어요','Learned','已掌握'),'data-k':'kn'+w.id}));}))
    :el('p',{class:'empty-state'},tx('모든 단어를 외웠어요.','All words learned.','已掌握全部词汇。'))];
@@ -334,7 +342,7 @@ function writeDoc(words){
  const css='.w{break-inside:avoid;margin:0 0 5mm}.w p{margin:0 0 1.5mm;font-size:10.5pt}.w p .py{color:#087a55;margin:0 3mm}.row{display:flex}.sq{position:relative;width:15mm;height:15mm;border:.3mm solid #8a9993;margin-right:-.3mm;margin-bottom:-.3mm}.sq svg{position:absolute;inset:0;width:100%;height:100%}.sq b{position:absolute;inset:0;font:400 11.5mm/14.4mm KaiTi,STKaiti,\'Kaiti SC\',\'Noto Sans SC\',serif;text-align:center}.dim b{color:#c4cdc8}';
  return page(title,'<style>'+css+'</style><svg width="0" height="0" style="position:absolute"><symbol id="g" viewBox="0 0 100 100"><path d="M0 50H100M50 0V100M0 0L100 100M100 0L0 100" fill="none" stroke="#cfd8d3" stroke-width=".8" stroke-dasharray="3 3"/></symbol></svg><h1>'+esc(title)+'</h1><p class="meta">'+esc(wordMeta())+' · '+esc(tx('단어 '+words.length+'개',words.length+' words',words.length+'个词'))+'</p>'+words.map((w,i)=>'<div class="w"><p>'+(i+1)+'. <b class="zh">'+esc(w.zh)+'</b><span class="py">'+esc(w.py)+'</span>'+esc(meaning(w))+'</p>'+hanOf(w).map(line).join('')+'</div>').join(''));
 }
-function downloadCsv(){const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;saveFile(['단어,병음,한국어 뜻,영어 뜻,예문,예문 뜻,DAY',...allWords().map(w=>[w.zh,w.py,w.ko,w.en,w.ex,w.exko,w.day].map(q).join(','))].join('\r\n')+'\r\n','text/csv;charset=utf-8',`HSK_${st.level}_vocabulary.csv`);}
+function downloadCsv(){const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;saveFile(['단어,병음,한국어 뜻,영어 뜻,예문,예문 뜻,DAY,공식,기존',...allWords().map(w=>[w.zh,w.py,w.ko,w.en,w.ex,w.exko,w.day,w.off,w.old].map(q).join(','))].join('\r\n')+'\r\n','text/csv;charset=utf-8',`HSK_${st.level}_vocabulary.csv`);}
 
 // The study screen (list, flashcards, test, writing) for any set of words, shown inside another page.
 function embed(words,level,title){

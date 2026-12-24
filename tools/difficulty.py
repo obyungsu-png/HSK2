@@ -6,13 +6,20 @@
 import csv,json,re,sys,collections
 import os
 V=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','vocab')+'/'
+# Levels are the HSK 3.0 ones (column 공식). The files also hold old HSK 2.0 words filed at their old level; those
+# count by their 공식 level, and words that are only in the old lists (공식 empty) are left out, as before they were added.
 lv={}
 for n,f in [(1,'hsk1'),(2,'hsk2'),(3,'hsk3'),(4,'hsk4'),(5,'hsk5'),(6,'hsk6'),(7,'hsk7-9')]:
-    for r in csv.reader(open(V+f+'.csv',encoding='utf-8-sig')):
-        w=r[0].strip()
-        for x in re.split(r'[｜|/（(]',w):
-            x=re.sub(r'[^一-鿿]','',x)
-            if x and x not in lv: lv[x]=n
+    rows=list(csv.reader(open(V+f+'.csv',encoding='utf-8-sig')))
+    off=rows[0].index('공식') if '공식' in rows[0] else None
+    for r in rows[1:]:
+        if off is None: level=n
+        elif off<len(r) and r[off].strip(): level=7 if r[off].strip()=='7-9' else int(r[off])
+        else: continue
+        for part in r[0].strip().split('/'): # 没(有) → 没, 没有
+            for x in (re.sub(r'\(.*?\)','',part),part):
+                x=re.sub(r'[^一-鿿]','',x)
+                if x: lv[x]=min(level,lv.get(x,9))
 MAXL=max(map(len,lv))
 def seg(t):
     out=[]

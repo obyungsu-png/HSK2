@@ -144,13 +144,14 @@ function split(text){
    if(n)out.push(run.substr(i,n));i+=n||1;}}
  return [...new Set(out)];
 }
-const rank=l=>l==='7-9'?7:Number(l),first=w=>words.get(w)[0],levelTag=l=>l==='7-9'?tx('7~9급','L7–9','7–9级'):tx(l+'급','L'+l,l+'级');
+// Exam difficulty follows the HSK 3.0 level (공식); words only in the old HSK lists use the level they are filed under.
+const rank=l=>l==='7-9'?7:Number(l),first=w=>words.get(w)[0],lvOf=x=>x.off||x.level,levelTag=l=>l==='7-9'?tx('7~9급','L7–9','7–9级'):tx(l+'급','L'+l,l+'级');
 async function needWords(){return words||=await window.HSKVocab.dictionary();}
 const linesOf=q=>[...(k.spoken(q)||[]).map(x=>x[1]),...(q.group?.text||[]).map(t=>t.replace(/\{(\d)\}/g,(m,i)=>{const y=q.group.items[+i];return y.opts?y.opts[y.a]:y.part.type==='insert'?q.group.pool[y.a]:'';})),...(q.text||[]),q.q||'',...(q.group?.said||q.part.type!=='order'?[]:q.group.pool)].filter(Boolean);
 const optionTexts=q=>k.kind(q)==='tf'||open(q)||typedKind(q)||order(q)||q.pics||(!q.opts&&q.part.pics)?[]:k.choices(q);
 const pinyinOf=w=>k.exam.pinyin[w]||[...new Set(words.get(w).map(x=>x.py))].join(' / ');
 const meaningOf=w=>[...new Set(words.get(w).map(window.HSKVocab.meaning))].join('; ');
-function wordTable(list){return el('table',{class:'rv-words'},el('tbody',{},list.map(w=>el('tr',{},el('td',{lang:'zh-CN'},sayBtn('w'+w,'',()=>k.read(w)),w),el('td',{class:'py'},pinyinOf(w)),el('td',{},meaningOf(w)),el('td',{class:'lv'},levelTag(first(w).level))))));}
+function wordTable(list){return el('table',{class:'rv-words'},el('tbody',{},list.map(w=>el('tr',{},el('td',{lang:'zh-CN'},sayBtn('w'+w,'',()=>k.read(w)),w),el('td',{class:'py'},pinyinOf(w)),el('td',{},meaningOf(w)),el('td',{class:'lv'},levelTag(lvOf(first(w))))))));}
 
 /* ---------- panels: explanation, analysis, words ---------- */
 const askTutor=text=>el('button',{type:'button',class:'rv-btn',onclick:()=>{st.tab=null;closeTab();window.HSKTutor?.ask(text);}},draw('chat'),text);
@@ -173,12 +174,12 @@ function analyse(q){
  const opts=optionTexts(q),easy=Math.max(1,rank(k.meta.level)-1),chips=t=>{const l=split(t);return l.length?el('ul',{class:'rv-chiplist'},l.map(w=>el('li',{},el('b',{lang:'zh-CN'},w),el('span',{class:'py'},pinyinOf(w)),meaningOf(w)))):null;};
  const lines=linesOf(q).filter(t=>t!==q.q).flatMap(t=>k.plain(t).match(cuts)||[]);
  return [opts.length?block(tx('보기 뜯어보기','The choices','选项分析'),el('ul',{class:'rv-why'},opts.map((o,a)=>el('li',{class:a===q.a?'is-ans':''},el('span',{class:'l'},k.LET[a]),el('div',{},el('p',{class:'ct'},k.han(o),a===q.a?el('em',{},tx('정답','answer','答案')):null),q.why?.[a]?el('p',{},Lx(q.why[a])):null,chips(o)))))):null,
-  lines.length?block(tx('문장별로 보기','Sentence by sentence','逐句分析'),el('ol',{class:'rv-lines'},lines.map((t,i)=>{const hard=split(t).filter(w=>rank(first(w).level)>=easy);return el('li',{},el('p',{class:'ct'},sayBtn('l'+i,'',()=>k.read(t)),el('span',{class:'ex-zh',lang:'zh-CN'},t)),hard.length?el('ul',{class:'rv-chiplist'},hard.map(w=>el('li',{},el('b',{lang:'zh-CN'},w),el('span',{class:'py'},pinyinOf(w)),meaningOf(w)))):null);}))):null,
+  lines.length?block(tx('문장별로 보기','Sentence by sentence','逐句分析'),el('ol',{class:'rv-lines'},lines.map((t,i)=>{const hard=split(t).filter(w=>rank(lvOf(first(w)))>=easy);return el('li',{},el('p',{class:'ct'},sayBtn('l'+i,'',()=>k.read(t)),el('span',{class:'ex-zh',lang:'zh-CN'},t)),hard.length?el('ul',{class:'rv-chiplist'},hard.map(w=>el('li',{},el('b',{lang:'zh-CN'},w),el('span',{class:'py'},pinyinOf(w)),meaningOf(w)))):null);}))):null,
   el('div',{class:'rv-asktutor'},askTutor(tx('보기마다 왜 맞고 틀린지 분석해 줘','Explain why each choice is right or wrong','请分析每个选项对错的原因')))];
 }
 function vocabulary(q){
  if(!words)return waiting();
- const easy=Math.max(1,rank(k.meta.level)-1),cut=l=>st.easy?l:l.filter(w=>rank(first(w).level)>=easy),a=[...new Set(optionTexts(q).flatMap(split))],b=[...new Set(linesOf(q).flatMap(split))].filter(w=>!a.includes(w)),hidden=[...a,...b].length-cut(a).length-cut(b).length;
+ const easy=Math.max(1,rank(k.meta.level)-1),cut=l=>st.easy?l:l.filter(w=>rank(lvOf(first(w)))>=easy),a=[...new Set(optionTexts(q).flatMap(split))],b=[...new Set(linesOf(q).flatMap(split))].filter(w=>!a.includes(w)),hidden=[...a,...b].length-cut(a).length-cut(b).length;
  const part=(head,l)=>cut(l).length?block([head,el('small',{},tx(`${cut(l).length}개`,String(cut(l).length),`${cut(l).length}个`))],wordTable(cut(l))):null;
  return [part(tx('보기 단어','Words in the choices','选项词汇'),a),part(q.part.section==='listening'?tx('듣기 단어','Words in the recording','听力词汇'):tx('본문 단어','Words in the text','文中词汇'),b),
   !cut(a).length&&!cut(b).length?el('p',{class:'rv-empty'},tx('이 급수에서 새로 볼 단어가 없습니다.','No new words at this level.','没有本级别的生词。')):null,
@@ -203,7 +204,7 @@ async function wholeVocabulary(){
  stop();const mine=id,wait=modal(tx('단어장','Vocabulary','词汇表'),el('p',{class:'rv-empty'},tx('단어를 불러오는 중입니다…','Loading words…','正在加载词汇…')),()=>{embedded?.close();embedded=null;});
  try{await needWords();}catch(e){console.error('[review]',e);wait.querySelector('.rv-empty').textContent=tx('단어를 불러오지 못했습니다.','Could not load the words.','无法加载词汇。');return;}
  if(mine!==id||!wait.isConnected)return;
- const low=rank(k.meta.level),seen=[...new Set(items().flatMap(q=>[...linesOf(q),...optionTexts(q)]).flatMap(split))].flatMap(w=>words.get(w).filter(x=>rank(x.level)>=low).slice(0,1));
+ const low=rank(k.meta.level),seen=[...new Set(items().flatMap(q=>[...linesOf(q),...optionTexts(q)]).flatMap(split))].flatMap(w=>words.get(w).filter(x=>rank(lvOf(x))>=low).slice(0,1));
  embedded=window.HSKVocab.embed([...new Set(seen)],k.meta.level,tx(`${k.title(k.meta)}에 나온 단어`,`Words in ${k.title(k.meta)}`,`${k.title(k.meta)}词汇`));
  wait.querySelector('.rv-modalbody').replaceChildren(embedded.node);
 }

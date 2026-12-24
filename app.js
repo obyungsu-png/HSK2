@@ -40,7 +40,7 @@ const DEFAULT_LISTS = {
  downloads:[], // Files posted from the site editor (uploads/ in the repo), shown in the Downloads tab of the resources page.
  homework:[], // Homework/review posted by teachers; students see it in the 숙제·복습 tab (#homework), grouped by class.
  teacherFiles:[], // Class materials for teachers, shown in the 교사·강사용 tab (#teachers).
- vocab:['1','2','3','4','5','6','7-9'].map(level=>({level,file:`vocab/hsk${level}.csv`})), // Word lists for the 단어 tab (#vocab), one CSV per level (columns: 단어, 병음, 한국어 뜻, 영어 뜻, 예문, 예문 뜻). Words: New HSK Level 1–9 syllabus (2026) as compiled by chinesemocktest.com, checked 2026-12-13; Korean meanings (levels 1–9) and examples (levels 1–4) written for this site.
+ vocab:['1','2','3','4','5','6','7-9'].map(level=>({level,file:`vocab/hsk${level}.csv`})), // Word lists for the 단어 tab (#vocab), one CSV per level (columns: 단어, 병음, 한국어 뜻, 영어 뜻, 예문, 예문 뜻, 공식, 기존). Words: New HSK Level 1–9 syllabus (2026) as compiled by chinesemocktest.com, checked 2026-12-13, with the old HSK 2.0 levels 1–6 merged in (2026-12-23, list from github.com/drkameleon/complete-hsk-vocabulary, MIT): one row per word, at the lower of its HSK 3.0 level (공식) and old level (기존). Korean meanings and examples written for this site.
  lectures:[] // Video lectures, shown in the 강의 tab (#lectures) grouped by level. Fields: level, title, videoKo, videoZh, minutes, description, points, words, file.
 };
 let LISTS = structuredClone(DEFAULT_LISTS);

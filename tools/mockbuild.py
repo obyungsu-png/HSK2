@@ -166,7 +166,11 @@ def fill_pinyin(d,errs):
     known={}
     for f in ('hsk7-9','hsk6','hsk5','hsk4','hsk3','hsk2','hsk1'):
         for r in csv.reader(open(f'{base}/vocab/{f}.csv',encoding='utf-8-sig')):
-            if len(r)>1 and r[0]!='단어':known[r[0].strip()]=r[1].strip()
+            if len(r)<2 or r[0]=='단어':continue
+            w,y=r[0].strip(),r[1].split('/')[0].strip() # one row per word: 好 "hǎo / hào" → hǎo
+            known[w]=y
+            if '(' in w and '(' in y: # 没(有) méi(yǒu) → 没 méi, 没有 méiyǒu
+                known[re.sub(r'\(.*?\)','',w)]=re.sub(r'\(.*?\)','',y);known[re.sub(r'[()]','',w)]=re.sub(r'[()]','',y)
     for f in ('hsk2-1','hsk1-1'):
         try:known.update(json.load(open(f'{base}/mock/{f}.json',encoding='utf-8')).get('pinyin',{}))
         except OSError:pass
