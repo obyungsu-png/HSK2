@@ -1,0 +1,177 @@
+"""Build one lesson HTML of the new HSK 5 course from a data module (lNN.py).
+Usage: python3 tools/textbook/build.py tools/textbook/l01.py materials/new-hsk5
+Word levels come from vocab/*.csv (column 공식); words above level 5 get a level tag in the word table."""
+import sys,os,re,html,importlib.util,csv
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import check
+def zhq(s):
+    """ASCII double quotes -> “ ” (alternating), for Chinese and Korean text."""
+    s=str(s);k=[0]
+    def f(_):
+        k[0]+=1;return '“' if k[0]%2 else '”'
+    return re.sub('"',f,s)
+def E(s): return html.escape(zhq(s),quote=False)
+LV_NAME={1:'1',2:'2',3:'3',4:'4',5:'5',6:'6',7:'7~9',8:'예전 목록만'}
+
+def load(p):
+    s=importlib.util.spec_from_file_location('m',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+
+def body_of(t):
+    return '\n'.join(x[1] for x in t['lines']) if t['kind']=='dialogue' else '\n'.join(t['paras'])
+
+def new_words(m):
+    """New words per text: first appearance in the lesson, HSK 3.0 level 5 (or higher, marked)."""
+    seen=set();out=[]
+    skip=set(getattr(m,'SKIP_WORDS',[]));extra=getattr(m,'EXTRA_WORDS',{})
+    for i,t in enumerate(m.TEXTS):
+        ws=[]
+        for w in check.seg(body_of(t),set(m.NAMES)):
+            if w in seen or w in skip or w in m.NAMES: continue
+            l=check.lv.get(w,9)
+            if (l==5 or l==6 or w in extra.get(i,())) and w in check.row:
+                seen.add(w);ws.append(w)
+        for w in extra.get(i,()):
+            if w not in seen and w in check.row: seen.add(w);ws.append(w)
+        out.append(ws)
+    return out
+
+def vocab_table(ws,start):
+    rows=[]
+    for k,w in enumerate(ws):
+        r=check.row[w];l=check.lv.get(w,9)
+        tag='' if l<=5 else f'<span class="tag">{LV_NAME.get(l,"")}급</span>'
+        rows.append(f'<tr><td class="n">{start+k}</td><td class="zh">{E(r["단어"])}</td><td class="py">{E(r["병음"])}</td><td>{E(r["한국어 뜻"])}{tag}</td><td class="en">{E(r["영어 뜻"])}</td></tr>')
+    return '<table class="words"><thead><tr><th>#</th><th>生词</th><th>拼音</th><th>뜻</th><th>English</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table>'
+
+def mcq(items,letters='ABCD'):
+    out=['<ol class="mcq">']
+    for q,opts,a in items:
+        o=''.join(f'<li><b>{letters[j]}</b> {E(x)}</li>' for j,x in enumerate(opts))
+        out.append(f'<li><p>{E(q)}</p><ul class="opts">{o}</ul></li>')
+    out.append('</ol>');return ''.join(out)
+
+def answers(pairs):
+    body=E(pairs[0]) if len(pairs)==1 else '　'.join(f'{i+1}. {E(a)}' for i,a in enumerate(pairs))
+    return '<details class="ans"><summary>参考答案 · 정답</summary><p>'+body+'</p></details>'
+
+def nl(s): return E(s).replace('\n','<br>')
+
+def build(m):
+    W=new_words(m)
+    P=[]
+    # 표지
+    P.append(f'''<header class="cover">
+<p class="series">新HSK 五级 · 教师用书</p>
+<h1><span class="no">第{m.NO}课</span> {E(m.TITLE)}</h1>
+<p class="sub">{E(m.TITLE_KO)}</p>
+</header>''')
+    # 교사용 개요
+    allw=[w for ws in W for w in ws]
+    P.append(f'''<section class="teacher" id="plan">
+<h2>一、教学内容和教学目标 <small>수업 내용과 목표</small></h2>
+<table class="plan"><tr><th>主题</th><td>{E(m.THEME)} — {E(m.THEME_KO)}</td></tr>
+<tr><th>语言点</th><td>{"、".join(E(g["name"]) for g in m.GRAMMAR)}</td></tr>
+<tr><th>词汇</th><td>{len(allw)}개: {"、".join(E(check.row[w]["단어"]) for w in allw)}</td></tr>
+<tr><th>篇章</th><td>课文1·2 대화, 课文3 일기, 课文4 설명문 ({sum(len(re.findall(r"[一-鿿]",body_of(t))) for t in m.TEXTS)}자)</td></tr>
+<tr><th>원본</th><td>{E(m.SOURCE)}의 주제를 새 HSK 5급에 맞춰 새로 씀</td></tr></table>
+<h3>바뀐 점</h3><ul>{"".join(f"<li>{E(c)}</li>" for c in m.CHANGES)}</ul>
+<h3>수업 계획 (5교시 × 45분)</h3>
+<table class="steps"><thead><tr><th>교시</th><th>활동</th><th>분</th><th>지도 포인트</th></tr></thead><tbody>
+{"".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{c}</td><td>{E(d)}</td></tr>" for a,b,c,d in m.TEACH_PLAN)}
+</tbody></table>
+</section>''')
+    # 목표
+    P.append('<section id="goals"><h2>目标 <small>학습 목표</small></h2><ul class="goals">'+''.join(f'<li><span class="box"></span>{E(z)}<br><small>{E(k)}</small></li>' for z,k in m.GOALS)+'</ul></section>')
+    # 热身
+    w1,w2=m.WARM
+    letters='ABCDEF'
+    P.append(f'''<section id="warm"><h2>热身 <small>준비 활동</small></h2>
+<p class="task"><b>1</b> {E(w1["zh"])} <small>{E(w1["ko"])}</small></p>
+<p class="chips">{"".join(f"<span><b>{letters[i]}</b> {E(o)}</span>" for i,o in enumerate(w1["opts"]))}</p>
+<ol class="blank">{"".join(f"<li>{E(q)} <span class='line'>(　　)</span></li>" for q,a in w1["items"])}</ol>
+{answers([a for q,a in w1["items"]])}
+<p class="task"><b>2</b> {E(w2["zh"])} <small>{E(w2["ko"])}</small></p>
+<ol>{"".join(f"<li>{E(q)}</li>" for q in w2["qs"])}</ol></section>''')
+    # 본문 + 어법
+    n=1
+    for i,t in enumerate(m.TEXTS):
+        head=f'课文{i+1}'+(f' {E(t["title"][0])} <small>{E(t["title"][1])}</small>' if t.get('title') else '')
+        S=[f'<section class="text" id="t{i+1}"><h2>{head}</h2>']
+        if t.get('scene'): S.append(f'<p class="scene">{E(t["scene"][0])}<br><small>{E(t["scene"][1])}</small></p>')
+        if t['kind']=='dialogue':
+            S.append(f'<p class="task"><b>1</b> 听对话，选择正确答案。 <small>대화를 듣고 답을 고르세요.</small></p>'+mcq(t['listen'])+answers([a for *_,a in t['listen']]))
+            S.append('<div class="dialog">'+''.join(f'<p><span class="who">{E(a)}</span>{E(b)}</p>' for a,b in t['lines'])+'</div>')
+        else:
+            if 'listen' in t: S.append('<p class="task"><b>1</b> 听课文，选择正确答案。 <small>본문을 듣고 답을 고르세요.</small></p>'+mcq(t['listen'])+answers([a for *_,a in t['listen']]))
+            else: S.append('<p class="task"><b>1</b> 快速阅读课文，选择正确答案。 <small>본문을 빠르게 읽고 답을 고르세요.</small></p>'+mcq(t['read'])+answers([a for *_,a in t['read']]))
+            S.append('<div class="prose">'+''.join(f'<p>{E(p)}</p>' for p in t['paras'])+'</div>')
+        S.append(f'<h3>生词 <small>새 단어</small></h3>'+vocab_table(W[i],n));n+=len(W[i])
+        S.append(f'<p class="task"><b>2</b> {"分角色朗读课文。 <small>역할을 나누어 읽으세요.</small>" if t["kind"]=="dialogue" else "大声朗读课文。 <small>소리 내어 읽으세요.</small>"}</p>')
+        S.append('<p class="task"><b>3</b> 根据课文回答问题。 <small>본문 내용으로 답하세요.</small></p><ol>'+''.join(f'<li>{E(q)}</li>' for q in t['ask'])+'</ol>')
+        S.append(f'<p class="task"><b>4</b> 根据提示复述课文。 <small>힌트를 보고 다시 말해 보세요.</small></p><p class="retell">{E(t["retell"])}</p>')
+        S.append('</section>')
+        for g in m.GRAMMAR:
+            if g['after']!=i: continue
+            S.append(f'''<section class="grammar"><h2>小语讲堂 <small>어법</small></h2><h3>{E(g["name"])} <small>{E(g["name_ko"])}</small></h3>
+<p>{E(g["zh"])}</p><p class="ko">{E(g["ko"])}</p>
+<ol class="ex">{"".join(f"<li>{E(x)}</li>" for x in g["ex"])}</ol>
+<p class="task">{E(g["task"][0])} <small>{E(g["task"][1])}</small></p>
+<ol class="blank">{"".join(f"<li>{nl(q)}</li>" for q,a in g["drill"])}</ol>
+<details class="ans"><summary>参考答案 · 예시 답</summary><ol>{"".join(f"<li>{E(a)}</li>" for q,a in g["drill"])}</ol></details></section>''')
+        P.append(''.join(S))
+    # 종합 연습
+    S=['<section id="ex"><h2>综合练习 <small>종합 연습</small></h2>']
+    k=1
+    for e in m.EXERCISES:
+        S.append(f'<p class="task"><b>{k}</b> {E(e["zh"])} <small>{E(e["ko"])}</small></p>');k+=1
+        if e['kind']=='fill':
+            for opts,items in e['sets']:
+                S.append('<p class="chips">'+''.join(f'<span><b>{letters[j]}</b> {E(o)}</span>' for j,o in enumerate(opts))+'</p>')
+                S.append('<ol class="blank">'+''.join(f'<li>{nl(q)}</li>' for q,a in items)+'</ol>'+answers([a for q,a in items]))
+        elif e['kind']=='cloze':
+            txt=E(e['text'])
+            for j in range(1,6): txt=txt.replace(f'（{j}）',f'<span class="gap">（{j}）</span>')
+            S.append(f'<div class="prose"><p>{txt}</p></div><ol class="mcq inline">'+''.join('<li><ul class="opts">'+''.join(f'<li><b>{letters[x]}</b> {E(o)}</li>' for x,o in enumerate(opts))+'</ul></li>' for opts,a in e['q'])+'</ol>'+answers([a for o,a in e['q']]))
+        elif e['kind']=='order':
+            S.append('<ol class="order">'+''.join(f'<li><b>{letters[j]}</b> {E(x)}</li>' for j,x in enumerate(e['items']))+'</ol><p class="line">______　______　______　______　______</p>'+answers([e['answer']]))
+        elif e['kind']=='write':
+            for j,(z,ko,a) in enumerate(e['tasks']):
+                S.append(f'<div class="write"><p>({j+1}) {E(z)}<br><small>{E(ko)}</small></p><div class="grid"></div><details class="ans"><summary>范文 · 예시 글</summary><p>{nl(a)}</p></details></div>')
+    S.append('</section>');P.append(''.join(S))
+    # 과제 활동
+    P.append('<section id="task"><h2>任务活动 <small>과제 활동</small></h2>'+''.join(f'<h3>{E(z)} <small>{E(k_)}</small></h3><ol>'+''.join(f'<li>{E(x)}</li>' for x in xs)+'</ol>' for z,k_,xs in m.TASKS)+'</section>')
+    # 학습 소결
+    P.append('<section id="sum"><h2>学习小结 <small>스스로 점검</small></h2><table class="self"><thead><tr><th></th><th>没问题</th><th>还可以</th><th>需要努力</th></tr></thead><tbody>'+''.join(f'<tr><td>{E(z)}<br><small>{E(k_)}</small></td><td></td><td></td><td></td></tr>' for z,k_ in m.SUMMARY)+'</tbody></table></section>')
+    # 교사용 부록
+    P.append(f'''<section class="teacher" id="notes"><h2>二、教学提示 <small>교사용 참고</small></h2>
+<h3>글자로 단어 넓히기</h3><table class="steps"><thead><tr><th>글자</th><th>이 과 단어</th><th>뜻</th><th>함께 익힐 단어 (5급 이하)</th></tr></thead><tbody>
+{"".join(f"<tr><td class='zh big'>{E(c)}</td><td class='zh'>{E(w)}</td><td>{E(k_)}</td><td class='zh'>{'、'.join(E(x) for x in xs)}</td></tr>" for c,w,k_,xs in m.CHAR_FAMILIES)}
+</tbody></table>
+<h3>자주 틀리는 문장</h3><table class="steps"><thead><tr><th>틀린 문장</th><th>고친 문장</th><th>설명</th></tr></thead><tbody>
+{"".join(f"<tr><td class='zh bad'>{E(a)}</td><td class='zh'>{E(b)}</td><td>{E(c)}</td></tr>" for a,b,c in m.ERRORS)}
+</tbody></table>
+<h3>새 HSK 5급 시험과 연결</h3>
+<!-- 시험 구성: 이 사이트 5급 모의고사(공식 샘플 시험지 기준, 2026-12-16 확인), 어휘 수: 2025년 11월 발표 등급 기준 보도(2026-12-24 확인) -->
+<ul>
+<li>필기 시험: 듣기·독해·쓰기 72문항, 약 110분. 쓰기는 2문항 40분 (그림 보고 100자 이상, 주제 글 200자 이상).</li>
+<li>말하기 시험: 5문항, 약 23분 (들은 이야기 다시 말하기 2, 사진 보고 말하기 1, 질문에 답하기 2).</li>
+<li>어휘: 1~5급 누적 약 3,600개. 이 과 본문은 5급 이하 단어 비율이 96% 이상입니다.</li>
+</ul></section>''')
+    css=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lesson.css'),encoding='utf-8').read()
+    return f'''<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新HSK五级 第{m.NO}课 {E(m.TITLE)}</title>
+<style>{css}</style></head><body>
+<nav class="toc"><a href="#plan">수업 계획</a><a href="#goals">目标</a><a href="#warm">热身</a>{"".join(f'<a href="#t{i+1}">课文{i+1}</a>' for i in range(len(m.TEXTS)))}<a href="#ex">综合练习</a><a href="#task">任务</a><a href="#notes">教学提示</a>
+<label class="toggle"><input type="checkbox" id="showAns"> 정답 모두 펼치기</label><button onclick="print()">인쇄</button></nav>
+<main>{"".join(P)}</main>
+<script>document.getElementById('showAns').onchange=e=>document.querySelectorAll('details.ans').forEach(d=>d.open=e.target.checked)</script>
+</body></html>'''
+
+if __name__=='__main__':
+    m=load(sys.argv[1]);out=sys.argv[2] if len(sys.argv)>2 else '.'
+    os.makedirs(out,exist_ok=True)
+    f=os.path.join(out,f'lesson{m.NO:02d}.html')
+    open(f,'w',encoding='utf-8').write(build(m))
+    W=new_words(m);print(f,'| 새 단어',[len(x) for x in W])
+    for i,ws in enumerate(W): print(f' 课文{i+1}:',' '.join(f'{w}({LV_NAME[check.lv[w]]})' for w in ws))
