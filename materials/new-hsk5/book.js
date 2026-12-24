@@ -53,7 +53,7 @@ const UI={
 '녹음 듣기':['Play the recording','播放录音'],'내 말하기':['My answer (spoken)','我的口语回答'],'내 답':['My answer','我的答案'],'채점 결과 {n} / 10':['Score {1} / 10','评分 {1} / 10'],'채점하기':['Mark it','评分'],
 '대화 듣기':['Play dialogue','播放对话'],'본문 듣기':['Play text','播放课文'],'대본 보이기':['Show script','显示原文'],'대본 가리기':['Hide script','遮住原文'],
 '가려진 줄은 눌러서 하나씩 볼 수 있습니다.':['Click a hidden line to see it.','点击被遮住的句子可逐句查看。'],'이 줄 듣기':['Play this line','播放这一句'],'듣기 대본 가리기':['Hide listening scripts','遮住听力原文'],
-'학습 도구':['Study tools','学习工具'],'{n}번':['Q{1}','第{1}题'],'{n}급':['Level {1}','{1}级'],'{n}개':['{1}','{1}个']
+'학습 도구':['Study tools','学习工具'],'{n}번':['Q{1}','第{1}题'],'{n}급':['Level {1}','{1}级'],'{n}개':['{1}','{1}个'],'답 쓰기':['Write your answer','写答案'],'빈칸':['Blank','空格'],'눌러서 비우기':['Click to empty','点击清空'],'이 페이지에서 고른 답과 채운 빈칸을 모두 지우고 다시 풀까요? 쓰기 답, 펜 필기와 채점 기록은 남습니다.':['Clear all your choices and filled blanks on this page and start again? Written answers, pen notes and marking results are kept.','要清除本页所选的答案和填好的空格重新做吗？写的答案、笔记和评分记录会保留。']
 };
 const DICT=new Map(),PATS=[];
 const addDict=o=>{for(const [k,v] of Object.entries(o||{})){if(!Array.isArray(v))continue;const key=k.replace(/\s+/g,' ').trim();
@@ -299,7 +299,7 @@ if(toc){
  darkBtn=el('button',{type:'button',class:'bk-dark-btn',onclick:()=>setDark(!document.documentElement.classList.contains('bk-dark'))});
  const printBtn=toc.querySelector('button');
  toc.insertBefore(el('button',{type:'button',class:'bk-wordbook',onclick:wordbook},draw('book'),'단어장'),printBtn);
- toc.insertBefore(menu,printBtn);if(DATA)toc.insertBefore(el('button',{type:'button',class:'bk-redo',title:'고른 답 지우고 다시 풀기',onclick:()=>clearPicks()},draw('again'),'다시 풀기'),printBtn);toc.append(darkBtn);
+ toc.insertBefore(menu,printBtn);if(DATA||main.querySelector('ol.blank,ol.order'))toc.insertBefore(el('button',{type:'button',class:'bk-redo',title:'고른 답 지우고 다시 풀기',onclick:()=>clearPicks()},draw('again'),'다시 풀기'),printBtn);toc.append(darkBtn);
  // highlight the part of the page in view
  const links=[...toc.querySelectorAll('a[href^="#"]')],targets=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
  const spy=()=>{let on=-1;targets.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<innerHeight*.3)on=i;});links.forEach((a,i)=>a.classList.toggle('on',i===on));};
@@ -320,10 +320,10 @@ function paintPicks(){
 }
 if(DATA){
  main.addEventListener('click',e=>{if(pen.tool!=='none')return;const o=e.target.closest('.opts>li');if(!o)return;const li=o.closest('[data-n]'),it=items.find(x=>x.n===li?.dataset.n);if(!it||it.order||it.open)return;
-  const l=LET[[...o.parentNode.children].indexOf(o)];if(picks[it.n]===l)delete picks[it.n];else picks[it.n]=l;write(PICK,picks);paintPicks();});
+  const l=LET[[...o.parentNode.children].indexOf(o)];if(picks[it.n]===l)delete picks[it.n];else picks[it.n]=l;write(PICK,picks);paintPicks();paintFills();});
  paintPicks();
 }
-function clearPicks(){if(!Object.keys(picks).length)return;if(!confirm(T('이 페이지에서 고른 답을 모두 지우고 다시 풀까요? 펜으로 쓴 필기와 채점 기록은 남습니다.')))return;picks={};write(PICK,picks);paintPicks();}
+function clearPicks(){if(!Object.keys(picks).length&&!Object.keys(fills).length)return;if(!confirm(T('이 페이지에서 고른 답과 채운 빈칸을 모두 지우고 다시 풀까요? 쓰기 답, 펜 필기와 채점 기록은 남습니다.')))return;picks={};write(PICK,picks);fills={};saveFills();main.querySelectorAll('.bk-gapin').forEach(i=>{i.value='';i.dispatchEvent(new Event('input'));});paintPicks();paintFills();}
 
 /* ---------- listening: one recording, or a whole part as in the exam ----------
    Voices: the browser's Chinese voices for now. To use a voice server, set TTS_URL: it is called as
@@ -393,7 +393,7 @@ function gradePanel(it){
  const g=graded[it.n]||(graded[it.n]={text:''}),save=()=>write(GRADES,graded),speak=it.kind==='speaking';
  const box=el('textarea',{class:'bk-answer',lang:'zh-CN',rows:speak?5:8,placeholder:speak?'말한 내용을 중국어로 적으세요. (녹음하면서 [받아 적기]를 켜면 자동으로 적힙니다)':'여기에 답을 쓰세요.'});box.value=g.text||'';
  const count=el('small',{class:'bk-count'});const recount=()=>{count.textContent=`${size(box.value)}자${it.min?` / ${it.min}자 안팎`:''}`;};recount();
- box.addEventListener('input',()=>{g.text=box.value;save();recount();});
+ box.addEventListener('input',()=>{g.text=box.value;save();recount();const pg=main.querySelector(`.bk-write[data-n="${it.n}"]`);if(pg){pg.value=box.value;pg.dispatchEvent(new Event('input'));}});
  const out=el('div',{class:'bk-mark'}),paintMark=()=>{const m=g.mark;out.replaceChildren(...(m?[el('p',{class:'bk-score'},el('b',{},m.score),' / 10',m.for!==g.text?el('small',{},' (고치기 전 답의 점수)'):null),m.summary?el('p',{},m.summary):null,m.corrected?block('고친 답',el('p',{class:'zh pre',lang:'zh-CN'},m.corrected)):null,m.tips.length?block('고칠 점',el('ul',{},m.tips.map(x=>el('li',{},x)))):null]:[]));};
  const go=btn('AI 채점','check',async()=>{
   if(!size(box.value)){out.replaceChildren(el('p',{class:'bk-err'},speak?'말한 내용을 먼저 적어 주세요.':'답을 먼저 써 주세요.'));return;}
@@ -470,6 +470,100 @@ if(!DATA){
   sw.addEventListener('change',()=>{write(HIDE,sw.checked);for(const {box,hideable} of boxes)if(hideable){box.classList.toggle('bk-hide',sw.checked);box.querySelectorAll('.shown').forEach(p=>p.classList.remove('shown'));box._paintHide?.();}});
   const lab=el('label',{class:'toggle bk-hidesw'},sw,' 듣기 대본 가리기');toc2.insertBefore(lab,toc2.querySelector('.toggle'));}
 }
+
+/* ---------- filling in (kept in this browser) ----------
+   Writing boxes and blanks with no word list: type. Blanks under a word list (p.chips), the order tasks (A–E) and the
+   workbook's reading gaps: drag a word / letter onto the blank, or click it and then the blank. Click a filled blank to empty it.
+   When the page's answer is known (the 参考答案 below, or the workbook data) a filled blank turns green or red. */
+const FILL='hsk-book-fill:'+PAGE,WRITE='hsk-book-write:'+PAGE;let fills=read(FILL,{}),writes=read(WRITE,{});
+const saveFills=()=>write(FILL,fills);
+const off=n=>n.closest('details,.teacher,.bk-modal');
+const byPos=(a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;
+// writing boxes: a lined box to type in (in the workbook the same text as the 채점 panel)
+main.querySelectorAll('.write .grid').forEach((grid,i)=>{
+ const wrap=grid.closest('.write'),n=wrap.dataset.n,key='w'+i;
+ const m=wrap.querySelector('p')?.textContent.match(/不少于(\d+)字|(\d+)字左右|(\d+)字以上/)||[],min=+(m[1]||m[2]||m[3])||0;
+ const box=el('textarea',{class:'bk-write',lang:'zh-CN','aria-label':'답 쓰기','data-n':n||null});
+ const count=el('small',{class:'bk-count'});
+ const grow=()=>{box.style.height='auto';box.style.height=Math.max(128,box.scrollHeight+2)+'px';};
+ const recount=()=>{const c=size(box.value);count.textContent=min?`${c}자 / ${min}자 안팎`:`${c}자`;};
+ box.value=n?(graded[n]?.text||''):(writes[key]||'');
+ box.addEventListener('input',()=>{if(n){(graded[n]||(graded[n]={text:''})).text=box.value;write(GRADES,graded);}else{writes[key]=box.value;write(WRITE,writes);}recount();grow();});
+ grid.replaceWith(box);box.after(el('div',{class:'bk-wcount'},count));recount();requestAnimationFrame(grow);
+});
+// gaps: ________ and (　　) become blanks
+function gapsIn(root){
+ const out=[];
+ root.querySelectorAll('span.line').forEach(s=>{if(/^[(（][\s\u3000]*[)）]$/.test(s.textContent.trim())){const g=el('span',{class:'bk-gap'});s.replaceWith(g);out.push(g);}});
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];let t;while((t=w.nextNode()))if(/_{3,}/.test(t.nodeValue)&&!off(t.parentElement))list.push(t);
+ for(const t of list){const f=document.createDocumentFragment();t.nodeValue.split(/(_{3,})/).forEach(p=>{if(/^_{3,}$/.test(p)){const g=el('span',{class:'bk-gap'});f.append(g);out.push(g);}else if(p)f.append(p);});t.replaceWith(f);}
+ return out.sort(byPos);
+}
+const ansAfter=n=>{let x=n.nextElementSibling;while(x&&!x.matches('details.ans,p.task,ol,h3,h2'))x=x.nextElementSibling;return x?.matches('details.ans')?x.textContent:'';};
+const slots=[]; // {el,key,g,ans,show:val=>text}
+let gnum=0,sel=null;
+const token=(node,g,val,show)=>{node.dataset.tok='';node.dataset.g=g;node.dataset.val=val;node.dataset.show=show;};
+const slot=(node,g,key,ans,show)=>{node.dataset.slot='';node.dataset.g=g;node.tabIndex=0;node.setAttribute('role','button');slots.push({el:node,key,g,ans,show});};
+// 1) word lists and the blanks under them; other blanks are typed
+let typed=0;
+main.querySelectorAll('ol.blank').forEach(ol=>{
+ if(off(ol))return;const prev=ol.previousElementSibling,chips=prev?.matches('p.chips')?prev:null,gaps=gapsIn(ol);
+ if(!gaps.length)return;
+ if(chips){const g='c'+(gnum++),map={},keyOf={};
+  chips.querySelectorAll('span').forEach(s=>{const l=s.querySelector('b')?.textContent.trim(),w=s.textContent.replace(l||'','').trim();if(!l)return;map[l]=w;token(s,g,l,w);});
+  const ans={};for(const m of ansAfter(ol).matchAll(/(\d+)\.\s*([A-H])/g))ans[+m[1]]=m[2];
+  const lis=[...ol.children];gaps.forEach((gap,j)=>{const li=gap.closest('li'),k=lis.indexOf(li)+1,one=li.querySelectorAll('.bk-gap').length===1;slot(gap,g,g+'.'+j,one?ans[k]:null,v=>map[v]||v);});}
+ else gaps.forEach(gap=>{const key='t'+(typed++),inp=el('input',{type:'text',class:'bk-gapin',lang:'zh-CN','aria-label':'빈칸'});inp.value=fills[key]||'';
+  const fit=()=>{inp.style.width=Math.max(6,size(inp.value)*1.15+inp.value.replace(/[\u4e00-\u9fff]/g,'').length*.55+1.5)+'em';};
+  inp.addEventListener('input',()=>{if(inp.value)fills[key]=inp.value;else delete fills[key];saveFills();fit();});fit();gap.replaceWith(inp);});
+});
+// 2) order tasks: A–E into five places
+main.querySelectorAll('ol.order').forEach(ol=>{
+ if(off(ol))return;const g='o'+(gnum++);
+ ol.querySelectorAll(':scope>li').forEach(li=>{const l=li.querySelector('b')?.textContent.trim();if(l)token(li,g,l,l);});
+ let after=ol.nextElementSibling;
+ if(after?.matches('p.slots')){ // workbook: 26.–30.
+  const key=(items.find(x=>x.order)?.a||'').match(/[A-E]/g)||[];[...after.querySelectorAll('span')].forEach((s,j)=>{const no=s.textContent.match(/\d+/)?.[0],box=el('span',{class:'bk-slot'});s.replaceChildren(el('small',{},no+'.'),box);s.classList.add('bk-place');slot(box,g,g+'.'+j,key[j],v=>v);});
+  after.classList.add('bk-slots');}
+ else if(after?.matches('p.line')&&/_{3,}/.test(after.textContent)){ // lesson: ______ ×5
+  const n=(after.textContent.match(/_{3,}/g)||[]).length,ans=(ansAfter(after).match(/\b[A-E]\b/g)||[]);
+  const row=el('p',{class:'bk-slots'});for(let j=0;j<n;j++){const box=el('span',{class:'bk-slot'});row.append(el('span',{class:'bk-place'},el('small',{},(j+1)+'.'),box));slot(box,g,g+'.'+j,ans.length===n?ans[j]:null,v=>v);}
+  after.replaceWith(row);}
+});
+// any other ________ on a lesson page (outside answers) is typed too
+if(!DATA)gapsIn(main).forEach(gap=>{if(gap.closest('p.line'))return;const key='t'+(typed++),inp=el('input',{type:'text',class:'bk-gapin',lang:'zh-CN','aria-label':'빈칸'});inp.value=fills[key]||'';inp.addEventListener('input',()=>{if(inp.value)fills[key]=inp.value;else delete fills[key];saveFills();});gap.replaceWith(inp);});
+// 3) workbook reading gaps （21）: drag a choice of question 21 onto it (the same as clicking that choice)
+if(DATA)main.querySelectorAll('span.gap').forEach(gp=>{const no=gp.textContent.match(/\d+/)?.[0],it=items.find(x=>x.n===no);if(!it?.opts?.length)return;
+ const g='q'+no;nodeOf(it)?.querySelectorAll('.opts>li').forEach((o,j)=>{token(o,g,LET[j],o.textContent.replace(/^\s*[A-H]\s*/,'').trim());o.dataset.pick='';});
+ gp.dataset.no=no;slot(gp,g,null,it.a,v=>it.opts[LET.indexOf(v)]||v);gp.classList.add('bk-cloze');});
+function valOf(s){return s.key?fills[s.key]:picks[s.el.dataset.no];}
+function paintFills(){
+ for(const s of slots){const v=valOf(s),cloze=!s.key;
+  if(cloze)s.el.replaceChildren(`（${s.el.dataset.no}`,v?el('b',{},' '+s.show(v)):'','）');else s.el.textContent=v?s.show(v):'';
+  s.el.classList.toggle('full',!!v);s.el.classList.toggle('ok',!!v&&!!s.ans&&v===s.ans);s.el.classList.toggle('bad',!!v&&!!s.ans&&v!==s.ans);
+  s.el.title=v&&!cloze?T('눌러서 비우기'):'';}
+ const used=new Set(slots.filter(s=>s.key&&fills[s.key]).map(s=>s.g+':'+fills[s.key]));
+ main.querySelectorAll('[data-tok]').forEach(t=>{t.classList.toggle('used',!t.dataset.pick&&used.has(t.dataset.g+':'+t.dataset.val));t.classList.toggle('sel',sel===t);});
+}
+function place(s,v){if(s.key){if(v==null)delete fills[s.key];else fills[s.key]=v;saveFills();}else{const no=s.el.dataset.no;if(v==null)delete picks[no];else picks[no]=v;write(PICK,picks);paintPicks();}paintFills();}
+const slotOf=node=>slots.find(s=>s.el===node);
+main.addEventListener('click',e=>{if(pen.tool!=='none')return;const t=e.target.closest('[data-slot]');if(!t)return;const s=slotOf(t);if(!s)return;e.stopPropagation();
+ if(sel&&sel.dataset.g===s.g){place(s,sel.dataset.val);sel=null;paintFills();return;}if(valOf(s)&&s.key)place(s,null);},true);
+main.addEventListener('keydown',e=>{const t=e.target.closest?.('[data-slot]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click();}});
+// dragging with the mouse, a pen or a finger
+let drag=null;
+main.addEventListener('pointerdown',e=>{if(pen.tool!=='none'||e.button)return;const tk=e.target.closest('[data-tok]');if(!tk||e.target.closest('button,a,input,textarea'))return;drag={tk,x:e.clientX,y:e.clientY,moved:false,ghost:null,id:e.pointerId};});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+ if(!drag.moved){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.moved=true;drag.ghost=el('div',{class:'bk-ghost',lang:'zh-CN'},drag.tk.dataset.show);document.body.append(drag.ghost);document.documentElement.classList.add('bk-dragging');}
+ e.preventDefault();drag.ghost.style.transform=`translate(${e.clientX+10}px,${e.clientY+10}px)`;
+ const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-slot]');document.querySelectorAll('.bk-over').forEach(x=>x!==t&&x.classList.remove('bk-over'));if(t&&t.dataset.g===drag.tk.dataset.g)t.classList.add('bk-over');},{passive:false});
+const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;document.documentElement.classList.remove('bk-dragging');d.ghost?.remove();document.querySelectorAll('.bk-over').forEach(x=>x.classList.remove('bk-over'));
+ if(!d.moved){if(!d.tk.dataset.pick){sel=sel===d.tk?null:d.tk;paintFills();}return;}
+ const t=e.type==='pointerup'&&document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-slot]'),s=t&&slotOf(t);if(s&&s.g===d.tk.dataset.g)place(s,d.tk.dataset.val);
+ // a drag ends in a click on the choice it started from: do not let that click count as choosing it
+ if(d.tk.dataset.pick){const kill=x=>{x.stopPropagation();x.preventDefault();};addEventListener('click',kill,{capture:true,once:true});setTimeout(()=>removeEventListener('click',kill,true),0);}};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+paintFills();
 
 /* ---------- study tools (right side) and the AI tutor ---------- */
 document.body.append(el('nav',{class:'bk-tools','aria-label':'학습 도구'},
