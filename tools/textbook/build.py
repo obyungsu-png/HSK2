@@ -204,11 +204,12 @@ def build(m):
     return f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>新HSK五级 第{m.NO}课 {E(m.TITLE)}</title>
-<style>{css}</style></head><body>
+<style>{css}</style><link rel="stylesheet" href="book.css"></head><body>
 <nav class="toc"><a href="index.html">목차</a><a href="#plan">수업 계획</a><a href="#goals">目标</a><a href="#warm">热身</a>{"".join(f'<a href="#t{i+1}">课文{i+1}</a>' for i in range(len(m.TEXTS)))}<a href="#dis">辨析</a><a href="#ex">综合练习</a><a href="#task">任务</a><a href="#notes">教学提示</a>
 <label class="toggle"><input type="checkbox" id="showAns"> 정답 모두 펼치기</label><button onclick="print()">인쇄</button></nav>
 <main>{"".join(P)}{nav(m.NO)}</main>
 <script>document.getElementById('showAns').onchange=e=>document.querySelectorAll('details.ans').forEach(d=>d.open=e.target.checked)</script>
+<script src="book.js" defer></script>
 </body></html>'''
 
 def index(out):
@@ -220,7 +221,7 @@ def index(out):
     css=open(os.path.join(HERE,'lesson.css'),encoding='utf-8').read()
     open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>新HSK五级 教师用书 목차</title><style>{css}</style></head><body><main>
+<title>新HSK五级 教师用书 목차</title><style>{css}</style><link rel="stylesheet" href="book.css"></head><body><main>
 <p class="back"><a href="../../#downloads">← HSK 학습·시험 안내 사이트</a></p><header class="cover"><p class="series">新HSK 五级 · 教师用书</p><h1>새 HSK 5급 교사용 교재</h1>
 <p class="sub">《HSK标准教程6上》의 20과 주제를 새 HSK 5급(HSK 3.0)에 맞춰 새로 쓴 교재입니다. 본문과 연습 문제는 모두 새로 썼습니다.</p></header>
 <section><table class="steps idx"><thead><tr><th>과</th><th>제목</th><th>주제</th><th>언어점</th><th>원본 과</th><th>연습책</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section>

@@ -78,7 +78,7 @@ section{scroll-margin-top:52px}
 .pager{display:flex;justify-content:space-between;padding:28px 0;font-size:15px}.pager a{color:var(--red);text-decoration:none}
 .idx td a{color:var(--ink);text-decoration:none}.idx td a:hover b{color:var(--red)}.idx td.old{color:var(--muted);font-size:13px}
 .back{padding-top:18px;font-size:13px}.back a{color:var(--muted);text-decoration:none}.back a:hover{color:var(--red)}
-</style></head><body>
+</style><link rel="stylesheet" href="book.css"></head><body>
 <nav class="toc"><a href="index.html">목차</a><a href="#plan">수업 계획</a><a href="#goals">目标</a><a href="#warm">热身</a><a href="#t1">课文1</a><a href="#t2">课文2</a><a href="#t3">课文3</a><a href="#t4">课文4</a><a href="#dis">辨析</a><a href="#ex">综合练习</a><a href="#task">任务</a><a href="#notes">教学提示</a>
 <label class="toggle"><input type="checkbox" id="showAns"> 정답 모두 펼치기</label><button onclick="print()">인쇄</button></nav>
 <main><header class="cover">
@@ -146,4 +146,5 @@ section{scroll-margin-top:52px}
 <li>어휘: 1~5급 누적 약 3,600개. 이 과 본문은 5급 이하 단어 비율이 96% 이상입니다.</li>
 </ul></section><nav class="pager"><a href="lesson14.html">← 第14课</a><a href="index.html">목차</a><a href="lesson16.html">第16课 →</a></nav></main>
 <script>document.getElementById('showAns').onchange=e=>document.querySelectorAll('details.ans').forEach(d=>d.open=e.target.checked)</script>
+<script src="book.js" defer></script>
 </body></html>

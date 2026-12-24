@@ -56,6 +56,9 @@ const img=s=>`<img src="../../mock/img/${s}.jpg" alt="" loading="lazy">`;
 /* ---------- build ---------- */
 let n=0;const K=[];  // answer key rows per section
 const P=[];
+const D=[]; // per-question data for the study tools in book.js (해설·분석·단어)
+const refList=list=>(list||[]).map(k=>{const [name,hash]=REF[k];return {label:`第${m.NO}课 ${name}${k[0]==='g'?' '+(gNames[+k[1]-1]||''):k==='dis'?' '+dis:''}`,href:lessonFile+hash};});
+const dat=(nn,part,it,extra={})=>D.push({n:String(nn),part,q:it.q?zhq(it.q):'',opts:(it.opts||[]).map(zhq),a:it.a,why:it.why||'',ref:refList(it.ref),...extra});
 P.push(`<header class="cover"><p class="series">新HSK 五级 · 练习册</p>
 <h1><span class="no">第${m.NO}课</span> ${E(m.TITLE)}</h1><p class="sub">${E(m.TITLE_KO)} — 연습책</p>
 <p class="meta">이 과의 단어와 어법으로 새 HSK 5급 시험 형식을 연습합니다. 듣기 20 · 독해 16 · 쓰기 2 · 말하기 3문제, 약 70분. 문제와 지문은 모두 새로 썼습니다. 듣기는 선생님이 아래 [听力原文]을 읽어 주거나, 원문을 보며 스스로 읽어 보세요.</p></header>`);
@@ -63,15 +66,15 @@ P.push(`<header class="cover"><p class="series">新HSK 五级 · 练习册</p>
 // 一、听力
 {const S=[`<section id="listen"><h2>一、听力 <small>듣기 (약 25분)</small></h2>`],k=[];
  const s1=n+1;S.push(`<h3>第一部分 <small>第${s1}–${s1+m.L1.length-1}题：请选出正确答案。 짧은 대화를 듣고 답을 고르세요.</small></h3><ol class="mcq" start="${s1}">`);
- for(const it of m.L1){n++;S.push(`<li><p>${E(it.q)}</p>${opts(it.opts)}<details class="script"><summary>听力原文</summary><div class="dialog">${said(it.said)}</div></details></li>`);k.push(key(n,it));}
+ for(const it of m.L1){n++;dat(n,'听力 第一部分',it,{said:it.said.map(([w,x])=>[w,zhq(x)])});S.push(`<li data-n="${n}"><p>${E(it.q)}</p>${opts(it.opts)}<details class="script"><summary>听力原文</summary><div class="dialog">${said(it.said)}</div></details></li>`);k.push(key(n,it));}
  S.push('</ol>');
- const s2=n+1,c2=m.L2.reduce((a,g)=>a+g.items.length,0);S.push(`<h3>第二部分 <small>第${s2}–${s2+c2-1}题：请选出正确答案。 긴 대화를 듣고 답을 고르세요.</small></h3>`);
+ const s2=n+1,c2=m.L2.reduce((a,g)=>a+g.items.length,0);var PART='听力 第二部分';S.push(`<h3>第二部分 <small>第${s2}–${s2+c2-1}题：请选出正确答案。 긴 대화를 듣고 답을 고르세요.</small></h3>`);
  for(const g of m.L2){const a=n+1;S.push(`<p class="grp">第${a}–${a+g.items.length-1}题</p><ol class="mcq" start="${a}">`);
-   for(const it of g.items){n++;S.push(`<li><p>${E(it.q)}</p>${opts(it.opts)}</li>`);k.push(key(n,it));}
+   for(const it of g.items){n++;dat(n,PART,it,{said:g.said.map(([w,x])=>[w,zhq(x)])});S.push(`<li data-n="${n}"><p>${E(it.q)}</p>${opts(it.opts)}</li>`);k.push(key(n,it));}
    S.push(`</ol><details class="script"><summary>听力原文</summary><div class="dialog">${said(g.said)}</div></details>`);}
- const s3=n+1,c3=m.L3.reduce((a,g)=>a+g.items.length,0);S.push(`<h3>第三部分 <small>第${s3}–${s3+c3-1}题：请选出正确答案。 한 사람이 하는 말을 듣고 답을 고르세요.</small></h3>`);
+ const s3=n+1,c3=m.L3.reduce((a,g)=>a+g.items.length,0);PART='听力 第三部分';S.push(`<h3>第三部分 <small>第${s3}–${s3+c3-1}题：请选出正确答案。 한 사람이 하는 말을 듣고 답을 고르세요.</small></h3>`);
  for(const g of m.L3){const a=n+1;S.push(`<p class="grp">第${a}–${a+g.items.length-1}题</p><ol class="mcq" start="${a}">`);
-   for(const it of g.items){n++;S.push(`<li><p>${E(it.q)}</p>${opts(it.opts)}</li>`);k.push(key(n,it));}
+   for(const it of g.items){n++;dat(n,PART,it,{said:g.said.map(([w,x])=>[w,zhq(x)])});S.push(`<li data-n="${n}"><p>${E(it.q)}</p>${opts(it.opts)}</li>`);k.push(key(n,it));}
    S.push(`</ol><details class="script"><summary>听力原文</summary><div class="dialog">${said(g.said)}</div></details>`);}
  S.push(`<details class="ans"><summary>参考答案 · 정답과 해설</summary><ol class="key">${k.join('')}</ol></details></section>`);P.push(S.join(''));}
 
@@ -80,29 +83,30 @@ P.push(`<header class="cover"><p class="series">新HSK 五级 · 练习册</p>
  const r=m.R1,a1=n+1;
  let txt=r.text.map(p=>E(p)).map(p=>p.replace(/\{(\d)\}/g,(_,i)=>`<span class="gap">（${a1+ +i}）</span>`));
  S.push(`<h3>第一部分 <small>第${a1}–${a1+r.items.length-1}题：选词填空。 빈칸에 알맞은 단어나 문장을 고르세요.</small></h3><div class="prose">${txt.map(p=>`<p>${p}</p>`).join('')}</div><ol class="mcq inline" start="${a1}">`);
- for(const it of r.items){n++;S.push(`<li>${opts(it.opts)}</li>`);k.push(key(n,it));}
+ for(const it of r.items){n++;dat(n,'阅读 第一部分',it,{text:r.text.map(zhq)});S.push(`<li data-n="${n}">${opts(it.opts)}</li>`);k.push(key(n,it));}
  S.push('</ol>');
  const o=m.R2,a2=n+1;
  S.push(`<h3>第二部分 <small>第${a2}–${a2+o.pool.length-1}题：排列顺序。 첫 단락에 이어지도록 A~E를 순서대로 놓으세요.</small></h3>
-<div class="prose"><p><b class="first">开头</b> ${E(o.first)}</p></div><ol class="order">${o.pool.map((x,j)=>`<li><b>${L[j]}</b> ${E(x)}</li>`).join('')}</ol>
+<div class="prose" data-n="${a2}–${a2+o.pool.length-1}"><p><b class="first">开头</b> ${E(o.first)}</p></div><ol class="order">${o.pool.map((x,j)=>`<li><b>${L[j]}</b> ${E(x)}</li>`).join('')}</ol>
 <p class="slots">${o.pool.map((_,j)=>`<span>${a2+j}. ______</span>`).join('')}</p>`);
+ dat(`${a2}–${a2+o.pool.length-1}`,'阅读 第二部分',{q:'',opts:o.pool,a:[...o.order].join(' '),why:o.why,ref:o.ref},{first:zhq(o.first),order:true});
  n+=o.pool.length;k.push(`<li><b>${a2}–${n}. ${[...o.order].join(' ')}</b> ${E(o.why)}<span class="ref">→ ${refs(o.ref)}</span></li>`);
  const a3=n+1,c3=m.R3.reduce((a,g)=>a+g.items.length,0);S.push(`<h3>第三部分 <small>第${a3}–${a3+c3-1}题：请选出正确答案。 글을 읽고 답을 고르세요.</small></h3>`);
  for(const g of m.R3){const a=n+1;S.push(`<p class="grp">第${a}–${a+g.items.length-1}题</p><div class="prose"><h4>${E(g.title)}</h4>${g.text.map(p=>`<p>${E(p)}</p>`).join('')}</div><ol class="mcq" start="${a}">`);
-   for(const it of g.items){n++;S.push(`<li><p>${E(it.q)}</p>${opts(it.opts)}</li>`);k.push(key(n,it));}
+   for(const it of g.items){n++;dat(n,'阅读 第三部分',it,{title:zhq(g.title),text:g.text.map(zhq)});S.push(`<li data-n="${n}"><p>${E(it.q)}</p>${opts(it.opts)}</li>`);k.push(key(n,it));}
    S.push('</ol>');}
  S.push(`<details class="ans"><summary>参考答案 · 정답과 해설</summary><ol class="key">${k.join('')}</ol></details></section>`);P.push(S.join(''));}
 
 // 三、书写
 {const S=[`<section id="write"><h2>三、书写 <small>쓰기 (약 40분)</small></h2>`];
- m.W.forEach((w,j)=>{n++;S.push(`<h3>第${j+1}部分 <small>第${n}题</small></h3><div class="write"><p>${n}. ${E(w.q)}</p>${w.shots?`<div class="shots">${w.shots.map(img).join('')}</div>`:''}<div class="grid"></div>
+ m.W.forEach((w,j)=>{n++;dat(n,'书写 第'+(j+1)+'部分',{q:w.q,opts:[],a:'',ref:w.ref},{sample:zhq(w.a),open:true});S.push(`<h3>第${j+1}部分 <small>第${n}题</small></h3><div class="write" data-n="${n}"><p>${n}. ${E(w.q)}</p>${w.shots?`<div class="shots">${w.shots.map(img).join('')}</div>`:''}<div class="grid"></div>
 <details class="ans"><summary>范文 · 예시 글</summary><p>${nl(w.a)}</p><p class="ref">→ ${refs(w.ref)}</p></details></div>`);});
  S.push('</section>');P.push(S.join(''));}
 
 // 四、口语
 {const S=[`<section id="speak"><h2>四、口语 <small>말하기 (약 15분, 휴대폰으로 녹음해 들어 보세요)</small></h2>`];
  const T={retell:['第一部分','듣고 다시 말하기'],picture:['第二部分','사진 보고 말하기'],answer:['第三部分','질문에 답하기']};
- for(const s of m.S){n++;S.push(`<h3>${T[s.task][0]} <small>第${n}题 · ${T[s.task][1]}</small></h3><div class="write"><p>${n}. ${E(s.q)}</p>${s.shots?`<div class="shots one">${s.shots.map(img).join('')}</div>`:''}
+ for(const s of m.S){n++;dat(n,'口语 '+T[s.task][0],{q:s.q,opts:[],a:'',ref:s.ref},{sample:zhq(s.a),open:true,said:s.said?s.said.map(([w,x])=>[w,zhq(x)]):undefined});S.push(`<h3>${T[s.task][0]} <small>第${n}题 · ${T[s.task][1]}</small></h3><div class="write" data-n="${n}"><p>${n}. ${E(s.q)}</p>${s.shots?`<div class="shots one">${s.shots.map(img).join('')}</div>`:''}
 ${s.said?`<details class="script"><summary>听力原文</summary><div class="dialog">${said(s.said)}</div></details>`:''}
 <details class="ans"><summary>参考答案 · 예시 답</summary><p>${nl(s.a)}</p><p class="ref">→ ${refs(s.ref)}</p></details></div>`);}
  S.push('</section>');P.push(S.join(''));}
@@ -117,7 +121,7 @@ const hi=[...new Set(words.filter(w=>!names.has(w)&&(lv[w]??9)>5))];
 const within=words.filter(w=>names.has(w)||(lv[w]??9)<=5).length/words.length;
 // the lesson's new words
 const lessonWords=((lessonHtml.match(/<th>词汇<\/th><td>\d+개: (.*?)<\/td>/)||[])[1]||'').split('、').filter(Boolean);
-const where=w=>{const at=[];let q=0;
+const where=w0=>{const at=[];let q=0;const w=w0.replace(/\(.*?\)/g,''); // 要不(然) counts as 要不
   const mark=(txt,no)=>{if(txt.includes(w))at.push(no);};
   for(const it of m.L1){q++;mark(JSON.stringify(it),q);}
   for(const g of [...m.L2,...m.L3]){const t=JSON.stringify(g.said);for(const it of g.items){q++;mark(t+JSON.stringify(it),q);}}
@@ -160,11 +164,13 @@ details.script .dialog{margin:6px 0}.dialog p.solo{display:block;text-indent:2em
 const html=`<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>新HSK五级 练习册 第${m.NO}课 ${E(m.TITLE)}</title>
-<style>${css}</style></head><body>
+<style>${css}</style><link rel="stylesheet" href="book.css"></head><body>
 <nav class="toc"><a href="index.html">목차</a><a href="${lessonFile}">교재 第${m.NO}课</a><a href="#listen">听力</a><a href="#read">阅读</a><a href="#write">书写</a><a href="#speak">口语</a><a href="#notes">교사용</a>
 <label class="toggle"><input type="checkbox" id="showAns"> 정답·원문 모두 펼치기</label><button onclick="print()">인쇄</button></nav>
 <main>${P.join('')}${teacher}<nav class="pager"><a href="${lessonFile}">← 교재 第${m.NO}课</a><a href="index.html">목차</a><span></span></nav></main>
+<script type="application/json" id="bk-data">${JSON.stringify({kind:'workbook',level:5,title:`新HSK五级 练习册 第${m.NO}课 ${m.TITLE}`,pdf:`workbook${NN}`,items:D}).replace(/</g,'\\u003c')}</script>
 <script>document.getElementById('showAns').onchange=e=>document.querySelectorAll('details').forEach(d=>d.open=e.target.checked)</script>
+<script src="book.js" defer></script>
 </body></html>`;
 const out=path.join(ROOT,outDir,`workbook${NN}.html`);
 fs.writeFileSync(out,html);
