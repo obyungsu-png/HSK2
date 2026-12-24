@@ -4,7 +4,15 @@ Set TEXTBOOK_SOLO=1 to build one lesson without reading the other lessons (no co
 Word levels come from vocab/*.csv (column 공식); words above the book's level get a level tag in the word table.
 Other levels: put the lessons in their own folder with LEVEL=6 in each module and an orig.txt there, e.g.
   python3 tools/textbook/build.py tools/textbook/hsk6/l01.py materials/new-hsk6
-Those pages use book.css / book.js from ../new-hsk5/."""
+Those pages use book.css / book.js from ../new-hsk5/.
+New page plan (body.v2, like 《新HSK教程》; 5급 1과 first): a module with PHOTOS gets the Lesson number box, a scene photo in each
+课文, 热身 words matched to photos, 看图造句 in 综合练习 (before 写作) and a 词性 column in the word table (POS). book.js draws the
+speech bubbles, faces, word listen buttons and the panda. Photos are <out>/img/<name>.jpg, 480×360 (4:3), from Pexels:
+  PHOTOS={'texts':[(name, alt, pexels_id)]×4,                      # alt: what the photo shows (Chinese)
+          'warm':{'words':[6 words, A–F], 'pics':[(name, alt, word, pexels_id)]×6},
+          'make':[(name, alt, word, sample sentence, pexels_id)]×3}
+  POS={'进步':'v./n.', ...}   # every new word of the lesson: n. v. adj. adv. conj. prep. m. pron. num. aux. int. ono. (a/b for two)
+A missing photo shows as a frame with its alt text."""
 import sys,os,re,html,importlib.util,csv
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import check
@@ -69,13 +77,14 @@ def new_words(m,before=None):
         out.append(ws)
     return out
 
-def vocab_table(ws,start):
+def vocab_table(ws,start,pos=None):
     rows=[]
     for k,w in enumerate(ws):
         r=check.row[w];l=check.lv.get(w,9)
         tag='' if l<=LEVEL else f'<span class="tag">{LV_NAME.get(l,"")}급</span>'
-        rows.append(f'<tr><td class="n">{start+k}</td><td class="zh">{E(r["단어"])}</td><td class="py">{E(r["병음"])}</td><td>{E(r["한국어 뜻"])}{tag}</td><td class="en">{E(r["영어 뜻"])}</td></tr>')
-    return '<table class="words"><thead><tr><th>#</th><th>生词</th><th>拼音</th><th>뜻</th><th>English</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table>'
+        pc='' if pos is None else f'<td class="pos">{E(pos.get(w,""))}</td>'
+        rows.append(f'<tr><td class="n">{start+k}</td><td class="zh">{E(r["단어"])}</td><td class="py">{E(r["병음"])}</td>{pc}<td>{E(r["한국어 뜻"])}{tag}</td><td class="en">{E(r["영어 뜻"])}</td></tr>')
+    return '<table class="words"><thead><tr><th>#</th><th>生词</th><th>拼音</th>'+('' if pos is None else '<th>词性</th>')+'<th>뜻</th><th>English</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table>'
 
 def mcq(items,letters='ABCD'):
     out=['<ol class="mcq">']
@@ -109,13 +118,14 @@ def nav(no):
     nxt=f'<a href="lesson{no+1:02d}.html">第{no+1}课 →</a>' if no+1 in fs else '<span></span>'
     return f'<nav class="pager">{prev}<a href="index.html">목차</a>{nxt}</nav>'
 
+def photo(name,alt): return f'<figure class="photo"><img src="img/{name}.jpg" alt="{E(alt)}"></figure>'
 def build(m):
     W=new_words(m)
-    P=[]
+    P=[];PH=getattr(m,'PHOTOS',None);V2=PH is not None;POS=getattr(m,'POS',{}) if V2 else None
     # 표지
     P.append(f'''<header class="cover">
 <p class="series">新HSK {C('cn')}级 · 教师用书</p>
-<h1><span class="no">第{m.NO}课</span> {E(m.TITLE)}</h1>
+{f'<p class="lno"><span>Lesson</span><b>{m.NO}</b></p>' if V2 else ''}<h1><span class="no">第{m.NO}课</span> {E(m.TITLE)}</h1>
 <p class="sub">{E(m.TITLE_KO)}</p>
 </header>''')
     # 교사용 개요
@@ -139,11 +149,19 @@ def build(m):
     # 热身
     w1,w2=m.WARM
     letters='ABCDEF'
-    P.append(f'''<section id="warm"><h2>热身 <small>준비 활동</small></h2>
-<p class="task"><b>1</b> {E(w1["zh"])} <small>{E(w1["ko"])}</small></p>
+    if V2:   # words A–F matched to photos
+        ww=PH['warm']['words']
+        warm1=(f'<p class="task"><b>1</b> 给下面的词语选择对应的图片。 <small>단어에 맞는 사진을 고르세요.</small></p><p class="chips py">'
+               +''.join(f'<span data-py="{E(check.row[w]["병음"] if w in check.row else "")}"><b>{letters[i]}</b> {E(w)}</span>' for i,w in enumerate(ww))+'</p>'
+               +'<ol class="blank pics">'+''.join(f'<li><img src="img/{nm}.jpg" alt="{E(alt)}"><span class=\'line\'>(　　)</span></li>' for nm,alt,*_ in PH['warm']['pics'])+'</ol>'
+               +answers([letters[ww.index(x[2])] for x in PH['warm']['pics']]))
+    else:
+        warm1=(f'''<p class="task"><b>1</b> {E(w1["zh"])} <small>{E(w1["ko"])}</small></p>
 <p class="chips">{"".join(f"<span><b>{letters[i]}</b> {E(o)}</span>" for i,o in enumerate(w1["opts"]))}</p>
 <ol class="blank">{"".join(f"<li>{E(q)} <span class='line'>(　　)</span></li>" for q,a in w1["items"])}</ol>
-{answers([a for q,a in w1["items"]])}
+{answers([a for q,a in w1["items"]])}''')
+    P.append(f'''<section id="warm"><h2>热身 <small>준비 활동</small></h2>
+{warm1}
 <p class="task"><b>2</b> {E(w2["zh"])} <small>{E(w2["ko"])}</small></p>
 <ol>{"".join(f"<li>{E(q)}</li>" for q in w2["qs"])}</ol></section>''')
     # 본문 + 어법
@@ -154,12 +172,12 @@ def build(m):
         if t.get('scene'): S.append(f'<p class="scene">{E(t["scene"][0])}<br><small>{E(t["scene"][1])}</small></p>')
         if t['kind']=='dialogue':
             S.append(f'<p class="task"><b>1</b> 听对话，选择正确答案。 <small>대화를 듣고 답을 고르세요.</small></p>'+mcq(t['listen'])+answers([a for *_,a in t['listen']]))
-            S.append('<div class="dialog">'+''.join(f'<p><span class="who">{E(a)}</span>{E(b)}</p>' for a,b in t['lines'])+'</div>')
+            S.append('<div class="dialog">'+(photo(*PH['texts'][i][:2]) if V2 else '')+''.join(f'<p><span class="who">{E(a)}</span>{E(b)}</p>' for a,b in t['lines'])+'</div>')
         else:
             if 'listen' in t: S.append('<p class="task"><b>1</b> 听课文，选择正确答案。 <small>본문을 듣고 답을 고르세요.</small></p>'+mcq(t['listen'])+answers([a for *_,a in t['listen']]))
             else: S.append('<p class="task"><b>1</b> 快速阅读课文，选择正确答案。 <small>본문을 빠르게 읽고 답을 고르세요.</small></p>'+mcq(t['read'])+answers([a for *_,a in t['read']]))
-            S.append('<div class="prose">'+''.join(f'<p>{E(p)}</p>' for p in t['paras'])+'</div>')
-        S.append(f'<h3>生词 <small>새 단어</small></h3>'+vocab_table(W[i],n));n+=len(W[i])
+            S.append('<div class="prose">'+(photo(*PH['texts'][i][:2]) if V2 else '')+''.join(f'<p>{E(p)}</p>' for p in t['paras'])+'</div>')
+        S.append(f'<h3>生词 <small>새 단어</small></h3>'+vocab_table(W[i],n,POS));n+=len(W[i])
         S.append(f'<p class="task"><b>2</b> {"分角色朗读课文。 <small>역할을 나누어 읽으세요.</small>" if t["kind"]=="dialogue" else "大声朗读课文。 <small>소리 내어 읽으세요.</small>"}</p>')
         S.append('<p class="task"><b>3</b> 根据课文回答问题。 <small>본문 내용으로 답하세요.</small></p><ol>'+''.join(f'<li>{E(q)}</li>' for q in t['ask'])+'</ol>')
         S.append(f'<p class="task"><b>4</b> 根据提示复述课文。 <small>힌트를 보고 다시 말해 보세요.</small></p><p class="retell">{E(t["retell"])}</p>')
@@ -186,7 +204,11 @@ def build(m):
     # 종합 연습
     S=['<section id="ex"><h2>综合练习 <small>종합 연습</small></h2>']
     k=1
-    for e in m.EXERCISES:
+    ex=list(m.EXERCISES)
+    if V2 and PH.get('make'):   # 看图造句 just before 写作
+        at=next((j for j,e in enumerate(ex) if e['kind']=='write'),len(ex))
+        ex.insert(at,{'kind':'make','zh':'看图，用词语造句。','ko':'사진을 보고 주어진 단어로 문장을 만드세요.'})
+    for e in ex:
         S.append(f'<p class="task"><b>{k}</b> {E(e["zh"])} <small>{E(e["ko"])}</small></p>');k+=1
         if e['kind']=='fill':
             for opts,items in e['sets']:
@@ -202,6 +224,9 @@ def build(m):
             S.append(f'<div class="prose"><p>{txt}</p></div><ol class="order">'+''.join(f'<li><b>{letters[j]}</b> {E(x)}</li>' for j,x in enumerate(e['pool']))+'</ol><p class="line">'+'　'.join(f'（{j+1}）______' for j in range(len(e['pool'])))+'</p>'+answers([e['answer']]))
         elif e['kind']=='order':
             S.append('<ol class="order">'+''.join(f'<li><b>{letters[j]}</b> {E(x)}</li>' for j,x in enumerate(e['items']))+'</ol><p class="line">______　______　______　______　______</p>'+answers([e['answer']]))
+        elif e['kind']=='make':
+            S.append('<ol class="blank pics make">'+''.join(f'<li><figure><img src="img/{nm}.jpg" alt="{E(alt)}"><figcaption>{E(w)}</figcaption></figure>________</li>' for nm,alt,w,*_ in PH['make'])+'</ol>'
+                     +'<details class="ans"><summary>参考答案 · 예시 답</summary><ol>'+''.join(f'<li>{E(x[3])}</li>' for x in PH['make'])+'</ol></details>')
         elif e['kind']=='write':
             for j,(z,ko,a,*shots) in enumerate(e['tasks']):   # optional 4th item: photo names in mock/img (picture writing)
                 pics=''.join(f'<img src="../../mock/img/{p}.jpg" alt="" loading="lazy">' for p in (shots[0] if shots else []))
@@ -228,7 +253,7 @@ def build(m):
     return f'''<!DOCTYPE html>
 <html lang="zh-CN"{f' data-level="{LEVEL}"' if LEVEL!=5 else ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>新HSK{C('cn')}级 第{m.NO}课 {E(m.TITLE)}</title>
-<style>{css}</style><link rel="stylesheet" href="{C('assets')}book.css"></head><body>
+<style>{css}</style><link rel="stylesheet" href="{C('assets')}book.css"></head><body{' class="v2"' if V2 else ''}>
 <nav class="toc"><a href="index.html">목차</a><a href="#plan">수업 계획</a><a href="#goals">目标</a><a href="#warm">热身</a>{"".join(f'<a href="#t{i+1}">课文{i+1}</a>' for i in range(len(m.TEXTS)))}<a href="#dis">辨析</a><a href="#ex">综合练习</a><a href="#task">任务</a><a href="#notes">教学提示</a>
 <label class="toggle"><input type="checkbox" id="showAns"> 정답 모두 펼치기</label><button onclick="print()">인쇄</button></nav>
 <main>{"".join(P)}{nav(m.NO)}</main>
@@ -261,4 +286,13 @@ if __name__=='__main__':
     open(f,'w',encoding='utf-8').write(build(m))
     if not os.environ.get('TEXTBOOK_SOLO'): index(out)
     W=new_words(m);print(f,'| 새 단어',[len(x) for x in W])
+    if getattr(m,'PHOTOS',None) is not None:   # new page plan: say what is still missing
+        ph=m.PHOTOS;names=[x[0] for x in ph.get('texts',[])]+[x[0] for x in ph.get('warm',{}).get('pics',[])]+[x[0] for x in ph.get('make',[])]
+        miss=[x for x in names if not os.path.exists(os.path.join(out,'img',x+'.jpg'))]
+        nopos=[w for ws in W for w in ws if not getattr(m,'POS',{}).get(w)]
+        bad=[x[2] for x in ph.get('warm',{}).get('pics',[]) if x[2] not in ph['warm']['words']]
+        if len(ph.get('texts',[]))<len(m.TEXTS): print(' !! PHOTOS texts: 课文마다 하나씩 필요')
+        if miss: print(' !! 사진 없음:',' '.join(miss))
+        if nopos: print(' !! 词性 없음:',' '.join(nopos))
+        if bad: print(' !! 热身 사진의 단어가 words에 없음:',' '.join(bad))
     for i,ws in enumerate(W): print(f' 课文{i+1}:',' '.join(f'{w}({LV_NAME[check.lv[w]]})' for w in ws))
