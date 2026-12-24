@@ -1,5 +1,6 @@
 """Build one lesson HTML of the new HSK 5 course from a data module (lNN.py).
 Usage: python3 tools/textbook/build.py tools/textbook/l01.py materials/new-hsk5
+Set TEXTBOOK_SOLO=1 to build one lesson without reading the other lessons (no contents page).
 Word levels come from vocab/*.csv (column 공식); words above level 5 get a level tag in the word table."""
 import sys,os,re,html,importlib.util,csv
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -19,9 +20,23 @@ def load(p):
 def body_of(t):
     return '\n'.join(x[1] for x in t['lines']) if t['kind']=='dialogue' else '\n'.join(t['paras'])
 
-def new_words(m):
-    """New words per text: first appearance in the lesson, HSK 3.0 level 5 (or higher, marked)."""
-    seen=set();out=[]
+HERE=os.path.dirname(os.path.abspath(__file__))
+def lesson_files():
+    return sorted(f for f in os.listdir(HERE) if re.fullmatch(r'l\d\d\.py',f))
+_cache={}
+def earlier_words(no):
+    """Words already taught as new words in lessons before `no`."""
+    seen=set()
+    if os.environ.get('TEXTBOOK_SOLO'): return seen   # build one lesson alone (other lessons may be half-written)
+    for f in lesson_files():
+        n=int(f[1:3])
+        if n>=no: break
+        if n not in _cache: _cache[n]=new_words(load(os.path.join(HERE,f)),seen.copy())
+        for ws in _cache[n]: seen.update(ws)
+    return seen
+def new_words(m,before=None):
+    """New words per text: first appearance in the course, HSK 3.0 level 5 (or 6, marked)."""
+    seen=set(earlier_words(m.NO) if before is None else before);out=[]
     skip=set(getattr(m,'SKIP_WORDS',[]));extra=getattr(m,'EXTRA_WORDS',{})
     for i,t in enumerate(m.TEXTS):
         ws=[]
@@ -56,6 +71,23 @@ def answers(pairs):
 
 def nl(s): return E(s).replace('\n','<br>')
 
+ORIG={int(r[0]):r for r in (l.rstrip('\n').split('|') for l in open(os.path.join(HERE,'orig.txt'),encoding='utf-8') if l[:1].isdigit())}
+def changes(m):
+    o=ORIG[m.NO]
+    out=[f'원본의 주제({o[2]})만 이어받았고, 대화·본문·연습 문제는 모두 새로 썼습니다.',
+         f'원본 언어점 "{o[3]}"'+(f'과 어휘 비교 "{o[4]}"' if o[4]!='—' else '')+f'{m.ORIG_NOTE}']
+    out+=list(getattr(m,'CHANGES',[]))
+    out+=['과의 짜임은 새 HSK 교재(《新HSK教程》)의 순서(目标 → 热身 → 课文1~4 → 小语讲堂 → 综合练习 → 任务活动 → 学习小结)를 따랐습니다.',
+          '연습 문제는 이 사이트 5급 모의고사와 같은 새 HSK 5급 형식(독해 빈칸·순서, 쓰기 200자, 말하기 준비 3.5분·답변 2.5분)으로 만들었습니다.']
+    return out
+OUT='.'
+def built(no): return os.path.exists(os.path.join(OUT,f'lesson{no:02d}.html'))
+def nav(no):
+    fs=[n for n in (int(f[1:3]) for f in lesson_files()) if n==no or built(n)]
+    prev=f'<a href="lesson{no-1:02d}.html">← 第{no-1}课</a>' if no-1 in fs else '<span></span>'
+    nxt=f'<a href="lesson{no+1:02d}.html">第{no+1}课 →</a>' if no+1 in fs else '<span></span>'
+    return f'<nav class="pager">{prev}<a href="index.html">목차</a>{nxt}</nav>'
+
 def build(m):
     W=new_words(m)
     P=[]
@@ -71,10 +103,11 @@ def build(m):
 <h2>一、教学内容和教学目标 <small>수업 내용과 목표</small></h2>
 <table class="plan"><tr><th>主题</th><td>{E(m.THEME)} — {E(m.THEME_KO)}</td></tr>
 <tr><th>语言点</th><td>{"、".join(E(g["name"]) for g in m.GRAMMAR)}</td></tr>
+<tr><th>辨析</th><td>{E(m.DISCRIM["pair"][0])} — {E(m.DISCRIM["pair"][1])}</td></tr>
 <tr><th>词汇</th><td>{len(allw)}개: {"、".join(E(check.row[w]["단어"]) for w in allw)}</td></tr>
 <tr><th>篇章</th><td>课文1·2 대화, 课文3 일기, 课文4 설명문 ({sum(len(re.findall(r"[一-鿿]",body_of(t))) for t in m.TEXTS)}자)</td></tr>
 <tr><th>원본</th><td>{E(m.SOURCE)}의 주제를 새 HSK 5급에 맞춰 새로 씀</td></tr></table>
-<h3>바뀐 점</h3><ul>{"".join(f"<li>{E(c)}</li>" for c in m.CHANGES)}</ul>
+<h3>바뀐 점</h3><ul>{"".join(f"<li>{E(c)}</li>" for c in changes(m))}</ul>
 <h3>수업 계획 (5교시 × 45분)</h3>
 <table class="steps"><thead><tr><th>교시</th><th>활동</th><th>분</th><th>지도 포인트</th></tr></thead><tbody>
 {"".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{c}</td><td>{E(d)}</td></tr>" for a,b,c,d in m.TEACH_PLAN)}
@@ -119,6 +152,16 @@ def build(m):
 <ol class="blank">{"".join(f"<li>{nl(q)}</li>" for q,a in g["drill"])}</ol>
 <details class="ans"><summary>参考答案 · 예시 답</summary><ol>{"".join(f"<li>{E(a)}</li>" for q,a in g["drill"])}</ol></details></section>''')
         P.append(''.join(S))
+    # 단어 비교
+    d=m.DISCRIM
+    P.append(f'''<section class="grammar" id="dis"><h2>词语辨析 <small>단어 비교</small></h2><h3>{E(d["pair"][0])} — {E(d["pair"][1])}</h3>
+<p class="ko">{E(d["ko"])}</p>
+<table class="steps"><thead><tr><th></th><th class="zh">{E(d["pair"][0])}</th><th class="zh">{E(d["pair"][1])}</th></tr></thead><tbody>
+{"".join(f"<tr><th>{E(a)}</th><td class='zh'>{E(b)}</td><td class='zh'>{E(c)}</td></tr>" for a,b,c in d["rows"])}
+</tbody></table>
+<p class="task">选择合适的词语填空。 <small>알맞은 단어를 고르세요. 둘 다 되면 둘 다 쓰세요.</small></p>
+<ol class="blank">{"".join(f"<li>{nl(q)}</li>" for q,a in d["drill"])}</ol>
+{answers([a for q,a in d["drill"]])}</section>''')
     # 종합 연습
     S=['<section id="ex"><h2>综合练习 <small>종합 연습</small></h2>']
     k=1
@@ -162,16 +205,33 @@ def build(m):
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>新HSK五级 第{m.NO}课 {E(m.TITLE)}</title>
 <style>{css}</style></head><body>
-<nav class="toc"><a href="#plan">수업 계획</a><a href="#goals">目标</a><a href="#warm">热身</a>{"".join(f'<a href="#t{i+1}">课文{i+1}</a>' for i in range(len(m.TEXTS)))}<a href="#ex">综合练习</a><a href="#task">任务</a><a href="#notes">教学提示</a>
+<nav class="toc"><a href="index.html">목차</a><a href="#plan">수업 계획</a><a href="#goals">目标</a><a href="#warm">热身</a>{"".join(f'<a href="#t{i+1}">课文{i+1}</a>' for i in range(len(m.TEXTS)))}<a href="#dis">辨析</a><a href="#ex">综合练习</a><a href="#task">任务</a><a href="#notes">教学提示</a>
 <label class="toggle"><input type="checkbox" id="showAns"> 정답 모두 펼치기</label><button onclick="print()">인쇄</button></nav>
-<main>{"".join(P)}</main>
+<main>{"".join(P)}{nav(m.NO)}</main>
 <script>document.getElementById('showAns').onchange=e=>document.querySelectorAll('details.ans').forEach(d=>d.open=e.target.checked)</script>
 </body></html>'''
 
+def index(out):
+    rows=[]
+    for f in lesson_files():
+        if not built(int(f[1:3])): continue   # only lessons already built into this folder
+        m=load(os.path.join(HERE,f));o=ORIG[m.NO]
+        rows.append(f'''<tr><td class="n">{m.NO}</td><td><a href="lesson{m.NO:02d}.html"><b class="zh">{E(m.TITLE)}</b></a><br><small>{E(m.TITLE_KO)}</small></td><td>{E(m.THEME_KO)}</td><td class="zh">{"、".join(E(g["name"].split('"')[1] if '"' in g["name"] else g["name"]) for g in m.GRAMMAR)}</td><td class="zh old">{E(o[1])}</td></tr>''')
+    css=open(os.path.join(HERE,'lesson.css'),encoding='utf-8').read()
+    open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(f'''<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新HSK五级 教师用书 목차</title><style>{css}</style></head><body><main>
+<p class="back"><a href="../../#downloads">← HSK 학습·시험 안내 사이트</a></p><header class="cover"><p class="series">新HSK 五级 · 教师用书</p><h1>새 HSK 5급 교사용 교재</h1>
+<p class="sub">《HSK标准教程6上》의 20과 주제를 새 HSK 5급(HSK 3.0)에 맞춰 새로 쓴 교재입니다. 본문과 연습 문제는 모두 새로 썼습니다.</p></header>
+<section><table class="steps idx"><thead><tr><th>과</th><th>제목</th><th>주제</th><th>언어점</th><th>원본 과</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section>
+</main></body></html>''')
+
 if __name__=='__main__':
     m=load(sys.argv[1]);out=sys.argv[2] if len(sys.argv)>2 else '.'
+    OUT=out
     os.makedirs(out,exist_ok=True)
     f=os.path.join(out,f'lesson{m.NO:02d}.html')
     open(f,'w',encoding='utf-8').write(build(m))
+    if not os.environ.get('TEXTBOOK_SOLO'): index(out)
     W=new_words(m);print(f,'| 새 단어',[len(x) for x in W])
     for i,ws in enumerate(W): print(f' 课文{i+1}:',' '.join(f'{w}({LV_NAME[check.lv[w]]})' for w in ws))

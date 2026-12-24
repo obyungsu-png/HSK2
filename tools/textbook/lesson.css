@@ -72,4 +72,6 @@ td.bad{text-decoration:line-through;text-decoration-color:var(--red);color:var(-
 section{scroll-margin-top:52px}
 @media (max-width:640px){.toc{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.toc>*{flex:none}.opts{grid-template-columns:1fr 1fr}.dialog p{grid-template-columns:4em 1fr}.teacher,.grammar{margin-left:-20px;margin-right:-20px}.cover h1{font-size:27px}.toc .toggle{margin-left:0}}
 @media print{.toc{display:none}details.ans{display:none}body{font-size:13px}section{break-inside:auto}.teacher{break-before:page}h2,h3{break-after:avoid}main{width:auto}}
-body.answers details.ans{display:block}
+.pager{display:flex;justify-content:space-between;padding:28px 0;font-size:15px}.pager a{color:var(--red);text-decoration:none}
+.idx td a{color:var(--ink);text-decoration:none}.idx td a:hover b{color:var(--red)}.idx td.old{color:var(--muted);font-size:13px}
+.back{padding-top:18px;font-size:13px}.back a{color:var(--muted);text-decoration:none}.back a:hover{color:var(--red)}

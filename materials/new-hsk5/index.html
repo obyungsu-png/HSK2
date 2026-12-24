@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新HSK五级 教师用书 목차</title><style>:root{--red:#b52338;--ink:#232830;--muted:#626a75;--line:#e4e7ec;--soft:#f6f7f8;--font:'Noto Sans SC','Noto Sans KR','Microsoft YaHei','PingFang SC','Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.85 var(--font);background:#fff}
+main{width:min(880px,calc(100% - 40px));margin:0 auto 80px}
+h1,h2,h3,p{margin:0}
+small{color:var(--muted);font-weight:400;font-size:.82em}
+.toc{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px max(20px,calc(50% - 440px));background:#fff;border-bottom:1px solid var(--line);font-size:13px}
+.toc a{color:var(--muted);text-decoration:none}.toc a:hover{color:var(--red)}
+.toc .toggle{margin-left:auto;color:var(--muted)}
+.toc button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 12px;font:inherit;cursor:pointer}
+.cover{padding:56px 0 28px;border-bottom:3px solid var(--ink);margin-bottom:8px}
+.series{font-size:13px;letter-spacing:2px;color:var(--red);font-weight:700}
+.cover h1{font-size:34px;line-height:1.35;margin-top:8px}
+.cover .no{color:var(--red);margin-right:10px}
+.cover .sub{color:var(--muted);margin-top:4px}
+section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
+section h2{font-size:22px;margin-bottom:14px}
+section h3{font-size:17px;margin:22px 0 8px}
+section p+p{margin-top:8px}
+.teacher{background:var(--soft);margin:0 -24px;padding:30px 24px 18px;border:0;border-left:4px solid var(--ink)}
+.teacher+section{border-top:0}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:#fff;font-weight:700;white-space:nowrap}
+.teacher td{background:#fff}
+.plan th{width:90px}
+.goals{list-style:none;padding:0}
+.goals li{display:flex;gap:10px;align-items:baseline;margin:6px 0;flex-wrap:wrap}
+.goals li small{flex-basis:100%;padding-left:26px}
+.box{width:15px;height:15px;border:1.5px solid var(--ink);border-radius:3px;flex:none;transform:translateY(2px)}
+.task{margin-top:18px!important;font-weight:700}
+.task b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0!important;padding:8px 12px;border:1px dashed #c8ccd2;border-radius:8px}
+.chips b{color:var(--red);margin-right:3px}
+ol{padding-left:24px}
+ol li{margin:4px 0}
+.blank li{margin:8px 0}
+.line{color:var(--muted)}
+.mcq>li>p{font-weight:500}
+.opts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px 12px;margin:2px 0 8px}
+.opts b{color:var(--red);margin-right:3px}
+.mcq.inline .opts{margin:0}
+.scene{color:var(--muted);font-size:14px;border-left:3px solid var(--line);padding-left:12px;margin-bottom:6px!important}
+.dialog{margin:16px 0;padding:14px 18px;border:1px solid var(--line);border-radius:10px}
+.dialog p{display:grid;grid-template-columns:5em 1fr;gap:8px;margin:5px 0!important}
+.dialog .who{color:var(--red);font-weight:700}
+.prose{margin:16px 0;padding:14px 18px;border:1px solid var(--line);border-radius:10px}
+.prose p{text-indent:2em}
+.gap{color:var(--red);font-weight:700}
+.words{margin:6px 0 10px}
+.words td.n{width:34px;color:var(--muted);text-align:right}
+.words td.zh{font-size:16px;white-space:nowrap}
+.words td.py{color:var(--muted);white-space:nowrap}
+.words td.en{color:var(--muted);font-size:13px}
+.tag{margin-left:6px;font-size:11px;padding:0 6px;border:1px solid var(--muted);border-radius:4px;color:var(--muted);white-space:nowrap}
+.retell{background:var(--soft);padding:10px 14px;border-radius:8px;margin-top:6px!important}
+.grammar{border-left:4px solid var(--red);padding-left:20px;margin-left:-24px;padding-right:0}
+.grammar .ko{color:var(--muted);font-size:14px}
+.ex li{margin:3px 0}
+.order{list-style:none;padding:0}
+.order b{color:var(--red);margin-right:6px}
+details.ans{margin:8px 0 4px;font-size:14px}
+details.ans summary{cursor:pointer;color:var(--muted);width:max-content}
+details.ans[open] summary{color:var(--red)}
+details.ans>p,details.ans>ol{background:var(--soft);padding:8px 12px;border-radius:8px;margin-top:4px}
+details.ans>ol{padding-left:32px}
+.write{margin:12px 0 18px}
+.grid{height:120px;margin:8px 0;border:1px solid var(--line);background:repeating-linear-gradient(#fff 0 31px,var(--line) 31px 32px)}
+.self td:not(:first-child){width:80px}
+td.zh{font-family:var(--font)}td.big{font-size:22px;text-align:center;width:56px}
+td.bad{text-decoration:line-through;text-decoration-color:var(--red);color:var(--muted)}
+section{scroll-margin-top:52px}
+@media (max-width:640px){.toc{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.toc>*{flex:none}.opts{grid-template-columns:1fr 1fr}.dialog p{grid-template-columns:4em 1fr}.teacher,.grammar{margin-left:-20px;margin-right:-20px}.cover h1{font-size:27px}.toc .toggle{margin-left:0}}
+@media print{.toc{display:none}details.ans{display:none}body{font-size:13px}section{break-inside:auto}.teacher{break-before:page}h2,h3{break-after:avoid}main{width:auto}}
+.pager{display:flex;justify-content:space-between;padding:28px 0;font-size:15px}.pager a{color:var(--red);text-decoration:none}
+.idx td a{color:var(--ink);text-decoration:none}.idx td a:hover b{color:var(--red)}.idx td.old{color:var(--muted);font-size:13px}
+.back{padding-top:18px;font-size:13px}.back a{color:var(--muted);text-decoration:none}.back a:hover{color:var(--red)}
+</style></head><body><main>
+<p class="back"><a href="../../#downloads">← HSK 학습·시험 안내 사이트</a></p><header class="cover"><p class="series">新HSK 五级 · 教师用书</p><h1>새 HSK 5급 교사용 교재</h1>
+<p class="sub">《HSK标准教程6上》의 20과 주제를 새 HSK 5급(HSK 3.0)에 맞춰 새로 쓴 교재입니다. 본문과 연습 문제는 모두 새로 썼습니다.</p></header>
+<section><table class="steps idx"><thead><tr><th>과</th><th>제목</th><th>주제</th><th>언어점</th><th>원본 과</th></tr></thead><tbody><tr><td class="n">1</td><td><a href="lesson01.html"><b class="zh">孩子教会我的事</b></a><br><small>아이가 가르쳐 준 것</small></td><td>가정 교육 — 부모의 말과 행동</td><td class="zh">哪怕……也……、毕竟、反而、从而</td><td class="zh old">孩子给我们的启示</td></tr><tr><td class="n">2</td><td><a href="lesson02.html"><b class="zh">妈妈的笔记本</b></a><br><small>엄마의 공책</small></td><td>부모의 사랑 — 집을 떠난 뒤에 알게 되는 것</td><td class="zh">简直、舍不得、连忙、要不是</td><td class="zh old">父母之爱</td></tr></tbody></table></section>
+</main></body></html>
