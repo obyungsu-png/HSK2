@@ -25,7 +25,7 @@ function el(tag,attrs={},...kids){const n=document.createElement(tag);for(const 
 window.el=window.el||el;
 const read=(k,f)=>{try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v);}catch{return f;}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
 const NS='http://www.w3.org/2000/svg';
-const GLYPH={pen:'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1.5 2 1.5 3h5c0-1 .5-2 1.5-3a6 6 0 0 0-4-10',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',book:'M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1m0-14c3-2 6-2 9-1v14c-3-1-6-1-9 1V6',close:'M6 6l12 12M18 6L6 18',undo:'M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6',redo:'M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6',trash:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6',hand:'M5 3l14 8-6 2-3 6z',mark:'M4 20h7M6 15l9-11 5 4-9 10-5 1z',erase:'M8 20h12M4 14L14 4l6 6-9 10H8z',chat:'M4 5h16v11H9l-5 4z',file:'M14 2H6a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7zM14 2v5h5M9 13h6M9 17h6',down:'M6 9l6 6 6-6',moon:'M20 14a8 8 0 1 1-10-10 7 7 0 0 0 10 10',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',sound:'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',print:'M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z',left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',cards:'M4 7h12v13H4zM8 4h12v13'};
+const GLYPH={pen:'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1.5 2 1.5 3h5c0-1 .5-2 1.5-3a6 6 0 0 0-4-10',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',book:'M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1m0-14c3-2 6-2 9-1v14c-3-1-6-1-9 1V6',close:'M6 6l12 12M18 6L6 18',undo:'M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6',redo:'M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6',trash:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6',hand:'M5 3l14 8-6 2-3 6z',mark:'M4 20h7M6 15l9-11 5 4-9 10-5 1z',erase:'M8 20h12M4 14L14 4l6 6-9 10H8z',chat:'M4 5h16v11H9l-5 4z',file:'M14 2H6a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7zM14 2v5h5M9 13h6M9 17h6',down:'M6 9l6 6 6-6',moon:'M20 14a8 8 0 1 1-10-10 7 7 0 0 0 10 10',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',sound:'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',print:'M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z',left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',cards:'M4 7h12v13H4zM8 4h12v13',check:'M5 12l5 5 9-10',mic:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v3',play:'M7 5l12 7-12 7z',stop:'M7 7h10v10H7z',again:'M4 4v6h6M4.5 10a8 8 0 1 1-.5 4'};
 function draw(name){const s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.setAttribute('class','bk-i');p.setAttribute('d',GLYPH[name]);s.append(p);return s;}
 const btn=(label,glyph,fn,cls='bk-btn',attrs={})=>el('button',{type:'button',class:cls,onclick:fn,...attrs},glyph?draw(glyph):null,label);
 const plain=s=>String(s||'').replace(/\s+/g,' ').trim();
@@ -59,7 +59,7 @@ const nodeOf=it=>it.sec||main.querySelector(`[data-n="${it.n}"]`);
 const nameOf=it=>DATA?`${it.n}번`:it.part.replace(/\s+/g,' ');
 let cur=0;
 function inView(){const y=innerHeight*.35;let best=0;items.forEach((it,i)=>{const r=nodeOf(it)?.getBoundingClientRect();if(r&&r.top<=y)best=i;});return best;}
-function mark(i){cur=i;main.querySelectorAll('.bk-cur').forEach(n=>n.classList.remove('bk-cur'));if(DATA)nodeOf(items[i])?.classList.add('bk-cur');}
+function mark(i){cur=i;}
 main.addEventListener('click',e=>{if(pen.tool!=='none')return;const n=e.target.closest(DATA?'[data-n]':'main>section');if(!n)return;const i=DATA?items.findIndex(it=>it.n===n.dataset.n):sections.indexOf(n);if(i>=0)mark(i);});
 const sectionText=s=>[...s.querySelectorAll('.dialog p,.prose p,.prose h4,ol:not(.key)>li,.ex li,.retell,p.task,.chips')].filter(n=>!n.closest('details,.teacher')).map(n=>plain(n.textContent)).filter(t=>/[\u4e00-\u9fff]{2}/.test(t));
 const linesOf=it=>DATA?[...(it.title?[it.title]:[]),...(it.text||[]).map(t=>t.replace(/\{(\d)\}/g,'（　）')),...(it.first?[it.first]:[]),...(it.order?it.opts:[]),...(it.said||[]).map(x=>x[1]),...(it.q?[it.q]:[]),...(it.sample?[it.sample]:[])]:sectionText(it.sec);
@@ -98,9 +98,9 @@ function vocabulary(it){
   hidden||easy?btn(easy?'쉬운 단어 숨기기':`쉬운 단어 ${hidden}개도 보기`,null,()=>{easy=!easy;show(tab);}):null];
 }
 function waiting(){needWords().then(m=>{dict=m;if(tab)show(tab);}).catch(e=>{console.error('[book]',e);const b=document.querySelector('.bk-modal .bk-body');if(b)b.replaceChildren(el('p',{class:'bk-empty'},'단어를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'));});return el('p',{class:'bk-empty'},'단어를 불러오는 중입니다…');}
-const TABS={exp:['해설','bulb',explain],ana:['분석','search',analyse],voc:['단어','book',vocabulary]};
+const TABS={exp:['해설','bulb',explain],ana:['분석','search',analyse],voc:['단어','book',vocabulary],...(DATA?{grd:['채점','check',gradePanel]}:{})};
 let tab=null,modalNode=null;
-function closeModal(){modalNode?.close();modalNode?.remove();modalNode=null;tab=null;speechSynthesis?.cancel();document.querySelectorAll('.bk-tools [data-tool]:not([data-tool=pen])').forEach(b=>b.setAttribute('aria-pressed','false'));}
+function closeModal(){if(typeof stopAll==='function')stopAll();modalNode?.close();modalNode?.remove();modalNode=null;tab=null;speechSynthesis?.cancel();document.querySelectorAll('.bk-tools [data-tool]:not([data-tool=pen])').forEach(b=>b.setAttribute('aria-pressed','false'));}
 function modal(head,body,nav){
  closeModal();const d=el('dialog',{class:'bk-modal'},el('header',{},el('h2',{},head),el('div',{},nav,btn('','close',closeModal,'bk-btn icon',{'aria-label':'닫기',title:'닫기'}))),el('div',{class:'bk-body'},body));
  d.addEventListener('close',()=>{if(modalNode===d)closeModal();});d.addEventListener('click',e=>{if(e.target===d)closeModal();});
@@ -192,13 +192,133 @@ if(toc){
  darkBtn=el('button',{type:'button',class:'bk-dark-btn',onclick:()=>setDark(!document.documentElement.classList.contains('bk-dark'))});
  const printBtn=toc.querySelector('button');
  toc.insertBefore(el('button',{type:'button',class:'bk-wordbook',onclick:wordbook},draw('book'),'단어장'),printBtn);
- toc.insertBefore(menu,printBtn);toc.append(darkBtn);
+ toc.insertBefore(menu,printBtn);if(DATA)toc.insertBefore(el('button',{type:'button',class:'bk-redo',title:'고른 답 지우고 다시 풀기',onclick:()=>clearPicks()},draw('again'),'다시 풀기'),printBtn);toc.append(darkBtn);
  // highlight the part of the page in view
  const links=[...toc.querySelectorAll('a[href^="#"]')],targets=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
  const spy=()=>{let on=-1;targets.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<innerHeight*.3)on=i;});links.forEach((a,i)=>a.classList.toggle('on',i===on));};
  addEventListener('scroll',spy,{passive:true});spy();
 }
 setDark(!!read(DARK,false));
+
+/* ---------- answering: click a choice, marked at once (kept in this browser) ---------- */
+const PICK='hsk-book-pick:'+PAGE;let picks=read(PICK,{});
+function paintPicks(){
+ if(!DATA)return;
+ for(const it of items){if(!it.opts?.length||it.order||it.open)continue;const li=nodeOf(it);if(!li)continue;const p=picks[it.n];
+  li.querySelectorAll('.opts>li').forEach((o,j)=>{const l=LET[j];o.classList.toggle('ok',!!p&&l===it.a);o.classList.toggle('bad',!!p&&l===p&&p!==it.a);o.classList.toggle('mine',l===p);});
+  li.classList.toggle('done',!!p);}
+ for(const s of sections){const list=items.filter(it=>it.opts?.length&&!it.order&&!it.open&&s.contains(nodeOf(it)));if(!list.length)continue;
+  const ok=list.filter(it=>picks[it.n]===it.a).length,done=list.filter(it=>picks[it.n]).length,h=s.querySelector('h2');
+  let b=h.querySelector('.bk-tally');if(!b){b=el('span',{class:'bk-tally'});h.append(b);}b.textContent=done?`맞힌 문제 ${ok} / ${list.length} · 푼 문제 ${done}`:`${list.length}문제`;}
+}
+if(DATA){
+ main.addEventListener('click',e=>{if(pen.tool!=='none')return;const o=e.target.closest('.opts>li');if(!o)return;const li=o.closest('[data-n]'),it=items.find(x=>x.n===li?.dataset.n);if(!it||it.order||it.open)return;
+  const l=LET[[...o.parentNode.children].indexOf(o)];if(picks[it.n]===l)delete picks[it.n];else picks[it.n]=l;write(PICK,picks);paintPicks();});
+ paintPicks();
+}
+function clearPicks(){if(!Object.keys(picks).length)return;if(!confirm('이 페이지에서 고른 답을 모두 지우고 다시 풀까요? 펜으로 쓴 필기와 채점 기록은 남습니다.'))return;picks={};write(PICK,picks);paintPicks();}
+
+/* ---------- listening: one recording, or a whole part as in the exam ----------
+   Voices: the browser's Chinese voices for now. To use a voice server, set TTS_URL: it is called as
+   TTS_URL?who=a|f|m&text=… and must answer with audio (the site's api/tts.js works this way once it allows these pages' lines). */
+const TTS_URL='';
+const voiceFor=(()=>{let cache=null;return who=>{const all=(speechSynthesis?.getVoices()||[]).filter(v=>/^zh[-_](CN|Hans)/i.test(v.lang)||/^zh$/i.test(v.lang));if(!all.length)return {};
+ if(!cache){const fem=all.find(v=>/xiaoxiao|xiaoyi|xiaohan|huihui|yaoyao|ting|female|女/i.test(v.name)),mal=all.find(v=>/yunxi|yunjian|yunyang|kangkang|male|男/i.test(v.name)&&!/female/i.test(v.name));
+  cache={f:{v:fem||all[0],pitch:fem?1:1.15},m:{v:mal||all[1]||all[0],pitch:mal||all[1]?1:.75},a:{v:all.find(v=>v!==(fem||all[0])&&v!==(mal||all[1]))||fem||all[0],pitch:1}};}
+ return cache[who]||cache.a;};})();
+let playing=null;
+function stopAll(){if(playing){playing.stop=true;playing.audio?.pause();playing.btn?.classList.remove('on');playing.btn&&(playing.btn.innerHTML=playing.label);}playing=null;speechSynthesis?.cancel();}
+const sayOne=(who,text,run)=>new Promise(done=>{
+ if(run.stop)return done();
+ const browser=()=>{const s=window.speechSynthesis;if(!s)return done();const u=new SpeechSynthesisUtterance(plain(text)),c=voiceFor(who);u.lang='zh-CN';u.rate=.9;if(c.v)u.voice=c.v;if(c.pitch)u.pitch=c.pitch;u.onend=u.onerror=()=>done();s.speak(u);};
+ if(!TTS_URL)return browser();
+ const a=new Audio(`${TTS_URL}?who=${who}&text=${encodeURIComponent(plain(text))}`);run.audio=a;a.onended=()=>done();a.onerror=()=>{if(run.stop)done();else browser();};a.play().catch(()=>browser());
+});
+const pause=(ms,run)=>new Promise(r=>setTimeout(r,run.stop?0:ms));
+async function playLines(lines,btn){
+ const again=playing?.btn===btn;stopAll();if(again)return; // second click stops
+ const run={btn,label:btn.innerHTML};playing=run;btn.classList.add('on');btn.replaceChildren(draw('stop'),'멈춤');
+ for(const [who,text,gap] of lines){if(run.stop)break;await sayOne(who,text,run);await pause(gap??500,run);}
+ if(playing===run)stopAll();
+}
+// one recording: what was said, then its questions (the exam reads "问：")
+const groupOf=it=>items.filter(x=>x.said&&JSON.stringify(x.said)===JSON.stringify(it.said)&&!x.open);
+const recording=(it,withNo)=>{const g=it.open?[]:groupOf(it),from=g[0]?.n,to=g.at(-1)?.n;
+ return [...(withNo&&g.length?[['a',g.length>1?`第${from}到${to}题`:`第${from}题`,600]]:[]),...it.said.map(([w,x])=>[w,x,350]),...g.map(x=>['a','问：'+x.q,withNo?2500:800])];};
+if(DATA){
+ main.querySelectorAll('.bk-play').forEach(b=>{const it=items.find(x=>x.n===b.dataset.play);if(!it?.said)return b.remove();b.replaceChildren(draw('play'),it.open?'듣기':'');b.title=b.ariaLabel=it.open?'듣기':'이 녹음 듣기';
+  b.addEventListener('click',e=>{e.stopPropagation();playLines(recording(it,false),b);});});
+ // whole part, as in the exam
+ const listen=document.getElementById('listen');
+ listen?.querySelectorAll('h3').forEach((h,k)=>{const name=['第一部分','第二部分','第三部分'][k],list=items.filter(x=>x.part==='听力 '+name&&x.said);
+  const recs=[];for(const it of list)if(!recs.some(r=>r.said===JSON.stringify(it.said)))recs.push({said:JSON.stringify(it.said),it});
+  if(!recs.length)return;const b=el('button',{type:'button',class:'bk-play all'},draw('play'),'전체 듣기');
+  b.addEventListener('click',()=>playLines(recs.flatMap(r=>recording(r.it,true)),b));h.append(b);});
+}
+
+/* ---------- 채점: writing and speaking, marked by AI like the mock tests (mock.js MARKER) ----------
+   GRADE_URL empty = through the AI tutor's servers (tutor.js). Set it to an OpenAI-style chat completions URL
+   (POST {model,messages,max_tokens}) to mark through another server. */
+const GRADE_URL='',GRADE_MODEL='claude-sonnet-5';
+const GRADES='hsk-book-grade:'+PAGE;let graded=read(GRADES,{});
+const MARKER=`You are an experienced HSK examiner. Mark one answer from a practice workbook and give short, useful feedback to the learner.
+Score this item from 0 to 10: 10 = does the task fully, natural and correct for the level; 8–9 = does the task with small slips; 5–7 = does most of the task, or has several errors; 2–4 = only partly on task, or hard to follow; 0–1 = blank, off topic or not Chinese.
+Do not take points off for content that differs from the sample answer but does the task. For essays check length, that every required point is covered, organisation, grammar, vocabulary and characters. Spoken answers come from speech recognition or the learner's own typing: ignore punctuation and likely homophone slips of the recogniser, judge content, length for the time given, grammar and vocabulary, and do not judge pronunciation.
+Reply with JSON only, no other text: {"score": integer 0-10, "summary": "one or two sentences", "corrected": "the learner's answer in Chinese with the mistakes fixed, keeping their content; empty if nothing needs fixing", "tips": ["up to 3 short, specific points"]}. Write summary and tips in Korean.`;
+const size=s=>(String(s).match(/[\u4e00-\u9fff]/g)||[]).length;
+function brief(it){const o=[`HSK level 5 practice workbook (${document.title}), ${it.kind} task${it.task?': '+it.task:''}.`,'Task: '+it.q];
+ if(it.said)o.push('Recording the learner heard: '+it.said.map(x=>x[1]).join(' / '));
+ if(it.shots)o.push(`${it.shots.length} picture(s) were shown. You cannot see them; the sample answer shows what they contain.`);
+ if(it.min)o.push(`Required length: about ${it.min} characters.`);if(it.secs)o.push(`Time to speak: ${it.secs} seconds.`);
+ o.push('Sample answer (one good answer, not the only one):\n'+it.sample);return o.join('\n');}
+function readMark(text){const s=String(text||''),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)return null;
+ try{const j=JSON.parse(s.slice(a,b+1)),n=Math.round(Number(j.score));if(!Number.isFinite(n))return null;
+  return {score:Math.max(0,Math.min(10,n)),summary:String(j.summary||'').trim(),corrected:String(j.corrected||'').trim(),tips:(Array.isArray(j.tips)?j.tips:[]).map(String).filter(Boolean).slice(0,3)};}catch{return null;}}
+async function askMarker(messages){
+ if(!GRADE_URL){if(!window.HSKTutor)throw new Error('no tutor');return window.HSKTutor.complete(messages,{max_tokens:1400});}
+ const r=await fetch(GRADE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:GRADE_MODEL,messages,max_tokens:1400})});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error?.message||j.error||'HTTP '+r.status);return j.choices?.[0]?.message?.content??j.content?.[0]?.text??'';}
+const gradable=()=>items.filter(it=>it.open);
+let recorder=null,recorded={},listening=null;
+function gradePanel(it){
+ if(!it.open){const list=gradable();return [el('p',{class:'bk-empty'},'쓰기·말하기 문제를 골라 채점하세요.'),el('div',{class:'bk-seg'},list.map(x=>btn(`${x.n}번 ${x.kind==='writing'?'쓰기':'말하기'}${graded[x.n]?.mark?` · ${graded[x.n].mark.score}점`:''}`,null,()=>show('grd',items.indexOf(x)))))];}
+ const g=graded[it.n]||(graded[it.n]={text:''}),save=()=>write(GRADES,graded),speak=it.kind==='speaking';
+ const box=el('textarea',{class:'bk-answer',lang:'zh-CN',rows:speak?5:8,placeholder:speak?'말한 내용을 중국어로 적으세요. (녹음하면서 [받아 적기]를 켜면 자동으로 적힙니다)':'여기에 답을 쓰세요.'});box.value=g.text||'';
+ const count=el('small',{class:'bk-count'});const recount=()=>{count.textContent=`${size(box.value)}자${it.min?` / ${it.min}자 안팎`:''}`;};recount();
+ box.addEventListener('input',()=>{g.text=box.value;save();recount();});
+ const out=el('div',{class:'bk-mark'}),paintMark=()=>{const m=g.mark;out.replaceChildren(...(m?[el('p',{class:'bk-score'},el('b',{},m.score),' / 10',m.for!==g.text?el('small',{},' (고치기 전 답의 점수)'):null),m.summary?el('p',{},m.summary):null,m.corrected?block('고친 답',el('p',{class:'zh pre',lang:'zh-CN'},m.corrected)):null,m.tips.length?block('고칠 점',el('ul',{},m.tips.map(x=>el('li',{},x)))):null]:[]));};
+ const go=btn('AI 채점','check',async()=>{
+  if(!size(box.value)){out.replaceChildren(el('p',{class:'bk-err'},speak?'말한 내용을 먼저 적어 주세요.':'답을 먼저 써 주세요.'));return;}
+  go.disabled=true;go.lastChild.textContent='채점 중…';
+  try{const m=readMark(await askMarker([{role:'system',content:MARKER},{role:'user',content:brief(it)+'\n\nLearner\'s answer:\n'+box.value}]));if(!m)throw new Error('unreadable');g.mark={...m,for:box.value};save();paintMark();paintGradeBtns();}
+  catch(e){console.warn('[book marking]',e);const off=/key|configured|no tutor|HTTP 5|HTTP 4/i.test(String(e.message))||window.HSKTutor?.notConfigured?.(e);
+   out.replaceChildren(el('p',{class:'bk-err'},off?'AI 채점이 아직 연결되지 않았습니다. 채점 API를 연결하면 바로 쓸 수 있습니다.':'지금은 채점을 받지 못했습니다. 잠시 후 다시 해 주세요.'));}
+  finally{go.disabled=false;go.lastChild.textContent='AI 채점';}},'bk-btn primary');
+ // speaking: record yourself, listen back, and (optionally) let the browser write down what you say
+ let rec=null;
+ if(speak){const audio=el('audio',{controls:'',class:'bk-audio'});if(recorded[it.n])audio.src=recorded[it.n];else audio.hidden=true;
+  const timer=el('small',{class:'bk-count'});let tick=null;
+  const mic=btn('녹음','mic',async()=>{
+   if(recorder){recorder.stop();return;}
+   try{const stream=await navigator.mediaDevices.getUserMedia({audio:true}),chunks=[];recorder=new MediaRecorder(stream);
+    recorder.ondataavailable=e=>chunks.push(e.data);
+    recorder.onstop=()=>{stream.getTracks().forEach(x=>x.stop());recorder=null;clearInterval(tick);listening?.stop();listening=null;recorded[it.n]=URL.createObjectURL(new Blob(chunks,{type:chunks[0]?.type||'audio/webm'}));audio.src=recorded[it.n];audio.hidden=false;mic.classList.remove('on');mic.lastChild.textContent='다시 녹음';timer.textContent='';};
+    recorder.start();mic.classList.add('on');mic.lastChild.textContent='녹음 멈추기';const t0=Date.now();tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);timer.textContent=`${s}초${it.secs?` / ${it.secs}초`:''}`;if(it.secs&&s>=it.secs)recorder?.stop();},500);
+    if(stt.checked)startStt(box,()=>{g.text=box.value;save();recount();});}
+   catch(e){out.replaceChildren(el('p',{class:'bk-err'},'마이크를 쓸 수 없습니다. 브라우저에서 마이크를 허용해 주세요.'));}
+  });
+  const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const stt=el('input',{type:'checkbox'});stt.checked=!!read('hsk-mock-stt',false);stt.addEventListener('change',()=>write('hsk-mock-stt',stt.checked));
+  rec=[el('div',{class:'bk-seg'},mic,timer,Rec?el('label',{class:'bk-stt'},stt,' 받아 적기',el('small',{},' (켜면 소리가 브라우저 회사 서버로 갑니다)')):null),audio];}
+ paintMark();
+ return [block('문제',el('p',{class:'zh',lang:'zh-CN'},it.q),it.said?el('div',{class:'bk-seg'},btn('녹음 듣기','play',e=>playLines(recording(it,false),e.currentTarget))):null,it.shots?el('div',{class:'shots'},it.shots.map(s=>el('img',{src:ROOT+'mock/img/'+s+'.jpg',alt:''}))):null),
+  block(speak?'내 말하기':'내 답',rec,box,el('div',{class:'bk-seg'},count,go)),out,
+  el('details',{class:'ans'},el('summary',{},'예시 답안'),el('p',{class:'zh pre',lang:'zh-CN'},it.sample))];
+}
+function startStt(box,changed){const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Rec)return;const r=new Rec();r.lang='zh-CN';r.continuous=true;r.interimResults=false;const start=box.value;let said='';
+ r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)said+=e.results[i][0].transcript;box.value=(start?start+'\n':'')+said;changed();};r.onerror=()=>{};r.start();listening=r;}
+function paintGradeBtns(){main.querySelectorAll('.bk-grade').forEach(b=>{const m=graded[b.dataset.grade]?.mark;b.replaceChildren(draw('check'),m?`채점 결과 ${m.score} / 10`:'채점하기');});}
+if(DATA){main.querySelectorAll('.bk-grade').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();show('grd',items.findIndex(x=>x.n===b.dataset.grade));}));paintGradeBtns();}
 
 /* ---------- study tools (right side) and the AI tutor ---------- */
 document.body.append(el('nav',{class:'bk-tools','aria-label':'학습 도구'},
