@@ -438,7 +438,9 @@ if(DATA){main.querySelectorAll('.bk-grade').forEach(b=>b.addEventListener('click
    Speakers are read in a woman's or a man's voice. Names not listed here get the other voice from the speaker before them.
    Scripts of listening texts start hidden (blurred): click a line to see it, or use the button / the top-bar switch. */
 const VOICE_OF={f:'妈妈 奶奶 姥姥 林女士 王女士 林夏 方晴 小雨 小雅 宋佳 唐悦 马琳 甜甜 小梅 何雪 周婷 赵琳 苏晴 佳佳 乐乐 陈晨 方圆',m:'爸爸 爷爷 姥爷 陈爷爷 陈阳 赵磊 方明 张凯 大伟 赵林 高飞 韩冬 周明 罗川 高远 赵明 孙杰 大军 周阳 小刘 王老师 陈经理 何老师 医生 江帆 许文 王乐'};
-const genderOf=(()=>{const map={};for(const [g,s] of Object.entries(VOICE_OF))for(const n of s.split(' '))map[n]=g;return n=>map[n];})();
+// 6급 교재(new-hsk6) 인물. 같은 이름이 책마다 다르면(6급 10과의 医生은 여자) 그 책 것이 먼저.
+const VOICE_BOOK={'new-hsk6':{f:'龚雨 黎欣 钟琪 白洁 齐月 戴蕾 邓然 梁萌 贺彤 陶然 任晓雯 章依依 邵老师 彭雯 丁可 汪蕾 卢佳 崔琪 金晓 石蕾 简珊 医生',m:'葛明 沈涛 冯宇 欧阳志 严松 程浩 曹宇 魏峰 蒋浩 范一鸣 袁野 谭亮 秦朗 外公 薛师傅 潘宇 潘爷爷 姚远 姚爷爷 田浩 邵峰 孔一凡 俞强'}};
+const genderOf=(()=>{const map={};for(const v of [VOICE_OF,VOICE_BOOK[BOOK]||{}])for(const [g,s] of Object.entries(v))for(const n of s.split(' '))map[n]=g;return n=>map[n];})();
 const HIDE='hsk-book-hide';
 function textLines(box){
  if(box.classList.contains('dialog')){const seen={};let last='m';

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko" data-level="6"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新HSK六级 教师用书 목차</title><style>:root{--red:#b52338;--ink:#232830;--muted:#626a75;--line:#e4e7ec;--soft:#f6f7f8;--font:'Noto Sans SC','Noto Sans KR','Microsoft YaHei','PingFang SC','Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.85 var(--font);background:#fff}
+main{width:min(880px,calc(100% - 40px));margin:0 auto 80px}
+h1,h2,h3,p{margin:0}
+small{color:var(--muted);font-weight:400;font-size:.82em}
+.toc{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px max(20px,calc(50% - 440px));background:#fff;border-bottom:1px solid var(--line);font-size:13px}
+.toc a{color:var(--muted);text-decoration:none}.toc a:hover{color:var(--red)}
+.toc .toggle{margin-left:auto;color:var(--muted)}
+.toc button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 12px;font:inherit;cursor:pointer}
+.cover{padding:56px 0 28px;border-bottom:3px solid var(--ink);margin-bottom:8px}
+.series{font-size:13px;letter-spacing:2px;color:var(--red);font-weight:700}
+.cover h1{font-size:34px;line-height:1.35;margin-top:8px}
+.cover .no{color:var(--red);margin-right:10px}
+.cover .sub{color:var(--muted);margin-top:4px}
+section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
+section h2{font-size:22px;margin-bottom:14px}
+section h3{font-size:17px;margin:22px 0 8px}
+section p+p{margin-top:8px}
+.teacher{background:var(--soft);margin:0 -24px;padding:30px 24px 18px;border:0;border-left:4px solid var(--ink)}
+.teacher+section{border-top:0}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:#fff;font-weight:700;white-space:nowrap}
+.teacher td{background:#fff}
+.plan th{width:90px}
+.goals{list-style:none;padding:0}
+.goals li{display:flex;gap:10px;align-items:baseline;margin:6px 0;flex-wrap:wrap}
+.goals li small{flex-basis:100%;padding-left:26px}
+.box{width:15px;height:15px;border:1.5px solid var(--ink);border-radius:3px;flex:none;transform:translateY(2px)}
+.task{margin-top:18px!important;font-weight:700}
+.task b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0!important;padding:8px 12px;border:1px dashed #c8ccd2;border-radius:8px}
+.chips b{color:var(--red);margin-right:3px}
+ol{padding-left:24px}
+ol li{margin:4px 0}
+.blank li{margin:8px 0}
+.line{color:var(--muted)}
+.mcq>li>p{font-weight:500}
+.opts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px 12px;margin:2px 0 8px}
+.opts b{color:var(--red);margin-right:3px}
+.mcq.inline .opts{margin:0}
+.scene{color:var(--muted);font-size:14px;border-left:3px solid var(--line);padding-left:12px;margin-bottom:6px!important}
+.dialog{margin:16px 0;padding:14px 18px;border:1px solid var(--line);border-radius:10px}
+.dialog p{display:grid;grid-template-columns:5em 1fr;gap:8px;margin:5px 0!important}
+.dialog .who{color:var(--red);font-weight:700}
+.prose{margin:16px 0;padding:14px 18px;border:1px solid var(--line);border-radius:10px}
+.prose p{text-indent:2em}
+.gap{color:var(--red);font-weight:700}
+.words{margin:6px 0 10px}
+.words td.n{width:34px;color:var(--muted);text-align:right}
+.words td.zh{font-size:16px;white-space:nowrap}
+.words td.py{color:var(--muted);white-space:nowrap}
+.words td.en{color:var(--muted);font-size:13px}
+.tag{margin-left:6px;font-size:11px;padding:0 6px;border:1px solid var(--muted);border-radius:4px;color:var(--muted);white-space:nowrap}
+.retell{background:var(--soft);padding:10px 14px;border-radius:8px;margin-top:6px!important}
+.grammar{border-left:4px solid var(--red);padding-left:20px;margin-left:-24px;padding-right:0}
+.grammar .ko{color:var(--muted);font-size:14px}
+.ex li{margin:3px 0}
+.order{list-style:none;padding:0}
+.order b{color:var(--red);margin-right:6px}
+details.ans{margin:8px 0 4px;font-size:14px}
+details.ans summary{cursor:pointer;color:var(--muted);width:max-content}
+details.ans[open] summary{color:var(--red)}
+details.ans>p,details.ans>ol{background:var(--soft);padding:8px 12px;border-radius:8px;margin-top:4px}
+details.ans>ol{padding-left:32px}
+.write{margin:12px 0 18px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+@media(max-width:640px){.shots{grid-template-columns:1fr 1fr}}
+.grid{height:120px;margin:8px 0;border:1px solid var(--line);background:repeating-linear-gradient(#fff 0 31px,var(--line) 31px 32px)}
+.self td:not(:first-child){width:80px}
+td.zh{font-family:var(--font)}td.big{font-size:22px;text-align:center;width:56px}
+td.bad{text-decoration:line-through;text-decoration-color:var(--red);color:var(--muted)}
+section{scroll-margin-top:52px}
+@media (max-width:640px){.toc{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.toc>*{flex:none}.opts{grid-template-columns:1fr 1fr}.dialog p{grid-template-columns:4em 1fr}.teacher,.grammar{margin-left:-20px;margin-right:-20px}.cover h1{font-size:27px}.toc .toggle{margin-left:0}}
+@media print{.toc{display:none}details.ans{display:none}body{font-size:13px}section{break-inside:auto}.teacher{break-before:page}h2,h3{break-after:avoid}main{width:auto}}
+.pager{display:flex;justify-content:space-between;padding:28px 0;font-size:15px}.pager a{color:var(--red);text-decoration:none}
+.idx td a{color:var(--ink);text-decoration:none}.idx td a:hover b{color:var(--red)}.idx td.old{color:var(--muted);font-size:13px}
+.back{padding-top:18px;font-size:13px}.back a{color:var(--muted);text-decoration:none}.back a:hover{color:var(--red)}
+</style><link rel="stylesheet" href="../new-hsk5/book.css"></head><body><main>
+<p class="back"><a href="../../#downloads">← HSK 학습·시험 안내 사이트</a></p><header class="cover"><p class="series">新HSK 六级 · 教师用书</p><h1>새 HSK 6급 교사용 교재</h1>
+</header>
+<section><table class="steps idx"><thead><tr><th>과</th><th>제목</th><th>주제</th><th>언어점</th><th>원본 과</th><th>연습책</th></tr></thead><tbody><tr><td class="n">1</td><td><a href="lesson01.html"><b class="zh">会思考的商店</b></a><br><small>생각하는 가게</small></td><td>상업과 과학 기술 — 새 기술이 바꾸는 가게와 쇼핑</td><td class="zh">以免、嫌、借助、未必</td><td class="zh old">未来商店</td><td><a href="workbook01.html">练习册</a></td></tr><tr><td class="n">2</td><td><a href="lesson02.html"><b class="zh">方向盘消失以后</b></a><br><small>운전대가 사라진 뒤</small></td><td>과학 기술 — 미래의 자동차와 교통</td><td class="zh">日益、即便、足以、不至于</td><td class="zh old">2050年的汽车什么样</td><td><a href="workbook02.html">练习册</a></td></tr><tr><td class="n">3</td><td><a href="lesson03.html"><b class="zh">我们的数字脚印</b></a><br><small>우리의 디지털 발자국</small></td><td>과학 기술 — 데이터가 바꾸는 생활</td><td class="zh">加以、大大+动词、远远+比较、极为</td><td class="zh old">大数据时代</td><td><a href="workbook03.html">练习册</a></td></tr><tr><td class="n">4</td><td><a href="lesson04.html"><b class="zh">赛场内外的意外</b></a><br><small>경기장 안팎의 뜻밖의 사고</small></td><td>체육 — 운동과 뜻밖의 사고</td><td class="zh">紧缩句、特意、不料、恰恰</td><td class="zh old">体育明星们的离奇遭遇</td><td><a href="workbook04.html">练习册</a></td></tr><tr><td class="n">5</td><td><a href="lesson05.html"><b class="zh">雾中借箭</b></a><br><small>안개 속에서 화살을 빌리다</small></td><td>역사 이야기 — 침착하게 살피고 지혜로 위기를 넘기다</td><td class="zh">即将、能A就A、趁、只得</td><td class="zh old">草船借箭</td><td><a href="workbook05.html">练习册</a></td></tr><tr><td class="n">6</td><td><a href="lesson06.html"><b class="zh">一束借来的光</b></a><br><small>빌려 온 한 줄기 빛</small></td><td>역사 이야기 — 빛이 귀하던 시절의 공부, 빛이 넘치는 오늘의 밤</td><td class="zh">AABB、不禁、好(不)容易、再三</td><td class="zh old">奇异的灯光</td><td><a href="workbook06.html">练习册</a></td></tr><tr><td class="n">7</td><td><a href="lesson07.html"><b class="zh">说到做到</b></a><br><small>말한 것은 지킨다</small></td><td>역사 이야기 — 빌린 것을 온전히 돌려주는 일, 약속을 지키는 일</td><td class="zh">左……右……、难道……不成、明明、毫不</td><td class="zh old">完璧归赵</td><td><a href="workbook07.html">练习册</a></td></tr><tr><td class="n">8</td><td><a href="lesson08.html"><b class="zh">高山流水遇知音</b></a><br><small>높은 산과 흐르는 물, 나를 알아주는 벗을 만나다</small></td><td>역사 이야기 — 俞伯牙와 钟子期, 오늘날의 “知音”</td><td class="zh">V个不停 / V个明白、一贯、犹如、从未</td><td class="zh old">高山流水遇知音</td><td><a href="workbook08.html">练习册</a></td></tr><tr><td class="n">9</td><td><a href="lesson09.html"><b class="zh">会传染的笑声</b></a><br><small>옮아가는 웃음소리</small></td><td>인체 과학 — 우리는 왜 웃을까</td><td class="zh">……也好，……也好、不止、原本、顿时</td><td class="zh old">“笑”的备忘录</td><td><a href="workbook09.html">练习册</a></td></tr><tr><td class="n">10</td><td><a href="lesson10.html"><b class="zh">数羊数到天亮</b></a><br><small>양을 세다가 날이 밝았다</small></td><td>인체 과학 — 잠은 왜 필요하고 어떻게 잘 잘까</td><td class="zh">不时、多多少少、依旧、除非</td><td class="zh old">你睡好了吗</td><td><a href="workbook10.html">练习册</a></td></tr><tr><td class="n">11</td><td><a href="lesson11.html"><b class="zh">从一万步说起</b></a><br><small>만 보 이야기</small></td><td>인체 과학 — 얼마나, 어떻게 운동해야 할까</td><td class="zh">一再、毫无、至于、处处</td><td class="zh old">运动的学问</td><td><a href="workbook11.html">练习册</a></td></tr><tr><td class="n">12</td><td><a href="lesson12.html"><b class="zh">允许自己难过</b></a><br><small>슬퍼해도 괜찮아</small></td><td>인체 과학 — 슬픔과 눈물, 감정을 어떻게 표현할까</td><td class="zh">难免、一时、人家、与其……不如……</td><td class="zh old">有时，不妨悲伤</td><td><a href="workbook12.html">练习册</a></td></tr><tr><td class="n">13</td><td><a href="lesson13.html"><b class="zh">把日子过慢一点</b></a><br><small>하루하루를 조금 천천히</small></td><td>사회생활 — 빠른 도시, 느린 삶</td><td class="zh">A的A，B的B、常年、当初、一口气</td><td class="zh old">怀念慢生活</td><td><a href="workbook13.html">练习册</a></td></tr><tr><td class="n">14</td><td><a href="lesson14.html"><b class="zh">给古书看病的人</b></a><br><small>옛 책을 치료하는 사람</small></td><td>인물 — 문화재를 지키는 사람들</td><td class="zh">起初、不顾、总算、于</td><td class="zh old">为文物而生的人</td><td><a href="workbook14.html">练习册</a></td></tr><tr><td class="n">15</td><td><a href="lesson15.html"><b class="zh">一张年画里的心愿</b></a><br><small>연화 한 장에 담긴 소망</small></td><td>그림 예술 — 목판 연화와 민간 미술</td><td class="zh">进而、得以、之所以……是因为……、番</td><td class="zh old">走近木版年画</td><td><a href="workbook15.html">练习册</a></td></tr><tr><td class="n">16</td><td><a href="lesson16.html"><b class="zh">书院里的读书人</b></a><br><small>서원의 선비들</small></td><td>교육 — 중국 옛 서원의 공부법</td><td class="zh">凡是、则、一律、要么……要么……</td><td class="zh old">中国古代书院</td><td><a href="workbook16.html">练习册</a></td></tr><tr><td class="n">17</td><td><a href="lesson17.html"><b class="zh">地铁站里的田警官</b></a><br><small>지하철역의 톈 경관</small></td><td>공공 안전 — 경찰의 하루와 시민의 몫</td><td class="zh">只顾、不曾、接连、多亏</td><td class="zh old">警察的故事</td><td><a href="workbook17.html">练习册</a></td></tr><tr><td class="n">18</td><td><a href="lesson18.html"><b class="zh">早上七点的咖啡馆</b></a><br><small>아침 7시의 카페</small></td><td>상업 — 생활 속에서 사업 기회 찾기</td><td class="zh">依据、恰好、就算、一一</td><td class="zh old">慧眼捕捉商机</td><td><a href="workbook18.html">练习册</a></td></tr><tr><td class="n">19</td><td><a href="lesson19.html"><b class="zh">没有网的一天</b></a><br><small>인터넷 없는 하루</small></td><td>정보 기술 — 인터넷과 함께 사는 법</td><td class="zh">为此、看中、未、仍旧</td><td class="zh old">互联网时代的生活</td><td><a href="workbook19.html">练习册</a></td></tr><tr><td class="n">20</td><td><a href="lesson20.html"><b class="zh">人类超能力会改变世界纪录吗</b></a><br><small>인간의 초능력은 세계 기록을 바꿀까</small></td><td>인체와 운동 — 몸의 한계에 도전하기</td><td class="zh">(不)把……放在眼里、A归A、以便、一同</td><td class="zh old">人类超能力会改变世界纪录吗</td><td><a href="workbook20.html">练习册</a></td></tr></tbody></table></section>
+</main><script>document.querySelectorAll('.idx tbody tr').forEach(r=>{const a=r.querySelector('td a');if(a)r.addEventListener('click',e=>{if(!e.target.closest('a'))location.href=a.href;});})</script><script src="../new-hsk5/book.js" defer></script></body></html>
