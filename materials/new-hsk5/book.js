@@ -474,6 +474,8 @@ if(!DATA){
   sw.addEventListener('change',()=>{write(HIDE,sw.checked);for(const {box,hideable} of boxes)if(hideable){box.classList.toggle('bk-hide',sw.checked);box.querySelectorAll('.shown').forEach(p=>p.classList.remove('shown'));box._paintHide?.();}});
   const lab=el('label',{class:'toggle bk-hidesw'},sw,' 듣기 대본 가리기');toc2.insertBefore(lab,toc2.querySelector('.toggle'));}
 }
+// lesson plan on the chalkboard: name each period once, with a line where a new one starts
+for(const tb of document.querySelectorAll('#plan table.steps tbody')){let prev=null;for(const tr of tb.rows){const p=tr.cells[0]?.textContent.trim();if(p===prev)tr.classList.add('bk-same');else if(prev!==null)tr.classList.add('bk-newp');prev=p;}}
 /* Textbook layout (body.v2, the 新HSK教程 page plan): speech bubbles with a drawn face for each speaker, a listen button
    for every new word, frames for photos that are not there yet, and the panda beside 小语讲堂. The rest is in book.css. */
 if(!DATA&&document.body.classList.contains('v2')){
