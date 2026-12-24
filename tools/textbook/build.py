@@ -105,7 +105,7 @@ def build(m):
 <tr><th>语言点</th><td>{"、".join(E(g["name"]) for g in m.GRAMMAR)}</td></tr>
 <tr><th>辨析</th><td>{E(m.DISCRIM["pair"][0])} — {E(m.DISCRIM["pair"][1])}</td></tr>
 <tr><th>词汇</th><td>{len(allw)}개: {"、".join(E(check.row[w]["단어"]) for w in allw)}</td></tr>
-<tr><th>篇章</th><td>课文1·2 대화, 课文3 일기, 课文4 설명문 ({sum(len(re.findall(r"[一-鿿]",body_of(t))) for t in m.TEXTS)}자)</td></tr>
+<tr><th>篇章</th><td>课文1·2 대화, 课文3 이야기, 课文4 설명문 ({sum(len(re.findall(r"[一-鿿]",body_of(t))) for t in m.TEXTS)}자)</td></tr>
 <tr><th>원본</th><td>{E(m.SOURCE)}의 주제를 새 HSK 5급에 맞춰 새로 씀</td></tr></table>
 <h3>바뀐 점</h3><ul>{"".join(f"<li>{E(c)}</li>" for c in changes(m))}</ul>
 <h3>수업 계획 (5교시 × 45분)</h3>
