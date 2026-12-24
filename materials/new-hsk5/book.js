@@ -367,7 +367,7 @@ if(DATA){
 /* ---------- 채점: writing and speaking, marked by AI like the mock tests (mock.js MARKER) ----------
    GRADE_URL empty = through the AI tutor's servers (tutor.js). Set it to an OpenAI-style chat completions URL
    (POST {model,messages,max_tokens}) to mark through another server. */
-const GRADE_URL='',GRADE_MODEL='claude-sonnet-5';
+const GRADE_URL='',GRADE_MODEL='claude-opus-5-6';
 const GRADES='hsk-book-grade:'+PAGE;let graded=read(GRADES,{});
 const MARKER=`You are an experienced HSK examiner. Mark one answer from a practice workbook and give short, useful feedback to the learner.
 Score this item from 0 to 10: 10 = does the task fully, natural and correct for the level; 8–9 = does the task with small slips; 5–7 = does most of the task, or has several errors; 2–4 = only partly on task, or hard to follow; 0–1 = blank, off topic or not Chinese.
@@ -473,6 +473,30 @@ if(!DATA){
  if(toc2&&boxes.some(b=>b.hideable)){const sw=el('input',{type:'checkbox'});sw.checked=!!read(HIDE,true);
   sw.addEventListener('change',()=>{write(HIDE,sw.checked);for(const {box,hideable} of boxes)if(hideable){box.classList.toggle('bk-hide',sw.checked);box.querySelectorAll('.shown').forEach(p=>p.classList.remove('shown'));box._paintHide?.();}});
   const lab=el('label',{class:'toggle bk-hidesw'},sw,' 듣기 대본 가리기');toc2.insertBefore(lab,toc2.querySelector('.toggle'));}
+}
+/* Textbook layout (body.v2, the 新HSK教程 page plan): speech bubbles with a drawn face for each speaker, a listen button
+   for every new word, frames for photos that are not there yet, and the panda beside 小语讲堂. The rest is in book.css. */
+if(!DATA&&document.body.classList.contains('v2')){
+ // the people of the book: a fixed look for each (hair, top, glasses); others get one from their name
+ const CAST={乐乐:{g:'f',kid:1,hair:'#2a1d16',top:'#f2a640',bun:1},妈妈:{g:'f',hair:'#3b2a21',top:'#3d8f6b'},林女士:{g:'f',hair:'#3b2a21',top:'#3d8f6b'},
+  爸爸:{g:'m',hair:'#1f1c1a',top:'#3f6fb5',glass:1},王老师:{g:'m',hair:'#4a4440',top:'#7b5b3c',glass:1,old:1}};
+ const hue=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
+ const face=name=>{const h=hue(name),g=genderOf(name)||(h%2?'f':'m'),c=CAST[name]||{g,hair:['#1f1c1a','#3b2a21','#4a3326','#2a2320'][h%4],top:['#3d8f6b','#3f6fb5','#b5653f','#6c5ba8','#c0873a'][h%5],glass:h%3===0};
+  const hair=c.g==='f'?(c.bun?`<circle cx="20" cy="7.5" r="5" fill="${c.hair}"/><path d="M8.5 19c0-8 5-11.5 11.5-11.5S31.5 11 31.5 19c-2-4-6-6.5-11.5-6.5S10.5 15 8.5 19z" fill="${c.hair}"/>`
+    :`<path d="M8 27c-1-12 4-19 12-19s13 7 12 19c-1-6-3-11-5-12-2 3-8 5-14 5-2 1-4 4-5 7z" fill="${c.hair}"/>`)
+   :`<path d="M9 18c0-7 5-10.5 11-10.5S31 11 31 18c-1.5-3-3-4.5-5-5-3 1.5-8 2-13 1.5-2 .5-3 2-4 3.5z" fill="${c.hair}"/>`;
+  const r=c.kid?8.6:9.5,eyeY=c.kid?20.5:20;
+  const s=el('span',{class:'bk-av','aria-hidden':'true'});s.innerHTML=(`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#eef5f1"/><path d="M6 40c1-8 7-11 14-11s13 3 14 11z" fill="${c.top}"/><circle cx="20" cy="19.5" r="${r}" fill="#f4d2b4"/>${hair}<circle cx="16.4" cy="${eyeY}" r="1.1" fill="#2a2320"/><circle cx="23.6" cy="${eyeY}" r="1.1" fill="#2a2320"/><path d="M17.3 24.2q2.7 2 5.4 0" stroke="#b0603f" stroke-width="1.2" fill="none" stroke-linecap="round"/>${c.glass?`<g fill="none" stroke="#33302c" stroke-width=".9"><circle cx="16.4" cy="${eyeY}" r="2.6"/><circle cx="23.6" cy="${eyeY}" r="2.6"/><path d="M19 ${eyeY}h2"/></g>`:''}${c.old?`<path d="M11 15.5q2-3 4-2M29 15.5q-2-3-4-2" stroke="#cfcac4" stroke-width="1.4" fill="none"/>`:''}</svg>`);return s;};
+ for(const p of main.querySelectorAll('.dialog p')){const who=p.querySelector('.who');if(!who)continue;
+  const name=who.textContent.trim();who.prepend(face(name));
+  const bub=el('span',{class:'bk-bub'});[...p.childNodes].filter(n=>n!==who).forEach(n=>bub.append(n));p.append(bub);}
+ // a listen button for each new word
+ for(const td of main.querySelectorAll('table.words td.zh')){const w=td.textContent.trim();td.append(sayBtn(w));}
+ // photos still to come: a plain frame with what the picture shows
+ for(const img of main.querySelectorAll('img')){const miss=()=>{if(img.closest('.bk-ph'))return;const ph=el('span',{class:'bk-ph',lang:'zh-CN'},el('span',{},img.alt||''));img.replaceWith(ph);};
+  if(img.complete&&!img.naturalWidth&&img.getAttribute('src'))miss();else img.addEventListener('error',miss);}
+ // the panda teaches the grammar
+ for(const h of main.querySelectorAll('section.grammar>h2'))if(/小语讲堂/.test(h.textContent))h.prepend(el('img',{class:'bk-panda',src:ROOT+'panda.webp',alt:''}));
 }
 
 /* ---------- filling in (kept in this browser) ----------
