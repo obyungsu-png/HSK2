@@ -216,14 +216,14 @@ def index(out):
     for f in lesson_files():
         if not built(int(f[1:3])): continue   # only lessons already built into this folder
         m=load(os.path.join(HERE,f));o=ORIG[m.NO]
-        rows.append(f'''<tr><td class="n">{m.NO}</td><td><a href="lesson{m.NO:02d}.html"><b class="zh">{E(m.TITLE)}</b></a><br><small>{E(m.TITLE_KO)}</small></td><td>{E(m.THEME_KO)}</td><td class="zh">{"、".join(E(g["name"].split('"')[1] if '"' in g["name"] else g["name"]) for g in m.GRAMMAR)}</td><td class="zh old">{E(o[1])}</td></tr>''')
+        rows.append(f'''<tr><td class="n">{m.NO}</td><td><a href="lesson{m.NO:02d}.html"><b class="zh">{E(m.TITLE)}</b></a><br><small>{E(m.TITLE_KO)}</small></td><td>{E(m.THEME_KO)}</td><td class="zh">{"、".join(E(g["name"].split('"')[1] if '"' in g["name"] else g["name"]) for g in m.GRAMMAR)}</td><td class="zh old">{E(o[1])}</td><td>{f'<a href="workbook{m.NO:02d}.html">练习册</a>' if os.path.exists(os.path.join(out,f"workbook{m.NO:02d}.html")) else ""}</td></tr>''')
     css=open(os.path.join(HERE,'lesson.css'),encoding='utf-8').read()
     open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>新HSK五级 教师用书 목차</title><style>{css}</style></head><body><main>
 <p class="back"><a href="../../#downloads">← HSK 학습·시험 안내 사이트</a></p><header class="cover"><p class="series">新HSK 五级 · 教师用书</p><h1>새 HSK 5급 교사용 교재</h1>
 <p class="sub">《HSK标准教程6上》의 20과 주제를 새 HSK 5급(HSK 3.0)에 맞춰 새로 쓴 교재입니다. 본문과 연습 문제는 모두 새로 썼습니다.</p></header>
-<section><table class="steps idx"><thead><tr><th>과</th><th>제목</th><th>주제</th><th>언어점</th><th>원본 과</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section>
+<section><table class="steps idx"><thead><tr><th>과</th><th>제목</th><th>주제</th><th>언어점</th><th>원본 과</th><th>연습책</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section>
 </main></body></html>''')
 
 if __name__=='__main__':

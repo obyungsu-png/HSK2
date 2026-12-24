@@ -1,0 +1,174 @@
+/* Build one workbook (练习册) page of the new HSK 5 course from a data module (wNN.js), and check it.
+   Usage: node tools/textbook/workbook.js tools/textbook/w01.js materials/new-hsk5
+   Checks printed after building:
+   - word levels: words above HSK 3.0 level 5 (vocab/*.csv, column 공식), like check.py
+   - which new words of the lesson (lessonNN.html, "词汇") appear, and where
+   - no sentence of 8+ characters is copied from the site's mock tests (mock/*.json) or from the lesson text */
+'use strict';
+const fs=require('fs'),path=require('path');
+const ROOT=path.join(__dirname,'..','..');
+const [,,dataFile,outDir='materials/new-hsk5']=process.argv;
+const m=require(path.resolve(dataFile)),NN=String(m.NO).padStart(2,'0');
+
+/* ---------- vocab levels (same rule as check.py) ---------- */
+function csvRows(file){
+  const t=fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''),rows=[];let row=[],cell='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){cell+='"';i++;}else q=false;}else cell+=c;}
+    else if(c==='"')q=true;else if(c===','){row.push(cell);cell='';}else if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell='';}else cell+=c;}
+  if(cell||row.length){row.push(cell);rows.push(row);}
+  const head=rows.shift();return rows.map(r=>Object.fromEntries(head.map((h,i)=>[h.trim(),r[i]||''])));
+}
+const lv={};
+for(const [n,f] of [[1,'hsk1'],[2,'hsk2'],[3,'hsk3'],[4,'hsk4'],[5,'hsk5'],[6,'hsk6'],[7,'hsk7-9']])
+  for(const r of csvRows(path.join(ROOT,'vocab',f+'.csv'))){
+    const off=(r['공식']||'').trim(),level=off?(off==='7-9'?7:+off):8;
+    for(const part of (r['단어']||'').trim().split('/'))for(const x0 of [part.replace(/\(.*?\)/g,''),part]){
+      const x=x0.replace(/[^\u4e00-\u9fff]/g,'');if(x&&level<(lv[x]??9))lv[x]=level;}
+  }
+const MAXL=Math.max(...Object.keys(lv).map(w=>w.length));
+function seg(t,extra=new Set()){
+  const out=[];for(const run of t.match(/[\u4e00-\u9fff]+/g)||[]){let i=0;
+    while(i<run.length){for(let L=Math.min(MAXL,run.length-i);L>0;L--){const w=run.slice(i,i+L);if(w in lv||extra.has(w)||L===1){out.push(w);i+=L;break;}}}}
+  return out;
+}
+
+/* ---------- html helpers ---------- */
+const zhq=s=>{let k=0;return String(s).replace(/"/g,()=>++k%2?'“':'”');};
+const E=s=>zhq(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const nl=s=>E(s).replace(/\n/g,'<br>');
+const L='ABCDEFGH';
+const lessonFile=`lesson${NN}.html`;
+const REF={g1:['小语讲堂1','#t1'],g2:['小语讲堂2','#t2'],g3:['小语讲堂3','#t3'],g4:['小语讲堂4','#t4'],dis:['词语辨析','#dis'],t1:['课文1','#t1'],t2:['课文2','#t2'],t3:['课文3','#t3'],t4:['课文4','#t4']};
+// The lesson's grammar names (小语讲堂 follows each 课文 in the lesson page), read from the lesson so the labels match it.
+const lessonHtml=fs.readFileSync(path.join(ROOT,outDir,lessonFile),'utf8');
+const gNames=[...lessonHtml.matchAll(/<section class="grammar"><h2>小语讲堂[^]*?<h3>(.*?) <small>/g)].map(x=>x[1]);
+const dis=(lessonHtml.match(/<section class="grammar" id="dis">[^]*?<h3>(.*?)<\/h3>/)||[])[1]||'';
+function refs(list){
+  return (list||[]).map(k=>{const [name,hash]=REF[k];const extra=k[0]==='g'?' '+(gNames[+k[1]-1]||''):k==='dis'?' '+dis:'';
+    return `<a href="${lessonFile}${hash}">第${m.NO}课 ${name}${extra}</a>`;}).join(' · ');
+}
+const said=s=>s.map(([w,t])=>s.length>1?`<p><span class="who">${w==='m'?'男':'女'}</span>${E(t)}</p>`:`<p class="solo">${E(t)}</p>`).join('');
+const opts=o=>'<ul class="opts">'+o.map((x,j)=>`<li><b>${L[j]}</b> ${E(x)}</li>`).join('')+'</ul>';
+const key=(n,it)=>`<li><b>${n}. ${it.a}</b> ${E(it.why)}${it.ref?`<span class="ref">→ ${refs(it.ref)}</span>`:''}</li>`;
+const img=s=>`<img src="../../mock/img/${s}.jpg" alt="" loading="lazy">`;
+
+/* ---------- build ---------- */
+let n=0;const K=[];  // answer key rows per section
+const P=[];
+P.push(`<header class="cover"><p class="series">新HSK 五级 · 练习册</p>
+<h1><span class="no">第${m.NO}课</span> ${E(m.TITLE)}</h1><p class="sub">${E(m.TITLE_KO)} — 연습책</p>
+<p class="meta">이 과의 단어와 어법으로 새 HSK 5급 시험 형식을 연습합니다. 듣기 20 · 독해 16 · 쓰기 2 · 말하기 3문제, 약 70분. 문제와 지문은 모두 새로 썼습니다. 듣기는 선생님이 아래 [听力原文]을 읽어 주거나, 원문을 보며 스스로 읽어 보세요.</p></header>`);
+
+// 一、听力
+{const S=[`<section id="listen"><h2>一、听力 <small>듣기 (약 25분)</small></h2>`],k=[];
+ const s1=n+1;S.push(`<h3>第一部分 <small>第${s1}–${s1+m.L1.length-1}题：请选出正确答案。 짧은 대화를 듣고 답을 고르세요.</small></h3><ol class="mcq" start="${s1}">`);
+ for(const it of m.L1){n++;S.push(`<li><p>${E(it.q)}</p>${opts(it.opts)}<details class="script"><summary>听力原文</summary><div class="dialog">${said(it.said)}</div></details></li>`);k.push(key(n,it));}
+ S.push('</ol>');
+ const s2=n+1,c2=m.L2.reduce((a,g)=>a+g.items.length,0);S.push(`<h3>第二部分 <small>第${s2}–${s2+c2-1}题：请选出正确答案。 긴 대화를 듣고 답을 고르세요.</small></h3>`);
+ for(const g of m.L2){const a=n+1;S.push(`<p class="grp">第${a}–${a+g.items.length-1}题</p><ol class="mcq" start="${a}">`);
+   for(const it of g.items){n++;S.push(`<li><p>${E(it.q)}</p>${opts(it.opts)}</li>`);k.push(key(n,it));}
+   S.push(`</ol><details class="script"><summary>听力原文</summary><div class="dialog">${said(g.said)}</div></details>`);}
+ const s3=n+1,c3=m.L3.reduce((a,g)=>a+g.items.length,0);S.push(`<h3>第三部分 <small>第${s3}–${s3+c3-1}题：请选出正确答案。 한 사람이 하는 말을 듣고 답을 고르세요.</small></h3>`);
+ for(const g of m.L3){const a=n+1;S.push(`<p class="grp">第${a}–${a+g.items.length-1}题</p><ol class="mcq" start="${a}">`);
+   for(const it of g.items){n++;S.push(`<li><p>${E(it.q)}</p>${opts(it.opts)}</li>`);k.push(key(n,it));}
+   S.push(`</ol><details class="script"><summary>听力原文</summary><div class="dialog">${said(g.said)}</div></details>`);}
+ S.push(`<details class="ans"><summary>参考答案 · 정답과 해설</summary><ol class="key">${k.join('')}</ol></details></section>`);P.push(S.join(''));}
+
+// 二、阅读
+{const S=[`<section id="read"><h2>二、阅读 <small>독해 (약 30분)</small></h2>`],k=[];
+ const r=m.R1,a1=n+1;
+ let txt=r.text.map(p=>E(p)).map(p=>p.replace(/\{(\d)\}/g,(_,i)=>`<span class="gap">（${a1+ +i}）</span>`));
+ S.push(`<h3>第一部分 <small>第${a1}–${a1+r.items.length-1}题：选词填空。 빈칸에 알맞은 단어나 문장을 고르세요.</small></h3><div class="prose">${txt.map(p=>`<p>${p}</p>`).join('')}</div><ol class="mcq inline" start="${a1}">`);
+ for(const it of r.items){n++;S.push(`<li>${opts(it.opts)}</li>`);k.push(key(n,it));}
+ S.push('</ol>');
+ const o=m.R2,a2=n+1;
+ S.push(`<h3>第二部分 <small>第${a2}–${a2+o.pool.length-1}题：排列顺序。 첫 단락에 이어지도록 A~E를 순서대로 놓으세요.</small></h3>
+<div class="prose"><p><b class="first">开头</b> ${E(o.first)}</p></div><ol class="order">${o.pool.map((x,j)=>`<li><b>${L[j]}</b> ${E(x)}</li>`).join('')}</ol>
+<p class="slots">${o.pool.map((_,j)=>`<span>${a2+j}. ______</span>`).join('')}</p>`);
+ n+=o.pool.length;k.push(`<li><b>${a2}–${n}. ${[...o.order].join(' ')}</b> ${E(o.why)}<span class="ref">→ ${refs(o.ref)}</span></li>`);
+ const a3=n+1,c3=m.R3.reduce((a,g)=>a+g.items.length,0);S.push(`<h3>第三部分 <small>第${a3}–${a3+c3-1}题：请选出正确答案。 글을 읽고 답을 고르세요.</small></h3>`);
+ for(const g of m.R3){const a=n+1;S.push(`<p class="grp">第${a}–${a+g.items.length-1}题</p><div class="prose"><h4>${E(g.title)}</h4>${g.text.map(p=>`<p>${E(p)}</p>`).join('')}</div><ol class="mcq" start="${a}">`);
+   for(const it of g.items){n++;S.push(`<li><p>${E(it.q)}</p>${opts(it.opts)}</li>`);k.push(key(n,it));}
+   S.push('</ol>');}
+ S.push(`<details class="ans"><summary>参考答案 · 정답과 해설</summary><ol class="key">${k.join('')}</ol></details></section>`);P.push(S.join(''));}
+
+// 三、书写
+{const S=[`<section id="write"><h2>三、书写 <small>쓰기 (약 40분)</small></h2>`];
+ m.W.forEach((w,j)=>{n++;S.push(`<h3>第${j+1}部分 <small>第${n}题</small></h3><div class="write"><p>${n}. ${E(w.q)}</p>${w.shots?`<div class="shots">${w.shots.map(img).join('')}</div>`:''}<div class="grid"></div>
+<details class="ans"><summary>范文 · 예시 글</summary><p>${nl(w.a)}</p><p class="ref">→ ${refs(w.ref)}</p></details></div>`);});
+ S.push('</section>');P.push(S.join(''));}
+
+// 四、口语
+{const S=[`<section id="speak"><h2>四、口语 <small>말하기 (약 15분, 휴대폰으로 녹음해 들어 보세요)</small></h2>`];
+ const T={retell:['第一部分','듣고 다시 말하기'],picture:['第二部分','사진 보고 말하기'],answer:['第三部分','질문에 답하기']};
+ for(const s of m.S){n++;S.push(`<h3>${T[s.task][0]} <small>第${n}题 · ${T[s.task][1]}</small></h3><div class="write"><p>${n}. ${E(s.q)}</p>${s.shots?`<div class="shots one">${s.shots.map(img).join('')}</div>`:''}
+${s.said?`<details class="script"><summary>听力原文</summary><div class="dialog">${said(s.said)}</div></details>`:''}
+<details class="ans"><summary>参考答案 · 예시 답</summary><p>${nl(s.a)}</p><p class="ref">→ ${refs(s.ref)}</p></details></div>`);}
+ S.push('</section>');P.push(S.join(''));}
+
+/* ---------- checks ---------- */
+const strs=[];const walk=x=>{if(typeof x==='string')strs.push(x);else if(x&&typeof x==='object')Object.values(x).forEach(walk);};
+walk({L1:m.L1,L2:m.L2,L3:m.L3,R1:m.R1,R2:m.R2,R3:m.R3,W:m.W,S:m.S});
+const zhText=strs.filter(s=>/[\u4e00-\u9fff]{2}/.test(s)&&!/[가-힣]/.test(s)).join('\n');
+const names=new Set(m.NAMES||[]);
+const words=seg(zhText,names);
+const hi=[...new Set(words.filter(w=>!names.has(w)&&(lv[w]??9)>5))];
+const within=words.filter(w=>names.has(w)||(lv[w]??9)<=5).length/words.length;
+// the lesson's new words
+const lessonWords=((lessonHtml.match(/<th>词汇<\/th><td>\d+개: (.*?)<\/td>/)||[])[1]||'').split('、').filter(Boolean);
+const where=w=>{const at=[];let q=0;
+  const mark=(txt,no)=>{if(txt.includes(w))at.push(no);};
+  for(const it of m.L1){q++;mark(JSON.stringify(it),q);}
+  for(const g of [...m.L2,...m.L3]){const t=JSON.stringify(g.said);for(const it of g.items){q++;mark(t+JSON.stringify(it),q);}}
+  {const t=m.R1.text.join('');for(const it of m.R1.items){q++;mark(t+it.opts.join(''),q);}}
+  {const a=q+1;q+=m.R2.pool.length;if((m.R2.first+m.R2.pool.join('')).includes(w))at.push(`${a}–${q}`);}
+  for(const g of m.R3){const t=g.text.join('');for(const it of g.items){q++;mark(t+JSON.stringify(it),q);}}
+  for(const x of [...m.W,...m.S]){q++;mark(JSON.stringify(x),q);}
+  return [...new Set(at)];};
+const cover=lessonWords.map(w=>[w,where(w)]);
+// copied sentences
+const sentences=t=>(t.match(/[^。！？；\n“”"]+/g)||[]).map(s=>s.replace(/[，、：\s]/g,'')).filter(s=>(s.match(/[\u4e00-\u9fff]/g)||[]).length>=8);
+const mine=[...new Set(sentences(zhText))];
+const other=[];
+for(const f of fs.readdirSync(path.join(ROOT,'mock')).filter(f=>f.endsWith('.json'))){const a=[];const w2=x=>{if(typeof x==='string')a.push(x);else if(x&&typeof x==='object')Object.values(x).forEach(w2);};w2(JSON.parse(fs.readFileSync(path.join(ROOT,'mock',f),'utf8')));other.push(a.join('\n').replace(/\s/g,'').replace(/[，、：]/g,''));}
+other.push(lessonHtml.replace(/<[^>]+>/g,'').replace(/\s/g,'').replace(/[，、：]/g,''));
+const copied=mine.filter(s=>other.some(o=>o.includes(s)));
+
+const teacher=`<section class="teacher" id="notes"><h2>教学提示 <small>교사용 참고</small></h2>
+<h3>이 과 단어가 나오는 문제</h3><table class="steps"><thead><tr><th>단어</th><th>문제 번호</th></tr></thead><tbody>
+${cover.map(([w,at])=>`<tr><td class="zh">${E(w)}</td><td>${at.length?at.join(', '):'—'}</td></tr>`).join('')}</tbody></table>
+<h3>쓰는 법</h3><ul><li>한 번에 다 풀면 약 70분입니다. 수업에서는 듣기·독해를 1교시에, 쓰기를 숙제로, 말하기를 다음 시간 시작에 쓰면 좋습니다.</li>
+<li>해설 끝의 "→ 第1课 …"를 누르면 교재의 해당 본문·어법으로 갑니다. 小语讲堂은 같은 번호의 课文 바로 뒤에 있습니다.</li>
+<li>본문을 외워서 맞히는 문제는 넣지 않았습니다. 본문 확인은 교재 안의 각 课文 연습으로 합니다.</li></ul></section>`;
+
+const css=fs.readFileSync(path.join(__dirname,'lesson.css'),'utf8')+`
+.cover .meta{margin-top:14px;font-size:14px;color:var(--muted)}
+.grp{margin:18px 0 4px!important;font-weight:700;color:var(--muted);font-size:14px}
+details.script{margin:4px 0 10px;font-size:14px}details.script summary{cursor:pointer;color:var(--muted)}
+details.script .dialog{margin:6px 0}.dialog p.solo{display:block;text-indent:2em}
+.prose h4{font-size:16px;text-align:center;margin:0 0 6px}
+.first{color:var(--red);margin-right:6px}
+.slots{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0!important}
+.key{padding-left:0;list-style:none}.key li{margin:6px 0}.key li>b{color:var(--red);margin-right:6px}
+.ref{display:block;font-size:13px;color:var(--muted)}.ref a{color:var(--muted)}.ref a:hover{color:var(--red)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.shots.one{grid-template-columns:minmax(0,360px)}
+@media(max-width:640px){.shots{grid-template-columns:1fr 1fr}}
+@media print{details.script,details.ans{display:none}}
+`;
+const html=`<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新HSK五级 练习册 第${m.NO}课 ${E(m.TITLE)}</title>
+<style>${css}</style></head><body>
+<nav class="toc"><a href="index.html">목차</a><a href="${lessonFile}">교재 第${m.NO}课</a><a href="#listen">听力</a><a href="#read">阅读</a><a href="#write">书写</a><a href="#speak">口语</a><a href="#notes">교사용</a>
+<label class="toggle"><input type="checkbox" id="showAns"> 정답·원문 모두 펼치기</label><button onclick="print()">인쇄</button></nav>
+<main>${P.join('')}${teacher}<nav class="pager"><a href="${lessonFile}">← 교재 第${m.NO}课</a><a href="index.html">목차</a><span></span></nav></main>
+<script>document.getElementById('showAns').onchange=e=>document.querySelectorAll('details').forEach(d=>d.open=e.target.checked)</script>
+</body></html>`;
+const out=path.join(ROOT,outDir,`workbook${NN}.html`);
+fs.writeFileSync(out,html);
+console.log(out,'| 문제',n);
+console.log(`5급 이하 단어 비율 ${(within*100).toFixed(1)}%, 6급 이상:`,hi.map(w=>`${w}(${lv[w]===7?'7~9':lv[w]===8?'예전':lv[w]??'없음'})`).join(' ')||'없음');
+console.log('이 과 단어가 안 나옴:',cover.filter(([,a])=>!a.length).map(([w])=>w).join(' ')||'없음');
+console.log('모의고사·교재와 같은 문장:',copied.length?copied:'없음');
