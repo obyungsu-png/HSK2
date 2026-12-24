@@ -66,7 +66,7 @@ const dat=(nn,part,it,extra={})=>D.push({n:String(nn),part,q:it.q?zhq(it.q):'',o
 const cnt=k=>k.reduce((a,x)=>a+(x.items?x.items.length:1),0),nL=cnt(m.L1)+cnt(m.L2)+cnt(m.L3),nR=m.R1.items.length+(m.R2.items||m.R2.pool).length+cnt(m.R3);
 P.push(`<header class="cover"><p class="series">新HSK ${CN}级 · 练习册</p>
 <h1><span class="no">第${m.NO}课</span> ${E(m.TITLE)}</h1><p class="sub">${E(m.TITLE_KO)} — 연습책</p>
-<p class="meta">이 과의 단어와 어법으로 새 HSK ${LEVEL}급 시험 형식을 연습합니다. 듣기 ${nL} · 독해 ${nR} · 쓰기 ${m.W.length} · 말하기 ${m.S.length}문제, 약 ${SIX?80:70}분. 문제와 지문은 모두 새로 썼습니다. 듣기는 선생님이 아래 [听力原文]을 읽어 주거나, 원문을 보며 스스로 읽어 보세요.</p></header>`);
+<p class="meta">이 과의 단어와 어법으로 새 HSK ${LEVEL}급 시험 형식을 연습합니다. 듣기 ${nL} · 독해 ${nR} · 쓰기 ${m.W.length} · 말하기 ${m.S.length}문제, 약 ${SIX?80:70}분. ${SIX?'문제는 새로 썼고, 지문 가운데 일부는 예전 《HSK标准教程6下》 연습책의 글을 6급에 맞게 고쳐 썼습니다.':'문제와 지문은 모두 새로 썼습니다.'} 듣기는 선생님이 아래 [听力原文]을 읽어 주거나, 원문을 보며 스스로 읽어 보세요.</p></header>`);
 
 // 一、听力
 {const S=[`<section id="listen"><h2>一、听力 <small>듣기 (약 25분)</small></h2>`],k=[];
