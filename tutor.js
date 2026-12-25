@@ -1,11 +1,11 @@
 /* HSK AI tutor: a draggable robot button (bottom right) that opens a chat panel.
-   Answers stream from a Claude proxy. The API key lives only on the server (Vercel env CLAUDE_API_KEY), never in this file.
+   Answers stream from a Claude proxy (see ENDPOINTS). The API key lives only on the server (Vercel env CLAUDE_API_KEY), never in this file.
    Uses app.js globals (currentLang, tri, L, el) — load this after app.js. */
 (()=>{
 'use strict';
-// Tried in order: this site's own proxy (api/claude/chat/completions.js, when the site runs on Vercel),
-// then the AllMyExam deployment's proxy, which allows calls from other sites.
-const ENDPOINTS=['/api/claude/chat/completions','https://createlandingpage-ten.vercel.app/api/claude/chat/completions'];
+// Tried in order: this site's own proxy (api/claude/chat/completions.js, answers once Vercel has CLAUDE_API_KEY),
+// then the AllMyExam TOEFL site's proxy (the same Claude server as its TPO review tutor; it allows calls from other sites, checked 2026-12-25).
+const ENDPOINTS=['/api/claude/chat/completions','https://toefl.allmyexam.com/api/claude/chat/completions'];
 const MODEL='claude-opus-5-6';
 const CHAT_KEY='hsk-tutor-chat',POS_KEY='hsk-tutor-pos',DOCK_KEY='hsk-tutor-dock',ENDPOINT_KEY='hsk-tutor-endpoint';
 const MAX_SENT=20; // messages of history sent with each question
@@ -97,8 +97,8 @@ async function callAI(body,signal,onToken){
  for(let i=start;i<list.length;i++){
   try{await stream(list[i],body,signal,tok);store.set(ENDPOINT_KEY,i,sessionStorage);return;}
   catch(e){if(e.name==='AbortError')throw e;lastErr=e;
-   // Only move on when this site has no proxy of its own (static hosting answers 404/405, or nothing).
-   if(got||!(e.status===404||e.status===405||e.status==null||e.status===501))break;}
+   // Move on while nothing has arrived yet: no proxy here (404/405/501, or no answer), a proxy without a key (500), or one that failed.
+   if(got)break;}
  }
  throw lastErr||new Error('No AI endpoint');
 }
