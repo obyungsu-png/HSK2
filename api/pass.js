@@ -1,8 +1,9 @@
 // Admin screen (cms.js → 수강권): pass codes and members. Only people who can write to this site's GitHub repository may use it:
 // the admin screen sends the GitHub token it publishes with (Authorization: Bearer …), as api/voice-clone.js does.
 //   GET                                           → {on, codes:[…], users:[…]}
-//   POST {action:'make', count, days, max, memo}  → new codes        · {action:'off', code, off} · {action:'del', code}
-//        {action:'grant', email, days}  (minus days shortens)       · {action:'until', email, until}  (0 = no pass)
+//   POST {action:'make', count, months, max, memo} → new codes  (months 1 or 6, calendar months; days still works)
+//        {action:'off', code|codes, off} · {action:'del', code|codes} · {action:'memo', code, memo}
+//        {action:'grant', email, months|days}  (minus shortens)     · {action:'until', email, until}  (0 = no pass)
 //        {action:'reset', email}  → a new temporary password, shown once · {action:'deluser', email}
 const crypto = require('crypto');
 const A = require('./_auth');
@@ -32,26 +33,34 @@ module.exports = async (req, res) => {
     }
     const b = await A.body(req), act = b.action;
     if (act === 'make') {
-      const count = Math.min(Math.max(parseInt(b.count, 10) || 1, 1), 200), days = Math.min(Math.max(parseInt(b.days, 10) || 0, 1), 3650);
+      const count = Math.min(Math.max(parseInt(b.count, 10) || 1, 1), 200), months = [1, 6].includes(+b.months) ? +b.months : 0;
+      const days = months ? months * 30 : Math.min(Math.max(parseInt(b.days, 10) || 0, 1), 3650);
       const max = Math.min(Math.max(parseInt(b.max, 10) || 1, 1), 10000), memo = String(b.memo || '').slice(0, 80), made = [];
       while (made.length < count) {
         const code = A.newCode(), c = { code, days, max, memo, used: [], created: Date.now(), off: false };
+        if (months) c.months = months;
         if ((await A.db('SET', 'c:' + code, JSON.stringify(c), 'NX')) === 'OK') { await A.db('SADD', 'codes', code); made.push(c); }
       }
       return A.send(res, 200, { ok: true, made });
     }
-    if (act === 'off' || act === 'del') {
-      const code = A.normCode(b.code), c = await A.getJ('c:' + code);
-      if (!c) return A.send(res, 404, { error: '없는 코드입니다.' });
-      if (act === 'del') { await A.db('DEL', 'c:' + code); await A.db('SREM', 'codes', code); }
-      else { c.off = !!b.off; await A.setJ('c:' + code, c); }
+    if (act === 'off' || act === 'del' || act === 'memo') {
+      const list = (Array.isArray(b.codes) ? b.codes : [b.code]).slice(0, 500).map(A.normCode).filter(Boolean);
+      if (!list.length) return A.send(res, 404, { error: '없는 코드입니다.' });
+      for (const code of list) {
+        const c = await A.getJ('c:' + code);
+        if (!c) { if (list.length === 1) return A.send(res, 404, { error: '없는 코드입니다.' }); continue; }
+        if (act === 'del') { await A.db('DEL', 'c:' + code); await A.db('SREM', 'codes', code); }
+        else { if (act === 'off') c.off = !!b.off; else c.memo = String(b.memo || '').slice(0, 80); await A.setJ('c:' + code, c); }
+      }
       return A.send(res, 200, { ok: true });
     }
     const email = A.normEmail(b.email), u = email && await A.getJ('u:' + email);
     if (!u) return A.send(res, 404, { error: '없는 회원입니다.' });
     if (act === 'grant') {
-      const days = parseInt(b.days, 10) || 0;
-      if (days > 0) A.extend(u, days); else u.until = Math.max(0, (u.until || 0) + days * 864e5);
+      const months = parseInt(b.months, 10) || 0, days = parseInt(b.days, 10) || 0;
+      if (months > 0 || days > 0) A.extend(u, days, months);
+      else if (months < 0 && u.until) { const d = new Date(u.until); d.setMonth(d.getMonth() + months); u.until = Math.max(0, d.getTime()); }
+      else u.until = Math.max(0, (u.until || 0) + days * 864e5);
       await A.setJ('u:' + email, u);
       return A.send(res, 200, { ok: true, user: A.pub(u) });
     }

@@ -57,8 +57,13 @@ const pub = u => u && { email: u.email, name: u.name || '', until: u.until || 0,
 const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const newCode = () => Array.from({ length: 4 }, () => Array.from(crypto.randomBytes(4), b => ABC[b % ABC.length]).join('')).join('-');
 const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/(.{4})(?=.)/g, '$1-');
-// A pass adds its days after the current end date (or from now, if the old pass has run out).
-const extend = (u, days) => { u.until = Math.max(Date.now(), u.until || 0) + days * 864e5; };
+// A pass adds its time after the current end date (or from now, if the old pass has run out).
+// months: calendar months (1·6, from the admin screen); older codes have only days.
+const extend = (u, days, months) => {
+  const d = new Date(Math.max(Date.now(), u.until || 0));
+  if (months) d.setMonth(d.getMonth() + months); else d.setTime(d.getTime() + days * 864e5);
+  u.until = d.getTime();
+};
 
 async function body(req) {
   if (req.body && typeof req.body === 'object') return req.body;

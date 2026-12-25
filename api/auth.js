@@ -53,12 +53,12 @@ module.exports = async (req, res) => {
         if (!c || c.off) return A.send(res, 404, { error: 'code' });
         if (c.used.some(x => x.email === u.email)) return A.send(res, 409, { error: 'mine' });
         if (c.used.length >= (c.max || 1)) return A.send(res, 409, { error: 'used' });
-        A.extend(u, c.days);
-        u.codes = [...(u.codes || []), { code, days: c.days, at: Date.now() }];
+        A.extend(u, c.days, c.months);
+        u.codes = [...(u.codes || []), { code, days: c.days, months: c.months, at: Date.now() }];
         c.used.push({ email: u.email, at: Date.now() });
         await A.setJ('c:' + code, c);
         await A.setJ('u:' + u.email, u);
-        return A.send(res, 200, { ok: true, days: c.days, user: A.pub(u) });
+        return A.send(res, 200, { ok: true, days: c.days, months: c.months, user: A.pub(u) });
       } finally { await A.db('DEL', 'lock:' + code); }
     }
     return A.send(res, 400, { error: 'action' });

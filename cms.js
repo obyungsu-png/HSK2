@@ -784,7 +784,7 @@
 
   /* ---------- 수강권 (api/pass.js, api/auth.js, middleware.js) ---------- */
   // 회원과 수강권 코드. 서버가 GitHub 토큰으로 관리자인지 확인합니다. 저장은 Upstash Redis(Vercel 환경변수)라 content.json과 따로이고 [게시하기]가 필요 없습니다.
-  const ps = { box: null, data: null, err: '', made: null, q: '' };
+  const ps = { box: null, data: null, err: '', made: null, q: '', months: 1, cf: 'all', cq: '', uf: 'all', sel: new Set() };
   async function passApi(data) {
     if (!conn) throw new Error('먼저 [시작하기]에서 GitHub를 연결해 주세요.');
     const r = await fetch('api/pass', data ? { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + conn.token }, body: JSON.stringify(data) }
@@ -802,11 +802,42 @@
     try { const j = await passApi(data); if (done) done(j); await passLoad(); } catch (e) { toast(e.message, 'error'); }
   }
   const pday = t => t ? new Date(t).toLocaleDateString('ko-KR') : '';
+  const plen = c => c.months ? c.months + '개월' : c.days + '일';
+  // 코드 상태: new 안 씀 · some 일부 씀(여러 명용) · done 다 씀 · off 막음
+  const cstate = c => c.off ? 'off' : c.used.length >= (c.max || 1) ? 'done' : c.used.length ? 'some' : 'new';
+  const CSTATE = { new: ['안 씀', 'ok'], some: ['쓰는 중', 'warn'], done: ['다 씀', ''], off: ['막음', ''] };
+  const CFILTER = [['all', '전체', () => true], ['new', '안 쓴 코드', c => cstate(c) === 'new'], ['used', '쓴 코드', c => ['some', 'done'].includes(cstate(c))], ['off', '막은 코드', c => c.off]];
+  const UFILTER = [['all', '전체', () => true], ['on', '수강 중', u => u.until > Date.now()], ['end', '끝남·없음', u => !(u.until > Date.now())]];
+  function passCopy(text, msg) {
+    const done = () => toast(msg || '복사했습니다.');
+    const old = () => {
+      const ta = h('textarea', { style: 'position:fixed;top:0;left:0;opacity:0' }, text);
+      document.body.append(ta); ta.select();
+      try { document.execCommand('copy') ? done() : prompt('아래 글을 복사하세요.', text); } catch (e) { prompt('아래 글을 복사하세요.', text); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, old); else old();
+  }
+  // 학생에게 보낼 안내 문구 (코드 여러 개면 한 줄에 하나)
+  const inviteText = list => `HSK 수강권 코드${list.length > 1 ? ` (${list.length}개)` : ''}\n` + list.map(c => `${c.code}  (${plen(c)})`).join('\n')
+    + `\n\n${location.origin}/ 에서 회원가입·로그인한 뒤, 위쪽 [내 수강권]에 코드를 넣으면 바로 열립니다.`;
+  function codesCsv(list) {
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const rows = [['코드', '기간', '상태', '사용', '쓴 사람', '메모', '만든 날']].concat(list.map(c =>
+      [c.code, plen(c), CSTATE[cstate(c)][0], `${c.used.length}/${c.max || 1}`, c.used.map(u => u.email).join(' '), c.memo || '', pday(c.created)]));
+    const a = h('a', { href: URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' })), download: `hsk-pass-codes-${new Date().toISOString().slice(0, 10)}.csv` });
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  // 찾기 칸: 다시 그린 뒤에도 글자 쓰던 자리를 지킴
+  const searchBox = (key, ph) => h('input', { type: 'search', class: 'cms-input', placeholder: ph, value: ps[key], 'data-k': key, style: 'max-width:220px',
+    oninput: e => { ps[key] = e.target.value; drawPass(); const n = ps.box.querySelector(`input[data-k="${key}"]`); if (n) { n.focus(); n.setSelectionRange(ps[key].length, ps[key].length); } } });
+  const tabs = (list, key, count) => h('div', { class: 'cms-row', style: 'gap:6px;flex-wrap:wrap' }, list.map(([id, label, f]) =>
+    h('button', { class: 'cms-btn sm' + (ps[key] === id ? ' on' : ''), onclick: () => { ps[key] = id; ps.sel.clear(); drawPass(); } }, `${label} ${count(f)}`)));
   function drawPass() {
     const box = ps.box;
     if (!box || !box.isConnected) return;
     box.innerHTML = '';
-    box.append(h('p', { class: 'cms-muted' }, '급수마다 모의고사 1회(스피킹·쓰기 1회 포함), 단어, 급수 찾기, 안내 페이지, 교재 목차는 누구나 봅니다. 나머지 모의고사(복습용 포함)와 5·6급 교재·연습책은 로그인한 뒤 수강권을 넣은 회원만 열 수 있습니다. 수강권 하나는 정한 날 수만큼 잠긴 자료를 모두 엽니다.'));
+    box.append(h('p', { class: 'cms-muted' }, '급수마다 모의고사 1회(스피킹·쓰기 1회 포함), 단어, 급수 찾기, 안내 페이지, 교재 목차는 누구나 봅니다. 나머지 모의고사(복습용 포함)와 5·6급 교재·연습책은 로그인한 뒤 수강권을 넣은 회원만 열 수 있습니다. 수강권 하나는 1개월 또는 6개월 동안 잠긴 자료를 모두 엽니다(이미 수강 중이면 끝나는 날 뒤로 더함).'));
     if (ps.err) { box.append(h('div', { class: 'cms-card' }, h('p', {}, ps.err), h('button', { class: 'cms-btn', onclick: passLoad }, '다시 불러오기'))); return; }
     if (!ps.data) { box.append(h('p', { class: 'cms-muted' }, '불러오는 중…')); return; }
     if (!ps.data.on) {
@@ -818,40 +849,96 @@
       return;
     }
     const { codes, users } = ps.data;
-    const count = h('input', { type: 'number', class: 'cms-input', value: '1', min: 1, max: 200, style: 'width:80px' });
-    const days = h('input', { type: 'number', class: 'cms-input', value: '90', min: 1, max: 3650, style: 'width:90px' });
-    const max = h('input', { type: 'number', class: 'cms-input', value: '1', min: 1, style: 'width:80px' });
-    const memo = h('input', { type: 'text', class: 'cms-input', placeholder: '메모 (예: 3월 반)', maxlength: 80, style: 'flex:1;min-width:160px' });
+    const now = Date.now();
+
+    /* 만들기 */
+    const count = h('input', { type: 'number', class: 'cms-input', value: '1', min: 1, max: 200, style: 'width:72px' });
+    const max = h('input', { type: 'number', class: 'cms-input', value: '1', min: 1, style: 'width:72px' });
+    const memo = h('input', { type: 'text', class: 'cms-input', placeholder: '메모 (예: 3월 반, 김○○)', maxlength: 80, style: 'flex:1;min-width:160px' });
+    const made = ps.made;
     box.append(h('div', { class: 'cms-card' }, h('h3', {}, '수강권 코드 만들기'),
       h('div', { class: 'cms-row', style: 'flex-wrap:wrap;gap:10px;align-items:flex-end' },
-        h('label', {}, '개수 ', count), h('label', {}, '기간(일) ', days), h('label', { title: '코드 하나를 몇 명이 쓸 수 있는지' }, '쓸 수 있는 사람 수 ', max), memo,
-        h('button', { class: 'cms-btn primary', onclick: () => passDo({ action: 'make', count: count.value, days: days.value, max: max.value, memo: memo.value }, j => { ps.made = j.made.map(c => c.code); toast(j.made.length + '개를 만들었습니다.'); }) }, '만들기')),
-      ps.made && h('div', { style: 'margin-top:12px' }, h('p', { class: 'cms-muted' }, '방금 만든 코드 (학생에게 보내 주세요):'),
-        h('textarea', { class: 'cms-input', rows: Math.min(ps.made.length, 8), readonly: true, style: 'font-family:monospace' }, ps.made.join('\n')),
-        h('button', { class: 'cms-btn', onclick: () => navigator.clipboard.writeText(ps.made.join('\n')).then(() => toast('복사했습니다.')) }, '복사'))));
-    box.append(h('div', { class: 'cms-card' }, h('h3', {}, `수강권 코드 (${codes.length})`),
-      codes.length ? h('table', { class: 'cms-table' }, h('tr', {}, ['코드', '기간', '사용', '메모', '만든 날', ''].map(t => h('th', {}, t))),
-        codes.map(c => h('tr', { style: c.off ? 'opacity:.5' : '' },
-          h('td', {}, h('code', {}, c.code)), h('td', {}, c.days + '일'),
-          h('td', {}, `${c.used.length}/${c.max || 1}`, c.used.length ? h('div', { class: 'cms-muted', style: 'font-size:11px' }, c.used.map(u => u.email + ' ' + pday(u.at)).join(', ')) : null),
-          h('td', {}, c.memo || ''), h('td', {}, pday(c.created)),
-          h('td', { style: 'white-space:nowrap' },
-            h('button', { class: 'cms-btn', onclick: () => passDo({ action: 'off', code: c.code, off: !c.off }) }, c.off ? '다시 쓰기' : '막기'), ' ',
-            h('button', { class: 'cms-btn danger', onclick: () => { if (confirm(c.code + ' 코드를 지울까요? 이미 넣은 회원의 수강 기한은 그대로입니다.')) passDo({ action: 'del', code: c.code }); } }, '지우기')))))
+        h('div', {}, h('div', { class: 'cms-muted', style: 'margin:0 0 4px;font-size:12px' }, '기간'),
+          h('div', { class: 'cms-row', style: 'gap:4px' }, [1, 6].map(m => h('button', { class: 'cms-btn' + (ps.months === m ? ' on' : ''), onclick: () => { ps.months = m; drawPass(); } }, m + '개월')))),
+        h('label', {}, '개수 ', count), h('label', { title: '코드 하나를 몇 명이 쓸 수 있는지' }, '쓸 수 있는 사람 수 ', max), memo,
+        h('button', { class: 'cms-btn primary', onclick: () => passDo({ action: 'make', count: count.value, months: ps.months, max: max.value, memo: memo.value }, j => { ps.made = j.made; toast(`${ps.months}개월 수강권 ${j.made.length}개를 만들었습니다.`); }) }, '만들기')),
+      made && h('div', { style: 'margin-top:12px;padding:12px;border-radius:8px;background:#f2fbfa' },
+        h('p', { style: 'margin:0 0 8px;font-weight:700' }, `방금 만든 코드 ${made.length}개 · ${plen(made[0])} — 학생에게 보내 주세요`),
+        h('textarea', { class: 'cms-input', rows: Math.min(made.length, 8), readonly: true, style: 'font-family:monospace;font-size:15px;letter-spacing:.5px' }, made.map(c => c.code).join('\n')),
+        h('div', { class: 'cms-row', style: 'margin-top:8px;gap:6px;flex-wrap:wrap' },
+          h('button', { class: 'cms-btn primary', onclick: () => passCopy(made.map(c => c.code).join('\n'), '코드를 복사했습니다.') }, '코드 복사'),
+          h('button', { class: 'cms-btn', onclick: () => passCopy(inviteText(made), '안내 문구와 함께 복사했습니다.') }, '안내 문구와 함께 복사'),
+          h('button', { class: 'cms-btn', onclick: () => { ps.made = null; drawPass(); } }, '닫기')))));
+
+    /* 코드 목록 */
+    const cf = CFILTER.find(f => f[0] === ps.cf) || CFILTER[0], cq = ps.cq.trim().toLowerCase();
+    const shownCodes = codes.filter(cf[2]).filter(c => !cq || [c.code, c.memo || '', ...c.used.map(u => u.email)].join(' ').toLowerCase().includes(cq));
+    [...ps.sel].forEach(k => { if (!codes.some(c => c.code === k)) ps.sel.delete(k); });
+    const picked = codes.filter(c => ps.sel.has(c.code));
+    const bulk = (data, msg, ask) => { if (ask && !confirm(ask)) return; passDo(Object.assign({ codes: picked.map(c => c.code) }, data), () => { ps.sel.clear(); toast(msg); }); };
+    const allOn = shownCodes.length > 0 && shownCodes.every(c => ps.sel.has(c.code));
+    box.append(h('div', { class: 'cms-card' },
+      h('div', { class: 'cms-row', style: 'justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px' },
+        h('h3', { style: 'margin:0' }, `수강권 코드 (${codes.length})`), searchBox('cq', '코드·메모·이메일 찾기')),
+      codes.length ? [
+        h('div', { class: 'cms-row', style: 'justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px' },
+          tabs(CFILTER, 'cf', f => codes.filter(f).length),
+          picked.length
+            ? h('div', { class: 'cms-row', style: 'gap:6px;flex-wrap:wrap' }, h('b', { style: 'font-size:13px' }, `${picked.length}개 고름`),
+              h('button', { class: 'cms-btn sm primary', onclick: () => passCopy(picked.map(c => c.code).join('\n'), `${picked.length}개를 복사했습니다.`) }, '복사'),
+              h('button', { class: 'cms-btn sm', onclick: () => passCopy(inviteText(picked), '안내 문구와 함께 복사했습니다.') }, '안내 문구와 함께 복사'),
+              h('button', { class: 'cms-btn sm', onclick: () => bulk({ action: 'off', off: true }, '막았습니다.') }, '막기'),
+              h('button', { class: 'cms-btn sm', onclick: () => bulk({ action: 'off', off: false }, '다시 쓸 수 있게 했습니다.') }, '다시 쓰기'),
+              h('button', { class: 'cms-btn sm danger', onclick: () => bulk({ action: 'del' }, '지웠습니다.', `고른 코드 ${picked.length}개를 지울까요? 이미 넣은 회원의 수강 기한은 그대로입니다.`) }, '지우기'),
+              h('button', { class: 'cms-btn sm', onclick: () => { ps.sel.clear(); drawPass(); } }, '고르기 취소'))
+            : h('div', { class: 'cms-row', style: 'gap:6px' },
+              h('button', { class: 'cms-btn sm', disabled: !shownCodes.length, onclick: () => passCopy(shownCodes.map(c => c.code).join('\n'), `${shownCodes.length}개를 복사했습니다.`) }, `보이는 ${shownCodes.length}개 복사`),
+              h('button', { class: 'cms-btn sm', disabled: !shownCodes.length, onclick: () => codesCsv(shownCodes) }, '엑셀(CSV) 받기'))),
+        shownCodes.length ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'cms-table' },
+          h('tr', {}, h('th', { style: 'width:28px' }, h('input', { type: 'checkbox', checked: allOn, title: '보이는 코드 모두 고르기', onchange: e => { shownCodes.forEach(c => e.target.checked ? ps.sel.add(c.code) : ps.sel.delete(c.code)); drawPass(); } })),
+            ['코드', '기간', '상태', '쓴 사람', '메모', '만든 날', ''].map(t => h('th', {}, t))),
+          shownCodes.map(c => {
+            const st = cstate(c), [label, tone] = CSTATE[st];
+            return h('tr', { style: c.off ? 'opacity:.55' : '' },
+              h('td', {}, h('input', { type: 'checkbox', checked: ps.sel.has(c.code), onchange: e => { e.target.checked ? ps.sel.add(c.code) : ps.sel.delete(c.code); drawPass(); } })),
+              h('td', { style: 'white-space:nowrap' }, h('code', { style: 'font-size:13.5px;cursor:pointer', title: '눌러서 복사', onclick: () => passCopy(c.code, c.code + ' 복사했습니다.') }, c.code), ' ',
+                h('button', { class: 'cms-btn sm', onclick: () => passCopy(c.code, c.code + ' 복사했습니다.') }, '복사')),
+              h('td', { style: 'white-space:nowrap' }, plen(c)),
+              h('td', { style: 'white-space:nowrap' }, h('span', { class: 'cms-chip ' + tone }, label + ((c.max || 1) > 1 ? ` ${c.used.length}/${c.max}` : ''))),
+              h('td', { style: 'font-size:12px;color:#6b7280' }, c.used.length ? c.used.map(u => h('div', {}, u.email + ' · ' + pday(u.at))) : '—'),
+              h('td', {}, h('span', { style: 'cursor:pointer', title: '메모 고치기', onclick: () => { const m = prompt(c.code + ' 메모', c.memo || ''); if (m != null && m !== (c.memo || '')) passDo({ action: 'memo', code: c.code, memo: m }); } }, c.memo || h('span', { class: 'cms-muted', style: 'white-space:nowrap' }, '메모 쓰기'), ' ✎')),
+              h('td', { style: 'white-space:nowrap' }, pday(c.created)),
+              h('td', { style: 'white-space:nowrap' },
+                h('button', { class: 'cms-btn sm', onclick: () => passDo({ action: 'off', code: c.code, off: !c.off }) }, c.off ? '다시 쓰기' : '막기'), ' ',
+                h('button', { class: 'cms-btn sm danger', onclick: () => { if (confirm(c.code + ' 코드를 지울까요? 이미 넣은 회원의 수강 기한은 그대로입니다.')) passDo({ action: 'del', code: c.code }); } }, '지우기')));
+          }))) : h('p', { class: 'cms-muted' }, '찾는 코드가 없습니다.')]
         : h('p', { class: 'cms-muted' }, '아직 만든 코드가 없습니다.')));
-    const q = h('input', { type: 'search', class: 'cms-input', placeholder: '이름·이메일 찾기', value: ps.q, style: 'max-width:240px', oninput: e => { ps.q = e.target.value; drawPass(); const n = ps.box.querySelector('input[type=search]'); n.focus(); n.setSelectionRange(ps.q.length, ps.q.length); } });
-    const shown = users.filter(u => !ps.q || (u.email + ' ' + u.name).toLowerCase().includes(ps.q.toLowerCase()));
-    const now = Date.now();
-    box.append(h('div', { class: 'cms-card' }, h('div', { class: 'cms-row', style: 'justify-content:space-between;margin-bottom:8px' }, h('h3', { style: 'margin:0' }, `회원 (${users.length}명, 수강 중 ${users.filter(u => u.until > now).length}명)`), q),
-      shown.length ? h('table', { class: 'cms-table' }, h('tr', {}, ['이름', '이메일', '가입', '수강 기한', ''].map(t => h('th', {}, t))),
+
+    /* 회원 */
+    const uf = UFILTER.find(f => f[0] === ps.uf) || UFILTER[0], uq = ps.q.trim().toLowerCase();
+    const shown = users.filter(uf[2]).filter(u => !uq || (u.email + ' ' + u.name + ' ' + (u.codes || []).map(c => c.code).join(' ')).toLowerCase().includes(uq));
+    const left = u => { const d = Math.ceil((u.until - now) / 864e5); return d > 0 ? ` · ${d}일 남음` : ''; };
+    const change = (u, v) => {
+      if (v === 'days') { const d = prompt(u.email + ' 수강 기간을 며칠 늘릴까요? (줄이려면 -30처럼)', '30'); if (d && +d) passDo({ action: 'grant', email: u.email, days: d }, () => toast('기간을 바꿨습니다.')); return; }
+      const m = +v;
+      if (m && confirm(`${u.email} 수강 기간을 ${m > 0 ? m + '개월 늘릴까요?' : -m + '개월 줄일까요?'}`)) passDo({ action: 'grant', email: u.email, months: m }, () => toast('기간을 바꿨습니다.'));
+    };
+    box.append(h('div', { class: 'cms-card' },
+      h('div', { class: 'cms-row', style: 'justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px' },
+        h('h3', { style: 'margin:0' }, `회원 (${users.length}명, 수강 중 ${users.filter(u => u.until > now).length}명)`), searchBox('q', '이름·이메일·코드 찾기')),
+      users.length ? h('div', { style: 'margin-bottom:8px' }, tabs(UFILTER, 'uf', f => users.filter(f).length)) : null,
+      shown.length ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'cms-table' }, h('tr', {}, ['이름', '이메일', '가입', '수강 기한', '넣은 코드', ''].map(t => h('th', {}, t))),
         shown.map(u => h('tr', {},
-          h('td', {}, u.name), h('td', {}, u.email), h('td', {}, pday(u.created)),
-          h('td', { style: u.until > now ? 'color:#087a55;font-weight:700' : 'color:#9ca3af' }, u.until ? pday(u.until) + (u.until > now ? '' : ' (끝남)') : '없음'),
+          h('td', { style: 'white-space:nowrap' }, u.name), h('td', {}, u.email), h('td', { style: 'white-space:nowrap' }, pday(u.created)),
+          h('td', { style: 'white-space:nowrap;' + (u.until > now ? 'color:#087a55;font-weight:700' : 'color:#9ca3af') }, u.until ? pday(u.until) + (u.until > now ? left(u) : ' (끝남)') : '없음'),
+          h('td', { style: 'white-space:nowrap;color:#6b7280', title: (u.codes || []).map(c => c.code + ' · ' + plen(c)).join('\n') }, (u.codes || []).length ? u.codes.length + '개' : '—'),
           h('td', { style: 'white-space:nowrap' },
-            h('button', { class: 'cms-btn', onclick: () => { const d = prompt(u.email + ' 수강 기간을 며칠 늘릴까요? (줄이려면 -30처럼)', '30'); if (d && +d) passDo({ action: 'grant', email: u.email, days: d }); } }, '기간 늘리기'), ' ',
-            u.until > now ? [h('button', { class: 'cms-btn', onclick: () => { if (confirm(u.email + '의 수강을 지금 끝낼까요?')) passDo({ action: 'until', email: u.email, until: 0 }); } }, '수강 끝내기'), ' '] : null,
-            h('button', { class: 'cms-btn', onclick: () => { if (confirm(u.email + '의 비밀번호를 새로 만들까요? 로그인해 있던 기기는 모두 로그아웃됩니다.')) passDo({ action: 'reset', email: u.email }, j => prompt('새 비밀번호입니다. 회원에게 알려 주세요. 다시 볼 수 없습니다.', j.password)); } }, '비밀번호 재설정'), ' ',
-            h('button', { class: 'cms-btn danger', onclick: () => { if (confirm(u.email + ' 회원을 지울까요? 되돌릴 수 없습니다.')) passDo({ action: 'deluser', email: u.email }); } }, '삭제')))))
+            h('select', { class: 'cms-input', style: 'width:auto;padding:4px 6px;font-size:12px', onchange: e => { const v = e.target.value; e.target.value = ''; change(u, v); } },
+              h('option', { value: '' }, '기간 바꾸기'), h('option', { value: '1' }, '+1개월'), h('option', { value: '6' }, '+6개월'),
+              h('option', { value: '-1' }, '−1개월'), h('option', { value: 'days' }, '날 수로 직접…')), ' ',
+            u.until > now ? [h('button', { class: 'cms-btn sm', onclick: () => { if (confirm(u.email + '의 수강을 지금 끝낼까요?')) passDo({ action: 'until', email: u.email, until: 0 }); } }, '수강 끝내기'), ' '] : null,
+            h('button', { class: 'cms-btn sm', onclick: () => { if (confirm(u.email + '의 비밀번호를 새로 만들까요? 로그인해 있던 기기는 모두 로그아웃됩니다.')) passDo({ action: 'reset', email: u.email }, j => prompt('새 비밀번호입니다. 회원에게 알려 주세요. 다시 볼 수 없습니다.', j.password)); } }, '비밀번호 재설정'), ' ',
+            h('button', { class: 'cms-btn sm danger', onclick: () => { if (confirm(u.email + ' 회원을 지울까요? 되돌릴 수 없습니다.')) passDo({ action: 'deluser', email: u.email }); } }, '삭제'))))))
         : h('p', { class: 'cms-muted' }, users.length ? '찾는 회원이 없습니다.' : '아직 가입한 회원이 없습니다.')));
   }
 
