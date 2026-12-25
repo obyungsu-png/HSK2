@@ -325,7 +325,8 @@ html.bk-dark .bk-write,html.bk-dark .bk-slot,html.bk-dark .bk-ghost{background-c
 .v2 .dialog .photo{float:right;width:min(46%,380px);margin:4px 0 12px 20px}
 .v2 .dialog p{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:start;margin:0 0 12px!important}
 .v2 .dialog .who{display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.3;font-weight:600;color:var(--muted);text-align:center}
-.v2 .bk-av{display:block;width:42px;height:42px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--red);margin-bottom:3px;overflow:hidden}
+.v2 .bk-av{display:block;width:42px;height:42px;border-radius:50%;background:#e8f2ec;box-shadow:0 0 0 1px #cfe0d7;margin-bottom:3px;overflow:hidden}
+html.bk-dark .v2 .bk-av{background:#24392f;box-shadow:0 0 0 1px #35503f}
 .v2 .bk-av svg{display:block;width:100%;height:100%}
 .v2 .bk-bub{position:relative;display:block;padding:9px 40px 9px 16px;background:#fff;border:1.5px solid #5d6b65;border-radius:12px;font-size:18px;line-height:1.75;letter-spacing:.5px}
 .v2 .bk-bub:before{content:'';position:absolute;left:-9px;top:13px;width:14px;height:14px;background:#fff;border-left:1.5px solid #5d6b65;border-bottom:1.5px solid #5d6b65;transform:rotate(45deg)}

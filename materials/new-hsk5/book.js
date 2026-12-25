@@ -515,15 +515,39 @@ for(const tb of document.querySelectorAll('#plan table.steps tbody')){let prev=n
    for every new word, frames for photos that are not there yet, and the panda beside 小语讲堂. The rest is in book.css. */
 if(!DATA&&document.body.classList.contains('v2')){
  // the people of the book: a fixed look for each (hair, top, glasses); others get one from their name
- const CAST={乐乐:{g:'f',kid:1,hair:'#2a1d16',top:'#f2a640',bun:1},妈妈:{g:'f',hair:'#3b2a21',top:'#3d8f6b'},林女士:{g:'f',hair:'#3b2a21',top:'#3d8f6b'},
-  爸爸:{g:'m',hair:'#1f1c1a',top:'#3f6fb5',glass:1},王老师:{g:'m',hair:'#4a4440',top:'#7b5b3c',glass:1,old:1}};
+ const CAST={乐乐:{g:'f',kid:1,hair:'#2a1d16',top:'#f2a640',style:'bun'},妈妈:{g:'f',hair:'#3b2a21',top:'#3d8f6b',style:'long'},林女士:{g:'f',hair:'#3b2a21',top:'#3d8f6b',style:'long'},
+  爸爸:{g:'m',hair:'#1f1c1a',top:'#3f6fb5',glass:1,style:'side'},王老师:{g:'m',hair:'#4a4440',top:'#6b5442',glass:1,grey:1,suit:1,style:'side'}};
  const hue=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
- const face=name=>{const h=hue(name),g=genderOf(name)||(h%2?'f':'m'),c=CAST[name]||{g,hair:['#1f1c1a','#3b2a21','#4a3326','#2a2320'][h%4],top:['#3d8f6b','#3f6fb5','#b5653f','#6c5ba8','#c0873a'][h%5],glass:h%3===0};
-  const hair=c.g==='f'?(c.bun?`<circle cx="20" cy="7.5" r="5" fill="${c.hair}"/><path d="M8.5 19c0-8 5-11.5 11.5-11.5S31.5 11 31.5 19c-2-4-6-6.5-11.5-6.5S10.5 15 8.5 19z" fill="${c.hair}"/>`
-    :`<path d="M8 27c-1-12 4-19 12-19s13 7 12 19c-1-6-3-11-5-12-2 3-8 5-14 5-2 1-4 4-5 7z" fill="${c.hair}"/>`)
-   :`<path d="M9 18c0-7 5-10.5 11-10.5S31 11 31 18c-1.5-3-3-4.5-5-5-3 1.5-8 2-13 1.5-2 .5-3 2-4 3.5z" fill="${c.hair}"/>`;
-  const r=c.kid?8.6:9.5,eyeY=c.kid?20.5:20;
-  const s=el('span',{class:'bk-av','aria-hidden':'true'});s.innerHTML=(`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#eef5f1"/><path d="M6 40c1-8 7-11 14-11s13 3 14 11z" fill="${c.top}"/><circle cx="20" cy="19.5" r="${r}" fill="#f4d2b4"/>${hair}<circle cx="16.4" cy="${eyeY}" r="1.1" fill="#2a2320"/><circle cx="23.6" cy="${eyeY}" r="1.1" fill="#2a2320"/><path d="M17.3 24.2q2.7 2 5.4 0" stroke="#b0603f" stroke-width="1.2" fill="none" stroke-linecap="round"/>${c.glass?`<g fill="none" stroke="#33302c" stroke-width=".9"><circle cx="16.4" cy="${eyeY}" r="2.6"/><circle cx="23.6" cy="${eyeY}" r="2.6"/><path d="M19 ${eyeY}h2"/></g>`:''}${c.old?`<path d="M11 15.5q2-3 4-2M29 15.5q-2-3-4-2" stroke="#cfcac4" stroke-width="1.4" fill="none"/>`:''}</svg>`);return s;};
+ const look=name=>{if(CAST[name])return CAST[name];const h=hue(name),g=genderOf(name)||(h%2?'f':'m');
+  const c={g,hair:['#1f1c1a','#3b2a21','#4a3326','#2a2320'][h%4],top:['#3d8f6b','#3f6fb5','#b5653f','#6c5ba8','#c0873a','#a0524a'][h%6],glass:h%3===0,
+   style:g==='m'?['side','crop','wave'][(h>>3)%3]:['long','bob','bun'][(h>>3)%3]};
+  if(/爷爷|姥爷|外公/.test(name))Object.assign(c,{old:1,style:'bald',top:'#8a6d4b'});
+  else if(/奶奶|姥姥|外婆/.test(name))Object.assign(c,{old:1,style:'bun',top:'#a0524a'});
+  else if(g==='m'&&/老师|经理|医生/.test(name))c.suit=1;
+  return c;};
+ // a flat drawing on a 40×40 grid, shown zoomed (viewBox 3–37) inside the round frame of .bk-av
+ const face=name=>{const c=look(name),f=c.g==='f',kid=!!c.kid,grey=c.old||c.grey,hc=grey?(f?'#b9b3ad':'#a9a39c'):c.hair,brow=grey?'#8e8882':c.hair;
+  const skin='#f5d3b5',shade='#e8bc98',rx=kid?8.4:8.6,ry=kid?9:9.7,fy=kid?20.4:19.6,e=kid?21:20.2,o=[];
+  if(f&&c.style!=='bun')o.push(`<path d="M9.4 ${c.style==='bob'?25.5:29.5}C8 17 12 8.2 20 8.2S32 17 30.6 ${c.style==='bob'?25.5:29.5}c-2.6 1.4-18.6 1.4-21.2 0z" fill="${hc}"/>`);
+  o.push(`<path d="M4.6 40c.7-6.4 5-9.4 10.6-10.1h9.6c5.6.7 9.9 3.7 10.6 10.1z" fill="${c.top}"/><path d="M16.9 25.6h6.2v5q-3.1 2.4-6.2 0z" fill="${shade}"/>`);
+  o.push(f?`<path d="M16.4 29.9Q20 33.9 23.6 29.9z" fill="${shade}"/>`:c.old||c.suit
+   ?`<path d="M16.2 29.9 20 37.5l3.8-7.6z" fill="#f3f0ea"/><path d="M19.2 31.6h1.6l.5 5-1.3 1.4-1.3-1.4z" fill="#9a3d34"/><path d="M15.2 29.9l4.8 7.6-6.2-4.3zM24.8 29.9 20 37.5l6.2-4.3z" fill="rgba(0,0,0,.18)"/>`
+   :`<path d="M15.6 29.6 19.8 32.6 17.4 35.2zM24.4 29.6 20.2 32.6 22.6 35.2z" fill="#fff"/>`);
+  o.push(`<ellipse cx="${19.8-rx}" cy="${e+.6}" rx="1.7" ry="2.3" fill="${skin}"/><ellipse cx="${20.2+rx}" cy="${e+.6}" rx="1.7" ry="2.3" fill="${skin}"/><ellipse cx="20" cy="${fy}" rx="${rx}" ry="${ry}" fill="${skin}"/>`);
+  o.push({side:`<path d="M11.1 19.8C10.2 12.2 14 7.9 20.2 7.9c6.3 0 10 4.4 8.9 11.9-.5-2.8-1.3-4.6-2.4-5.6-3.9.9-9.4.6-12.8-1.3-1.3 1.6-2.3 3.8-2.8 6.9z" fill="${hc}"/><path d="M15.4 10.4c3 2.6 7.4 3.6 11.6 3.6" stroke="rgba(255,255,255,.18)" stroke-width=".7" fill="none"/>`,
+   crop:`<path d="M11.3 18.4C11 11.4 14.8 8.4 20 8.4s9 3 8.7 10c-.9-2.9-2.6-4.6-4.4-5.2-3 .8-6.6.8-9.4 0-1.6.7-3 2.4-3.6 5.2z" fill="${hc}"/>`,
+   wave:`<path d="M11 19.6C9.8 12 13.4 7.6 20 7.6s10.2 4.4 9 12c-.6-2.6-1.4-4.4-2.6-5.4-.9 1-2.4 1.2-3.6.4-1.3 1.1-3.3 1.3-4.8.3-1.6 1.1-3.8 1-5.2-.3-.8 1.2-1.4 3-1.8 5z" fill="${hc}"/>`,
+   bald:`<path d="M11.1 20.6c-.6-4.6.4-8 2.6-9.8.4 1.4 1 2.6 1.8 3.4-2 1.4-3.6 3.6-4.4 6.4zM28.9 20.6c.6-4.6-.4-8-2.6-9.8-.4 1.4-1 2.6-1.8 3.4 2 1.4 3.6 3.6 4.4 6.4z" fill="${hc}"/><path d="M17 10.2q3-1.4 6 0" stroke="${hc}" stroke-width=".8" fill="none" stroke-linecap="round"/>`,
+   long:`<path d="M10.9 20.2C10.4 12.4 14.6 8.4 20 8.4s9.7 4 9.1 11.8c-1.6-4-4.4-6.6-8-7.6-1.6 2.6-5.6 5.2-10.2 7.6z" fill="${hc}"/>`,
+   bun:`<circle cx="20" cy="7.4" r="${kid?4.4:3.8}" fill="${hc}"/><path d="M11.2 19.4C10.8 12.4 14.8 9 20 9s9.2 3.4 8.8 10.4c-1.4-3.6-4.6-5.4-8.8-5.4s-7.4 1.8-8.8 5.4z" fill="${hc}"/>`}[c.style==='bob'?'long':c.style]);
+  const er=kid?[1.15,1.4]:[.95,1.2];
+  o.push(`<path d="M14.3 ${e-2.8}q2-1.1 4 0M21.7 ${e-2.8}q2-1.1 4 0" stroke="${brow}" stroke-width="${f?.9:1.25}" fill="none" stroke-linecap="round"/>`,
+   `<ellipse cx="16.4" cy="${e}" rx="${er[0]}" ry="${er[1]}" fill="#2a2320"/><ellipse cx="23.6" cy="${e}" rx="${er[0]}" ry="${er[1]}" fill="#2a2320"/>`,
+   `<path d="M19.3 ${e+2.6}q.7.6 1.4 0" stroke="#cf9a78" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M17.5 ${e+4.6}q2.5 1.8 5 0" stroke="#a9573a" stroke-width="1.1" fill="none" stroke-linecap="round"/>`);
+  if(f||kid)o.push(`<circle cx="14.4" cy="${e+3.2}" r="1.4" fill="#f09a92" opacity=".4"/><circle cx="25.6" cy="${e+3.2}" r="1.4" fill="#f09a92" opacity=".4"/>`);
+  if(c.old)o.push(`<path d="M13.6 ${e+1.6}q.6.5 1.4.4M26.4 ${e+1.6}q-.6.5-1.4.4" stroke="#d9ab8c" stroke-width=".6" fill="none"/>`);
+  if(c.glass)o.push(`<g fill="none" stroke="#2f2b28" stroke-width=".8"><rect x="13.3" y="${e-2}" width="6.1" height="4.1" rx="1.9"/><rect x="20.6" y="${e-2}" width="6.1" height="4.1" rx="1.9"/><path d="M19.4 ${e-.4}h1.2"/></g>`);
+  const s=el('span',{class:'bk-av','aria-hidden':'true'});s.innerHTML=`<svg viewBox="3 3 34 34">${o.join('')}</svg>`;return s;};
  for(const p of main.querySelectorAll('.dialog p')){const who=p.querySelector('.who');if(!who)continue;
   const name=who.textContent.trim();who.prepend(face(name));
   const bub=el('span',{class:'bk-bub'});[...p.childNodes].filter(n=>n!==who).forEach(n=>bub.append(n));p.append(bub);}
