@@ -59,11 +59,12 @@ function pick(q,a){const r=rec(q);if(r.done)return;set(q,{...r,pick:a,first:r.fi
 function reveal(q){const r=rec(q);set(q,{...r,done:1});render();}
 function answerBox(q){
  const r=rec(q),kind=k.kind(q);
- if(kind==='speak')return [k.tape(q)];
+ if(kind==='speak')return [k.tape(q),k.stt.can?el('label',{class:'ex-check rv-stt'},el('input',{type:'checkbox',checked:k.stt.on()?'':null,onchange:e=>k.stt.set(e.target.checked)}),
+   tx('녹음하면서 받아 적기','Write it out while recording','录音时转写'),el('small',{class:'ex-sub'},tx(' (켜면 소리가 브라우저 회사 서버로 갑니다)',' (your voice then goes to the browser maker’s servers)','（开启后声音会发送到浏览器公司的服务器）'))):null,heardBox(q)];
  if(typedKind(q)||open(q)){
   const big=kind==='essay',count=q.min?el('p',{class:'ex-size'}):null,size=()=>{if(count){const n=String(rec(q).pick||'').replace(/\s/g,'').length;count.textContent=tx(`${n}자 / ${q.min}자 이상`,`${n} / at least ${q.min} characters`,`${n}字 / 不少于${q.min}字`);}};size();
   const box=el(big?'textarea':'input',{class:big?'ex-essay':kind==='hanzi'?'ex-hanzi':'ex-line-in',type:big?null:'text',rows:big?'9':null,lang:'zh-CN',autocomplete:'off',spellcheck:'false',maxlength:big?'3000':'80',readonly:r.done&&typedKind(q)?'':null,'aria-label':tx(`${q.n}번 답`,`Answer to question ${q.n}`,`第${q.n}题答案`),
-   oninput:e=>{const v=e.target.value,old=rec(q);if(v.trim())set(q,{...old,pick:big?v:v.trim()});else{const {pick:_,...rest}=old;set(q,Object.keys(rest).length?rest:null);}size();const b=k.stage.querySelector('.rv-check');if(b)b.disabled=!v.trim();},
+   oninput:e=>{const v=e.target.value,old=rec(q);if(v.trim())set(q,{...old,pick:big?v:v.trim()});else{const {pick:_,...rest}=old;set(q,Object.keys(rest).length?rest:null);}size();const b=k.stage.querySelector('.rv-check');if(b)b.disabled=!v.trim();aiReady(q);},
    onkeydown:e=>{if(!big&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&rec(q).pick!=null&&typedKind(q))reveal(q);}});box.value=r.pick??'';
   return [box,count,typedKind(q)&&!r.done?el('button',{type:'button',class:'rv-btn primary rv-check',disabled:r.pick==null?'':null,onclick:()=>reveal(q)},tx('답 확인','Check','核对答案')):null];
  }
@@ -72,6 +73,34 @@ function answerBox(q){
   const cls=!r.done?'':a===q.a?' correct':a===r.pick?' wrong':'';
   return el('button',{type:'button',class:'rv-opt'+cls,'aria-disabled':r.done?'true':null,'aria-label':cls===' correct'?tx(`${k.LET[a]}, 정답`,`${k.LET[a]}, correct answer`,`${k.LET[a]}，正确答案`):null,onclick:()=>pick(q,a)},
    tf?el('span',{class:'t'},o):[el('span',{class:'l'},k.LET[a]),letters?null:el('span',{class:'t'},pics?k.picture(o):q.opts||q.group?k.han(o):k.poolText(q.part,o))]);}));
+}
+/* ---------- AI marking of writing and speaking (the mock test's marker, through kit.aiMark) ----------
+   The mark (0–10), feedback and corrected answer are kept with the question's record; 7 and up counts as done well. */
+const marking=new Set(),markErr={};
+const mineText=q=>String((k.kind(q)==='speak'?rec(q).heard:rec(q).pick)||'').trim();
+function aiReady(q){const b=k.stage.querySelector('.rv-ai-btn');if(b&&!marking.has(q.n))b.disabled=!mineText(q);}
+function heardBox(q){
+ const box=el('textarea',{rows:'3',lang:'zh-CN',class:'rv-heard',maxlength:'2000',placeholder:tx('말한 내용을 중국어로 적어 주세요. 받아 적기를 켜고 녹음하면 자동으로 채워집니다.','Type what you said, in Chinese. With writing it out turned on, recording fills it in.','请用中文写下你说的内容。开启转写后录音会自动填入。'),
+  oninput:e=>{set(q,{...rec(q),heard:e.target.value});aiReady(q);}});box.value=rec(q).heard||'';
+ return el('label',{class:'ex-heard'},el('span',{class:'ex-sub'},tx('말한 내용 (AI 채점용)','What you said (for AI marking)','说的内容（用于AI评分）')),box);
+}
+async function aiGrade(q){
+ const text=mineText(q),mine=st;if(!text||marking.has(q.n))return;
+ marking.add(q.n);delete markErr[q.n];render();
+ try{const m=await k.aiMark(q,text);if(st!==mine)return;set(q,{...rec(q),ai:{...m,for:text},done:1,self:m.score>=7?1:0});}
+ catch(e){console.warn('[review AI marking]',e);if(st!==mine)return;
+  markErr[q.n]=e.off?tx('AI 채점이 아직 연결되지 않았습니다.','AI marking is not connected yet.','AI评分尚未连接。'):tx('지금은 AI 채점을 받지 못했습니다. 잠시 후 다시 시도해 주세요.','Could not get an AI mark right now. Please try again in a moment.','暂时无法获取AI评分，请稍后再试。');}
+ finally{marking.delete(q.n);if(st===mine)render();}
+}
+function aiRow(q){
+ if(!open(q))return null;
+ const r=rec(q),text=mineText(q),busy=marking.has(q.n),err=markErr[q.n];
+ return el('div',{class:'rv-ai'},
+  el('div',{class:'rv-ai-go'},el('button',{type:'button',class:'rv-btn primary rv-ai-btn',disabled:busy||!text?'':null,onclick:()=>aiGrade(q)},busy?tx('AI 채점 중…','Marking…','AI评分中…'):r.ai&&r.ai.for===text?tx('AI 다시 채점','Mark again with AI','AI重新评分'):tx('AI 채점','Mark with AI','AI评分')),
+   el('span',{class:'ex-sub'},k.kind(q)==='speak'?tx('적은 내용이 AI 서버로 보내집니다. 점수는 참고용입니다.','What you wrote goes to the AI server. The mark is a guide.','所写内容会发送到AI服务器，分数仅供参考。'):tx('답이 AI 서버로 보내집니다. 점수는 참고용입니다.','Your answer goes to the AI server. The mark is a guide.','答案会发送到AI服务器，分数仅供参考。'))),
+  err?el('p',{class:'ex-ai-err'},err):null,
+  r.ai?el('div',{class:'ex-ai','aria-live':'polite'},k.markResult(r.ai,q),r.ai.for!==text?el('p',{class:'ex-sub'},tx('(고치기 전 답의 점수입니다)','(This is the mark for your answer before you changed it.)','（这是修改前答案的分数）')):null):null,
+  r.ai?k.rubricView(q):null);
 }
 const answerText=q=>typeof q.a==='number'?(k.kind(q)==='tf'?'√×〇'[q.a]:k.LET[q.a]):[].concat(q.a)[0];
 function verdict(q){
@@ -86,7 +115,7 @@ function question(q){
   el('div',{class:'rv-qhead'},el('span',{class:'rv-qnum'},q.n),el('span',{class:'rv-tag'},k.secName(p.section)+' '+k.partName(p))),
   el('p',{class:'rv-guide'},L(k.guide(p))),
   (q.group||p.section==='listening')&&q.text?q.text.map(t=>el('p',{class:'rv-stem'},k.han(t))):null,asks(q)&&p.section!=='listening'?el('p',{class:'rv-stem'},k.han(q.q)):null,
-  answerBox(q),verdict(q),
+  answerBox(q),aiRow(q),verdict(q),
   el('div',{class:'rv-row'},el('button',{type:'button',class:'rv-btn',disabled:st.i?null:'',onclick:()=>go(st.i-1)},'← ',tx('이전','Previous','上一题')),
    el('button',{type:'button',class:'rv-btn',disabled:r.done?'':null,onclick:()=>reveal(q)},open(q)?tx('예시 답안 보기','Sample answer','参考答案'):tx('정답 보기','Show answer','查看答案')),
    el('button',{type:'button',class:'rv-btn',disabled:r.done?null:'',onclick:()=>{set(q,r.first!=null?{first:r.first}:null);render();}},tx('다시 풀기','Try again','重做')),
@@ -286,7 +315,8 @@ document.addEventListener('keydown',e=>{
 
 window.HSKReview={
  draw(kit){
-  k=kit;if(id!==k.exam.id||!st){id=k.exam.id;const old=read(SAVE(id),{});st={i:items()[old.i]?old.i:0,p:old.p||{},tab:null};ink=read(INK(id),{});pen.show=false;pen.tool='none';}
+  k=kit;k.onHeard((q,text)=>{if(!st||!items().includes(q))return;set(q,{...rec(q),heard:text});const b=k.stage.querySelector('.rv-heard');if(b&&now()===q)b.value=text;aiReady(q);});
+  if(id!==k.exam.id||!st){id=k.exam.id;const old=read(SAVE(id),{});st={i:items()[old.i]?old.i:0,p:old.p||{},tab:null};ink=read(INK(id),{});pen.show=false;pen.tool='none';}
   render();
  },
  close(){speaking=null;embedded?.close();embedded=null;st=id=null;},

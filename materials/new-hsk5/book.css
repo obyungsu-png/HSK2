@@ -389,3 +389,6 @@ html.bk-dark .v2 .prose,html.bk-dark .v2 table.words{background:#17312a;box-shad
 #plan table.steps tr:hover td{background:rgba(255,255,255,.04)!important}
 @media (max-width:620px){#plan table.steps{border-width:8px;font-size:13.5px}#plan table.steps th,#plan table.steps td{padding:7px 8px}#plan table.steps td:nth-child(2){white-space:normal}}
 @media print{#plan table.steps{background:#fff;color:var(--ink);border:1px solid #ccc;box-shadow:none}#plan table.steps thead th,#plan table.steps td:first-child{color:var(--ink)}#plan table.steps td:nth-child(2){color:var(--ink)}#plan table.steps td:nth-child(3){color:var(--muted)}#plan table.steps th,#plan table.steps td{border-bottom:1px solid #ddd}}
+/* lesson pages: marking a 看图造句 sentence (its picture in the 채점 panel) */
+.bk-modal .bk-pic{margin:8px 0 0}.bk-modal .bk-pic img{display:block;width:min(320px,100%);aspect-ratio:4/3;object-fit:cover;border-radius:10px}.bk-modal .bk-pic figcaption{margin-top:4px;font-weight:700}
+ol.make .bk-grade{align-self:flex-start;margin:8px 0 0}

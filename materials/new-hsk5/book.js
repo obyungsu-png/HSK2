@@ -207,7 +207,24 @@ function vocabulary(it){
   hidden||easy?btn(easy?'쉬운 단어 숨기기':`쉬운 단어 ${hidden}개도 보기`,null,()=>{easy=!easy;show(tab);}):null];
 }
 function waiting(){needWords().then(m=>{dict=m;if(tab)show(tab);}).catch(e=>{console.error('[book]',e);const b=document.querySelector('.bk-modal .bk-body');if(b)b.replaceChildren(el('p',{class:'bk-empty'},'단어를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'));});return el('p',{class:'bk-empty'},'단어를 불러오는 중입니다…');}
-const TABS={exp:['해설','bulb',explain],ana:['분석','search',analyse],voc:['단어','book',vocabulary],...(DATA?{grd:['채점','check',gradePanel]}:{})};
+/* ---------- lesson pages: tasks that can be marked like the workbook's (看图造句, 写作, 口语练习) ---------- */
+const TASKS=DATA?[]:lessonTasks();
+function lessonTasks(){
+ const out=[],hid=n=>n.closest('details,.teacher'),cn=n=>{const c=n.cloneNode(true);c.querySelectorAll('small').forEach(x=>x.remove());c.querySelectorAll('br').forEach(x=>x.replaceWith('\n'));return c.textContent.replace(/[ \t]+/g,' ').trim();};
+ const sampleOf=d=>{if(!d)return '';const c=d.cloneNode(true);c.querySelector('summary')?.remove();return cn(c);};
+ const ansAfterNode=n=>{let x=n.nextElementSibling;while(x&&!x.matches('details.ans,p.task,ol,h3,h2,div'))x=x.nextElementSibling;return x?.matches('details.ans')?x:null;};
+ main.querySelectorAll('ol.make').forEach(ol=>{if(hid(ol))return;const key=ansAfterNode(ol),samples=key?[...key.querySelectorAll('li')].map(li=>cn(li)):[];
+  [...ol.children].forEach((li,j)=>{const img=li.querySelector('img'),word=li.querySelector('figcaption')?.textContent.trim()||'';
+   out.push({n:'m'+(out.filter(x=>x.make).length+1),open:true,make:true,kind:'writing',task:'看图造句',label:`看图造句 ${j+1}`,word,q:`看图，用“${word}”造句。`,pic:img?{src:img.getAttribute('src'),alt:img.getAttribute('alt')||''}:null,sample:samples[j]||'',node:li});});});
+ main.querySelectorAll('.write').forEach((w,j)=>{if(hid(w))return;const p=w.querySelector('p'),t=p?.textContent||'',m=t.match(/不少于(\d+)字|(\d+)字左右|(\d+)字以上/)||[];
+  const n='w'+(j+1);w.dataset.n=n;
+  out.push({n,open:true,kind:'writing',task:'写作',label:`写作 ${(t.match(/^\s*(\(\d\))/)||[])[1]||j+1}`,q:p?cn(p):'',min:+(m[1]||m[2]||m[3])||0,pics:[...w.querySelectorAll('.shots img')].map(i=>i.getAttribute('src')),sample:sampleOf(w.querySelector('details.ans')),node:w});});
+ for(const h of main.querySelectorAll('h3'))if(!hid(h)&&/口语练习/.test(h.textContent)){const ol=h.nextElementSibling;if(!ol?.matches('ol'))continue;
+  [...ol.children].forEach((li,j)=>{const t=li.textContent,mm=(re,x)=>{const m=t.match(re);return m?Math.round(parseFloat(m[1])*x):0;};
+   out.push({n:'s'+(j+1),open:true,kind:'speaking',task:'口语练习',label:`口语练习 ${j+1}`,q:plain(t),secs:mm(/回答时间([\d.]+)分钟/,60)||mm(/回答时间(\d+)秒/,1),prep:mm(/准备时间([\d.]+)分钟/,60),sample:'',node:li});});}
+ return out;
+}
+const TABS={exp:['해설','bulb',explain],ana:['분석','search',analyse],voc:['단어','book',vocabulary],...(DATA||TASKS.length?{grd:['채점','check',gradePanel]}:{})};
 let tab=null,modalNode=null;
 function closeModal(){if(typeof stopAll==='function')stopAll();modalNode?.close();modalNode?.remove();modalNode=null;tab=null;speechSynthesis?.cancel();document.querySelectorAll('.bk-tools [data-tool]:not([data-tool=pen])').forEach(b=>b.setAttribute('aria-pressed','false'));}
 function modal(head,body,nav){
@@ -215,8 +232,16 @@ function modal(head,body,nav){
  d.addEventListener('close',()=>{if(modalNode===d)closeModal();});d.addEventListener('click',e=>{if(e.target===d)closeModal();});
  document.body.append(d);d.showModal();modalNode=d;return d;
 }
+let gradeTask=null; // the lesson task whose 채점 panel is open
+// A lesson task's 채점 panel, with arrows to the page's other tasks (the workbook's own questions go through show()).
+function openGrade(x){
+ if(DATA){show('grd',items.indexOf(x));return;}
+ const i=TASKS.indexOf(x),step=(dx,g,l)=>btn('',g,()=>{const y=TASKS[i+dx];if(y){openGrade(y);y.node?.scrollIntoView({block:'center',behavior:'smooth'});}},'bk-btn icon',{'aria-label':l,title:l,disabled:TASKS[i+dx]?null:''});
+ modal(`채점 · ${x.label}`,gradePanel(x),[step(-1,'left','이전 문제'),step(1,'right','다음 문제')]);tab='grd';gradeTask=x;
+ document.querySelector('.bk-tools [data-tool=grd]')?.setAttribute('aria-pressed','true');
+}
 function show(key,i=cur){
- const keep=tab===key&&i===cur?modalNode?.querySelector('.bk-body')?.scrollTop:0;
+ gradeTask=null;const keep=tab===key&&i===cur?modalNode?.querySelector('.bk-body')?.scrollTop:0;
  mark(i);const it=items[cur],[label,,make]=TABS[key];
  const step=(dx,g,l)=>btn('',g,()=>{const j=cur+dx;if(items[j]){show(key,j);nodeOf(items[j])?.scrollIntoView({block:'center',behavior:'smooth'});}},'bk-btn icon',{'aria-label':l,title:l,disabled:items[cur+dx]?null:''});
  const d=modal(`${label} · ${nameOf(it)}`,make(it),[step(-1,'left',DATA?'이전 문제':'이전 부분'),step(1,'right',DATA?'다음 문제':'다음 부분')]);tab=key;
@@ -376,31 +401,36 @@ Score this item from 0 to 10: 10 = does the task fully, natural and correct for 
 Do not take points off for content that differs from the sample answer but does the task. For essays check length, that every required point is covered, organisation, grammar, vocabulary and characters. Spoken answers come from speech recognition or the learner's own typing: ignore punctuation and likely homophone slips of the recogniser, judge content, length for the time given, grammar and vocabulary, and do not judge pronunciation.
 Reply with JSON only, no other text: {"score": integer 0-10, "summary": "one or two sentences", "corrected": "the learner's answer in Chinese with the mistakes fixed, keeping their content; empty if nothing needs fixing", "tips": ["up to 3 short, specific points"]}. Write summary and tips in {LANG}.`;
 const size=s=>(String(s).match(/[\u4e00-\u9fff]/g)||[]).length;
-function brief(it){const o=[`HSK level ${LEVEL} practice workbook (${document.title}), ${it.kind} task${it.task?': '+it.task:''}.`,'Task: '+it.q];
+function brief(it){const o=[`HSK level ${LEVEL} practice ${DATA?'workbook':'textbook'} (${document.title}), ${it.kind} task${it.task?': '+it.task:''}.`,'Task: '+it.q];
+ if(it.pic)o.push(`One picture was shown. You cannot see it; it shows: ${it.pic.alt}. Mark one sentence that uses the word “${it.word}” correctly and fits the picture.`);
+ if(it.pics?.length)o.push(`${it.pics.length} picture(s) were shown. You cannot see them; the sample answer shows what they contain.`);
  if(it.said)o.push('Recording the learner heard: '+it.said.map(x=>x[1]).join(' / '));
  if(it.shots)o.push(`${it.shots.length} picture(s) were shown. You cannot see them; the sample answer shows what they contain.`);
  if(it.min)o.push(`Required length: about ${it.min} characters.`);if(it.secs)o.push(`Time to speak: ${it.secs} seconds.`);
- o.push('Sample answer (one good answer, not the only one):\n'+it.sample);return o.join('\n');}
+ o.push(it.sample?'Sample answer (one good answer, not the only one):\n'+it.sample:'There is no sample answer: judge the answer on the task alone.');return o.join('\n');}
+// The marker's reply as JSON. Models sometimes put raw line breaks inside a string (a corrected essay): escape them and try again.
+function looseJSON(t){try{return JSON.parse(t);}catch(e){let o='',q=false,esc=false;for(const c of t){if(q){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')q=false;else if(c==='\n'){o+='\\n';continue;}else if(c==='\r')continue;else if(c==='\t'){o+='\\t';continue;}}else if(c==='"')q=true;o+=c;}return JSON.parse(o);}}
 function readMark(text){const s=String(text||''),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)return null;
- try{const j=JSON.parse(s.slice(a,b+1)),n=Math.round(Number(j.score));if(!Number.isFinite(n))return null;
+ try{const j=looseJSON(s.slice(a,b+1)),n=Math.round(Number(j.score));if(!Number.isFinite(n))return null;
   return {score:Math.max(0,Math.min(10,n)),summary:String(j.summary||'').trim(),corrected:String(j.corrected||'').trim(),tips:(Array.isArray(j.tips)?j.tips:[]).map(String).filter(Boolean).slice(0,3)};}catch{return null;}}
 async function askMarker(messages){
  if(!GRADE_URL){if(!window.HSKTutor)throw new Error('no tutor');return window.HSKTutor.complete(messages,{max_tokens:1400});}
  const r=await fetch(GRADE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:GRADE_MODEL,messages,max_tokens:1400})});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error?.message||j.error||'HTTP '+r.status);return j.choices?.[0]?.message?.content??j.content?.[0]?.text??'';}
-const gradable=()=>items.filter(it=>it.open);
+const gradable=()=>DATA?items.filter(it=>it.open):TASKS;
 // rubric (../../rubric.js): new HSK level criteria, scored per dimension
 const rk=it=>it.kind==='speaking'?'speak':'write';
 const rubricFor=it=>window.HSKRubric?'\n\n'+window.HSKRubric.prompt(LEVEL,rk(it))+'\nAlso add to the JSON: "scores": {'+window.HSKRubric.dims(rk(it)).map(x=>`"${x.key}": 0-${x.max}`).join(', ')+'}.':'';
-function addDims(m,text,it){if(!m||!window.HSKRubric)return m;try{const s=String(text),j=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1)),d=window.HSKRubric.read(j,rk(it));if(d){m.dims=d;m.score=window.HSKRubric.sum(d);}}catch{}return m;}
+function addDims(m,text,it){if(!m||!window.HSKRubric)return m;try{const s=String(text),j=looseJSON(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1)),d=window.HSKRubric.read(j,rk(it));if(d){m.dims=d;m.score=window.HSKRubric.sum(d);}}catch{}return m;}
 let recorder=null,recorded={},listening=null;
 function gradePanel(it){
- if(!it.open){const list=gradable();return [el('p',{class:'bk-empty'},'쓰기·말하기 문제를 골라 채점하세요.'),el('div',{class:'bk-seg'},list.map(x=>btn(`${x.n}번 ${x.kind==='writing'?'쓰기':'말하기'}${graded[x.n]?.mark?` · ${graded[x.n].mark.score}점`:''}`,null,()=>show('grd',items.indexOf(x)))))];}
- const g=graded[it.n]||(graded[it.n]={text:''}),save=()=>write(GRADES,graded),speak=it.kind==='speaking';
+ if(!it.open){const list=gradable();return [el('p',{class:'bk-empty'},'쓰기·말하기 문제를 골라 채점하세요.'),el('div',{class:'bk-seg'},list.map(x=>btn(`${DATA?`${x.n}번 ${x.kind==='writing'?'쓰기':'말하기'}`:x.label}${graded[x.n]?.mark?` · ${graded[x.n].mark.score}점`:''}`,null,()=>openGrade(x))))];}
+ const g=graded[it.n]||(graded[it.n]={text:''}),save=()=>write(GRADES,graded),speak=it.kind==='speaking',inline=it.make?it.node?.querySelector('.bk-gapin'):null;
+ if(inline?.value.trim())g.text=inline.value; // 看图造句: the sentence typed on the page
  const box=el('textarea',{class:'bk-answer',lang:'zh-CN',rows:speak?5:8,placeholder:speak?'말한 내용을 중국어로 적으세요. (녹음하면서 [받아 적기]를 켜면 자동으로 적힙니다)':'여기에 답을 쓰세요.'});box.value=g.text||'';
  const count=el('small',{class:'bk-count'});const recount=()=>{count.textContent=`${size(box.value)}자${it.min?` / ${it.min}자 안팎`:''}`;};recount();
- box.addEventListener('input',()=>{g.text=box.value;save();recount();const pg=main.querySelector(`.bk-write[data-n="${it.n}"]`);if(pg){pg.value=box.value;pg.dispatchEvent(new Event('input'));}});
- const out=el('div',{class:'bk-mark'}),paintMark=()=>{const m=g.mark;out.replaceChildren(...(m?[el('p',{class:'bk-score'},el('b',{},m.score),' / 10',m.for!==g.text?el('small',{},' (고치기 전 답의 점수)'):null),window.HSKRubric?.scores(m,rk(it)),m.summary?el('p',{},m.summary):null,m.corrected?block('고친 답',el('p',{class:'zh pre',lang:'zh-CN'},m.corrected)):null,m.tips.length?block('고칠 점',el('ul',{},m.tips.map(x=>el('li',{},x)))):null]:[]));};
+ box.addEventListener('input',()=>{g.text=box.value;save();recount();const pg=inline||main.querySelector(`.bk-write[data-n="${it.n}"]`);if(pg){pg.value=box.value;pg.dispatchEvent(new Event('input'));}});
+ const out=el('div',{class:'bk-mark'}),paintMark=()=>{const m=g.mark;out.replaceChildren(...(m?[el('p',{class:'bk-score'},el('b',{},m.score),' / 10',m.for!==g.text?el('small',{},' (고치기 전 답의 점수)'):null),window.HSKRubric?.scores(m,rk(it)),m.summary?el('p',{},m.summary):null,m.corrected?block('고친 답',el('p',{class:'zh pre',lang:'zh-CN'},m.corrected)):null,m.tips.length?block('고칠 점',el('ul',{},m.tips.map(x=>el('li',{},x)))):null]:[]).filter(x=>x!=null));};
  const go=btn('AI 채점','check',async()=>{
   if(!size(box.value)){out.replaceChildren(el('p',{class:'bk-err'},speak?'말한 내용을 먼저 적어 주세요.':'답을 먼저 써 주세요.'));return;}
   go.disabled=true;go.lastChild.textContent='채점 중…';
@@ -425,9 +455,10 @@ function gradePanel(it){
   const stt=el('input',{type:'checkbox'});stt.checked=!!read('hsk-mock-stt',false);stt.addEventListener('change',()=>write('hsk-mock-stt',stt.checked));
   rec=[el('div',{class:'bk-seg'},mic,timer,Rec?el('label',{class:'bk-stt'},stt,' 받아 적기',el('small',{},' (켜면 소리가 브라우저 회사 서버로 갑니다)')):null),audio];}
  paintMark();
- return [block('문제',el('p',{class:'zh',lang:'zh-CN'},it.q),it.said?el('div',{class:'bk-seg'},btn('녹음 듣기','play',e=>playLines(recording(it,false),e.currentTarget))):null,it.shots?el('div',{class:'shots'},it.shots.map(s=>el('img',{src:ROOT+'mock/img/'+s+'.jpg',alt:''}))):null),
+ return [block('문제',el('p',{class:'zh',lang:'zh-CN'},it.q),it.said?el('div',{class:'bk-seg'},btn('녹음 듣기','play',e=>playLines(recording(it,false),e.currentTarget))):null,it.shots?el('div',{class:'shots'},it.shots.map(s=>el('img',{src:ROOT+'mock/img/'+s+'.jpg',alt:''}))):null,
+  it.pics?.length?el('div',{class:'shots'},it.pics.map(src=>el('img',{src,alt:''}))):null,it.pic?el('figure',{class:'bk-pic'},el('img',{src:it.pic.src,alt:it.pic.alt}),el('figcaption',{lang:'zh-CN'},it.word)):null),
   block(speak?'내 말하기':'내 답',rec,box,el('div',{class:'bk-seg'},count,go)),out,window.HSKRubric?.view(LEVEL,rk(it)),
-  el('details',{class:'ans'},el('summary',{},'예시 답안'),el('p',{class:'zh pre',lang:'zh-CN'},it.sample))];
+  it.sample?el('details',{class:'ans'},el('summary',{},'예시 답안'),el('p',{class:'zh pre',lang:'zh-CN'},it.sample)):null];
 }
 function startStt(box,changed){const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Rec)return;const r=new Rec();r.lang='zh-CN';r.continuous=true;r.interimResults=false;const start=box.value;let said='';
  r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)said+=e.results[i][0].transcript;box.value=(start?start+'\n':'')+said;changed();};r.onerror=()=>{};r.start();listening=r;}
@@ -521,7 +552,7 @@ main.querySelectorAll('.write .grid').forEach((grid,i)=>{
  const count=el('small',{class:'bk-count'});
  const grow=()=>{box.style.height='auto';box.style.height=Math.max(128,box.scrollHeight+2)+'px';};
  const recount=()=>{const c=size(box.value);count.textContent=min?`${c}자 / ${min}자 안팎`:`${c}자`;};
- box.value=n?(graded[n]?.text||''):(writes[key]||'');
+ box.value=n?(graded[n]?.text||(DATA?'':writes[key])||''):(writes[key]||'');
  box.addEventListener('input',()=>{if(n){(graded[n]||(graded[n]={text:''})).text=box.value;write(GRADES,graded);}else{writes[key]=box.value;write(WRITE,writes);}recount();grow();});
  grid.replaceWith(box);box.after(el('div',{class:'bk-wcount'},count));recount();requestAnimationFrame(grow);
 });
@@ -598,6 +629,12 @@ const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;doc
  if(d.tk.dataset.pick){const kill=x=>{x.stopPropagation();x.preventDefault();};addEventListener('click',kill,{capture:true,once:true});setTimeout(()=>removeEventListener('click',kill,true),0);}};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 paintFills();
+// lesson pages: a 채점하기 button by each task that can be marked (the workbook has them in its HTML)
+if(!DATA&&TASKS.length){
+ for(const x of TASKS){const b=el('button',{type:'button',class:'bk-grade','data-grade':x.n},'채점하기');b.addEventListener('click',e=>{e.stopPropagation();openGrade(x);});
+  if(x.kind==='writing'&&!x.make){const c=x.node.querySelector('.bk-wcount');if(c)c.after(b);else x.node.append(b);}else x.node.append(' ',b);}
+ paintGradeBtns();
+}
 
 /* ---------- study tools (right side) and the AI tutor ---------- */
 document.body.append(el('nav',{class:'bk-tools','aria-label':'학습 도구'},
@@ -611,7 +648,7 @@ document.addEventListener('keydown',e=>{
  if(tab&&!e.ctrlKey&&!e.metaKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const j=cur+(e.key==='ArrowRight'?1:-1);if(items[j])show(tab,j);}
 });
 paintInk();paintPen();
-onLang=()=>{if(tab&&modalNode)show(tab);else if(modalNode)trTree(modalNode);window.HSKTutor?.refresh?.();};
+onLang=()=>{if(tab==='grd'&&gradeTask&&modalNode)openGrade(gradeTask);else if(tab&&modalNode)show(tab);else if(modalNode)trTree(modalNode);window.HSKTutor?.refresh?.();};
 
 // What the tutor is told: this page, and the question or part in view (with its answer: these are teaching pages).
 window.hskTutorContext=()=>{const it=items[clicked?cur:inView()],c={page:document.title,lang};if(!it)return c;
@@ -620,5 +657,5 @@ window.hskTutorContext=()=>{const it=items[clicked?cur:inView()],c={page:documen
 function openTutor(text){if(window.HSKTutor)window.HSKTutor.ask(text);}
 document.head.append(el('link',{rel:'stylesheet',href:ROOT+'tutor.css'}));
 document.body.append(el('script',{src:ROOT+'tutor.js'}));
-if(DATA)document.body.append(el('script',{src:ROOT+'rubric.js'}));
+if(DATA||TASKS.length)document.body.append(el('script',{src:ROOT+'rubric.js'}));
 })();

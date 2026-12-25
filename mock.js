@@ -261,11 +261,12 @@ function stopTape(){if(mic)mic.stop();}
 // Speech to text, so spoken answers can be marked by the AI. Only when the learner turns it on: the browser's speech service receives the sound.
 const STT=window.SpeechRecognition||window.webkitSpeechRecognition,STT_KEY='hsk-mock-stt';
 const sttOn=()=>!!STT&&store.get(localStorage,STT_KEY)===true;
+let heardHook=null; // the study screen (review.js) wants the transcript too
 function listen(q){
  if(!sttOn())return {stop(){}};
  const got=[];let on=true,r=null,tries=0;
  const again=()=>{if(!on||tries++>30)return;try{r=new STT();r.lang='zh-CN';r.continuous=true;r.interimResults=false;
-  r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)got.push(e.results[i][0].transcript.trim());if(run){(run.heard||={})[q.n]=got.join('，').replace(/([，。！？、])，/g,'$1');save();}};
+  r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)got.push(e.results[i][0].transcript.trim());if(run){(run.heard||={})[q.n]=got.join('，').replace(/([，。！？、])，/g,'$1');save();heardHook?.(q,run.heard[q.n]);}};
   r.onerror=e=>{if(/not-allowed|service-not-allowed|language-not-supported/.test(e.error))on=false;};r.onend=()=>{if(on)again();};r.start();}catch{on=false;}}; // recognition stops by itself after a pause, so start it again
  again();return {stop(){on=false;try{r?.stop();}catch{}}};
 }
@@ -402,7 +403,7 @@ function test(){
 const marking=new Set(),markErr={};let markAll=false;
 const answerText=q=>String((kind(q)==='speak'?run.heard?.[q.n]:given(q))||'').trim();
 const canMark=q=>bySelf(q)&&given(q)!=null&&!!answerText(q);
-function brief(q){
+function brief(q,ans=answerText(q)){
  const p=q.part,g=q.group,gd=guide(p),flat=s=>s.replace(/\s+/g,''),out=[`HSK level ${meta.level.replace('-','–')}${meta.oral?' speaking test':''}, ${p.section} section, task type: ${p.task||p.type}.`];
  if(gd)out.push('Instructions: '+gd.zh);
  if(spoken(q))out.push('Recording the learner heard: '+spoken(q).map(([,s])=>flat(s)).join(' / '));
@@ -413,7 +414,7 @@ function brief(q){
  if(q.chart)out.push('Chart: '+q.chart.title+'. '+q.chart.series.map(s=>s.name+': '+s.data.map((v,i)=>`${q.chart.labels[i]} ${v}${q.chart.unit||''}`).join(', ')).join('; '));
  if(q.shots)out.push(`${q.shots.length} picture(s) were shown. You cannot see them; the sample answer shows what they contain.`);
  if(q.q)out.push('Question: '+q.q);
- if(q.min)out.push(`Required length: at least ${q.min} characters. The answer has ${size(answerText(q))}.`);
+ if(q.min)out.push(`Required length: at least ${q.min} characters. The answer has ${size(ans)}.`);
  if(q.secs)out.push(`Time to speak: ${q.secs} seconds.`);
  out.push('Sample answer (one good answer, not the only one):\n'+[].concat(q.a).join('\n---\n'));
  return out.join('\n');
@@ -422,18 +423,27 @@ const MARKER=lang=>`You are an experienced HSK examiner. Mark one answer from a 
 Score this item from 0 to 10: 10 = does the task fully, natural and correct for the level; 8–9 = does the task with small slips; 5–7 = does most of the task, or has several errors; 2–4 = only partly on task, or hard to follow; 0–1 = blank, off topic or not Chinese.
 Do not take points off for content that differs from the sample answer but does the task. A sentence with a given word must use that word correctly and fit the picture. For essays check length, that every required point is covered, organisation, grammar, vocabulary and characters. For translation check meaning, completeness and natural Chinese. Spoken answers come from speech recognition or the learner's own typing: ignore punctuation and likely homophone slips of the recogniser, judge content, length for the time given, grammar and vocabulary, and do not judge pronunciation.
 Reply with JSON only, no other text: {"score": integer 0-10, "summary": "one or two sentences", "corrected": "the learner's answer in Chinese with the mistakes fixed, keeping their content; empty if nothing needs fixing", "tips": ["up to 3 short, specific points"]}. Write summary and tips in ${{ko:'Korean',en:'English',zh:'Simplified Chinese'}[lang]||'Korean'}.`;
+// The marker's reply as JSON. Models sometimes put raw line breaks inside a string (a corrected essay): escape them and try again.
+function looseJSON(t){try{return JSON.parse(t);}catch(e){let o='',q=false,esc=false;for(const c of t){if(q){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')q=false;else if(c==='\n'){o+='\\n';continue;}else if(c==='\r')continue;else if(c==='\t'){o+='\\t';continue;}}else if(c==='"')q=true;o+=c;}return JSON.parse(o);}}
 function readMark(text){
  const s=String(text||''),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)return null;
- try{const j=JSON.parse(s.slice(a,b+1)),n=Math.round(Number(j.score));if(!Number.isFinite(n))return null;
+ try{const j=looseJSON(s.slice(a,b+1)),n=Math.round(Number(j.score));if(!Number.isFinite(n))return null;
   return {score:Math.max(0,Math.min(10,n)),summary:String(j.summary||'').trim(),corrected:String(j.corrected||'').trim(),tips:(Array.isArray(j.tips)?j.tips:[]).map(x=>String(x).trim()).filter(Boolean).slice(0,3)};}catch{return null;}
 }
 // rubric (rubric.js): which criteria, the marker's instructions for them, and the per-dimension points of a reply
 const rkind=q=>kind(q)==='speak'?'speak':q.part.section==='translation'?'translate':'write';
 const rubricFor=q=>window.HSKRubric?'\n\n'+window.HSKRubric.prompt(meta.level,rkind(q))+'\nAlso add to the JSON: "scores": {'+window.HSKRubric.dims(rkind(q)).map(x=>`"${x.key}": 0-${x.max}`).join(', ')+'}.':'';
-function addDims(m,text,q){if(!m||!window.HSKRubric)return m;try{const s=String(text),j=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1)),d=window.HSKRubric.read(j,rkind(q));if(d){m.dims=d;m.score=window.HSKRubric.sum(d);}}catch{}return m;}
+function addDims(m,text,q){if(!m||!window.HSKRubric)return m;try{const s=String(text),j=looseJSON(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1)),d=window.HSKRubric.read(j,rkind(q));if(d){m.dims=d;m.score=window.HSKRubric.sum(d);}}catch{}return m;}
 function redraw(){ // keep the scroll position and the transcript box being typed in
  if(!root||screen!=='result')return;const y=root.scrollTop,a=document.activeElement,h=a?.dataset?.heard,sel=h?[a.selectionStart,a.selectionEnd]:null;
  draw();root.scrollTop=y;if(h){const b=root.querySelector(`[data-heard="${h}"]`);if(b){b.focus({preventScroll:true});b.setSelectionRange(...sel);}}
+}
+// One AI mark for an answer text, also used by the study screen (review.js). Errors carry off:true when no AI server is set up.
+async function aiMark(q,text){
+ if(!window.HSKTutor)throw Object.assign(new Error('no tutor'),{off:true});
+ try{const out=await window.HSKTutor.complete([{role:'system',content:MARKER(currentLang)+rubricFor(q)},{role:'user',content:brief(q,text)+'\n\nLearner\'s answer:\n'+text}],{max_tokens:1400});
+  const m=addDims(readMark(out),out,q);if(!m)throw new Error('unreadable mark: '+String(out).slice(0,120));return m;}
+ catch(e){e.off=e.off||window.HSKTutor.notConfigured(e);throw e;}
 }
 async function grade(q){
  if(marking.has(q.n))return true;
@@ -441,11 +451,10 @@ async function grade(q){
  if(!window.HSKTutor){markErr[q.n]=tx('AI 채점을 불러오지 못했습니다.','AI marking is not available.','无法使用AI评分。');redraw();return false;}
  const mine=run;marking.add(q.n);delete markErr[q.n];redraw();
  try{
-  const out=await window.HSKTutor.complete([{role:'system',content:MARKER(currentLang)+rubricFor(q)},{role:'user',content:brief(q)+'\n\nLearner\'s answer:\n'+answerText(q)}],{max_tokens:1400});
-  if(run!==mine)return false;const m=addDims(readMark(out),out,q);if(!m)throw new Error('unreadable mark: '+String(out).slice(0,120));
+  const m=await aiMark(q,answerText(q));if(run!==mine)return false;
   (run.graded||={})[q.n]={...m,for:answerText(q)};(run.self||={})[q.n]=m.score/10;tally(false);return true;
  }catch(e){
-  console.warn('[mock AI marking]',e);if(run!==mine)return false;const off=window.HSKTutor.notConfigured(e);
+  console.warn('[mock AI marking]',e);if(run!==mine)return false;const off=!!e.off;
   markErr[q.n]=off?tx('AI 채점이 아직 연결되지 않았습니다. 사이트 관리자가 서버에 API 키(CLAUDE_API_KEY)를 등록하면 쓸 수 있습니다.','AI marking is not connected yet. It will work once the site administrator adds the API key (CLAUDE_API_KEY) on the server.','AI评分尚未连接。网站管理员在服务器上设置API密钥（CLAUDE_API_KEY）后即可使用。')
    :tx('지금은 AI 채점을 받지 못했습니다. 잠시 후 다시 시도해 주세요.','Could not get an AI mark right now. Please try again in a moment.','暂时无法获取AI评分，请稍后再试。');
   return !off;
@@ -460,10 +469,10 @@ const toMark=()=>exam.items.filter(q=>canMark(q)&&!run.graded?.[q.n]);
 function allBtn(){const n=toMark().length,b=btn(markAll?tx('AI 채점 중…','Marking…','AI评分中…'):tx(`AI로 모두 채점 (${n})`,`Mark all with AI (${n})`,`全部AI评分（${n}）`),gradeAll,'go');b.disabled=markAll||!n;return b;}
 const markBtn=q=>{const r=run.graded?.[q.n],busy=marking.has(q.n),same=r&&r.for===answerText(q);
  return el('button',{type:'button',class:'ex-btn ex-ai-btn',disabled:busy||markAll?'':null,onclick:()=>grade(q)},busy?tx('AI 채점 중…','Marking…','AI评分中…'):r&&same?tx('AI 다시 채점','Mark again with AI','AI重新评分'):tx('AI 채점','Mark with AI','AI评分'));};
+const markResult=(r,q)=>[el('p',{class:'ex-ai-head'},el('b',{},tx('AI 채점','AI mark','AI评分')),el('strong',{},`${r.score} / 10`)),window.HSKRubric?.scores(r,rkind(q)),r.summary?el('p',{},r.summary):null,
+ r.corrected&&r.corrected!==r.for?[el('p',{class:'ex-sub'},tx('고친 답','Corrected','修改后')),el('p',{class:'ex-zh ex-para',lang:'zh-CN'},r.corrected)]:null,r.tips.length?el('ul',{},r.tips.map(x=>el('li',{},x))):null];
 const markBox=q=>{const r=run.graded?.[q.n],err=markErr[q.n];if(!r&&!err)return null;
- return el('div',{class:'ex-ai','aria-live':'polite'},r?[el('p',{class:'ex-ai-head'},el('b',{},tx('AI 채점','AI mark','AI评分')),el('strong',{},`${r.score} / 10`)),window.HSKRubric?.scores(r,rkind(q)),r.summary?el('p',{},r.summary):null,
-  r.corrected&&r.corrected!==r.for?[el('p',{class:'ex-sub'},tx('고친 답','Corrected','修改后')),el('p',{class:'ex-zh ex-para',lang:'zh-CN'},r.corrected)]:null,r.tips.length?el('ul',{},r.tips.map(x=>el('li',{},x))):null]:null,
-  err?el('p',{class:'ex-ai-err'},err):null);};
+ return el('div',{class:'ex-ai','aria-live':'polite'},r?markResult(r,q):null,err?el('p',{class:'ex-ai-err'},err):null);};
 const heardBox=q=>el('label',{class:'ex-heard'},el('span',{class:'ex-sub'},tx('말한 내용 (AI 채점용)','What you said (for AI marking)','说的内容（用于AI评分）')),
  el('textarea',{rows:'3',lang:'zh-CN','data-heard':q.n,maxlength:'2000',placeholder:tx('말한 내용을 중국어로 적어 주세요. 받아 적기를 켰다면 자동으로 채워집니다.','Type what you said, in Chinese. If you turned on writing it out, it is filled in for you.','请用中文写下你说的内容。如果开启了转写，会自动填入。'),oninput:e=>{(run.heard||={})[q.n]=e.target.value;root.querySelector('.ex-ai-all button')?.replaceWith(allBtn());}},run.heard?.[q.n]||''));
 function result(){
@@ -530,6 +539,7 @@ addEventListener('pagehide',save);
 const kit={get exam(){return exam;},get meta(){return meta;},get root(){return root;},get stage(){return stage;},store,LET,LEVEL,ZHN,guide,title,secName,secZh,partName,kind,bySelf,choices,spoken,plain,norm,clock,
  han,picture,poolText,chart,tiles,tape,script,hush,dialog,closeDialog,btn,pinyin,setPinyin:v=>store.set(localStorage,PINYIN,v),
  hasVoice:canSpeak,setPace(v){pace=v;},
+ aiMark,markResult,rubricView:q=>window.HSKRubric?.view(meta.level,rkind(q)),onHeard(fn){heardHook=fn;},stt:{can:!!STT,on:sttOn,set:v=>store.set(localStorage,STT_KEY,!!v)},
  async play(q){hush();const t=token;await once(q,t);return t===token;},
  async read(text,who){hush();const t=token;await tell([[who||'f',text]],t);return t===token;}};
 const examOf=page=>EXAMS.find(x=>'exam-'+x.id===page||'review-'+x.id===page);
