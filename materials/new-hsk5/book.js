@@ -618,17 +618,15 @@ main.addEventListener('keydown',e=>{const t=e.target.closest?.('[data-slot]');if
 // dragging with the mouse, a pen or a finger
 let drag=null;
 main.addEventListener('pointerdown',e=>{if(pen.tool!=='none'||e.button)return;const tk=e.target.closest('[data-tok]');if(!tk||e.target.closest('button,a,input,textarea'))return;drag={tk,x:e.clientX,y:e.clientY,moved:false,ghost:null,id:e.pointerId};});
-// Where a drag would land: the box under the pointer or under the dragged word, else the box whose own card
-// (a photo, a sentence with one blank, a numbered place) the pointer is on, else the nearest box within NEAR px.
-const NEAR=56;
-const cardOf=s=>{const c=s.el.closest('li,.bk-place');return c&&c.querySelectorAll('[data-slot]').length===1?c:null;};
-const inside=(r,x,y)=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;
+// Where a drag would land: the box the dragged word (or the pointer) is on or within NEAR px of; a box already
+// shown filled keeps it until the word is STAY px further away, so it does not flicker at the edge.
+const NEAR=24,STAY=20;
 function landing(x,y,g,gr){ // gr: where the dragged word would be if it simply followed the pointer
  let best=null,bd=Infinity;
  for(const s of slots){if(s.g!==g||!s.el.isConnected)continue;const r=s.el.getBoundingClientRect();if(!r.width&&!r.height)continue;
-  let d=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));
-  if(d&&gr&&gr.right>r.left&&gr.left<r.right&&gr.bottom>r.top&&gr.top<r.bottom)d=1;
-  if(d>2){const c=cardOf(s);if(c&&inside(c.getBoundingClientRect(),x,y))d=2;}
+  const dp=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom)),
+   dw=Math.hypot(Math.max(r.left-gr.right,0,gr.left-r.right),Math.max(r.top-gr.bottom,0,gr.top-r.bottom)),
+   d=Math.min(dp,dw)-(hover?.s===s?STAY:0);
   if(d<bd){bd=d;best=s;}}
  return bd<=NEAR?best:null;
 }
