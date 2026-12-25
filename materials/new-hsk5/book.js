@@ -618,13 +618,33 @@ main.addEventListener('keydown',e=>{const t=e.target.closest?.('[data-slot]');if
 // dragging with the mouse, a pen or a finger
 let drag=null;
 main.addEventListener('pointerdown',e=>{if(pen.tool!=='none'||e.button)return;const tk=e.target.closest('[data-tok]');if(!tk||e.target.closest('button,a,input,textarea'))return;drag={tk,x:e.clientX,y:e.clientY,moved:false,ghost:null,id:e.pointerId};});
+// Where a drag would land: the box under the pointer or under the dragged word, else the box whose own card
+// (a photo, a sentence with one blank, a numbered place) the pointer is on, else the nearest box within NEAR px.
+const NEAR=56;
+const cardOf=s=>{const c=s.el.closest('li,.bk-place');return c&&c.querySelectorAll('[data-slot]').length===1?c:null;};
+const inside=(r,x,y)=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;
+function landing(x,y,g,gr){ // gr: where the dragged word would be if it simply followed the pointer
+ let best=null,bd=Infinity;
+ for(const s of slots){if(s.g!==g||!s.el.isConnected)continue;const r=s.el.getBoundingClientRect();if(!r.width&&!r.height)continue;
+  let d=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));
+  if(d&&gr&&gr.right>r.left&&gr.left<r.right&&gr.bottom>r.top&&gr.top<r.bottom)d=1;
+  if(d>2){const c=cardOf(s);if(c&&inside(c.getBoundingClientRect(),x,y))d=2;}
+  if(d<bd){bd=d;best=s;}}
+ return bd<=NEAR?best:null;
+}
+const lit=s=>{const on=s?[s.el,cardOf(s)].filter(Boolean):[];document.querySelectorAll('.bk-over,.bk-near').forEach(x=>{if(!on.includes(x))x.classList.remove('bk-over','bk-near');});if(s){s.el.classList.add('bk-over');cardOf(s)?.classList.add('bk-near');}};
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
  if(!drag.moved){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.moved=true;drag.ghost=el('div',{class:'bk-ghost',lang:'zh-CN'},drag.tk.dataset.show);document.body.append(drag.ghost);document.documentElement.classList.add('bk-dragging');}
- e.preventDefault();drag.ghost.style.transform=`translate(${e.clientX+10}px,${e.clientY+10}px)`;
- const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-slot]');document.querySelectorAll('.bk-over').forEach(x=>x!==t&&x.classList.remove('bk-over'));if(t&&t.dataset.g===drag.tk.dataset.g)t.classList.add('bk-over');},{passive:false});
-const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;document.documentElement.classList.remove('bk-dragging');d.ghost?.remove();document.querySelectorAll('.bk-over').forEach(x=>x.classList.remove('bk-over'));
+ e.preventDefault();const gw=drag.ghost.offsetWidth,gh=drag.ghost.offsetHeight;
+ // the word sits on the pointer (above a finger, so it stays visible) ...
+ const gx=e.clientX-gw/2,gy=e.pointerType==='touch'?e.clientY-gh-18:e.clientY-gh/2;
+ drag.to=landing(e.clientX,e.clientY,drag.tk.dataset.g,{left:gx,top:gy,right:gx+gw,bottom:gy+gh});lit(drag.to);
+ // ... and jumps into the box it would drop into, so what is shown is where it lands
+ const r=drag.to?.el.getBoundingClientRect();drag.ghost.classList.toggle('snap',!!r);
+ drag.ghost.style.transform=r?`translate(${r.left+r.width/2-gw/2}px,${r.top+r.height/2-gh/2}px)`:`translate(${gx}px,${gy}px)`;},{passive:false});
+const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;document.documentElement.classList.remove('bk-dragging');d.ghost?.remove();lit(null);
  if(!d.moved){if(!d.tk.dataset.pick){sel=sel===d.tk?null:d.tk;paintFills();}return;}
- const t=e.type==='pointerup'&&document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-slot]'),s=t&&slotOf(t);if(s&&s.g===d.tk.dataset.g)place(s,d.tk.dataset.val);
+ const s=e.type==='pointerup'&&d.to;if(s)place(s,d.tk.dataset.val);
  // a drag ends in a click on the choice it started from: do not let that click count as choosing it
  if(d.tk.dataset.pick){const kill=x=>{x.stopPropagation();x.preventDefault();};addEventListener('click',kill,{capture:true,once:true});setTimeout(()=>removeEventListener('click',kill,true),0);}};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
