@@ -75,6 +75,7 @@
     const body = h('div', { class: 'auth-body' });
     box = h('div', { class: 'auth-back', onclick: e => { if (e.target === box) close(false); } },
       h('div', { class: 'auth-dlg', role: 'dialog', 'aria-modal': 'true' },
+        h('div', { class: 'auth-top', 'aria-hidden': 'true' }, h('span', { class: 'auth-panda' }), h('span', { class: 'auth-say', lang: 'zh-CN' })),
         h('button', { class: 'auth-x', type: 'button', 'aria-label': L('닫기', 'Close', '关闭'), onclick: () => close(false) }, '×'), body));
     document.body.append(box);
     document.addEventListener('keydown', esc);
@@ -98,23 +99,27 @@
 
   function draw(body, view, note) {
     body.replaceChildren();
+    // The panda from the front page greets the reader in Chinese, a different line for each window.
+    const say = box && box.querySelector('.auth-say');
+    if (say) say.textContent = { login: '欢迎回来！', signup: '一起学中文吧！' }[view] || '加油！';
+    const put = (...n) => body.append(...n.filter(Boolean));
     const tabs = view === 'account' ? null : h('div', { class: 'auth-tabs' },
       ['login', 'signup'].map(v => h('button', { type: 'button', class: v === view ? 'on' : '', onclick: () => draw(body, v, note) },
         v === 'login' ? L('로그인', 'Log in', '登录') : L('회원가입', 'Sign up', '注册'))));
     const lead = note === 'need' ? h('p', { class: 'auth-lead' }, L('각 급수 모의고사 1회를 뺀 모의고사와 교재·연습책은 로그인한 뒤 수강권을 넣으면 열립니다.',
       'Apart from Test 1 of each level, mock tests and the books open after you log in and add a pass.',
       '除各级第1套模拟考试外，其他模拟考试和教材、练习册需登录并登记课程券后使用。')) : null;
-    if (view === 'login') body.append(h('h2', {}, L('로그인', 'Log in', '登录')), lead, tabs,
+    if (view === 'login') put(h('h2', {}, L('로그인', 'Log in', '登录')), lead, tabs,
       form([field('email', L('이메일', 'Email', '邮箱'), 'email', { autocomplete: 'username' }), field('password', L('비밀번호', 'Password', '密码'), 'password', { autocomplete: 'current-password' })],
         L('로그인', 'Log in', '登录'), async d => { await call({ action: 'login', ...d }); after(); }),
       h('p', { class: 'auth-small' }, L('비밀번호를 잊었으면 선생님(사이트 관리자)께 새 비밀번호를 받으세요.', 'Forgot your password? Ask your teacher (the site admin) for a new one.', '忘记密码请向老师（网站管理员）索取新密码。')));
-    else if (view === 'signup') body.append(h('h2', {}, L('회원가입', 'Sign up', '注册')), lead, tabs,
+    else if (view === 'signup') put(h('h2', {}, L('회원가입', 'Sign up', '注册')), lead, tabs,
       form([field('name', L('이름', 'Name', '姓名'), 'text', { autocomplete: 'name', maxlength: 40 }), field('email', L('이메일', 'Email', '邮箱'), 'email', { autocomplete: 'username' }),
         field('password', L('비밀번호 (8자 이상)', 'Password (8+ characters)', '密码（至少8位）'), 'password', { autocomplete: 'new-password', minlength: 8 })],
         L('가입하기', 'Sign up', '注册'), async d => { await call({ action: 'signup', ...d }); after(); }));
     else {
       const u = st.user, has = u && u.until > Date.now();
-      body.append(h('h2', {}, L('내 수강권', 'My pass', '我的课程券')),
+      put(h('h2', {}, L('내 수강권', 'My pass', '我的课程券')),
         note === 'need' ? h('p', { class: 'auth-lead' }, L('이 자료는 수강권이 있어야 열립니다. 받은 수강권 코드를 넣어 주세요.', 'You need a pass to open this. Enter the pass code you received.', '该内容需要课程券。请输入您收到的课程券码。')) : null,
         h('dl', { class: 'auth-info' },
           h('dt', {}, L('계정', 'Account', '账号')), h('dd', {}, (u.name ? u.name + ' · ' : '') + u.email),
