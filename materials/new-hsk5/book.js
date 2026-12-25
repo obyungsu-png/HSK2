@@ -412,10 +412,10 @@ function brief(it){const o=[`HSK level ${LEVEL} practice ${DATA?'workbook':'text
 function looseJSON(t){try{return JSON.parse(t);}catch(e){let o='',q=false,esc=false;for(const c of t){if(q){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')q=false;else if(c==='\n'){o+='\\n';continue;}else if(c==='\r')continue;else if(c==='\t'){o+='\\t';continue;}}else if(c==='"')q=true;o+=c;}return JSON.parse(o);}}
 function readMark(text){const s=String(text||''),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)return null;
  try{const j=looseJSON(s.slice(a,b+1)),n=Math.round(Number(j.score));if(!Number.isFinite(n))return null;
-  return {score:Math.max(0,Math.min(10,n)),summary:String(j.summary||'').trim(),corrected:String(j.corrected||'').trim(),tips:(Array.isArray(j.tips)?j.tips:[]).map(String).filter(Boolean).slice(0,3)};}catch{return null;}}
+  return {score:Math.max(0,Math.min(10,n)),summary:String(j.summary||'').trim(),corrected:String(j.corrected||'').trim(),tips:(Array.isArray(j.tips)?j.tips:[]).map(String).filter(Boolean).slice(0,3),...window.HSKRubric?.more(j)};}catch{return null;}}
 async function askMarker(messages){
- if(!GRADE_URL){if(!window.HSKTutor)throw new Error('no tutor');return window.HSKTutor.complete(messages,{max_tokens:1400});}
- const r=await fetch(GRADE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:GRADE_MODEL,messages,max_tokens:1400})});
+ if(!GRADE_URL){if(!window.HSKTutor)throw new Error('no tutor');return window.HSKTutor.complete(messages,{max_tokens:3000});}
+ const r=await fetch(GRADE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:GRADE_MODEL,messages,max_tokens:3000})});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error?.message||j.error||'HTTP '+r.status);return j.choices?.[0]?.message?.content??j.content?.[0]?.text??'';}
 const gradable=()=>DATA?items.filter(it=>it.open):TASKS;
 // rubric (../../rubric.js): new HSK level criteria, scored per dimension
@@ -430,11 +430,11 @@ function gradePanel(it){
  const box=el('textarea',{class:'bk-answer',lang:'zh-CN',rows:speak?5:8,placeholder:speak?'말한 내용을 중국어로 적으세요. (녹음하면서 [받아 적기]를 켜면 자동으로 적힙니다)':'여기에 답을 쓰세요.'});box.value=g.text||'';
  const count=el('small',{class:'bk-count'});const recount=()=>{count.textContent=`${size(box.value)}자${it.min?` / ${it.min}자 안팎`:''}`;};recount();
  box.addEventListener('input',()=>{g.text=box.value;save();recount();const pg=inline||main.querySelector(`.bk-write[data-n="${it.n}"]`);if(pg){pg.value=box.value;pg.dispatchEvent(new Event('input'));}});
- const out=el('div',{class:'bk-mark'}),paintMark=()=>{const m=g.mark;out.replaceChildren(...(m?[el('p',{class:'bk-score'},el('b',{},m.score),' / 10',m.for!==g.text?el('small',{},' (고치기 전 답의 점수)'):null),window.HSKRubric?.scores(m,rk(it)),m.summary?el('p',{},m.summary):null,m.corrected?block('고친 답',el('p',{class:'zh pre',lang:'zh-CN'},m.corrected)):null,m.tips.length?block('고칠 점',el('ul',{},m.tips.map(x=>el('li',{},x)))):null]:[]).filter(x=>x!=null));};
+ const out=el('div',{class:'bk-mark'}),paintMark=()=>{const m=g.mark;out.replaceChildren(...(m?[el('p',{class:'bk-score'},el('b',{},m.score),' / 10',m.for!==g.text?el('small',{},' (고치기 전 답의 점수)'):null),window.HSKRubric?.scores(m,rk(it)),m.summary?el('p',{},m.summary):null,window.HSKRubric?window.HSKRubric.feedback(m,rk(it)):[m.corrected?block('고친 답',el('p',{class:'zh pre',lang:'zh-CN'},m.corrected)):null,m.tips.length?block('고칠 점',el('ul',{},m.tips.map(x=>el('li',{},x)))):null]]:[]).flat().filter(x=>x!=null));};
  const go=btn('AI 채점','check',async()=>{
   if(!size(box.value)){out.replaceChildren(el('p',{class:'bk-err'},speak?'말한 내용을 먼저 적어 주세요.':'답을 먼저 써 주세요.'));return;}
   go.disabled=true;go.lastChild.textContent='채점 중…';
-  try{const raw=await askMarker([{role:'system',content:MARKER.replace('{LANG}',{ko:'Korean',en:'English',zh:'Simplified Chinese'}[lang])+rubricFor(it)},{role:'user',content:brief(it)+'\n\nLearner\'s answer:\n'+box.value}]),m=addDims(readMark(raw),raw,it);if(!m)throw new Error('unreadable');g.mark={...m,for:box.value};save();paintMark();paintGradeBtns();}
+  try{const raw=await askMarker([{role:'system',content:MARKER.replace('{LANG}',{ko:'Korean',en:'English',zh:'Simplified Chinese'}[lang])+rubricFor(it)+(window.HSKRubric?.extra({ko:'Korean',en:'English',zh:'Simplified Chinese'}[lang])||'')},{role:'user',content:brief(it)+'\n\nLearner\'s answer:\n'+box.value}]),m=addDims(readMark(raw),raw,it);if(!m)throw new Error('unreadable');g.mark={...m,for:box.value};save();paintMark();paintGradeBtns();}
   catch(e){console.warn('[book marking]',e);const off=/key|configured|no tutor|HTTP 5|HTTP 4/i.test(String(e.message))||window.HSKTutor?.notConfigured?.(e);
    out.replaceChildren(el('p',{class:'bk-err'},off?'AI 채점이 아직 연결되지 않았습니다. 채점 API를 연결하면 바로 쓸 수 있습니다.':'지금은 채점을 받지 못했습니다. 잠시 후 다시 해 주세요.'));}
   finally{go.disabled=false;go.lastChild.textContent='AI 채점';}},'bk-btn primary');

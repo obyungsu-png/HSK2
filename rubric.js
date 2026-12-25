@@ -85,7 +85,42 @@ function scores(mark,kind){
  const d=DIMS[kind]||DIMS.write;if(!mark||!mark.dims)return null;
  return h('ul',{class:'hsk-dims'},d.map(x=>{const v=mark.dims[x.key]??0;return h('li',{},h('span',{class:'n'},L3(x.name)),h('span',{class:'bar'},h('i',{style:`width:${v/x.max*100}%`})),h('b',{},`${v} / ${x.max}`));}));
 }
-window.HSKRubric={prompt,read,sum,view,scores,dims:k=>DIMS[k]||DIMS.write};
+/* ---------- feedback beyond the score: what went well, each mistake with its fix, the changes marked, a stronger answer ---------- */
+// asked of the marker with every mark (the screens add it to their own instructions)
+function extra(langName){
+ return `\nAlso add to the JSON: "good": "one sentence on what the learner did well", "errors": [up to 5 of {"wrong": "the exact words from the learner's answer", "right": "the corrected words", "why": "a short reason"}], "better": "the learner's answer rewritten as a strong answer at this level: keep their ideas and order, use richer words, sentence patterns and connectors of this level; for a one-sentence task, one better sentence; if the answer misses the task (off topic, or a required word or point left out), write a short answer that does the task instead".`+
+  ` Write summary, good, every why and tips as whole sentences in ${langName}, quoting Chinese words inside them only where needed. Put the keys in this order: score, scores, summary, good, errors, corrected, tips, better.`;
+}
+function more(j){ // good, errors and better from the marker's JSON
+ const s=v=>typeof v==='string'?v.trim():'';
+ return {good:s(j?.good),better:s(j?.better),errors:(Array.isArray(j?.errors)?j.errors:[]).map(e=>({wrong:s(e?.wrong),right:s(e?.right),why:s(e?.why)})).filter(e=>e.wrong||e.right).slice(0,5)};
+}
+// the learner's answer against the corrected one, character by character: runs of [kind, text], kind '=' same, '-' taken out, '+' put in
+function diff(a,b){
+ a=Array.from(a);b=Array.from(b);let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;
+ let e=0;while(e<a.length-p&&e<b.length-p&&a[a.length-1-e]===b[b.length-1-e])e++;
+ const x=a.slice(p,a.length-e),y=b.slice(p,b.length-e),n=x.length,m=y.length;if(n*m>600000)return null;
+ const w=m+1,L=new Uint16Array((n+1)*w);for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i*w+j]=x[i]===y[j]?L[(i+1)*w+j+1]+1:Math.max(L[(i+1)*w+j],L[i*w+j+1]);
+ const out=[],put=(k,c)=>{const last=out[out.length-1];if(last&&last[0]===k)last[1]+=c;else out.push([k,c]);};
+ a.slice(0,p).forEach(c=>put('=',c));let i=0,j=0;
+ while(i<n&&j<m){if(x[i]===y[j]){put('=',x[i]);i++;j++;}else if(L[(i+1)*w+j]>=L[i*w+j+1])put('-',x[i++]);else put('+',y[j++]);}
+ while(i<n)put('-',x[i++]);while(j<m)put('+',y[j++]);a.slice(a.length-e).forEach(c=>put('=',c));
+ return out;
+}
+function changes(mine,fixed){const d=diff(mine,fixed);if(!d)return null;const same=d.filter(x=>x[0]==='=').reduce((n,x)=>n+Array.from(x[1]).length,0);if(same<Array.from(mine).length*.5)return null;return h('p',{class:'hsk-diff',lang:'zh-CN'},d.map(([k,t])=>k==='='?t:h(k==='-'?'del':'ins',{},t)));}
+// everything after the score and summary, drawn the same on every screen (mock test, study screen, textbook, workbook)
+function feedback(mark,kind){
+ if(!mark)return null;const head=(ko,en,zh,small)=>h('p',{class:'hsk-fb-h'},L3(T(ko,en,zh)),small?h('small',{},L3(small)):null),out=[];
+ if(mark.good)out.push(h('p',{class:'hsk-good'},h('b',{},L3(T('잘한 점','What went well','优点'))),' ',mark.good));
+ if(mark.corrected&&mark.corrected!==mark.for){const c=mark.for?changes(mark.for,mark.corrected):null;
+  if(c)out.push(h('div',{class:'hsk-fb'},head('고친 곳','Changes','修改之处',T(' (빨간 줄은 뺄 것, 초록은 넣을 것)',' (red: take out, green: put in)','（红色删去，绿色加上）')),c));
+  out.push(h('div',{class:'hsk-fb'},head('고친 답','Corrected answer','修改后的答案'),h('p',{class:'hsk-zh',lang:'zh-CN'},mark.corrected)));}
+ if(mark.errors?.length)out.push(h('div',{class:'hsk-fb'},head('틀린 곳','Mistakes','错误'),h('ul',{class:'hsk-errs'},mark.errors.map(e=>h('li',{},h('span',{class:'w',lang:'zh-CN'},e.wrong||'—'),' → ',h('span',{class:'r',lang:'zh-CN'},e.right||'—'),e.why?h('small',{},e.why):null)))));
+ if(mark.tips?.length)out.push(h('div',{class:'hsk-fb'},head('고칠 점','To improve','改进建议'),h('ul',{},mark.tips.map(t=>h('li',{},t)))));
+ if(mark.better)out.push(h('details',{class:'hsk-better'},h('summary',{},L3(kind==='speak'?T('더 좋은 답 보기','See a stronger answer','查看更好的回答'):T('더 잘 쓴 글 보기','See a stronger version','查看更好的写法'))),h('p',{class:'hsk-zh',lang:'zh-CN'},mark.better)));
+ return out.length?h('div',{class:'hsk-more'},out):null;
+}
+window.HSKRubric={prompt,read,sum,view,scores,dims:k=>DIMS[k]||DIMS.write,extra,more,diff,feedback};
 if(!document.getElementById('hsk-rubric-css'))document.head.append(Object.assign(document.createElement('style'),{id:'hsk-rubric-css',textContent:`
 .hsk-rubric{margin:10px 0;border:1px solid #e0ece5;border-radius:12px;padding:8px 14px;background:#fbfdfc;font-size:14px}
 .hsk-rubric summary{cursor:pointer;color:#087a55;font-weight:600}
@@ -97,5 +132,13 @@ if(!document.getElementById('hsk-rubric-css'))document.head.append(Object.assign
 .hsk-dims li{display:grid;grid-template-columns:9em 1fr 3.5em;align-items:center;gap:8px;font-size:14px}
 .hsk-dims .bar{height:8px;border-radius:5px;background:#e0ece5;overflow:hidden}.hsk-dims .bar i{display:block;height:100%;background:#087a55;border-radius:5px}
 .hsk-dims b{text-align:right;color:#223e36}
-html.bk-dark .hsk-rubric{background:#17231e}`}));
+html.bk-dark .hsk-rubric{background:#17231e}
+.hsk-more{display:grid;gap:10px;margin-top:8px}.hsk-more p{margin:0}
+.hsk-good b,.hsk-fb-h{color:#087a55;font-weight:700}.hsk-fb-h{margin:0 0 4px!important}.hsk-fb-h small{font-weight:400;color:#5b7069}
+.hsk-diff,.hsk-zh{line-height:1.9;font-size:16px;white-space:pre-wrap}
+.hsk-diff del{color:#c0392b;background:rgba(192,57,43,.1);text-decoration:line-through}.hsk-diff ins{color:#087a55;background:rgba(8,122,85,.12);text-decoration:none;border-bottom:2px solid #087a55}
+.hsk-errs{margin:0;padding-left:20px}.hsk-errs li{margin:3px 0}.hsk-errs .w{color:#c0392b;text-decoration:line-through}.hsk-errs .r{color:#087a55;font-weight:600}.hsk-errs small{display:block;color:#5b7069;font-size:13px}
+.hsk-better{border:1px solid #e0ece5;border-radius:10px;padding:6px 12px}.hsk-better summary{cursor:pointer;color:#087a55;font-weight:600}
+.hsk-better>summary,.hsk-rubric>summary{list-style:none}.hsk-better>summary::-webkit-details-marker,.hsk-rubric>summary::-webkit-details-marker{display:none}
+.hsk-better>summary::before,.hsk-rubric>summary::before{content:'▸ '}.hsk-better[open]>summary::before,.hsk-rubric[open]>summary::before{content:'▾ '}.hsk-better p{margin-top:6px!important}`}));
 })();

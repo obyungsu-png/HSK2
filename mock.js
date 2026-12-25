@@ -428,7 +428,7 @@ function looseJSON(t){try{return JSON.parse(t);}catch(e){let o='',q=false,esc=fa
 function readMark(text){
  const s=String(text||''),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)return null;
  try{const j=looseJSON(s.slice(a,b+1)),n=Math.round(Number(j.score));if(!Number.isFinite(n))return null;
-  return {score:Math.max(0,Math.min(10,n)),summary:String(j.summary||'').trim(),corrected:String(j.corrected||'').trim(),tips:(Array.isArray(j.tips)?j.tips:[]).map(x=>String(x).trim()).filter(Boolean).slice(0,3)};}catch{return null;}
+  return {score:Math.max(0,Math.min(10,n)),summary:String(j.summary||'').trim(),corrected:String(j.corrected||'').trim(),tips:(Array.isArray(j.tips)?j.tips:[]).map(x=>String(x).trim()).filter(Boolean).slice(0,3),...window.HSKRubric?.more(j)};}catch{return null;}
 }
 // rubric (rubric.js): which criteria, the marker's instructions for them, and the per-dimension points of a reply
 const rkind=q=>kind(q)==='speak'?'speak':q.part.section==='translation'?'translate':'write';
@@ -441,7 +441,7 @@ function redraw(){ // keep the scroll position and the transcript box being type
 // One AI mark for an answer text, also used by the study screen (review.js). Errors carry off:true when no AI server is set up.
 async function aiMark(q,text){
  if(!window.HSKTutor)throw Object.assign(new Error('no tutor'),{off:true});
- try{const out=await window.HSKTutor.complete([{role:'system',content:MARKER(currentLang)+rubricFor(q)},{role:'user',content:brief(q,text)+'\n\nLearner\'s answer:\n'+text}],{max_tokens:1400});
+ try{const out=await window.HSKTutor.complete([{role:'system',content:MARKER(currentLang)+rubricFor(q)+(window.HSKRubric?.extra({ko:'Korean',en:'English',zh:'Simplified Chinese'}[currentLang]||'Korean')||'')},{role:'user',content:brief(q,text)+'\n\nLearner\'s answer:\n'+text}],{max_tokens:3000});
   const m=addDims(readMark(out),out,q);if(!m)throw new Error('unreadable mark: '+String(out).slice(0,120));return m;}
  catch(e){e.off=e.off||window.HSKTutor.notConfigured(e);throw e;}
 }
@@ -470,7 +470,7 @@ function allBtn(){const n=toMark().length,b=btn(markAll?tx('AI 채점 중…','M
 const markBtn=q=>{const r=run.graded?.[q.n],busy=marking.has(q.n),same=r&&r.for===answerText(q);
  return el('button',{type:'button',class:'ex-btn ex-ai-btn',disabled:busy||markAll?'':null,onclick:()=>grade(q)},busy?tx('AI 채점 중…','Marking…','AI评分中…'):r&&same?tx('AI 다시 채점','Mark again with AI','AI重新评分'):tx('AI 채점','Mark with AI','AI评分'));};
 const markResult=(r,q)=>[el('p',{class:'ex-ai-head'},el('b',{},tx('AI 채점','AI mark','AI评分')),el('strong',{},`${r.score} / 10`)),window.HSKRubric?.scores(r,rkind(q)),r.summary?el('p',{},r.summary):null,
- r.corrected&&r.corrected!==r.for?[el('p',{class:'ex-sub'},tx('고친 답','Corrected','修改后')),el('p',{class:'ex-zh ex-para',lang:'zh-CN'},r.corrected)]:null,r.tips.length?el('ul',{},r.tips.map(x=>el('li',{},x))):null];
+ window.HSKRubric?window.HSKRubric.feedback(r,rkind(q)):[r.corrected&&r.corrected!==r.for?[el('p',{class:'ex-sub'},tx('고친 답','Corrected','修改后')),el('p',{class:'ex-zh ex-para',lang:'zh-CN'},r.corrected)]:null,r.tips.length?el('ul',{},r.tips.map(x=>el('li',{},x))):null]];
 const markBox=q=>{const r=run.graded?.[q.n],err=markErr[q.n];if(!r&&!err)return null;
  return el('div',{class:'ex-ai','aria-live':'polite'},r?markResult(r,q):null,err?el('p',{class:'ex-ai-err'},err):null);};
 const heardBox=q=>el('label',{class:'ex-heard'},el('span',{class:'ex-sub'},tx('말한 내용 (AI 채점용)','What you said (for AI marking)','说的内容（用于AI评分）')),
