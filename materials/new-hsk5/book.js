@@ -566,7 +566,7 @@ function gapsIn(root){
 }
 const ansAfter=n=>{let x=n.nextElementSibling;while(x&&!x.matches('details.ans,p.task,ol,h3,h2'))x=x.nextElementSibling;return x?.matches('details.ans')?x.textContent:'';};
 const slots=[]; // {el,key,g,ans,show:val=>text}
-let gnum=0,sel=null;
+let gnum=0,sel=null,hover=null; // hover: {s,v} the box a dragged word is over, shown filled until the drag moves on
 const token=(node,g,val,show)=>{node.dataset.tok='';node.dataset.g=g;node.dataset.val=val;node.dataset.show=show;};
 const slot=(node,g,key,ans,show)=>{node.dataset.slot='';node.dataset.g=g;node.tabIndex=0;node.setAttribute('role','button');slots.push({el:node,key,g,ans,show});};
 // 1) word lists and the blanks under them; other blanks are typed
@@ -603,9 +603,9 @@ if(DATA)main.querySelectorAll('span.gap').forEach(gp=>{const no=gp.textContent.m
  gp.dataset.no=no;slot(gp,g,null,it.a,v=>it.opts[LET.indexOf(v)]||v);gp.classList.add('bk-cloze');});
 function valOf(s){return s.key?fills[s.key]:picks[s.el.dataset.no];}
 function paintFills(){
- for(const s of slots){const v=valOf(s),cloze=!s.key;
+ for(const s of slots){const peek=hover?.s===s,v=peek?hover.v:valOf(s),cloze=!s.key;
   if(cloze)s.el.replaceChildren(`（${s.el.dataset.no}`,v?el('b',{},' '+s.show(v)):'','）');else s.el.textContent=v?s.show(v):'';
-  s.el.classList.toggle('full',!!v);s.el.classList.toggle('ok',!!v&&!!s.ans&&v===s.ans);s.el.classList.toggle('bad',!!v&&!!s.ans&&v!==s.ans);
+  s.el.classList.toggle('full',!!v);s.el.classList.toggle('ok',!peek&&!!v&&!!s.ans&&v===s.ans);s.el.classList.toggle('bad',!peek&&!!v&&!!s.ans&&v!==s.ans);s.el.classList.toggle('bk-over',peek);
   s.el.title=v&&!cloze?T('눌러서 비우기'):'';}
  const used=new Set(slots.filter(s=>s.key&&fills[s.key]).map(s=>s.g+':'+fills[s.key]));
  main.querySelectorAll('[data-tok]').forEach(t=>{t.classList.toggle('used',!t.dataset.pick&&used.has(t.dataset.g+':'+t.dataset.val));t.classList.toggle('sel',sel===t);});
@@ -632,16 +632,15 @@ function landing(x,y,g,gr){ // gr: where the dragged word would be if it simply 
   if(d<bd){bd=d;best=s;}}
  return bd<=NEAR?best:null;
 }
-const lit=s=>{const on=s?[s.el,cardOf(s)].filter(Boolean):[];document.querySelectorAll('.bk-over,.bk-near').forEach(x=>{if(!on.includes(x))x.classList.remove('bk-over','bk-near');});if(s){s.el.classList.add('bk-over');cardOf(s)?.classList.add('bk-near');}};
+const lit=(s,v)=>{if((hover?.s||null)===(s||null))return;hover=s?{s,v}:null;paintFills();};
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
  if(!drag.moved){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.moved=true;drag.ghost=el('div',{class:'bk-ghost',lang:'zh-CN'},drag.tk.dataset.show);document.body.append(drag.ghost);document.documentElement.classList.add('bk-dragging');}
  e.preventDefault();const gw=drag.ghost.offsetWidth,gh=drag.ghost.offsetHeight;
  // the word sits on the pointer (above a finger, so it stays visible) ...
  const gx=e.clientX-gw/2,gy=e.pointerType==='touch'?e.clientY-gh-18:e.clientY-gh/2;
- drag.to=landing(e.clientX,e.clientY,drag.tk.dataset.g,{left:gx,top:gy,right:gx+gw,bottom:gy+gh});lit(drag.to);
- // ... and jumps into the box it would drop into, so what is shown is where it lands
- const r=drag.to?.el.getBoundingClientRect();drag.ghost.classList.toggle('snap',!!r);
- drag.ghost.style.transform=r?`translate(${r.left+r.width/2-gw/2}px,${r.top+r.height/2-gh/2}px)`:`translate(${gx}px,${gy}px)`;},{passive:false});
+ drag.ghost.style.transform=`translate(${gx}px,${gy}px)`;
+ // ... and over a box it fades out while the box shows the word, as it will look once dropped
+ drag.to=landing(e.clientX,e.clientY,drag.tk.dataset.g,{left:gx,top:gy,right:gx+gw,bottom:gy+gh});drag.ghost.classList.toggle('snap',!!drag.to);lit(drag.to,drag.tk.dataset.val);},{passive:false});
 const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;document.documentElement.classList.remove('bk-dragging');d.ghost?.remove();lit(null);
  if(!d.moved){if(!d.tk.dataset.pick){sel=sel===d.tk?null:d.tk;paintFills();}return;}
  const s=e.type==='pointerup'&&d.to;if(s)place(s,d.tk.dataset.val);
