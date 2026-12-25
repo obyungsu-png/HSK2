@@ -758,6 +758,7 @@
     ['banners', '🖼 배너 관리'],
     ['files', '📁 파일 관리'],
     ['voice', '🎙 AI 음성'],
+    ['pass', '🎫 수강권'],
     ['backup', '💾 백업·복원'],
   ];
   function renderPanel() {
@@ -779,6 +780,79 @@
         h('div', { class: 'cms-main' }, RENDER[panelTab]()))));
     refreshStatus();
     if (scroll) panelEl.querySelector('.cms-main').scrollTop = top;
+  }
+
+  /* ---------- 수강권 (api/pass.js, api/auth.js, middleware.js) ---------- */
+  // 회원과 수강권 코드. 서버가 GitHub 토큰으로 관리자인지 확인합니다. 저장은 Upstash Redis(Vercel 환경변수)라 content.json과 따로이고 [게시하기]가 필요 없습니다.
+  const ps = { box: null, data: null, err: '', made: null, q: '' };
+  async function passApi(data) {
+    if (!conn) throw new Error('먼저 [시작하기]에서 GitHub를 연결해 주세요.');
+    const r = await fetch('api/pass', data ? { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + conn.token }, body: JSON.stringify(data) }
+      : { cache: 'no-store', headers: { Authorization: 'Bearer ' + conn.token } });
+    const j = await r.json().catch(() => ({ error: '수강권 서버에 연결하지 못했습니다. Vercel에 올린 사이트에서 열어 주세요.' }));
+    if (!r.ok || j.error) throw new Error(j.error || ('HTTP ' + r.status));
+    return j;
+  }
+  async function passLoad() {
+    ps.err = '';
+    try { ps.data = await passApi(); } catch (e) { ps.data = null; ps.err = e.message; }
+    drawPass();
+  }
+  async function passDo(data, done) {
+    try { const j = await passApi(data); if (done) done(j); await passLoad(); } catch (e) { toast(e.message, 'error'); }
+  }
+  const pday = t => t ? new Date(t).toLocaleDateString('ko-KR') : '';
+  function drawPass() {
+    const box = ps.box;
+    if (!box || !box.isConnected) return;
+    box.innerHTML = '';
+    box.append(h('p', { class: 'cms-muted' }, '급수마다 모의고사 1회(스피킹·쓰기 1회 포함), 단어, 급수 찾기, 안내 페이지, 교재 목차는 누구나 봅니다. 나머지 모의고사(복습용 포함)와 5·6급 교재·연습책은 로그인한 뒤 수강권을 넣은 회원만 열 수 있습니다. 수강권 하나는 정한 날 수만큼 잠긴 자료를 모두 엽니다.'));
+    if (ps.err) { box.append(h('div', { class: 'cms-card' }, h('p', {}, ps.err), h('button', { class: 'cms-btn', onclick: passLoad }, '다시 불러오기'))); return; }
+    if (!ps.data) { box.append(h('p', { class: 'cms-muted' }, '불러오는 중…')); return; }
+    if (!ps.data.on) {
+      box.append(h('div', { class: 'cms-card' }, h('h3', {}, '아직 꺼져 있습니다'),
+        h('p', {}, '회원 저장소가 없어 지금은 모든 자료가 열려 있고 로그인 버튼도 보이지 않습니다. 켜려면 Vercel 프로젝트에서:'),
+        h('ol', {}, h('li', {}, 'Storage(또는 Marketplace)에서 Upstash for Redis를 만들어 이 프로젝트에 연결합니다. KV_REST_API_URL·KV_REST_API_TOKEN이 저절로 들어갑니다.'),
+          h('li', {}, 'Settings → Environment Variables에 AUTH_SECRET을 넣습니다. 아무도 모르는 긴 글자(32자 이상)면 됩니다.'),
+          h('li', {}, 'Deployments에서 Redeploy를 누릅니다.'))));
+      return;
+    }
+    const { codes, users } = ps.data;
+    const count = h('input', { type: 'number', class: 'cms-input', value: '1', min: 1, max: 200, style: 'width:80px' });
+    const days = h('input', { type: 'number', class: 'cms-input', value: '90', min: 1, max: 3650, style: 'width:90px' });
+    const max = h('input', { type: 'number', class: 'cms-input', value: '1', min: 1, style: 'width:80px' });
+    const memo = h('input', { type: 'text', class: 'cms-input', placeholder: '메모 (예: 3월 반)', maxlength: 80, style: 'flex:1;min-width:160px' });
+    box.append(h('div', { class: 'cms-card' }, h('h3', {}, '수강권 코드 만들기'),
+      h('div', { class: 'cms-row', style: 'flex-wrap:wrap;gap:10px;align-items:flex-end' },
+        h('label', {}, '개수 ', count), h('label', {}, '기간(일) ', days), h('label', { title: '코드 하나를 몇 명이 쓸 수 있는지' }, '쓸 수 있는 사람 수 ', max), memo,
+        h('button', { class: 'cms-btn primary', onclick: () => passDo({ action: 'make', count: count.value, days: days.value, max: max.value, memo: memo.value }, j => { ps.made = j.made.map(c => c.code); toast(j.made.length + '개를 만들었습니다.'); }) }, '만들기')),
+      ps.made && h('div', { style: 'margin-top:12px' }, h('p', { class: 'cms-muted' }, '방금 만든 코드 (학생에게 보내 주세요):'),
+        h('textarea', { class: 'cms-input', rows: Math.min(ps.made.length, 8), readonly: true, style: 'font-family:monospace' }, ps.made.join('\n')),
+        h('button', { class: 'cms-btn', onclick: () => navigator.clipboard.writeText(ps.made.join('\n')).then(() => toast('복사했습니다.')) }, '복사'))));
+    box.append(h('div', { class: 'cms-card' }, h('h3', {}, `수강권 코드 (${codes.length})`),
+      codes.length ? h('table', { class: 'cms-table' }, h('tr', {}, ['코드', '기간', '사용', '메모', '만든 날', ''].map(t => h('th', {}, t))),
+        codes.map(c => h('tr', { style: c.off ? 'opacity:.5' : '' },
+          h('td', {}, h('code', {}, c.code)), h('td', {}, c.days + '일'),
+          h('td', {}, `${c.used.length}/${c.max || 1}`, c.used.length ? h('div', { class: 'cms-muted', style: 'font-size:11px' }, c.used.map(u => u.email + ' ' + pday(u.at)).join(', ')) : null),
+          h('td', {}, c.memo || ''), h('td', {}, pday(c.created)),
+          h('td', { style: 'white-space:nowrap' },
+            h('button', { class: 'cms-btn', onclick: () => passDo({ action: 'off', code: c.code, off: !c.off }) }, c.off ? '다시 쓰기' : '막기'), ' ',
+            h('button', { class: 'cms-btn danger', onclick: () => { if (confirm(c.code + ' 코드를 지울까요? 이미 넣은 회원의 수강 기한은 그대로입니다.')) passDo({ action: 'del', code: c.code }); } }, '지우기')))))
+        : h('p', { class: 'cms-muted' }, '아직 만든 코드가 없습니다.')));
+    const q = h('input', { type: 'search', class: 'cms-input', placeholder: '이름·이메일 찾기', value: ps.q, style: 'max-width:240px', oninput: e => { ps.q = e.target.value; drawPass(); const n = ps.box.querySelector('input[type=search]'); n.focus(); n.setSelectionRange(ps.q.length, ps.q.length); } });
+    const shown = users.filter(u => !ps.q || (u.email + ' ' + u.name).toLowerCase().includes(ps.q.toLowerCase()));
+    const now = Date.now();
+    box.append(h('div', { class: 'cms-card' }, h('div', { class: 'cms-row', style: 'justify-content:space-between;margin-bottom:8px' }, h('h3', { style: 'margin:0' }, `회원 (${users.length}명, 수강 중 ${users.filter(u => u.until > now).length}명)`), q),
+      shown.length ? h('table', { class: 'cms-table' }, h('tr', {}, ['이름', '이메일', '가입', '수강 기한', ''].map(t => h('th', {}, t))),
+        shown.map(u => h('tr', {},
+          h('td', {}, u.name), h('td', {}, u.email), h('td', {}, pday(u.created)),
+          h('td', { style: u.until > now ? 'color:#087a55;font-weight:700' : 'color:#9ca3af' }, u.until ? pday(u.until) + (u.until > now ? '' : ' (끝남)') : '없음'),
+          h('td', { style: 'white-space:nowrap' },
+            h('button', { class: 'cms-btn', onclick: () => { const d = prompt(u.email + ' 수강 기간을 며칠 늘릴까요? (줄이려면 -30처럼)', '30'); if (d && +d) passDo({ action: 'grant', email: u.email, days: d }); } }, '기간 늘리기'), ' ',
+            u.until > now ? [h('button', { class: 'cms-btn', onclick: () => { if (confirm(u.email + '의 수강을 지금 끝낼까요?')) passDo({ action: 'until', email: u.email, until: 0 }); } }, '수강 끝내기'), ' '] : null,
+            h('button', { class: 'cms-btn', onclick: () => { if (confirm(u.email + '의 비밀번호를 새로 만들까요? 로그인해 있던 기기는 모두 로그아웃됩니다.')) passDo({ action: 'reset', email: u.email }, j => prompt('새 비밀번호입니다. 회원에게 알려 주세요. 다시 볼 수 없습니다.', j.password)); } }, '비밀번호 재설정'), ' ',
+            h('button', { class: 'cms-btn danger', onclick: () => { if (confirm(u.email + ' 회원을 지울까요? 되돌릴 수 없습니다.')) passDo({ action: 'deluser', email: u.email }); } }, '삭제')))))
+        : h('p', { class: 'cms-muted' }, users.length ? '찾는 회원이 없습니다.' : '아직 가입한 회원이 없습니다.')));
   }
 
   /* ---------- AI 음성 (api/tts.js, api/voice-clone.js) ---------- */
@@ -1097,6 +1171,12 @@
               h('a', { class: 'cms-btn sm', href: mediaUrl(safeUrl(m.path)), target: '_blank', rel: 'noopener' }, '열기'),
               h('button', { class: 'cms-btn sm danger', onclick: () => deleteMedia(m) }, '삭제'))))))) : h('p', { class: 'cms-muted' }, '아직 올린 파일이 없습니다.'),
       ];
+    },
+
+    pass() {
+      ps.box = h('div', {});
+      if (!ps.data && !ps.err) passLoad(); else setTimeout(drawPass);
+      return [h('h2', {}, '수강권'), ps.box];
     },
 
     voice() {
