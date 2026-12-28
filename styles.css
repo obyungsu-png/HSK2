@@ -220,4 +220,5 @@
 .auth-info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:0 0 18px}.auth-info dt{color:var(--muted)}.auth-info dd{margin:0;font-weight:700;word-break:break-all}.auth-info dd.ok{color:var(--red)}
 .auth-out{margin-top:16px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:480px){.auth-top{height:118px}.auth-panda{width:215px;height:163px;margin-left:-85px}.auth-say{left:16px;top:24px;font-size:13.5px}.auth-body{padding:12px 20px 22px}}
+@media(min-width:1051px){#mainNav{margin-left:auto}.auth-btn{margin-left:0}}
 @media(max-width:1050px){.auth-btn{margin-right:0;padding:6px 12px;font-size:13px}.header-inner{gap:12px}}
