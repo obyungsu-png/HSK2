@@ -6,6 +6,10 @@
 /* Friendly learning palette: layout and navigation remain unchanged. */
 :root{--red:#087a55;--deep:#066344;--ink:#223e36;--muted:#5b7069;--line:#e0ece5;--rose:#e9f8ef}
 .utility{background:#f4fbf7;border-color:#e5f1ea;color:#536d62}
+.cnuniv-back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #d8e6e0;border-radius:8px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--red);cursor:pointer;line-height:1.4;white-space:nowrap;flex-shrink:0}
+.cnuniv-back:hover{background:#f0f9f5;border-color:#b6d8c8}
+.cnuniv-back i{font-style:normal;font-weight:800}
+.utility-left{display:flex;align-items:center;gap:12px;min-width:0}
 .header{border-color:#e6f0eb}
 .brand-mark{color:#08865c}.brand-dot{background:#ffbd50}
 .hero{background:#d7f7e9;background-image:linear-gradient(115deg,#e9fcf2 0%,#d0f6e7 62%,#bceee4 100%)}
@@ -70,7 +74,7 @@
 .sub-nav{display:flex;gap:6px;flex-wrap:wrap;margin:-10px 0 30px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .sub-nav a{padding:8px 14px;border-radius:10px;font-size:14px;font-weight:700;color:#4b5f57;white-space:nowrap}.sub-nav a:hover{background:#f1f9f4;color:var(--ink)}
 .sub-nav a[aria-current='page']{background:#e6f5ec;color:#087a55}
-@media(max-width:700px){.utility-inner{justify-content:flex-end}.utility-inner>span{display:none}.sub-nav{flex-wrap:nowrap;overflow-x:auto;margin:-12px -18px 24px;padding:0 18px 12px;scrollbar-width:none}.sub-nav::-webkit-scrollbar{display:none}.sub-nav a{padding:7px 12px;font-size:13px}}
+@media(max-width:700px){.utility-inner{justify-content:flex-end}.utility-left>span{display:none}.sub-nav{flex-wrap:nowrap;overflow-x:auto;margin:-12px -18px 24px;padding:0 18px 12px;scrollbar-width:none}.sub-nav::-webkit-scrollbar{display:none}.sub-nav a{padding:7px 12px;font-size:13px}}
 /* Teacher tab sits apart from the student tabs */
 .tab-row .tab-teacher{margin-left:auto}
 /* Homework & review (students) */
